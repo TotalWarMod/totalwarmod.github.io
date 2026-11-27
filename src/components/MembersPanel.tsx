@@ -27,6 +27,7 @@ import type {
 } from '../types';
 import { buildTeamInviteUrl, setSavedSyncToken } from '../lib/teamSync';
 import { uploadImageAsset, verifyGitHubToken } from '../lib/github';
+import { isMemberOnTask } from '../lib/taskHelpers';
 
 interface Props {
   data: MembersData;
@@ -662,7 +663,7 @@ export const MembersPanel: React.FC<Props> = ({
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {data.members.map((m) => {
-            const myTasks = tasks.filter((t) => t.assignee === m.nickname);
+            const myTasks = tasks.filter((t) => isMemberOnTask(t, m.nickname));
             const myDoneTasks = myTasks.filter((t) => t.status === 'done').length;
             const myBugs = bugs.filter((b) => b.assignee === m.nickname);
             const myAssets = assets.filter((a) => a.uploadedBy === m.nickname);

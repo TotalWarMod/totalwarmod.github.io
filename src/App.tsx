@@ -6,6 +6,7 @@ import {
   ClipboardList,
   Cloud,
   CloudOff,
+  Compass,
   ExternalLink,
   Image as ImageIcon,
   Map as MapIcon,
@@ -45,6 +46,7 @@ import { ModUnitsWorkbench } from './components/ModUnitsWorkbench';
 import { MapWorkbench } from './components/MapWorkbench';
 import { PlanView } from './components/PlanView';
 import { MediaGallery } from './components/MediaGallery';
+import { QuickGuideModal } from './components/QuickGuideModal';
 
 type TabId =
   | 'dashboard'
@@ -78,6 +80,7 @@ export function App() {
   const [galleryData, setGalleryData] = useState<GalleryData | null>(null);
 
   const [loading, setLoading] = useState(true);
+  const [guideOpen, setGuideOpen] = useState(false);
   const [toast, setToast] = useState<{ msg: string; type: 'ok' | 'err'; link?: string } | null>(null);
 
   const showToast = (msg: string, type: 'ok' | 'err' = 'ok', link?: string) => {
@@ -269,13 +272,21 @@ export function App() {
           id: 'shaosong',
           label: '绍宋 1127 兵种线',
           icon: <Swords className="h-4 w-4" />,
-          badge: shaosongData ? `${shaosongData.subLines.length}线` : undefined,
+          badge: shaosongData
+            ? shaosongData.subLines.length > 0
+              ? `${shaosongData.subLines.length}线`
+              : '规范'
+            : undefined,
         },
         {
           id: 'yuanmo',
           label: '元末 1360 兵种线',
           icon: <Swords className="h-4 w-4" />,
-          badge: yuanmoData ? `${yuanmoData.subLines.length}线` : undefined,
+          badge: yuanmoData
+            ? yuanmoData.subLines.length > 0
+              ? `${yuanmoData.subLines.length}线`
+              : '规范'
+            : undefined,
         },
       ],
     },
@@ -395,6 +406,14 @@ export function App() {
           </div>
 
           <div className="flex items-center gap-2">
+            <button
+              onClick={() => setGuideOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-100"
+            >
+              <Compass className="h-3.5 w-3.5" />
+              使用教程
+            </button>
+
             {cfg && (
               <button
                 onClick={() => loadAll(cfg, syncAuth)}
@@ -464,6 +483,7 @@ export function App() {
                     assets={assetsData.assets}
                     members={membersData.members}
                     onNavigate={(t) => setTab(t as TabId)}
+                    onOpenGuide={() => setGuideOpen(true)}
                   />
                 )}
 
@@ -512,76 +532,98 @@ export function App() {
                 />
               )}
 
-              {tab === 'assets' && assetsData && jiashenData && shaosongData && yuanmoData && cfg && (
-                <ModelAssetsPanel
-                  data={assetsData}
-                  allModUnits={[jiashenData, shaosongData, yuanmoData]}
-                  currentMember={currentMember}
-                  cfg={cfg}
-                  syncAuth={syncAuth}
-                  onSave={(next, msg) => saveJson('model_assets.json', next, setAssetsData, msg)}
-                  onToast={showToast}
-                  onRequireLogin={() => setTab('members')}
-                />
-              )}
+              {tab === 'assets' &&
+                assetsData &&
+                jiashenData &&
+                shaosongData &&
+                yuanmoData &&
+                tasksData &&
+                membersData &&
+                cfg && (
+                  <ModelAssetsPanel
+                    data={assetsData}
+                    allModUnits={[jiashenData, shaosongData, yuanmoData]}
+                    tasks={tasksData.tasks}
+                    members={membersData.members}
+                    currentMember={currentMember}
+                    cfg={cfg}
+                    syncAuth={syncAuth}
+                    onJumpToTasks={() => setTab('tasks')}
+                    onSave={(next, msg) => saveJson('model_assets.json', next, setAssetsData, msg)}
+                    onToast={showToast}
+                    onRequireLogin={() => setTab('members')}
+                  />
+                )}
 
-              {tab === 'jiashen' && jiashenData && assetsData && membersData && (
+              {tab === 'jiashen' && jiashenData && assetsData && membersData && tasksData && (
                 <ModUnitsWorkbench
                   key="jiashen"
                   data={jiashenData}
                   assets={assetsData.assets}
+                  tasks={tasksData.tasks}
                   members={membersData.members}
                   currentMember={currentMember}
                   onSave={(next, msg) => saveJson('units_jiashen.json', next, setJiashenData, msg)}
                   onJumpToAssets={() => setTab('assets')}
+                  onJumpToTasks={() => setTab('tasks')}
                   onToast={showToast}
                   onRequireLogin={() => setTab('members')}
                 />
               )}
 
-              {tab === 'shaosong' && shaosongData && assetsData && membersData && (
+              {tab === 'shaosong' && shaosongData && assetsData && membersData && tasksData && (
                 <ModUnitsWorkbench
                   key="shaosong"
                   data={shaosongData}
                   assets={assetsData.assets}
+                  tasks={tasksData.tasks}
                   members={membersData.members}
                   currentMember={currentMember}
                   onSave={(next, msg) => saveJson('units_shaosong.json', next, setShaosongData, msg)}
                   onJumpToAssets={() => setTab('assets')}
+                  onJumpToTasks={() => setTab('tasks')}
                   onToast={showToast}
                   onRequireLogin={() => setTab('members')}
                 />
               )}
 
-              {tab === 'yuanmo' && yuanmoData && assetsData && membersData && (
+              {tab === 'yuanmo' && yuanmoData && assetsData && membersData && tasksData && (
                 <ModUnitsWorkbench
                   key="yuanmo"
                   data={yuanmoData}
                   assets={assetsData.assets}
+                  tasks={tasksData.tasks}
                   members={membersData.members}
                   currentMember={currentMember}
                   onSave={(next, msg) => saveJson('units_yuanmo.json', next, setYuanmoData, msg)}
                   onJumpToAssets={() => setTab('assets')}
+                  onJumpToTasks={() => setTab('tasks')}
                   onToast={showToast}
                   onRequireLogin={() => setTab('members')}
                 />
               )}
 
-              {tab === 'map' && mapData && cfg && (
+              {tab === 'map' && mapData && tasksData && membersData && cfg && (
                 <MapWorkbench
                   data={mapData}
                   cfg={cfg}
                   auth={syncAuth}
                   canEdit={Boolean(currentMember)}
+                  tasks={tasksData.tasks}
+                  members={membersData.members}
+                  onJumpToTasks={() => setTab('tasks')}
                   onSave={(next, msg) => saveJson('map_regions.json', next, setMapData, msg)}
                   onToast={showToast}
                 />
               )}
 
-              {tab === 'plan' && (
+              {tab === 'plan' && tasksData && membersData && (
                 <PlanView
                   markdown={planMd}
                   canEdit={Boolean(currentMember)}
+                  tasks={tasksData.tasks}
+                  members={membersData.members}
+                  onJumpToTasks={() => setTab('tasks')}
                   onSave={savePlan}
                 />
               )}
@@ -600,6 +642,12 @@ export function App() {
           )}
         </main>
       </div>
+
+      <QuickGuideModal
+        open={guideOpen}
+        onClose={() => setGuideOpen(false)}
+        onNavigate={(t) => setTab(t as TabId)}
+      />
 
       {toast && (
         <div

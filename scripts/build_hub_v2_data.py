@@ -65,47 +65,136 @@ REALISTIC_ATLAS_WHITELIST = {
     "vanilla_mh_unit_wood_qiang_polearms",
 }
 
-# Gifted Ming armours (模型.zip -> dyzz/) + real 3D Ming cannon models ALREADY inside jiashen_v3_models.pack!
+# 10 armours + 4 shields from `10个模型 4个盾牌.rar` (verified against live packs!) + 8 real 3D cannon models in jiashen_v3_models.pack
 PACK_NEW_MODELS = [
+    # --- 5 Armours ALREADY IN jiashen_v3_models.pack ---
     {
-        "id": "dyzz_jy", "name": "东宫龙纹金甲（新包明甲）", "modScope": "jiashen",
-        "category": "赠送新甲（dyzz）", "realism": "historical", "armourClass": "明式重罩甲/鳞甲",
-        "weight": "heavy", "helmet": "明式龙纹金顶尖盔",
+        "id": "dyzz_jy", "name": "东宫鎏金山文龙甲（10模型包·已入包）", "modScope": "jiashen",
+        "category": "10模型4盾牌包（已入包）", "realism": "historical", "armourClass": "明式鎏金山文鳞甲",
+        "weight": "heavy", "helmet": "明式红缨金翅凤盔",
+        "locationType": "in_pack", "status": "done",
         "packLocation": "jiashen_v3_models.pack → dyzz/jy/dyzz_jy.wsmodel（包内部）",
-        "note": "朋友赠送新甲包（模型.zip）最华丽明末甲胄，黑金龙纹长罩甲配红裙，已接入甲申包内，专配东宫太子亲军与朱慈烺。",
+        "note": "来源：10个模型 4个盾牌.rar（已入甲申模型包）。赤红锦袍衬全身鎏金山文鳞甲配金翅盔，专配东宫太子亲军与朱慈烺。",
         "imgFile": "dyzz_jy.webp",
     },
     {
-        "id": "dyzz_drj", "name": "郑家板胸铁人甲（新包明甲）", "modScope": "jiashen",
-        "category": "赠送新甲（dyzz）", "realism": "historical", "armourClass": "明式板胸甲",
-        "weight": "heavy", "helmet": "明式铁尖盔护项",
+        "id": "dyzz_drj", "name": "明末亮银板胸铁人甲（10模型包·已入包）", "modScope": "jiashen",
+        "category": "10模型4盾牌包（已入包）", "realism": "historical", "armourClass": "明式亮银板胸札甲",
+        "weight": "heavy", "helmet": "明式亮银高顶尖盔",
+        "locationType": "in_pack", "status": "done",
         "packLocation": "jiashen_v3_models.pack → dyzz/drj/dyzz_drj.wsmodel（包内部）",
-        "note": "朋友赠送新甲包（模型.zip）乌黑板胸甲配银肩褐裙，已接入甲申包内，专配郑芝龙/郑成功铁人军与海卒精锐。",
+        "note": "来源：10个模型 4个盾牌.rar（已入甲申模型包）。亮银板胸甲配白铁札裙与银顶尖盔，专配郑芝龙/郑成功铁人军与海卒精锐。",
         "imgFile": "dyzz_drj.webp",
     },
     {
-        "id": "dyzz_gnj", "name": "关宁军重甲（新包明甲）", "modScope": "jiashen",
-        "category": "赠送新甲（dyzz）", "realism": "historical", "armourClass": "明式重札甲/护心镜",
-        "weight": "heavy", "helmet": "明式边镇高顶尖盔",
+        "id": "dyzz_gnj", "name": "关宁军明黄布面重甲（10模型包·已入包）", "modScope": "jiashen",
+        "category": "10模型4盾牌包（已入包）", "realism": "historical", "armourClass": "明式明黄布面甲",
+        "weight": "heavy", "helmet": "明式红缨铁尖盔",
+        "locationType": "in_pack", "status": "done",
         "packLocation": "jiashen_v3_models.pack → dyzz/gnj/dyzz_gnj.wsmodel（包内部）",
-        "note": "朋友赠送新甲包（模型.zip）护心镜重札甲配金肩黑裙，已接入甲申包内，专配关宁铁骑、关宁车营与吴三桂部。",
+        "note": "来源：10个模型 4个盾牌.rar（已入甲申模型包）。明黄布面钉甲配护心镜与红缨盔，专配关宁铁骑、关宁车营与吴三桂部。",
         "imgFile": "dyzz_gnj.webp",
     },
     {
-        "id": "dyzz_jd", "name": "家丁素黑鳞甲（新包明甲）", "modScope": "jiashen",
-        "category": "赠送新甲（dyzz）", "realism": "historical", "armourClass": "明式素黑布面/鳞甲",
-        "weight": "medium", "helmet": "明式铁尖盔",
+        "id": "dyzz_jd", "name": "家丁素黑布面长甲（10模型包·已入包）", "modScope": "jiashen",
+        "category": "10模型4盾牌包（已入包）", "realism": "historical", "armourClass": "明式素黑布面罩甲",
+        "weight": "medium", "helmet": "明式红缨银尖盔",
+        "locationType": "in_pack", "status": "done",
         "packLocation": "jiashen_v3_models.pack → dyzz/jd/jd.wsmodel（包内部）",
-        "note": "朋友赠送新甲包（模型.zip）去浮夸兽面金饰的极朴素黑甲白衬，已接入甲申包内，适配明镇标家丁、御营、五营与大西老营。",
+        "note": "来源：10个模型 4个盾牌.rar（已入甲申模型包）。素黑布面长甲配五彩织边与红缨明盔，适配明镇标家丁、刘泽清、左良玉精锐。",
         "imgFile": "dyzz_jd.webp",
     },
     {
-        "id": "dyzz_gj", "name": "明式实用银札甲（新包明甲）", "modScope": "jiashen",
-        "category": "赠送新甲（dyzz）", "realism": "historical", "armourClass": "明式银肩札甲",
-        "weight": "medium", "helmet": "明式银顶尖盔",
+        "id": "dyzz_gj", "name": "明式白银全身札甲（10模型包·已入包）", "modScope": "jiashen",
+        "category": "10模型4盾牌包（已入包）", "realism": "historical", "armourClass": "明式白银全札甲",
+        "weight": "heavy", "helmet": "明式白银高顶尖盔",
+        "locationType": "in_pack", "status": "done",
         "packLocation": "jiashen_v3_models.pack → dyzz/mx1/dyzz_gj.wsmodel（包内部）",
-        "note": "朋友赠送新甲包（模型.zip）实用银肩札甲配圆护心镜褐裙，已接入甲申包内，适配高杰老营、史可法督标、大顺标营与大西宿卫。",
+        "note": "来源：10个模型 4个盾牌.rar（已入甲申模型包）。全身写实白银札甲配银尖盔，适配高杰老营、史可法督标等核心明将亲军。",
         "imgFile": "dyzz_gj.webp",
+    },
+    # --- 5 Armours NOT YET IN PACK (暂未入包 · 找大猷要!) ---
+    {
+        "id": "dyzz_jyw", "name": "锦衣卫红蟒飞鱼罩甲（10模型包·暂未入包）", "modScope": "jiashen",
+        "category": "10模型4盾牌包（暂未入包·找大猷要）", "realism": "historical", "armourClass": "明式黑铁罩甲/飞鱼服",
+        "weight": "medium", "helmet": "锦衣卫乌纱帽",
+        "locationType": "external_url", "status": "in_progress",
+        "packLocation": "暂未入包 · 找大猷要（10个模型 4个盾牌.rar → dyzz/jyw/dyzz_jyw.wsmodel）",
+        "note": "来源：10个模型 4个盾牌.rar · 经核查尚未打入游戏 pack，源文件请找大猷要！黑铁罩甲配赤红鎏金飞鱼曳撒，专配大明锦衣卫与天子御营。",
+        "imgFile": "dyzz_jyw.webp",
+    },
+    {
+        "id": "dyzz_jyw_jj", "name": "锦衣卫将领双翅金盔飞鱼重甲（10模型包·暂未入包）", "modScope": "jiashen",
+        "category": "10模型4盾牌包（暂未入包·找大猷要）", "realism": "historical", "armourClass": "明式将官飞鱼重甲",
+        "weight": "heavy", "helmet": "明式双翅鎏金将官盔",
+        "locationType": "external_url", "status": "in_progress",
+        "packLocation": "暂未入包 · 找大猷要（10个模型 4个盾牌.rar → dyzz/jyw/dyzz_jyw_jj.wsmodel）",
+        "note": "来源：10个模型 4个盾牌.rar · 经核查尚未打入游戏 pack，源文件请找大猷要！双翅金盔配黑甲龙肩红蟒裙，专配锦衣卫指挥使/大明将官。",
+        "imgFile": "dyzz_jyw_jj.webp",
+    },
+    {
+        "id": "dyzz_ly", "name": "清军绿营白袍棉布甲（10模型包·暂未入包）", "modScope": "jiashen",
+        "category": "10模型4盾牌包（暂未入包·找大猷要）", "realism": "historical", "armourClass": "清式白袍棉甲",
+        "weight": "light", "helmet": "清式红顶毡帽",
+        "locationType": "external_url", "status": "in_progress",
+        "packLocation": "暂未入包 · 找大猷要（10个模型 4个盾牌.rar → dyzz/qing/ly/dyzz_ly.wsmodel）",
+        "note": "来源：10个模型 4个盾牌.rar · 经核查尚未打入游戏 pack，源文件请找大猷要！白袍布面甲配红顶毡帽，专配清军绿营常备步兵。",
+        "imgFile": "dyzz_ly.webp",
+    },
+    {
+        "id": "dyzz_dsly", "name": "大顺老营黑白罩甲圆笠（10模型包·暂未入包）", "modScope": "jiashen",
+        "category": "10模型4盾牌包（暂未入包·找大猷要）", "realism": "historical", "armourClass": "明末义军罩甲",
+        "weight": "medium", "helmet": "大顺大檐黑笠红缨",
+        "locationType": "external_url", "status": "in_progress",
+        "packLocation": "暂未入包 · 找大猷要（10个模型 4个盾牌.rar → dyzz/shu/dsly/dyzz_dsly.wsmodel）",
+        "note": "来源：10个模型 4个盾牌.rar · 经核查尚未打入游戏 pack，源文件请找大猷要！白袍黑布罩甲配黑笠红缨，专配李自成大顺老营与三堵墙亲军。",
+        "imgFile": "dyzz_dsly.webp",
+    },
+    {
+        "id": "dyzz_dxly", "name": "大西老营白巾蓝钉罩甲（10模型包·暂未入包）", "modScope": "jiashen",
+        "category": "10模型4盾牌包（暂未入包·找大猷要）", "realism": "historical", "armourClass": "明末西营罩甲铁臂",
+        "weight": "medium", "helmet": "大西白包头巾",
+        "locationType": "external_url", "status": "in_progress",
+        "packLocation": "暂未入包 · 找大猷要（10个模型 4个盾牌.rar → dyzz/xi/dxly/dyzz_dxly.wsmodel）",
+        "note": "来源：10个模型 4个盾牌.rar · 经核查尚未打入游戏 pack，源文件请找大猷要！白头巾配蓝布铁钉罩甲与单侧铁护臂，专配张献忠大西老营与宿卫。",
+        "imgFile": "dyzz_dxly.webp",
+    },
+    # --- 4 Shields ALREADY IN ALL THREE PACKS ---
+    {
+        "id": "dyzz_dp", "name": "华夏盾牌·玄黑虎头长盾（4盾牌包·三作已入包）", "modScope": "shared",
+        "category": "10模型4盾牌包（华夏盾牌·已入包）", "realism": "historical", "armourClass": "华夏步骑长盾",
+        "weight": "medium", "helmet": "实体盾牌（weapon_3）",
+        "locationType": "in_pack", "status": "done",
+        "packLocation": "jiashen_v3_models.pack / shaosong_models.pack / yuanmo_models.pack → dyzz/wq/dp/dyzz_dp.wsmodel",
+        "note": "来源：10个模型 4个盾牌.rar（已转 3K 原生材质并全部入包甲申/绍宋/元末）。玄黑木纹虎头长盾。",
+        "imgFile": "dyzz_dp.webp",
+    },
+    {
+        "id": "dyzz_dp1", "name": "华夏盾牌·赤白王字虎纹盾（4盾牌包·三作已入包）", "modScope": "shared",
+        "category": "10模型4盾牌包（华夏盾牌·已入包）", "realism": "historical", "armourClass": "华夏步骑长盾",
+        "weight": "medium", "helmet": "实体盾牌（weapon_3）",
+        "locationType": "in_pack", "status": "done",
+        "packLocation": "jiashen_v3_models.pack / shaosong_models.pack / yuanmo_models.pack → dyzz/wq/dp/dyzz_dp1.wsmodel",
+        "note": "来源：10个模型 4个盾牌.rar（已转 3K 原生材质并全部入包甲申/绍宋/元末）。赤白祥云王字猛虎长盾。",
+        "imgFile": "dyzz_dp1.webp",
+    },
+    {
+        "id": "dyzz_dp2", "name": "华夏盾牌·青金狻猊长方盾（4盾牌包·三作已入包）", "modScope": "shared",
+        "category": "10模型4盾牌包（华夏盾牌·已入包）", "realism": "historical", "armourClass": "华夏步骑长盾",
+        "weight": "medium", "helmet": "实体盾牌（weapon_3）",
+        "locationType": "in_pack", "status": "done",
+        "packLocation": "jiashen_v3_models.pack / shaosong_models.pack / yuanmo_models.pack → dyzz/wq/dp/dyzz_dp2.wsmodel",
+        "note": "来源：10个模型 4个盾牌.rar（已转 3K 原生材质并全部入包甲申/绍宋/元末）。深褐底青金狻猊纹长方盾。",
+        "imgFile": "dyzz_dp2.webp",
+    },
+    {
+        "id": "dyzz_dp3", "name": "华夏盾牌·朱焰青狮长方盾（4盾牌包·三作已入包）", "modScope": "shared",
+        "category": "10模型4盾牌包（华夏盾牌·已入包）", "realism": "historical", "armourClass": "华夏步骑长盾",
+        "weight": "medium", "helmet": "实体盾牌（weapon_3）",
+        "locationType": "in_pack", "status": "done",
+        "packLocation": "jiashen_v3_models.pack / shaosong_models.pack / yuanmo_models.pack → dyzz/wq/dp/dyzz_dp3.wsmodel",
+        "note": "来源：10个模型 4个盾牌.rar（已转 3K 原生材质并全部入包甲申/绍宋/元末）。朱红烈焰青狮纹长方盾。",
+        "imgFile": "dyzz_dp3.webp",
     },
     {
         "id": "cannon_dajiangjun", "name": "无敌大将军炮 / 红夷重炮（3D 炮模）", "modScope": "jiashen",
@@ -225,12 +314,12 @@ def slice_and_build_model_assets(ud: dict, yf: dict) -> tuple[set[str], int]:
             "channelMaskNote": m["note"],
             "hasHuanbi": False,
             "banMongolHanStyle": False,
-            "locationType": "in_pack",
+            "locationType": m.get("locationType", "in_pack"),
             "packLocation": m["packLocation"],
-            "externalUrl": "",
-            "extractCode": "",
+            "externalUrl": m.get("externalUrl", ""),
+            "extractCode": m.get("extractCode", ""),
             "fileFormat": "RMV2 + DDS + WSMODEL",
-            "status": "done",
+            "status": m.get("status", "done"),
             "note": m["note"],
             "screenshots": [
                 {
@@ -238,12 +327,12 @@ def slice_and_build_model_assets(ud: dict, yf: dict) -> tuple[set[str], int]:
                     "url": f"./uploads/assets/{m['imgFile']}",
                     "rawUrl": "",
                     "repoPath": f"public/uploads/assets/{m['imgFile']}",
-                    "caption": f"{m['name']}（包内 3D 实机模型渲染）",
+                    "caption": f"{m['name']}（3D RMV2/DDS 精确贴图渲染）",
                     "category": "armour_preview",
                     "uploadedBy": "WhileBug",
                     "uploadedAt": "2026-11-27",
-                    "width": 160,
-                    "height": 208,
+                    "width": 200,
+                    "height": 260,
                     "sizeKB": size_kb,
                 }
             ],
@@ -642,7 +731,7 @@ def build_jiashen(asset_ids: set[str]):
         ("家丁步甲", 4, "重甲死战步兵"),
         ("家丁铁骑", 4, "重装冲击铁骑"),
     ])
-    add_sub("js_sl_ming_yuying", "js_ming_core", "大明天子御营与锦衣卫（称帝公用 T4–T5）", "弘光 / 东宫太子（称帝解锁）", "dyzz_jy", "done", "采用赠送新甲包·东宫龙纹金甲（dyzz_jy，已禁用原锁子甲）", [
+    add_sub("js_sl_ming_yuying", "js_ming_core", "大明天子御营与锦衣卫（称帝公用 T4–T5）", "弘光 / 东宫太子（称帝解锁）", "dyzz_jyw", "in_progress", "采用 10模型4盾牌包·锦衣卫红蟒飞鱼罩甲（dyzz_jyw，暂未入包需找大猷要；待接入 pack 后标完成）", [
         ("锦衣卫缇骑", 5, "天子亲卫重骑"),
         ("御营重甲长枪手", 4, "盾枪禁卫步兵"),
         ("御营刀卫", 4, "重甲近战卫士"),
@@ -809,7 +898,7 @@ def build_jiashen(asset_ids: set[str]):
     ], is_personal=True, kind="personal")
 
     # --- 绿营 / 汉军乌真超哈 / 三藩个人线 ---
-    add_sub("js_sl_green_std", "js_qing_green", "投诚降军与绿营常备小线（T1–T2）", "清廷 / 多尔衮 / 吴三桂 / 三顺王 / 姜瓖", "purchase_q01", "done", "降军与绿营步骑", [
+    add_sub("js_sl_green_std", "js_qing_green", "投诚降军与绿营常备小线（T1–T2）", "清廷 / 多尔衮 / 吴三桂 / 三顺王 / 姜瓖", "dyzz_ly", "in_progress", "采用 10模型4盾牌包·清军绿营白袍棉布甲（dyzz_ly，暂未入包需找大猷要）", [
         ("投诚兵刀盾", 1, "降军刀盾填线"),
         ("投诚枪兵", 1, "降军长枪反骑"),
         ("投诚弓手", 1, "降军步弓手"),
@@ -868,7 +957,7 @@ def build_jiashen(asset_ids: set[str]):
         ("缴获大将军炮", 4, "夺获明军主力铜炮", {"range": 420, "ammo": 14, "missileDamage": 260}),
         ("缴获红夷大炮", 4, "夺获重型攻城红夷炮", {"range": 460, "ammo": 10, "missileDamage": 340}),
     ], kind="gunpowder")
-    add_sub("js_sl_p_lizicheng", "js_shun", "李自成（大顺老营与中权亲军）个人小线（T3–T5）", "大顺（李自成）", "dyzz_gj", "done", "采用赠送新甲包·明式实用银札甲（dyzz_gj），去除魔幻兽面金甲！", [
+    add_sub("js_sl_p_lizicheng", "js_shun", "李自成（大顺老营与中权亲军）个人小线（T3–T5）", "大顺（李自成）", "dyzz_dsly", "in_progress", "采用 10模型4盾牌包·大顺老营黑白罩甲圆笠（dyzz_dsly，暂未入包需找大猷要）", [
         ("大顺标营精步", 3, "披甲常备精锐步"),
         ("孩儿兵", 3, "悍不畏死突击步"),
         ("闯营老营精骑", 4, "李自成嫡系主力重骑"),
@@ -895,7 +984,7 @@ def build_jiashen(asset_ids: set[str]):
         ("大西将军炮", 4, "中重型野战攻城炮", {"range": 410, "ammo": 14, "missileDamage": 255}),
         ("大西红夷大炮", 4, "重型攻城红夷炮", {"range": 455, "ammo": 10, "missileDamage": 335}),
     ], kind="gunpowder")
-    add_sub("js_sl_p_zhangxianzhong", "js_xi", "张献忠（西营老营与一堵墙宿卫）个人小线（T3–T5）", "大西（张献忠）", "dyzz_jd", "done", "采用赠送新甲包·素黑鳞甲（dyzz_jd）与实用银札甲（dyzz_gj），去除魔幻甲！", [
+    add_sub("js_sl_p_zhangxianzhong", "js_xi", "张献忠（西营老营与一堵墙宿卫）个人小线（T3–T5）", "大西（张献忠）", "dyzz_dxly", "in_progress", "采用 10模型4盾牌包·大西老营白巾蓝钉罩甲（dyzz_dxly，暂未入包需找大猷要）", [
         ("西营老营铁骑", 4, "大西嫡系冲击重骑"),
         ("龙韬宿卫骑", 4, "四营主力重枪骑"),
         ("鹰扬宿卫步", 4, "重甲突击亲卫步"),
@@ -997,567 +1086,152 @@ def build_jiashen(asset_ids: set[str]):
     return len(major_lines), len(sub_lines), len(units)
 
 
-# ==================== 2. SHAOSONG 1127 ====================
+# ==================== 2. SHAOSONG 1127 (CLEARED — DESIGN RULES & HANDOFF SPEC) ====================
 
 def build_shaosong(asset_ids: set[str]):
-    major_lines = [
-        {"id": "ss_song_core", "name": "大宋常备与御营线（乡兵 / 厢军 / 州军禁军 / 御营）", "camp": "大宋", "shared": True, "note": "大宋全线严禁环臂铠；步人甲、神臂弩与禁军甲骑构成主力"},
-        {"id": "ss_song_gun", "name": "大宋·军器监多样火炮与早期火器线", "camp": "大宋", "shared": True, "note": "两宋火药与抛石重器高峰：旋风轻炮、七梢配重炮、床子弩、八牛弩、霹雳炮、突火枪、震天雷猛火油柜"},
-        {"id": "ss_song_personal", "name": "大宋诸帅个人专属小线（一人一线，绝不混放）", "camp": "大宋", "shared": False, "note": "赵玖行在、岳飞东京留守司、张俊、韩世忠、刘锜、曲端/吴玠老西军、王彦太行八字军、陕洛、东南水师等独立小线"},
-        {"id": "ss_jin", "name": "大金线（签军 / 女真猛安 / 炮车铁火炮 + 东/西路诸帅个人线）", "camp": "大金", "shared": True, "note": "签军汉儿、契丹渤海、女真猛安拐子马、大金炮车铁火炮，以及宗望宗弼铁浮屠、宗翰娄室合扎独立个人线"},
-        {"id": "ss_xia", "name": "西夏线（十二监军司 / 泼喜军骆驼炮 / 嵬名宗室铁鹞子个人线）", "camp": "西夏", "shared": False, "note": "撞令郎、步跋子、泼喜军骆驼旋风炮与冷锻铁鹞子"},
-        {"id": "ss_rebel", "name": "草莽义军线（梁山泊 / 洞庭湖独立小线）", "camp": "义军", "shared": False, "note": "梁山与洞庭水寨各自独立小线"},
-    ]
-
-    sub_lines = []
-    units = []
-
-    def add_sub(sid, mid, sname, facs, aid, st, snote, ulist, is_personal=False, kind="core"):
-        eff_aid = aid if aid and aid in asset_ids else ""
-        sub_lines.append({
-            "id": sid, "majorLineId": mid, "name": sname, "factions": facs,
-            "modelAssetId": eff_aid, "status": (st if eff_aid else "todo"),
-            "assignee": "", "note": snote, "isPersonal": is_personal, "lineKind": kind,
-        })
-        for idx, item in enumerate(ulist, 1):
-            uname, utier, urole = item[0], item[1], item[2]
-            ustats = item[3] if len(item) > 3 else None
-            units.append(make_unit(f"{sid}_u{idx}", uname, mid, sid, utier, urole, facs, eff_aid, note=snote, stats_override=ustats))
-
-    # --- 大宋常备 ---
-    add_sub("ss_sl_song_xiangbing", "ss_song_core", "大宋乡兵基础小线（T1）", "大宋全势力", "sy_s01", "done", "州县乡兵民壮基础填线", [
-        ("乡兵刀手", 1, "民兵刀手"),
-        ("乡兵枪手", 1, "民兵反骑枪"),
-        ("县弓手", 1, "民兵步弓"),
-        ("收编溃兵", 1, "廉价前线填线"),
-    ])
-    add_sub("ss_sl_song_xiangjun", "ss_song_core", "大宋厢军与州军小线（T2）", "大宋全势力", "sy_s04", "done", "州郡常备厢军刀枪弓弩游骑", [
-        ("厢军刀盾手", 2, "州郡刀盾步"),
-        ("厢军枪手", 2, "州郡反骑枪"),
-        ("厢军弓手", 2, "州郡常备弓"),
-        ("厢军弩手", 2, "宋式破甲弩"),
-        ("厢军游骑", 2, "州郡斥候骑"),
-        ("州军盾枪手", 2, "防城盾枪步"),
-        ("州军劲弓手", 2, "州军强弓手"),
-    ])
-    add_sub("ss_sl_song_jinjun", "ss_song_core", "制式禁军与御营步骑小线（T3–T4）", "大宋全势力", "sy_s03", "done", "乌锤甲禁军、御营步人重甲、神臂弓与选锋突骑", [
-        ("州军选锋步兵", 3, "禁军近战中坚"),
-        ("州军强弩手", 3, "破甲制式宋弩"),
-        ("御营刀盾手", 4, "重甲步人刀盾"),
-        ("御营长枪手", 4, "重甲步人长枪"),
-        ("御营长斧手", 4, "斩马破甲重斧"),
-        ("御营重箭硬弓手", 4, "重箭压制步弓"),
-        ("御营神臂弓手", 4, "宋代王牌破甲强弩", {"range": 180, "ammo": 30, "missileDamage": 78}),
-        ("御营选锋突骑", 4, "大宋主力冲击骑"),
-        ("御营甲骑", 5, "具装乌锤重甲骑"),
-    ])
-    add_sub("ss_sl_song_warzone", "ss_song_core", "大宋战区辅助小线（蕃骑/水师/峒丁 T2–T3）", "大宋核心与边镇", "sy_s01", "done", "战区特色兵种：西北蕃骑、江南水师与南方峒丁", [
-        ("关西蕃骑", 2, "边防轻骑"),
-        ("蕃部弓骑", 2, "边防游射弓骑"),
-        ("江南水寨盾枪", 2, "水战抗箭步兵"),
-        ("水寨选锋跳荡", 3, "登船近战突击"),
-    ])
-
-    # --- 大宋军器监多样火炮与火器 ---
-    add_sub("ss_sl_song_gunpowder", "ss_song_gun", "大宋·军器监多样火炮与早期火器小线（T2–T4）", "大宋全势力", "sy_s04", "in_progress", "旋风轻炮、七梢配重炮、床子弩、八牛弩、霹雳炮、突火枪与震天雷猛火油柜", [
-        ("旋风单梢轻炮", 2, "野战机动抛石轻炮", {"range": 300, "ammo": 20, "missileDamage": 145}),
-        ("床子弩（双弓重弩炮）", 3, "超远平射穿甲弩炮", {"range": 340, "ammo": 18, "missileDamage": 175}),
-        ("八牛弩（超重攻城弩炮）", 4, "狙杀重骑与破城门巨弩", {"range": 400, "ammo": 14, "missileDamage": 250}),
-        ("霹雳炮营（火药震爆弹）", 3, "纸壳火药震爆惊骇敌骑", {"range": 280, "ammo": 18, "missileDamage": 175}),
-        ("突火枪 / 梨花枪队", 3, "竹筒喷火+长枪近距破阵", {"range": 70, "ammo": 12, "missileDamage": 115}),
-        ("震天雷 / 猛火油柜营", 4, "铁壳火药雷与喷火守城奇兵", {"range": 85, "ammo": 14, "missileDamage": 150}),
-        ("七梢配重重炮车", 4, "攻城拆墙巨型配重抛石炮", {"range": 430, "ammo": 12, "missileDamage": 310}),
-    ], kind="gunpowder")
-
-    # --- 大宋诸帅个人专属小线 ---
-    song_personals = [
-        ("ss_sl_p_zhaojiu", "赵玖（行在御前）个人小线", "行在（赵玖）", "sy_s05", "in_progress", "御前班直、赤心骑、铜面背嵬骑与摧偏军（独立个人线）", [
-            ("御前班直", 5, "天子直属重甲禁卫"),
-            ("御前赤心骑", 5, "忠义快速冲击骑"),
-            ("铜面背嵬骑", 5, "戴铜面具重甲精骑"),
-            ("摧偏军", 5, "斩马破阵重甲步兵"),
-            ("行在神臂亲弩", 5, "御前精锐强弩", {"range": 185, "ammo": 32, "missileDamage": 86}),
-        ]),
-        ("ss_sl_p_yuefei", "岳飞 / 宗泽（东京留守司·岳家军）个人小线", "东京留守司（岳飞/宗泽）", "sy_s05", "in_progress", "岳家长枪硬弩、麻扎刀死士与岳家背嵬甲骑（独立个人线）", [
-            ("岳家长枪硬弩", 4, "步弩一体反骑主力"),
-            ("麻扎刀破甲死士", 4, "专砍铁浮屠马腿重刀"),
-            ("岳家踏白轻骑", 4, "高速侦察突击骑"),
-            ("岳家背嵬重步", 5, "撼山难重甲步兵"),
-            ("岳家背嵬甲骑", 5, "大宋最强具装重骑"),
-        ]),
-        ("ss_sl_p_guanxi", "曲端 / 吴玠（关西老西军）个人小线", "关西（曲端/吴玠）", "sy_s02", "in_progress", "西军步人甲、神臂弓、老西军驻队矢与骑军直属甲骑（独立个人线）", [
-            ("西军刀盾步卒", 3, "百战关西步兵"),
-            ("西军步人甲", 4, "全身重札铁罐头步兵"),
-            ("西军马军甲骑", 4, "关西精锐马军"),
-            ("老西军驻队矢", 5, "三叠阵破甲强弩王牌", {"range": 185, "ammo": 34, "missileDamage": 88}),
-            ("骑军直属甲骑", 5, "关西最高阶重骑"),
-        ]),
-        ("ss_sl_p_zhangjun", "张俊（御营前军）个人小线", "张俊 / 东南", "sy_s06", "in_progress", "张家背嵬长斧与精锐盾步（独立个人线）", [
-            ("张家精锐长枪", 4, "御营前军反骑枪"),
-            ("张家重盾刀手", 4, "厚盾抗箭步兵"),
-            ("背嵬长斧手", 5, "破重甲双手巨斧王牌"),
-        ]),
-        ("ss_sl_p_hanshizhong", "韩世忠（泼风刀·夜叉背嵬）个人小线", "韩世忠 / 京东", "", "todo", "韩家泼风斩马刀、克敌弓与夜叉背嵬（独立个人线，待配专属宋甲）", [
-            ("韩家克敌弓手", 4, "改进型重型破甲强弩", {"range": 185, "ammo": 30, "missileDamage": 84}),
-            ("韩家泼风斩马步", 4, "反重骑长刀死士"),
-            ("夜叉背嵬军", 5, "披甲悍战王牌步骑"),
-        ]),
-        ("ss_sl_p_liuqi", "刘锜（八字军系·顺昌）个人小线", "刘锜 / 荆湖", "sy_s02", "in_progress", "亲兵第二指挥与顺昌重斧手（独立个人线）", [
-            ("顺昌破阵长斧", 4, "重甲反骑大斧步"),
-            ("顺昌神臂弩卫", 4, "守城破甲强弩", {"range": 180, "ammo": 30, "missileDamage": 82}),
-            ("亲兵第二指挥", 5, "刘锜精锐步人重甲"),
-        ]),
-        ("ss_sl_p_wangyan", "王彦（太行两河八字军）个人小线", "两河义军（王彦）", "ym_cw_ue_018", "in_progress", "太行山民猎户、五马山骑与王彦八字军（独立个人线）", [
-            ("太行山民猎户", 2, "山地隐蔽伏击弓"),
-            ("五马山义骑", 3, "两河敌后游击骑"),
-            ("王彦八字军", 5, "刺面死战不退精步"),
-        ]),
-        ("ss_sl_p_shanluo", "陕洛 / 河外义军个人小线", "陕洛 / 河外", "sy_s03", "in_progress", "陕洛义军、中条山弓手与砥柱死士（独立个人线）", [
-            ("陕洛义军刀盾", 3, "河洛敌后坚韧步"),
-            ("中条山伏击弓手", 3, "山地长射程步弓"),
-            ("陕洛砥柱死士", 5, "河防死战重步"),
-        ]),
-        ("ss_sl_p_bashu_xiangyang", "巴蜀 / 襄阳江防个人小线", "巴蜀 / 襄阳", "sy_s01", "in_progress", "巴蜀峒丁、汉水楼船水师与襄阳重弩卫（独立个人线）", [
-            ("巴蜀峒丁刀牌", 2, "山地抗箭刀牌"),
-            ("襄阳城防重弩", 4, "守城破甲巨弩", {"range": 185, "ammo": 32, "missileDamage": 82}),
-            ("汉水楼船精兵", 4, "水陆跳荡重甲步"),
-        ]),
-    ]
-    for sid, sname, facs, aid, st, snote, ulist in song_personals:
-        add_sub(sid, "ss_song_personal", sname, facs, aid, st, snote, ulist, is_personal=True, kind="personal")
-
-    # --- 大金 ---
-    add_sub("ss_sl_jin_qianhan", "ss_jin", "签军 · 汉儿军与伪齐小线（T1–T3）", "大金全势力", "sy_l07", "done", "签军、阿里喜、汉儿重盾枪弩与齐军", [
-        ("签军枪手", 1, "炮灰反骑枪"),
-        ("签军弓手", 1, "炮灰步弓"),
-        ("阿里喜辅兵", 1, "女真随军辅兵"),
-        ("汉儿刀盾", 2, "汉地常备刀盾"),
-        ("汉儿戟手", 2, "汉地长戟反骑"),
-        ("汉儿弩手", 2, "汉地常备弩手"),
-        ("齐军刀盾戟手", 2, "伪齐常备步兵"),
-        ("汉儿重盾枪军", 3, "重盾抗箭步兵"),
-        ("汉儿强弩军", 3, "高破甲重弩"),
-    ])
-    add_sub("ss_sl_jin_nvzhen", "ss_jin", "契丹渤海与女真猛安谋克小线（T2–T4）", "大金全势力", "sy_y01", "done", "奚/契丹/渤海骑、女真轻重骑、谋克步甲与拐子马", [
-        ("契丹 / 奚族游骑", 2, "高速机动轻骑"),
-        ("渤海长刀骑", 3, "精锐近战刀骑"),
-        ("女真轻骑", 2, "草原高速突骑"),
-        ("女真弓骑", 2, "游射骑射精锐"),
-        ("女真步战刀军", 3, "凶悍下马重刀步"),
-        ("谋克步战甲士", 4, "女真披甲重步"),
-        ("女真重弓手", 4, "高杀伤重箭步弓"),
-        ("猛安重箭骑", 4, "披甲重箭骑射"),
-        ("拐子马精骑", 5, "两翼包抄高速铁骑"),
-    ])
-    add_sub("ss_sl_jin_cannons", "ss_jin", "大金·炮车营与铁火炮小线（T3–T4）", "大金全势力", "sy_l07", "in_progress", "大金攻城炮车、女真重床弩与震天雷铁火炮", [
-        ("大金抛石炮车营", 3, "攻城主力鹅车抛石炮", {"range": 400, "ammo": 14, "missileDamage": 240}),
-        ("女真重床弩", 3, "破甲平射重型弩炮", {"range": 340, "ammo": 18, "missileDamage": 180}),
-        ("金军铁火炮（震天雷）", 4, "铁壳爆裂火药重弹", {"range": 260, "ammo": 16, "missileDamage": 220}),
-        ("大金回回式重砲", 4, "大型拆墙重炮", {"range": 435, "ammo": 12, "missileDamage": 310}),
-    ], kind="gunpowder")
-    add_sub("ss_sl_p_jin_east", "ss_jin", "完颜宗望 / 宗弼（东路·铁浮屠）个人小线", "大金东路军 / 国主", "sy_j08", "in_progress", "东路重甲铁浮屠与合扎枪卫（独立个人线）", [
-        ("东路合扎枪卫", 4, "完颜宗室护卫长枪"),
-        ("女真重箭亲步", 5, "披甲重箭亲卫"),
-        ("铁浮屠（重甲步战）", 5, "全身铁甲破阵步卒"),
-        ("铁浮屠（重装具装骑）", 5, "大金王牌铁罐头重骑"),
-    ], is_personal=True, kind="personal")
-    add_sub("ss_sl_p_jin_west", "ss_jin", "完颜宗翰 / 娄室（西路·合扎猛安）个人小线", "大金西路军 / 国主", "sy_y05", "in_progress", "西路合扎猛安铁骑、西朝廷合扎与辽地精骑（独立个人线）", [
-        ("西路契丹亲骑", 4, "西路精锐突击骑"),
-        ("西朝廷合扎亲卫", 5, "宗翰嫡系重步重骑"),
-        ("完颜娄室精骑", 5, "百战穿插王牌铁骑"),
-        ("合扎猛安铁骑", 5, "大金国主/西路核心重骑"),
-    ], is_personal=True, kind="personal")
-
-    # --- 西夏 ---
-    add_sub("ss_sl_xia_base", "ss_xia", "撞令郎与十二监军司小线（T1–T3）", "西夏 / 横山察哥", "sy_y02", "done", "撞令郎、步跋子、西夏汉儿弩与捉生军", [
-        ("撞令郎", 1, "先行炮灰杂兵"),
-        ("步跋子", 2, "山地奔袭步兵"),
-        ("西夏汉儿弩军", 2, "河西常备弩手"),
-        ("蕃部骑兵", 2, "沙漠高速轻骑"),
-        ("党项长枪卫", 3, "监军司反骑长枪"),
-        ("党项弓骑", 3, "大漠游射骑兵"),
-        ("捉生军精骑", 3, "精锐侦察俘敌骑"),
-        ("监军司强弩军", 3, "高破甲重弩"),
-    ])
-    add_sub("ss_sl_xia_cannons", "ss_xia", "西夏·泼喜军（骆驼旋风炮）火炮小线（T3–T4）", "西夏 / 横山察哥", "sy_y02", "in_progress", "西夏独有骆驼驮载旋风炮与攻城炮车", [
-        ("泼喜军（骆驼旋风炮）", 3, "高机动驼载轻型抛石炮", {"range": 310, "ammo": 20, "missileDamage": 165, "speed": 50}),
-        ("监军司攻城重炮", 4, "西夏攻城抛石重炮", {"range": 410, "ammo": 14, "missileDamage": 265}),
-        ("西夏火球掷弹营", 3, "攻守城火药火球手", {"range": 85, "ammo": 14, "missileDamage": 130}),
-    ], kind="gunpowder")
-    add_sub("ss_sl_p_xia_royal", "ss_xia", "西夏宗室·冷锻军与铁鹞子个人小线（T4–T5）", "西夏 / 横山察哥", "sy_x09", "in_progress", "嵬名宗室冷锻重甲、金牌御卫与铁鹞子（独立个人线）", [
-        ("步跋子亲军", 4, "山地重装精锐步"),
-        ("嵬名重弓骑", 4, "重甲破甲弓骑"),
-        ("铁鹞护军重步", 4, "冷锻甲重装步兵"),
-        ("金牌御卫", 5, "西夏皇帝亲卫"),
-        ("铁鹞子", 5, "冷锻甲钩锁王牌重骑"),
-    ], is_personal=True, kind="personal")
-
-    # --- 草莽义军（梁山 / 洞庭独立！） ---
-    add_sub("ss_sl_p_liangshan", "ss_rebel", "梁山泊义军个人小线（T1–T5）", "梁山泊", "ym_cw_ue_162", "done", "梁山渔民、水泊好汉、轰天雷炮与簪花亲兵（独立个人线）", [
-        ("梁山渔民刀枪", 1, "水泊民兵填线"),
-        ("渔家弓手", 1, "水乡步弓"),
-        ("水泊好汉", 3, "凶悍近战搏杀步"),
-        ("轰天雷凌振火炮营", 4, "梁山特色震天雷炮", {"range": 330, "ammo": 16, "missileDamage": 215}),
-        ("簪花亲兵", 5, "梁山头领重甲亲卫"),
-    ], is_personal=True, kind="personal")
-    add_sub("ss_sl_p_dongting", "ss_rebel", "洞庭湖（杨幺/钟相）水寨个人小线（T1–T5）", "洞庭湖", "ym_cw_ue_018", "done", "天大圣信众、水寨大矛、车船火器与寨主亲卫（独立个人线）", [
-        ("天大圣信众", 1, "高士气起义徒众"),
-        ("洞庭乡社弓手", 2, "水乡步弓"),
-        ("水寨大矛手", 3, "反骑巨矛步兵"),
-        ("车船火器拍竿队", 4, "水战抛石与火球", {"range": 260, "ammo": 16, "missileDamage": 180}),
-        ("洞庭寨主亲卫", 5, "水寨重甲王牌步兵"),
-    ], is_personal=True, kind="personal")
-
-    add_frontier_to_mod("shaosong", major_lines, sub_lines, units, asset_ids)
-
-    # Song common = xiangbing(4) + xiangjun(7) + jinjun(9) + gunpowder(7) = 27
-    # + warzone(4) = 31!
-    SONG_BASE = ["ss_sl_song_xiangbing", "ss_sl_song_xiangjun", "ss_sl_song_jinjun", "ss_sl_song_gunpowder"]
-    JIN_BASE = ["ss_sl_jin_qianhan", "ss_sl_jin_nvzhen", "ss_sl_jin_cannons"]  # 9 + 9 + 4 = 22
-    XIA_BASE = ["ss_sl_xia_base", "ss_sl_xia_cannons", "ss_sl_p_xia_royal"]  # 8 + 3 + 5 = 16
-
-    playable_factions = [
-        # Core (5): 35-40
-        {"id": "xingzai", "name": "行在（赵玖）", "camp": "大宋", "tierGroup": "core", "targetMin": 35, "targetMax": 40,
-         "subLineIds": SONG_BASE + ["ss_sl_song_warzone", "ss_sl_p_zhaojiu", "ss_sl_p_zhangjun"],
-         "personalSubLineId": "ss_sl_p_zhaojiu", "note": "宋常备+军器监火炮火器(27) + 战区(4) + 赵玖行在个人线(5) + 御营长斧(3) = 39"},
-        {"id": "dongjing", "name": "东京留守司（岳飞/宗泽）", "camp": "大宋", "tierGroup": "core", "targetMin": 35, "targetMax": 40,
-         "subLineIds": SONG_BASE + ["ss_sl_song_warzone", "ss_sl_p_yuefei", "ss_sl_p_wangyan"],
-         "personalSubLineId": "ss_sl_p_yuefei", "note": "宋常备+军器监火炮火器(27) + 战区(4) + 岳家军个人线(5) + 两河八字军(3) = 39"},
-        {"id": "guanxi", "name": "关西（曲端/吴玠）", "camp": "大宋", "tierGroup": "core", "targetMin": 35, "targetMax": 40,
-         "subLineIds": SONG_BASE + ["ss_sl_song_warzone", "ss_sl_p_guanxi", "ss_sl_p_shanluo"],
-         "personalSubLineId": "ss_sl_p_guanxi", "note": "宋常备+军器监火炮火器(27) + 战区(4) + 关西老西军个人线(5) + 陕洛(3) = 39"},
-        {"id": "jin_guozhu", "name": "大金国主", "camp": "大金", "tierGroup": "core", "targetMin": 35, "targetMax": 40,
-         "subLineIds": JIN_BASE + ["ss_sl_p_jin_east", "ss_sl_p_jin_west", "shaosong_sl_fr_mongol", "shaosong_sl_fr_korea"],
-         "personalSubLineId": "ss_sl_p_jin_west", "note": "金签军/女真/铁火炮(22) + 东西路铁浮屠与合扎(8) + 漠北/高丽外藩(8) = 38"},
-        {"id": "jin_donglu", "name": "大金东路军（完颜宗望/宗弼）", "camp": "大金", "tierGroup": "core", "targetMin": 35, "targetMax": 40,
-         "subLineIds": JIN_BASE + ["ss_sl_p_jin_east", "ss_sl_song_xiangjun", "shaosong_sl_fr_korea"],
-         "personalSubLineId": "ss_sl_p_jin_east", "note": "金签军/女真/铁火炮(22) + 东路铁浮屠个人线(4) + 收编汉地厢军(7) + 辽东高丽(4) = 37"},
-        # Normal (11): 30-35
-        {"id": "jin_xilu", "name": "大金西路军（完颜宗翰/娄室）", "camp": "大金", "tierGroup": "normal", "targetMin": 30, "targetMax": 35,
-         "subLineIds": JIN_BASE + ["ss_sl_p_jin_west", "ss_sl_song_xiangbing", "shaosong_sl_fr_mongol"],
-         "personalSubLineId": "ss_sl_p_jin_west", "note": "金签军/女真/铁火炮(22) + 西路合扎个人线(4) + 河东签兵/草原骑(8) = 34"},
-        {"id": "lianghe", "name": "两河义军（王彦）", "camp": "大宋", "tierGroup": "normal", "targetMin": 30, "targetMax": 35,
-         "subLineIds": SONG_BASE + ["ss_sl_song_warzone", "ss_sl_p_wangyan"], "personalSubLineId": "ss_sl_p_wangyan", "note": "宋常备+火炮火器(27) + 战区(4) + 王彦八字军个人线(3) = 34"},
-        {"id": "shanluo", "name": "陕洛 / 河外", "camp": "大宋", "tierGroup": "normal", "targetMin": 30, "targetMax": 35,
-         "subLineIds": SONG_BASE + ["ss_sl_song_warzone", "ss_sl_p_shanluo"], "personalSubLineId": "ss_sl_p_shanluo", "note": "宋常备+火炮火器(27) + 战区(4) + 陕洛砥柱个人线(3) = 34"},
-        {"id": "jingdong", "name": "京东（韩世忠）", "camp": "大宋", "tierGroup": "normal", "targetMin": 30, "targetMax": 35,
-         "subLineIds": SONG_BASE + ["ss_sl_song_warzone", "ss_sl_p_hanshizhong"], "personalSubLineId": "ss_sl_p_hanshizhong", "note": "宋常备+火炮火器(27) + 战区(4) + 韩世忠夜叉背嵬个人线(3) = 34"},
-        {"id": "dongnan", "name": "东南（张俊）", "camp": "大宋", "tierGroup": "normal", "targetMin": 30, "targetMax": 35,
-         "subLineIds": SONG_BASE + ["ss_sl_song_warzone", "ss_sl_p_zhangjun"], "personalSubLineId": "ss_sl_p_zhangjun", "note": "宋常备+火炮火器(27) + 战区(4) + 张俊背嵬长斧个人线(3) = 34"},
-        {"id": "jinghu", "name": "荆湖（刘锜）", "camp": "大宋", "tierGroup": "normal", "targetMin": 30, "targetMax": 35,
-         "subLineIds": SONG_BASE + ["ss_sl_song_warzone", "ss_sl_p_liuqi"], "personalSubLineId": "ss_sl_p_liuqi", "note": "宋常备+火炮火器(27) + 战区(4) + 刘锜亲兵个人线(3) = 34"},
-        {"id": "bashu_xy", "name": "巴蜀 / 襄阳", "camp": "大宋", "tierGroup": "normal", "targetMin": 30, "targetMax": 35,
-         "subLineIds": SONG_BASE + ["ss_sl_song_warzone", "ss_sl_p_bashu_xiangyang"], "personalSubLineId": "ss_sl_p_bashu_xiangyang", "note": "宋常备+火炮火器(27) + 战区(4) + 巴蜀襄阳个人线(3) = 34"},
-        {"id": "xixia", "name": "西夏（含横山察哥）", "camp": "西夏", "tierGroup": "normal", "targetMin": 30, "targetMax": 35,
-         "subLineIds": XIA_BASE + ["ss_sl_song_xiangjun", "ss_sl_song_warzone", "shaosong_sl_fr_mongol"],
-         "personalSubLineId": "ss_sl_p_xia_royal", "note": "西夏本系+泼喜炮+铁鹞子(16) + 河西汉军/蕃骑/漠北(15) = 31"},
-        {"id": "liangshan", "name": "梁山泊", "camp": "义军", "tierGroup": "normal", "targetMin": 30, "targetMax": 35,
-         "subLineIds": SONG_BASE + ["ss_sl_p_liangshan"], "personalSubLineId": "ss_sl_p_liangshan", "note": "中原乡兵厢军禁军火器(27) + 梁山泊独立个人线(5) = 32"},
-        {"id": "dongting", "name": "洞庭湖（杨幺）", "camp": "义军", "tierGroup": "normal", "targetMin": 30, "targetMax": 35,
-         "subLineIds": SONG_BASE + ["ss_sl_p_dongting"], "personalSubLineId": "ss_sl_p_dongting", "note": "江淮乡兵厢军禁军火器(27) + 洞庭水寨独立个人线(5) = 32"},
-    ]
-
-    verify_faction_quotas("shaosong", playable_factions, units)
     out = {
         "modId": "shaosong",
         "modName": "绍宋 1127",
         "maxTier": 5,
-        "rulesSummary": "大宋严禁环臂铠；军器监多样火炮与火器独立成线、宋/金/夏/义军全部诸帅个人小线独立；核心 35–40 / 普通 30–35 兵种",
-        "majorLines": major_lines,
-        "subLines": sub_lines,
-        "units": units,
-        "playableFactions": playable_factions,
+        "rulesSummary": "绍宋 1127 兵种表已清空，等待专职兵种设计同学认领并按下方规范从头规划；主策划 WhileBug 专注负责甲申 1644 兵种线。",
+        "majorLines": [],
+        "subLines": [],
+        "units": [],
+        "playableFactions": [],
+        "designGuide": {
+            "title": "绍宋 1127 · 兵种线设计规范与专人接管指南",
+            "statusBadge": "待专人接管设计 · TASK-13",
+            "ownerNote": "分工说明：WhileBug 专注负责「甲申 1644」兵种线；「绍宋 1127」将由专职团队成员在分工页认领 TASK-13 后独立主导兵种设计与数值平衡（支持多人组队协作）。兵种 3D 建模由建模组配合推进，与数值/兵种设计分开管理。",
+            "summary": "为避免沿用旧草案束缚后续设计，本页已清空全部旧兵种表，保留完整的兵种线设计硬性规则、势力体量红线与史实甲胄规范，方便负责同学直接按高标准重做。",
+            "relatedTaskId": "TASK-13",
+            "rules": [
+                {
+                    "heading": "一、可玩势力兵种总数红线（强制核对）",
+                    "points": [
+                        "核心可玩势力（如行在赵玖、东京留守司岳飞/宗泽、大金国主/东路/西路、西夏等）：实际可招募兵种总数必须控制在 35–40 种。",
+                        "普通可玩势力（如关西老西军、韩世忠、张俊、刘锜、王彦八字军、梁山泊、洞庭湖等）：实际可招募兵种总数必须控制在 30–35 种。",
+                        "兵种按 T1（填线/乡兵）→ T2（厢军/常备）→ T3（禁军/精锐）→ T4（御营/名将主力）→ T5（限募王牌/亲卫）五档阶梯清晰拉齐，避免同质化凑数。"
+                    ]
+                },
+                {
+                    "heading": "二、大线 → 小线 → 个人专属小线层级结构",
+                    "points": [
+                        "按「大线路（如大宋常备、大宋火器抛石、大宋诸帅个人线、大金线、西夏线、外藩四文化线）」→「小线路」→「具体兵种」三级组织，不在首页一次性堆砌全表。",
+                        "重要历史名将与割据势力的个人专属小线必须「一人一线独立成线」，绝不与其他将领混放在同一条小线里（如岳家军、韩世忠、刘锜、吴玠老西军、王彦八字军、梁山、洞庭各自独立）。",
+                        "每个阵营需包含常备主干线 + 地域/战区特色线 + 器械/早期火器专精线 + 个人专属小线。"
+                    ]
+                },
+                {
+                    "heading": "三、宋金夏特色器械与早期火器多样性要求",
+                    "points": [
+                        "两宋与金夏是冷热兵器交替高峰期，远程器械与早期火器不可单一化，需清晰区分战术定位。",
+                        "参考类型：大宋旋风轻炮、七梢配重重炮、床子弩/八牛弩、霹雳炮、突火枪/梨花枪、震天雷/猛火油柜；大金抛石炮车、女真重床弩、铁火炮；西夏泼喜军（骆驼旋风炮）等。",
+                        "强弩体系（如神臂弓、克敌弓、老西军驻队矢）需通过射程、破甲与装填节奏拉开梯度，突出步弩克骑的宋军特色。"
+                    ]
+                },
+                {
+                    "heading": "四、兵种必填字段与数值/词条规范",
+                    "points": [
+                        "每个兵种必须明确填写：T1–T5 等级、兵种定位、可招募势力、限募数量（cap）、11 项核心战斗数值（人数、招募费、维护费、护甲、近攻、近防、冲锋、士气、盾挡%、远伤、射程）。",
+                        "必须为每个兵种配置清晰的中文战术词条（如：高破甲强弩、反制大型冲锋、盾墙抗箭、撼山难、重骑全力击退等）与可用阵型（枪墙、盾墙、楔形冲锋阵等）。",
+                        "切忌直接套用原版三国兵种数值微调，需围绕「宋重步强弩 vs 金重骑铁浮屠/拐子马 vs 夏冷锻铁鹞子」构建真实克制闭环。"
+                    ]
+                },
+                {
+                    "heading": "五、史实写实甲胄红线（与建模组对齐）",
+                    "points": [
+                        "大宋全线严禁出现环臂铠！宋式步人甲（sy_s02）、乌锤甲等写实宋甲仅用于绍宋时代，绝不混用明末甲胄或魔幻战锤浮夸甲。",
+                        "金军、西夏与辽/契丹/漠北外藩需保持鲜明民族服饰与甲胄特征，资产库中已收录 14 套宋元金辽夏写实历史甲胄及 4 面华夏盾牌可供直接选用。",
+                        "如现有资产库缺少某条小线的写实甲胄，小线先留空并在「建模与验收板块」提出需求，由建模师先上传至「建模资产库」再回来绑定。"
+                    ]
+                },
+                {
+                    "heading": "六、团队协作与提交流程",
+                    "points": [
+                        "第 1 步：前往「团队分工」→「兵种设计与数值平衡板块」，找到 TASK-13 点击「加入协作」（支持多位策划一起讨论设计）。",
+                        "第 2 步：在本页规范指导下拟定大线、小线、势力编成核对表与全兵种数值/词条清单。",
+                        "第 3 步：需要新增或替换 3D 兵模时，在「兵种建模板块」协同建模师，先将模型截图与位置录入「建模资产库」，最后统一导入进本页并在 3.1 版本整合测试。"
+                    ]
+                }
+            ]
+        }
     }
     (DATA / "units_shaosong.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", "utf-8")
-    return len(major_lines), len(sub_lines), len(units)
+    return 0, 0, 0
 
 
-# ==================== 3. YUANMO 1360 ====================
+# ==================== 3. YUANMO 1360 (CLEARED — DESIGN RULES & HANDOFF SPEC) ====================
 
 def build_yuanmo(asset_ids: set[str]):
-    major_lines = [
-        {"id": "ym_south_core", "name": "南方义军常备与战区线（乡兵 / 城守 / 红巾 / 募军 / 水师）", "camp": "南方义军", "shared": True, "note": "元末南方反元各路共享的乡兵、城守、红巾与水师战兵"},
-        {"id": "ym_south_gun", "name": "元末·多样早期火器与重炮线（手铳 / 火筒 / 碗口铳 / 洪武铜炮 / 回回砲）", "camp": "元末火器", "shared": True, "note": "元末明初早期铜火铳与青铜火炮、回回配重巨砲专精大线"},
-        {"id": "ym_south_personal", "name": "南方群雄个人专属小线（9 家一人一线，绝不混放）", "camp": "南方群雄", "shared": False, "note": "朱元璋、陈友谅、张士诚、韩林儿、山东红巾、中路红巾、明玉珍、方国珍、何真、陈友定全部独立成线"},
-        {"id": "ym_north_han", "name": "元廷汉军与关陕港市个人线（李思齐 / 张良弼 / 亦思巴奚）", "camp": "北方汉军", "shared": True, "note": "北方汉军军户与关陕边军常备，以及李思齐、张良弼、泉州亦思巴奚独立个人线"},
-        {"id": "ym_mongol", "name": "蒙元·蒙古色目与宗王个人线（元廷怯薛 / 察罕王保保 / 孛罗）", "camp": "蒙元", "shared": True, "note": "纯草原羊皮袄/铁网重甲（严禁汉风）；元廷、察罕/王保保、孛罗各自独立个人线"},
-        {"id": "ym_southwest", "name": "西南双雄个人线（云南梁王 / 大理段氏各自独立）", "camp": "西南", "shared": False, "note": "云南梁王与大理段氏独立个人小线"},
-    ]
-
-    sub_lines = []
-    units = []
-
-    def add_sub(sid, mid, sname, facs, aid, st, snote, ulist, is_personal=False, kind="core"):
-        eff_aid = aid if aid and aid in asset_ids else ""
-        sub_lines.append({
-            "id": sid, "majorLineId": mid, "name": sname, "factions": facs,
-            "modelAssetId": eff_aid, "status": (st if eff_aid else "todo"),
-            "assignee": "", "note": snote, "isPersonal": is_personal, "lineKind": kind,
-        })
-        for idx, item in enumerate(ulist, 1):
-            uname, utier, urole = item[0], item[1], item[2]
-            ustats = item[3] if len(item) > 3 else None
-            units.append(make_unit(f"{sid}_u{idx}", uname, mid, sid, utier, urole, facs, eff_aid, note=snote, stats_override=ustats))
-
-    # --- 南方常备 ---
-    add_sub("ym_sl_levy_gar", "ym_south_core", "乡兵与城守军小线（T1–T2）", "全南方势力", "sy_s01", "done", "起义乡兵与州县城守刀枪弩哨马", [
-        ("乡兵刀手", 1, "起义填线刀手"),
-        ("乡兵枪手", 1, "起义反骑枪"),
-        ("乡弓手", 1, "廉价步弓"),
-        ("城守刀牌", 2, "城防刀盾步"),
-        ("城守枪手", 2, "城防反骑枪"),
-        ("城守弩手", 2, "城防常备弩"),
-        ("巡哨马军", 1, "轻骑斥候"),
-    ])
-    add_sub("ym_sl_red_south", "ym_south_core", "红巾营军与南方募军小线（T2）", "南方红巾与割据", "ym_cw_ue_162", "done", "红巾旧卒与南方募军步弩马卒", [
-        ("红巾刀枪旧卒", 2, "常备主力步兵"),
-        ("红巾马军", 2, "红巾机动刀骑"),
-        ("红巾骑射", 2, "轻装游射弓骑"),
-        ("募军刀牌", 2, "南方常备刀盾"),
-        ("募军长刀", 2, "双手斩马刀步"),
-        ("募军枪骑", 2, "南方主力枪骑"),
-    ])
-    add_sub("ym_sl_jh_water", "ym_south_core", "江淮战兵与江湖水师小线（T3–T4）", "南方核心与主力", "sy_s03", "done", "江淮披甲弩、长刀、楼船水师与城防重弩", [
-        ("江淮长枪", 3, "精锐反骑长枪"),
-        ("江淮披甲弩", 3, "披甲破甲强弩"),
-        ("江淮长刀", 3, "破甲双手长刀"),
-        ("水手刀牌", 2, "水战抗箭刀盾"),
-        ("水手跳荡", 3, "登船突击死士"),
-        ("守城重枪", 4, "重甲步人守城枪"),
-        ("守城重弩", 4, "重甲强弩精锐"),
-    ])
-
-    # --- 元末多样早期火器 + 多样早期火炮 ---
-    add_sub("ym_sl_gun_firearms", "ym_south_gun", "元末·多样早期火器小线（T3–T4）", "全南方与元末势力", "ym_wh_tgr_003", "in_progress", "至正/洪武铜手铳、喷射铁砂火筒、应天精锐火铳营与水师火罐火箭", [
-        ("铜手铳手（至正制式）", 3, "早期手持铜火铳破甲", {"range": 120, "ammo": 22, "missileDamage": 74}),
-        ("火筒 / 梨花枪手", 3, "近战喷火铁砂筒反冲锋", {"range": 65, "ammo": 12, "missileDamage": 118}),
-        ("水师火箭 / 火罐营", 3, "焚船纵火与士气打击", {"range": 165, "ammo": 18, "missileDamage": 95}),
-        ("应天精锐火铳营", 4, "齐射破甲铜火铳精锐", {"range": 135, "ammo": 26, "missileDamage": 88}),
-    ], kind="gunpowder")
-    add_sub("ym_sl_gun_cannons", "ym_south_gun", "元末·多样早期火炮与回回砲小线（T3–T4）", "全元末势力", "cannon_wankou", "done", "青铜碗口铳、洪武大将军铜炮、炮军回回砲与床子重弩炮", [
-        ("碗口铳炮军（青铜短炮）", 3, "早期青铜霰弹/石弹短炮", {"range": 185, "ammo": 18, "missileDamage": 170}),
-        ("床子重弩炮", 3, "平射穿甲巨型弩炮", {"range": 340, "ammo": 18, "missileDamage": 180}),
-        ("洪武大将军铜炮", 4, "元末明初大型青铜攻城炮", {"range": 380, "ammo": 14, "missileDamage": 270}),
-        ("回回砲（襄阳配重巨砲）", 4, "拆墙巨型配重抛石重炮", {"range": 440, "ammo": 12, "missileDamage": 330}),
-    ], kind="gunpowder")
-
-    # --- 南方群雄独立个人小线（10 家一人一线！） ---
-    ym_south_personals = [
-        ("ym_sl_p_zhu", "朱元璋（吴国公）个人小线", "朱元璋", "", "todo", "建康锐卒、渡江先登、淮西陷阵、帐前虎士与淮西骁骑（待配写实明初重甲）", [
-            ("建康翼长枪", 3, "应天精锐反骑枪"),
-            ("秦淮翼强弩", 4, "精锐破甲强弩"),
-            ("渡江先登死士", 4, "两栖攻城重甲步"),
-            ("淮西陷阵重步", 4, "百战披甲破阵步"),
-            ("帐前虎士", 5, "朱元璋御前王牌重步"),
-            ("淮西骁骑", 5, "大明开国冲击铁骑"),
-        ]),
-        ("ym_sl_p_chen", "陈友谅（大汉）个人小线", "陈友谅", "", "todo", "沔阳陷阵、江汉舟卒、楼船铁甲军、楼船强弩卫与陈氏铁卫（待配写实重甲）", [
-            ("沔阳陷阵步卒", 4, "大汉主力重装步"),
-            ("江汉舟卒", 3, "长江水师主力"),
-            ("楼船铁甲军", 5, "披重甲水陆跳荡步"),
-            ("楼船强弩卫", 5, "长江舰队王牌强弩"),
-            ("陈氏铁卫", 5, "陈友谅御前重甲王牌"),
-        ]),
-        ("ym_sl_p_zhang", "张士诚（大周）个人小线", "张士诚", "", "todo", "白驹盐丁、盐军斧手、高邮敢战士、平江劲弩与平江铁卫（待配写实重甲）", [
-            ("白驹盐军斧手", 2, "悍勇破甲盐丁斧"),
-            ("高邮敢战士", 4, "守城死战精锐步"),
-            ("平江重枪", 4, "江南重甲反骑枪"),
-            ("平江劲弩", 5, "大周王牌重甲强弩"),
-            ("平江铁卫", 5, "张士诚御前铁甲步"),
-        ]),
-        ("ym_sl_p_hanliner", "韩林儿（安丰大宋）个人小线", "韩林儿", "sy_s03", "in_progress", "颍亳香军、安丰劲弓、安丰亲骑与龙凤护军", [
-            ("颍亳香军旧卒", 3, "高士气红巾老卒"),
-            ("香军敢死士", 4, "死战不退突击步"),
-            ("安丰劲弓", 5, "中军精锐步弓"),
-            ("龙凤护军", 5, "小明王御前重甲亲兵"),
-        ]),
-        ("ym_sl_p_shandong", "毛贵 / 田丰（山东齐鲁红巾）个人小线", "山东红巾", "ym_cw_ue_128", "in_progress", "齐鲁旧卒、益都列阵长枪、齐鲁劲弩与益都突骑", [
-            ("齐鲁长兵旧卒", 3, "山东主力长兵"),
-            ("益都列阵长枪", 4, "反骑重阵枪步"),
-            ("益都突骑", 4, "齐鲁机动突击骑"),
-            ("齐鲁劲弩", 5, "山东王牌破甲强弩"),
-        ]),
-        ("ym_sl_p_central", "关先生 / 破头潘（中路北征红巾）个人小线", "中路红巾", "ym_cw_ue_128", "in_progress", "北征锐卒、龙凤陷阵军与辽东骁骑（采用写实灰黑短札甲，已移除战锤银札赤绳长甲）", [
-            ("北征行营长兵", 3, "千里远征步兵"),
-            ("北征劲弓", 4, "远征精锐步弓"),
-            ("辽东骁骑", 4, "转战塞外冲击骑"),
-            ("龙凤陷阵军", 5, "中路红巾破阵王牌"),
-        ]),
-        ("ym_sl_p_mingyuzhen", "明玉珍（大夏·川蜀）个人小线", "明玉珍", "ym_cw_ue_018", "in_progress", "青山敢战士、峡口拒马枪、蜀关弩手与蜀中劲弓", [
-            ("青山敢战士", 3, "入蜀精锐突击步"),
-            ("蜀关弩手", 3, "山地关隘破甲弩"),
-            ("峡口拒马枪", 4, "守关反骑重枪"),
-            ("蜀中劲弓", 5, "大夏王牌精锐步弓"),
-        ]),
-        ("ym_sl_p_fangguozhen", "方国珍（浙东海商）个人小线", "方国珍", "purchase_m04", "in_progress", "浙东舟卒、护运甲士、庆元劲弩与浙东跳荡军", [
-            ("浙东海船长枪", 3, "沿海反骑水卒"),
-            ("护运甲士", 3, "海商重甲护卫"),
-            ("庆元劲弩", 4, "海战破甲强弩"),
-            ("浙东跳荡军", 5, "方氏王牌水陆突击步"),
-        ]),
-        ("ym_sl_p_hezhen", "何真（岭南东莞）个人小线", "何真", "shanhemingyue:Lanxang_swordman", "in_progress", "东莞刀牌、岭海投枪、岭海健卒与岭海劲弩", [
-            ("东莞刀牌", 3, "岭南常备刀盾"),
-            ("岭海投枪手", 3, "湿地标枪突击步"),
-            ("岭海劲弩", 4, "岭南破甲强弩"),
-            ("岭海健卒", 4, "何真嫡系重步"),
-        ]),
-        ("ym_sl_p_chenyouding", "陈友定（福建明溪）个人小线", "陈友定", "shanhemingyue:Miao_crossbow", "in_progress", "明溪伏弩、福建畬兵、福建列阵长枪与福建劲弩", [
-            ("明溪伏弩", 3, "山地隐蔽伏击弩"),
-            ("福建畬兵", 3, "闽地山地突击步"),
-            ("福建列阵长枪", 4, "守隘反骑重枪"),
-            ("福建劲弩", 4, "闽军精锐重弩"),
-        ]),
-    ]
-    for sid, sname, facs, aid, st, snote, ulist in ym_south_personals:
-        add_sub(sid, "ym_south_personal", sname, facs, aid, st, snote, ulist, is_personal=True, kind="personal")
-
-    # --- 北方汉军 & 关陕/泉州个人线 ---
-    add_sub("ym_sl_north_han_base", "ym_north_han", "北方汉军军户与关陕边军小线（T2–T3）", "元廷 / 北方军阀", "sy_l07", "done", "北方汉军军户刀枪弩骑与北地重枪突骑", [
-        ("汉军刀牌", 2, "军户常备刀盾"),
-        ("汉军长枪", 2, "军户反骑枪"),
-        ("汉军弩手", 3, "北方制式强弩"),
-        ("军户枪骑", 3, "汉军主力冲击骑"),
-        ("北地重枪", 3, "中原披甲长枪"),
-        ("北地突骑", 3, "北方机动刀骑"),
-        ("关陕边军游骑", 3, "西北边防弓骑"),
-    ])
-    add_sub("ym_sl_p_lisiqi", "ym_north_han", "李思齐（凤翔）个人小线", "李思齐", "sy_l07", "in_progress", "罗山旧卒、罗山长枪、陇右游骑与凤翔骁骑（独立个人线）", [
-        ("罗山旧卒", 3, "李氏起家义兵老卒"),
-        ("罗山长枪", 4, "反骑重装枪兵"),
-        ("陇右游骑", 4, "西北高速游击骑"),
-        ("凤翔骁骑", 5, "李思齐嫡系冲阵铁骑"),
-    ], is_personal=True, kind="personal")
-    add_sub("ym_sl_p_zhangliangbi", "ym_north_han", "张良弼（关中泾原）个人小线", "张良弼", "sy_l07", "in_progress", "关中长兵、关中劲弩、泾原刀骑与泾原骁骑（独立个人线）", [
-        ("关中长兵", 3, "关中守备长兵"),
-        ("关中劲弩", 4, "关中破甲重弩"),
-        ("泾原刀骑", 4, "西北精锐近战骑"),
-        ("泾原骁骑", 5, "张良弼嫡系冲击骑"),
-    ], is_personal=True, kind="personal")
-    add_sub("ym_sl_p_ispah", "ym_north_han", "泉州亦思巴奚个人小线", "泉州亦思巴奚", "shanhemingyue:Khoja_Lancers", "in_progress", "亦思巴奚刀牌、色目弓手、亦思巴奚亲骑与刺桐铁卫（独立个人线）", [
-        ("亦思巴奚刀牌", 3, "色目锁甲圆盾步"),
-        ("泉州护商枪", 3, "港市雇佣长枪"),
-        ("亦思巴奚亲骑", 4, "色目锁甲突击骑"),
-        ("刺桐铁卫", 5, "泉州色目王牌锁甲卫"),
-    ], is_personal=True, kind="personal")
-
-    # --- 蒙元蒙古色目 & 宗王个人线 ---
-    add_sub("ym_sl_mg_base", "ym_mongol", "蒙古草原轻骑与探马赤主力小线（T1–T4）", "元廷 / 察罕 / 孛罗 / 梁王", "sy_y04", "done", "纯草原羊皮袄游骑、探马赤重骑与色目锁甲诸军（严禁汉风）", [
-        ("蒙古牧民轻骑", 1, "纯草原廉价游骑"),
-        ("蒙古草原弓骑", 2, "主力游射骑射"),
-        ("探马赤弓骑", 3, "披甲重箭弓骑"),
-        ("探马赤枪骑", 4, "披甲冲击长矛骑"),
-        ("色目锁甲步骑", 4, "钦察/康里锁甲精锐"),
-        ("北廷帐下重骑", 4, "大元精锐具装骑"),
-    ])
-    add_sub("ym_sl_mg_cannons", "ym_mongol", "蒙元·回回砲手军与铜铳小线（T3–T4）", "元廷 / 察罕 / 孛罗", "sy_y01", "in_progress", "元朝独有回回砲手军、火药抛石砲与色目铜火铳", [
-        ("色目铜火铳队", 3, "元末官造手铳破甲", {"range": 125, "ammo": 22, "missileDamage": 76}),
-        ("蒙元火药抛石砲", 3, "野战抛射火药震爆弹", {"range": 320, "ammo": 18, "missileDamage": 195}),
-        ("回回砲手军重砲", 4, "襄阳式超重配重巨砲", {"range": 450, "ammo": 12, "missileDamage": 345}),
-    ], kind="gunpowder")
-    add_sub("ym_sl_p_yuancourt", "ym_mongol", "元廷大都（怯薛宿卫与阿速亲军）个人小线", "元廷", "sy_y03", "in_progress", "大元侍卫亲军、阿速亲军与怯薛四卫（独立个人线）", [
-        ("大元侍卫步弩", 4, "大都禁卫步弩"),
-        ("阿速亲军铁骑", 5, "高加索锁甲重骑"),
-        ("怯薛弓骑", 5, "大汗重甲游射宿卫"),
-        ("怯薛枪骑", 5, "大元最高阶铁网重骑"),
-        ("怯薛亲骑宿卫", 5, "黄金家族王牌亲卫"),
-    ], is_personal=True, kind="personal")
-    add_sub("ym_sl_p_chaghan", "ym_mongol", "察罕帖木儿 / 王保保（河南）个人小线", "察罕帖木儿 / 王保保", "sy_y05", "in_progress", "沈丘义兵、河南甲士、河南骁骑与扩廓铁骑（独立个人线）", [
-        ("沈丘义兵刀牌", 3, "察罕起家义兵"),
-        ("河南甲士", 4, "精锐披甲步兵"),
-        ("河南骁骑", 4, "中原机动冲击骑"),
-        ("河南铁骑", 5, "察罕王牌重装铁骑"),
-        ("扩廓亲军铁骑", 5, "王保保精锐冲阵铁骑"),
-    ], is_personal=True, kind="personal")
-    add_sub("ym_sl_p_boluo", "ym_mongol", "孛罗帖木儿（大同云中）个人小线", "孛罗帖木儿", "sy_y03", "in_progress", "大同长兵、云中锐甲、本部弓骑与大同铁骑（独立个人线）", [
-        ("大同长兵", 3, "塞北关隘长兵"),
-        ("云中锐甲", 4, "大同重甲精步"),
-        ("云中突骑", 4, "塞外高速冲锋骑"),
-        ("大同铁骑", 5, "孛罗嫡系王牌重骑"),
-    ], is_personal=True, kind="personal")
-
-    # --- 西南双雄独立个人线 ---
-    add_sub("ym_sl_p_liangwang", "ym_southwest", "云南梁王（把匝剌瓦尔密）个人小线", "云南梁王", "sy_y02", "in_progress", "云南军户、昆明长枪弩与梁王蒙古骁骑（独立个人线）", [
-        ("云南军户长枪", 3, "昆明常备反骑枪"),
-        ("昆明弩军", 3, "高原破甲强弩"),
-        ("云南蒙古弓骑", 4, "滇中游射蒙骑"),
-        ("梁王骁骑", 5, "宗王嫡系重甲骑"),
-    ], is_personal=True, kind="personal")
-    add_sub("ym_sl_p_dali", "ym_southwest", "大理段氏（段功）个人小线", "大理段氏", "shanhemingyue:tibet_heavy_spear", "in_progress", "寸白军、段氏劲弓、苍山亲卫与白蛮战象（独立个人线）", [
-        ("寸白长枪掷矛", 3, "滇西山地步兵"),
-        ("段氏亲骑", 4, "大理贵族甲骑"),
-        ("苍山亲卫", 5, "段氏王牌重甲步兵"),
-        ("白蛮战象", 5, "西南破阵披甲战象"),
-    ], is_personal=True, kind="personal")
-
-    add_frontier_to_mod("yuanmo", major_lines, sub_lines, units, asset_ids)
-
-    # South Base = levy_gar(7) + red_south(6) + jh_water(7) + firearms(4) + cannons(4) = 28!
-    SOUTH_BASE = ["ym_sl_levy_gar", "ym_sl_red_south", "ym_sl_jh_water", "ym_sl_gun_firearms", "ym_sl_gun_cannons"]
-    # Mongol/North Base = levy_gar(7) + north_han(7) + mg_base(6) + mg_cannons(3) + firearms(4) + cannons(4) = 31!
-    NORTH_MONGOL_BASE = ["ym_sl_levy_gar", "ym_sl_north_han_base", "ym_sl_mg_base", "ym_sl_mg_cannons", "ym_sl_gun_firearms", "ym_sl_gun_cannons"]
-    # North Warlord Base = levy_gar(7) + north_han(7) + mg_base(6) + firearms(4) + cannons(4) = 28!
-    NORTH_WARLORD_BASE = ["ym_sl_levy_gar", "ym_sl_north_han_base", "ym_sl_mg_base", "ym_sl_gun_firearms", "ym_sl_gun_cannons"]
-
-    playable_factions = [
-        # Core (5): 35-40
-        {"id": "zhu", "name": "朱元璋（吴国公）", "camp": "南方群雄", "tierGroup": "core", "targetMin": 35, "targetMax": 40,
-         "subLineIds": SOUTH_BASE + ["ym_sl_p_zhu", "ym_sl_p_hanliner"],
-         "personalSubLineId": "ym_sl_p_zhu", "note": "南方常备+早期火器火炮(28) + 朱元璋个人线(6) + 龙凤旧部(4) = 38"},
-        {"id": "chen", "name": "陈友谅（大汉）", "camp": "南方群雄", "tierGroup": "core", "targetMin": 35, "targetMax": 40,
-         "subLineIds": SOUTH_BASE + ["ym_sl_p_chen", "ym_sl_p_mingyuzhen"],
-         "personalSubLineId": "ym_sl_p_chen", "note": "南方常备+早期火器火炮(28) + 陈友谅个人线(5) + 荆楚川峡水陆(4) = 37"},
-        {"id": "zhang", "name": "张士诚（大周）", "camp": "南方群雄", "tierGroup": "core", "targetMin": 35, "targetMax": 40,
-         "subLineIds": SOUTH_BASE + ["ym_sl_p_zhang", "ym_sl_p_fangguozhen"],
-         "personalSubLineId": "ym_sl_p_zhang", "note": "南方常备+早期火器火炮(28) + 张士诚个人线(5) + 浙东海船兵(4) = 37"},
-        {"id": "court", "name": "元廷大都", "camp": "蒙元", "tierGroup": "core", "targetMin": 35, "targetMax": 40,
-         "subLineIds": NORTH_MONGOL_BASE + ["ym_sl_p_yuancourt", "yuanmo_sl_fr_mongol"],
-         "personalSubLineId": "ym_sl_p_yuancourt", "note": "元汉军/蒙古/回回砲/火器(31) + 大都怯薛阿速个人线(5) + 漠北外藩(4) = 40"},
-        {"id": "chaghan", "name": "察罕帖木儿 / 王保保", "camp": "蒙元", "tierGroup": "core", "targetMin": 35, "targetMax": 40,
-         "subLineIds": NORTH_MONGOL_BASE + ["ym_sl_p_chaghan"],
-         "personalSubLineId": "ym_sl_p_chaghan", "note": "元汉军/蒙古/回回砲/火器(31) + 察罕/王保保河南铁骑个人线(5) = 36"},
-        # Normal (13): 30-35
-        {"id": "song", "name": "韩林儿（安丰宋）", "camp": "南方群雄", "tierGroup": "normal", "targetMin": 30, "targetMax": 35,
-         "subLineIds": SOUTH_BASE + ["ym_sl_p_hanliner"], "personalSubLineId": "ym_sl_p_hanliner", "note": "南方常备+火器火炮(28) + 韩林儿个人线(4) = 32"},
-        {"id": "shandong", "name": "山东红巾（毛贵/田丰）", "camp": "南方群雄", "tierGroup": "normal", "targetMin": 30, "targetMax": 35,
-         "subLineIds": SOUTH_BASE + ["ym_sl_p_shandong"], "personalSubLineId": "ym_sl_p_shandong", "note": "南方常备+火器火炮(28) + 齐鲁红巾个人线(4) = 32"},
-        {"id": "central", "name": "中路红巾（北征军）", "camp": "南方群雄", "tierGroup": "normal", "targetMin": 30, "targetMax": 35,
-         "subLineIds": SOUTH_BASE + ["ym_sl_p_central"], "personalSubLineId": "ym_sl_p_central", "note": "南方常备+火器火炮(28) + 中路北征个人线(4) = 32"},
-        {"id": "ming", "name": "明玉珍（大夏）", "camp": "南方群雄", "tierGroup": "normal", "targetMin": 30, "targetMax": 35,
-         "subLineIds": SOUTH_BASE + ["ym_sl_p_mingyuzhen"], "personalSubLineId": "ym_sl_p_mingyuzhen", "note": "南方常备+火器火炮(28) + 明玉珍川蜀个人线(4) = 32"},
-        {"id": "fang", "name": "方国珍（浙东）", "camp": "南方群雄", "tierGroup": "normal", "targetMin": 30, "targetMax": 35,
-         "subLineIds": SOUTH_BASE + ["ym_sl_p_fangguozhen"], "personalSubLineId": "ym_sl_p_fangguozhen", "note": "南方常备+火器火炮(28) + 方国珍浙东个人线(4) = 32"},
-        {"id": "he", "name": "何真（岭南）", "camp": "南方群雄", "tierGroup": "normal", "targetMin": 30, "targetMax": 35,
-         "subLineIds": SOUTH_BASE + ["ym_sl_p_hezhen"], "personalSubLineId": "ym_sl_p_hezhen", "note": "南方常备+火器火炮(28) + 何真东莞个人线(4) = 32"},
-        {"id": "youding", "name": "陈友定（福建）", "camp": "南方群雄", "tierGroup": "normal", "targetMin": 30, "targetMax": 35,
-         "subLineIds": SOUTH_BASE + ["ym_sl_p_chenyouding"], "personalSubLineId": "ym_sl_p_chenyouding", "note": "南方常备+火器火炮(28) + 陈友定明溪个人线(4) = 32"},
-        {"id": "boluo", "name": "孛罗帖木儿（大同）", "camp": "蒙元", "tierGroup": "normal", "targetMin": 30, "targetMax": 35,
-         "subLineIds": NORTH_MONGOL_BASE + ["ym_sl_p_boluo"], "personalSubLineId": "ym_sl_p_boluo", "note": "元汉军/蒙古/回回砲/火器(31) + 孛罗大同个人线(4) = 35"},
-        {"id": "li", "name": "李思齐（凤翔）", "camp": "北方汉军", "tierGroup": "normal", "targetMin": 30, "targetMax": 35,
-         "subLineIds": NORTH_WARLORD_BASE + ["ym_sl_p_lisiqi"], "personalSubLineId": "ym_sl_p_lisiqi", "note": "北方军户/草原/火器火炮(28) + 李思齐凤翔个人线(4) = 32"},
-        {"id": "liangbi", "name": "张良弼（关中）", "camp": "北方汉军", "tierGroup": "normal", "targetMin": 30, "targetMax": 35,
-         "subLineIds": NORTH_WARLORD_BASE + ["ym_sl_p_zhangliangbi"], "personalSubLineId": "ym_sl_p_zhangliangbi", "note": "北方军户/草原/火器火炮(28) + 张良弼关中个人线(4) = 32"},
-        {"id": "ispah", "name": "泉州亦思巴奚", "camp": "色目港市", "tierGroup": "normal", "targetMin": 30, "targetMax": 35,
-         "subLineIds": SOUTH_BASE + ["ym_sl_p_ispah"], "personalSubLineId": "ym_sl_p_ispah", "note": "南方常备+火器火炮(28) + 亦思巴奚个人线(4) = 32"},
-        {"id": "liang", "name": "云南梁王", "camp": "西南/蒙元", "tierGroup": "normal", "targetMin": 30, "targetMax": 35,
-         "subLineIds": NORTH_WARLORD_BASE + ["ym_sl_p_liangwang"], "personalSubLineId": "ym_sl_p_liangwang", "note": "元汉军/蒙古/火器火炮(28) + 云南梁王个人线(4) = 32"},
-        {"id": "dali", "name": "大理段氏", "camp": "西南", "tierGroup": "normal", "targetMin": 30, "targetMax": 35,
-         "subLineIds": SOUTH_BASE + ["ym_sl_p_dali"], "personalSubLineId": "ym_sl_p_dali", "note": "南方常备+火器火炮(28) + 大理段氏个人线(4) = 32"},
-    ]
-
-    verify_faction_quotas("yuanmo", playable_factions, units)
     out = {
         "modId": "yuanmo",
         "modName": "元末 1360",
         "maxTier": 5,
-        "rulesSummary": "蒙古色目严禁汉风甲；早期铜火铳/火筒/碗口铳/洪武铜炮/回回砲多样化，18 家群雄个人小线全独立；核心 35–40 / 普通 30–35 兵种",
-        "majorLines": major_lines,
-        "subLines": sub_lines,
-        "units": units,
-        "playableFactions": playable_factions,
+        "rulesSummary": "元末 1360 兵种表已清空，等待专职兵种设计同学认领并按下方规范从头规划；主策划 WhileBug 专注负责甲申 1644 兵种线。",
+        "majorLines": [],
+        "subLines": [],
+        "units": [],
+        "playableFactions": [],
+        "designGuide": {
+            "title": "元末 1360 · 兵种线设计规范与专人接管指南",
+            "statusBadge": "待专人接管设计 · TASK-14",
+            "ownerNote": "分工说明：WhileBug 专注负责「甲申 1644」兵种线；「元末 1360」将由专职团队成员在分工页认领 TASK-14 后独立主导兵种设计与数值平衡（支持多人组队协作）。兵种 3D 建模由建模组配合推进，与数值/兵种设计分开管理。",
+            "summary": "为避免沿用旧草案束缚后续设计，本页已清空全部旧兵种表，保留完整的元末兵种线设计规则、群雄配额红线与蒙元/红巾史实甲胄规范，方便负责同学按高标准重新构建。",
+            "relatedTaskId": "TASK-14",
+            "rules": [
+                {
+                    "heading": "一、可玩势力兵种总数红线（强制核对）",
+                    "points": [
+                        "核心可玩势力（如朱元璋吴国公、陈友谅大汉、张士诚大周、元廷大都、察罕帖木儿/王保保）：实际可招募兵种总数必须控制在 35–40 种。",
+                        "普通可玩势力（如韩林儿安丰宋、明玉珍大夏、方国珍、陈友定、何真、孛罗帖木儿、李思齐、张良弼、泉州亦思巴奚、云南梁王、大理段氏等）：实际可招募兵种总数必须控制在 30–35 种。",
+                        "严格按 T1（乡勇/民兵）→ T2（红巾/汉军常备）→ T3（战区精锐/水师/边骑）→ T4（亲军/精甲）→ T5（限募王牌）五档梯次拉开差距。"
+                    ]
+                },
+                {
+                    "heading": "二、大线 → 小线 → 个人专属小线层级结构",
+                    "points": [
+                        "按「大线路（南方红巾常备、江淮水师、元末早期火器火炮、南方群雄个人线、蒙元与色目线、北方汉军军阀线、西南与外藩四文化线）」→「小线路」→「具体兵种」三级分层展示。",
+                        "元末群雄林立，每一家主要势力的特色亲军都必须「独立个人小线」，严禁把朱元璋、陈友谅、张士诚、方国珍、王保保、李思齐等混在一条线里。",
+                        "兼顾江南水战（鄱阳湖楼船/水手刀牌）与中原/漠北骑战（探马赤/怯薛/河南铁骑）的战区差异化体验。"
+                    ]
+                },
+                {
+                    "heading": "三、元末早期火器与多样火炮规范",
+                    "points": [
+                        "1360 元末正是中国火铳由早期手铳向明初制式铜炮爆发演进的关键时代，火器与火炮必须多样且贴合史实。",
+                        "参考类型：手把铜火铳、多管火筒、火箭/火球掷弹、碗口铳（近防霰弹）、洪武早期铜炮、攻城大将军铜铳；蒙元侧保留回回配重重砲、色目火器工匠营与草原轻炮。",
+                        "早期火铳射程与装填需区别于晚明鸟铳（射程偏近但近距破甲与士气震慑极强），避免照搬 1644 明末火绳枪数值。"
+                    ]
+                },
+                {
+                    "heading": "四、兵种必填字段与数值/词条规范",
+                    "points": [
+                        "每个兵种必须填写完整 11 项核心战斗数值（人数、招募费、维护费、护甲、近攻、近防、冲锋、士气、盾挡%、远伤、射程）、限募上限（cap）与 T1–T5 分级。",
+                        "为每个兵种设计辨识度高的中文词条（如：水战适应、早期火药惊骇、红巾狂热、铁骑穿插、反骑拒马等）和阵型组合。",
+                        "重构「南方重步+早期火铳+水师 vs 蒙元高机动骑射+怯薛重骑+回回砲」的阵营对称/非对称平衡，不再直接沿用原版三国模板。"
+                    ]
+                },
+                {
+                    "heading": "五、史实写实甲胄红线（蒙古色目严禁汉风甲！）",
+                    "points": [
+                        "铁律：蒙元蒙古线与色目线（怯薛、阿速卫、钦察卫、探马赤、亦思巴奚等）严禁穿戴汉风明光甲、山文甲或晚明罩甲！",
+                        "南方红巾群雄（朱元璋/陈友谅/张士诚等）以元末明初写实札甲、布面甲、红巾短甲为主，严禁魔幻浮夸战锤甲或低质中二兽面甲。",
+                        "「建模资产库」已盘点 14 套宋元金辽夏写实历史甲胄、外藩草原/色目甲胄及 4 面华夏盾牌，缺模小线可先留空并交建模组按需补制。"
+                    ]
+                },
+                {
+                    "heading": "六、团队协作与提交流程",
+                    "points": [
+                        "第 1 步：前往「团队分工」→「兵种设计与数值平衡板块」，找到 TASK-14 点击「加入协作」（支持多人组队共同设计）。",
+                        "第 2 步：按本规范设计各势力大线、小线、个人专属小线及 T1–T5 数值词条表。",
+                        "第 3 步：将需新建的 3D 兵模需求同步给「建模与验收板块」，建模师先在「建模资产库」上传截图与模型路径，最后统一导入本页并纳入 3.1 版本测试。"
+                    ]
+                }
+            ]
+        }
     }
     (DATA / "units_yuanmo.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", "utf-8")
-    return len(major_lines), len(sub_lines), len(units)
+    return 0, 0, 0
 
 
 def main():

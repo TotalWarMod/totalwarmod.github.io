@@ -10,20 +10,43 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import type { AuthState, MapRegion, MapRegionsData, SiteConfig, UploadedImage } from '../types';
+import type {
+  AuthState,
+  MapRegion,
+  MapRegionsData,
+  SiteConfig,
+  TeamMember,
+  TeamTask,
+  UploadedImage,
+} from '../types';
 import { ImageUploader } from './ImageUploader';
 import { resolveImageSrc } from '../lib/github';
+import { normalizeTaskCategory } from '../lib/taskHelpers';
+import { SectionOwnersBanner } from './SectionOwnersBanner';
 
 interface Props {
   data: MapRegionsData;
   cfg: SiteConfig;
   auth: AuthState | null;
   canEdit: boolean;
+  tasks: TeamTask[];
+  members: TeamMember[];
+  onJumpToTasks: () => void;
   onSave: (next: MapRegionsData, summary: string) => Promise<void>;
   onToast: (msg: string, type?: 'ok' | 'err') => void;
 }
 
-export const MapWorkbench: React.FC<Props> = ({ data, cfg, auth, canEdit, onSave, onToast }) => {
+export const MapWorkbench: React.FC<Props> = ({
+  data,
+  cfg,
+  auth,
+  canEdit,
+  tasks,
+  members,
+  onJumpToTasks,
+  onSave,
+  onToast,
+}) => {
   const [regions, setRegions] = useState<MapRegion[]>(data.regions);
   const [mapImages, setMapImages] = useState<UploadedImage[]>(data.mapImages || []);
   const [dirty, setDirty] = useState(false);
@@ -129,8 +152,20 @@ export const MapWorkbench: React.FC<Props> = ({ data, cfg, auth, canEdit, onSave
 
   const overBudget = stats.kept > data.targetMax;
 
+  const mapTasks = useMemo(
+    () => tasks.filter((t) => normalizeTaskCategory(t.category) === 'map'),
+    [tasks]
+  );
+
   return (
     <div className="space-y-5">
+      <SectionOwnersBanner
+        title="大地图板块负责人与参与成员"
+        subtitle="大地图色彩优化、地形山脉与 AI 寻址问题对接人如下；欢迎在分工页点击「加入协作」一起参与"
+        tasks={mapTasks}
+        members={members}
+        onJumpToTasks={onJumpToTasks}
+      />
       {/* Top metrics bar */}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <div className="rounded-2xl border border-slate-200 bg-white p-4">

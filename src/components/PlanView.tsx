@@ -1,17 +1,39 @@
 import React, { useMemo, useState } from 'react';
 import { marked } from 'marked';
 import { Download, Edit3, Eye, Save, Loader2 } from 'lucide-react';
+import type { TeamMember, TeamTask } from '../types';
+import { normalizeTaskCategory } from '../lib/taskHelpers';
+import { SectionOwnersBanner } from './SectionOwnersBanner';
 
 interface Props {
   markdown: string;
   canEdit: boolean;
+  tasks: TeamTask[];
+  members: TeamMember[];
+  onJumpToTasks: () => void;
   onSave: (nextMd: string) => Promise<void>;
 }
 
-export const PlanView: React.FC<Props> = ({ markdown, canEdit, onSave }) => {
+export const PlanView: React.FC<Props> = ({
+  markdown,
+  canEdit,
+  tasks,
+  members,
+  onJumpToTasks,
+  onSave,
+}) => {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(markdown);
   const [saving, setSaving] = useState(false);
+
+  const planTasks = useMemo(
+    () =>
+      tasks.filter((t) => {
+        const c = normalizeTaskCategory(t.category);
+        return c === 'scenario' || c === 'mechanics' || c === 'integration' || c === 'qa';
+      }),
+    [tasks]
+  );
 
   const html = useMemo(() => {
     return marked.parse(editing ? draft : markdown, { async: false }) as string;
@@ -44,6 +66,13 @@ export const PlanView: React.FC<Props> = ({ markdown, canEdit, onSave }) => {
 
   return (
     <div className="space-y-4">
+      <SectionOwnersBanner
+        title="总方案 · 剧本 / 机制 / 测试 / 版本整合负责人"
+        subtitle="遇到剧本事件、新机制脚本、QA 测试或 3.1 版本整合问题时，可直接联系下方对应任务参与人"
+        tasks={planTasks}
+        members={members}
+        onJumpToTasks={onJumpToTasks}
+      />
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-3.5 shadow-xs">
         <div>
           <h2 className="text-base font-bold text-slate-900">三大 Mod 大修改总设计文档</h2>

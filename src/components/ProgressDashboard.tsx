@@ -3,7 +3,10 @@ import {
   ArrowRight,
   Box,
   Bug,
+  ChevronDown,
+  ChevronUp,
   ClipboardList,
+  Compass,
   Filter,
   Swords,
   TrendingUp,
@@ -17,6 +20,7 @@ import type {
   TeamTask,
   WorkStatus,
 } from '../types';
+import { getTaskAssignees, normalizeTaskCategory } from '../lib/taskHelpers';
 import { ProgressBarCard, StatusBadge } from './StatusBadge';
 import { TASK_CATEGORY_META } from './TasksPanel';
 
@@ -29,6 +33,7 @@ interface Props {
   assets: ModelAsset[];
   members: TeamMember[];
   onNavigate: (tab: string) => void;
+  onOpenGuide: () => void;
 }
 
 interface UnifiedWorkItem {
@@ -39,7 +44,7 @@ interface UnifiedWorkItem {
   modId: ModScopeId;
   lineName: string;
   status: WorkStatus;
-  assignee: string;
+  assignees: string[];
   targetTab: string;
 }
 
@@ -59,12 +64,30 @@ export const ProgressDashboard: React.FC<Props> = ({
   assets,
   members,
   onNavigate,
+  onOpenGuide,
 }) => {
   const [modFilter, setModFilter] = useState<'all_mods' | ModScopeId>('all_mods');
   const [kindFilter, setKindFilter] = useState<'all' | 'subline' | 'task' | 'asset' | 'bug'>('all');
   const [lineFilter, setLineFilter] = useState<string>('all');
   const [statusFilter, setStatusFilter] = useState<'all' | WorkStatus>('all');
   const [assigneeFilter, setAssigneeFilter] = useState<string>('all');
+  const [showOnboarding, setShowOnboarding] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('twm_hide_onboarding') !== '1';
+    } catch {
+      return true;
+    }
+  });
+
+  const toggleOnboarding = () => {
+    setShowOnboarding((v) => {
+      const next = !v;
+      try {
+        localStorage.setItem('twm_hide_onboarding', next ? '0' : '1');
+      } catch {}
+      return next;
+    });
+  };
 
   const allItems = useMemo<UnifiedWorkItem[]>(() => {
     const list: UnifiedWorkItem[] = [];
@@ -79,21 +102,22 @@ export const ProgressDashboard: React.FC<Props> = ({
           modId: mod.modId,
           lineName: majorMap.get(sl.majorLineId) || sl.majorLineId,
           status: sl.status,
-          assignee: sl.assignee,
+          assignees: sl.assignee ? [sl.assignee] : [],
           targetTab: mod.modId,
         });
       }
     }
     for (const t of tasks) {
+      const cat = normalizeTaskCategory(t.category);
       list.push({
         id: t.id,
         kind: 'task',
         kindLabel: '团队分工',
         title: `${t.id} · ${t.title}`,
         modId: t.modId,
-        lineName: TASK_CATEGORY_META[t.category]?.label || t.lineTag,
+        lineName: TASK_CATEGORY_META[cat]?.label || t.lineTag,
         status: t.status,
-        assignee: t.assignee,
+        assignees: getTaskAssignees(t),
         targetTab: 'tasks',
       });
     }
@@ -112,9 +136,9 @@ export const ProgressDashboard: React.FC<Props> = ({
         kindLabel: '建模资产',
         title: `${a.id} · ${a.name}`,
         modId: m,
-        lineName: a.locationType === 'external_url' ? '外部网盘新建模' : a.category,
+        lineName: a.locationType === 'external_url' ? '外部网盘 / 待入包' : a.category,
         status: a.status,
-        assignee: a.uploadedBy,
+        assignees: a.uploadedBy ? [a.uploadedBy] : [],
         targetTab: 'assets',
       });
     }
@@ -133,14 +157,13 @@ export const ProgressDashboard: React.FC<Props> = ({
         modId: b.modId,
         lineName: b.category,
         status: st,
-        assignee: b.assignee,
+        assignees: b.assignee ? [b.assignee] : [],
         targetTab: 'bugs',
       });
     }
     return list;
   }, [jiashen, shaosong, yuanmo, tasks, assets, bugs]);
 
-  // Dynamic line options based on selected mod & kind
   const lineOptions = useMemo(() => {
     const s = new Set<string>();
     for (const it of allItems) {
@@ -157,8 +180,12 @@ export const ProgressDashboard: React.FC<Props> = ({
       if (kindFilter !== 'all' && it.kind !== kindFilter) return false;
       if (lineFilter !== 'all' && it.lineName !== lineFilter) return false;
       if (statusFilter !== 'all' && it.status !== statusFilter) return false;
-      if (assigneeFilter === '__unassigned__' && it.assignee) return false;
-      if (assigneeFilter !== 'all' && assigneeFilter !== '__unassigned__' && it.assignee !== assigneeFilter)
+      if (assigneeFilter === '__unassigned__' && it.assignees.length > 0) return false;
+      if (
+        assigneeFilter !== 'all' &&
+        assigneeFilter !== '__unassigned__' &&
+        !it.assignees.includes(assigneeFilter)
+      )
         return false;
       return true;
     });
@@ -183,6 +210,97 @@ export const ProgressDashboard: React.FC<Props> = ({
 
   return (
     <div className="space-y-6">
+      {/* Friendly Quick-Start Onboarding Banner */}
+      <div className="rounded-2xl border border-blue-200 bg-gradient-to-r from-blue-50/80 via-white to-indigo-50/70 p-4 shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Compass className="h-4 w-4 text-blue-600" />
+            <span className="text-sm font-bold text-slate-900">
+              新手协作 4 步快速指南（免 GitHub · 建模师 / 策划 / 程序一看就会）
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={onOpenGuide}
+              className="rounded-lg bg-blue-600 px-3 py-1 text-xs font-semibold text-white hover:bg-blue-700"
+            >
+              打开完整角色教程
+            </button>
+            <button
+              onClick={toggleOnboarding}
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-600 hover:bg-slate-50"
+            >
+              {showOnboarding ? (
+                <>
+                  收起
+                  <ChevronUp className="h-3.5 w-3.5" />
+                </>
+              ) : (
+                <>
+                  展开步骤
+                  <ChevronDown className="h-3.5 w-3.5" />
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+
+        {showOnboarding && (
+          <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                step: 'STEP 1',
+                title: '10 秒注册 + 上传头像',
+                desc: '免 GitHub！填昵称、角色和头像，之后所有任务与方案页都会显示你的身份。',
+                btn: '去注册 / 登录',
+                tab: 'members',
+              },
+              {
+                step: 'STEP 2',
+                title: '按板块加入多人协作',
+                desc: '地图/剧本/兵种设计/建模/动作分板块清晰列出，同一任务支持多人一起点「加入协作」。',
+                btn: '去分工页领任务',
+                tab: 'tasks',
+              },
+              {
+                step: 'STEP 3',
+                title: '先传资产库，再绑小线',
+                desc: '建模师先在「建模资产库」贴截图+网盘/包内路径，再去甲申/绍宋/元末小线一键绑定。',
+                btn: '去建模资产库',
+                tab: 'assets',
+              },
+              {
+                step: 'STEP 4',
+                title: '看页面顶部找对接人',
+                desc: '兵种页、建模库、大地图顶部均列出当前任务参与者头像，有疑问立刻知道该找谁。',
+                btn: '看甲申 1644 兵种',
+                tab: 'jiashen',
+              },
+            ].map((item) => (
+              <div
+                key={item.step}
+                className="flex flex-col justify-between rounded-xl border border-slate-200/90 bg-white p-3.5"
+              >
+                <div>
+                  <span className="rounded bg-blue-50 px-1.5 py-0.5 font-mono text-[10px] font-bold text-blue-700">
+                    {item.step}
+                  </span>
+                  <div className="mt-1.5 text-xs font-bold text-slate-900">{item.title}</div>
+                  <p className="mt-1 text-[11px] leading-relaxed text-slate-600">{item.desc}</p>
+                </div>
+                <button
+                  onClick={() => onNavigate(item.tab)}
+                  className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-semibold text-blue-600 hover:underline"
+                >
+                  {item.btn}
+                  <ArrowRight className="h-3 w-3" />
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
       {/* Global Filter Bar */}
       <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -264,8 +382,8 @@ export const ProgressDashboard: React.FC<Props> = ({
             onChange={(e) => setAssigneeFilter(e.target.value)}
             className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-800"
           >
-            <option value="all">负责人：全部成员</option>
-            <option value="__unassigned__">未认领 / 暂无负责人</option>
+            <option value="all">参与人：全部成员</option>
+            <option value="__unassigned__">未认领 / 暂无参与人</option>
             {members.map((m) => (
               <option key={m.id} value={m.nickname}>
                 {m.nickname}
@@ -368,7 +486,7 @@ export const ProgressDashboard: React.FC<Props> = ({
               </div>
               <div className="flex items-center gap-3 shrink-0">
                 <span className="text-[11px] text-slate-500">
-                  {it.assignee ? `负责：${it.assignee}` : '待认领'}
+                  {it.assignees.length > 0 ? `参与：${it.assignees.join('、')}` : '待认领'}
                 </span>
                 <StatusBadge status={it.status} compact />
               </div>

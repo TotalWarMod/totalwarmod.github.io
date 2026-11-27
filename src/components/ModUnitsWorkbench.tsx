@@ -1,8 +1,12 @@
 import React, { useMemo, useState } from 'react';
 import {
   ArrowLeft,
+  ArrowRight,
+  BookOpen,
   Box,
+  CheckCircle2,
   ChevronRight,
+  ClipboardList,
   ExternalLink,
   FolderArchive,
   Image as ImageIcon,
@@ -19,19 +23,24 @@ import type {
   ModUnitsData,
   SubLine,
   TeamMember,
+  TeamTask,
   UnitItem,
   WorkStatus,
 } from '../types';
 import { resolveImageSrc } from '../lib/github';
+import { normalizeTaskCategory } from '../lib/taskHelpers';
 import { ProgressBarCard, StatusBadge } from './StatusBadge';
+import { SectionOwnersBanner } from './SectionOwnersBanner';
 
 interface Props {
   data: ModUnitsData;
   assets: ModelAsset[];
+  tasks: TeamTask[];
   members: TeamMember[];
   currentMember: TeamMember | null;
   onSave: (next: ModUnitsData, msg: string) => Promise<void>;
   onJumpToAssets: () => void;
+  onJumpToTasks: () => void;
   onToast: (msg: string, type?: 'ok' | 'err') => void;
   onRequireLogin: () => void;
 }
@@ -47,10 +56,12 @@ const TIER_COLORS: Record<number, string> = {
 export const ModUnitsWorkbench: React.FC<Props> = ({
   data,
   assets,
+  tasks,
   members,
   currentMember,
   onSave,
   onJumpToAssets,
+  onJumpToTasks,
   onToast,
   onRequireLogin,
 }) => {
@@ -191,6 +202,102 @@ export const ModUnitsWorkbench: React.FC<Props> = ({
     setPickerTarget(null);
   };
 
+  const relatedTasks = useMemo(
+    () =>
+      tasks.filter((t) => {
+        const c = normalizeTaskCategory(t.category);
+        if (c !== 'unit_design' && c !== 'model') return false;
+        return t.modId === data.modId || t.modId === 'all';
+      }),
+    [tasks, data.modId]
+  );
+
+  // ==================== EMPTY / DESIGN GUIDE MODE (Shaosong & Yuanmo) ====================
+  if (data.subLines.length === 0) {
+    const guide = data.designGuide;
+    return (
+      <div className="space-y-5">
+        <SectionOwnersBanner
+          title={`${data.modName} 兵种设计与建模负责人`}
+          subtitle="兵种线设计与数值平衡由专职负责同学独立主导；兵种 3D 建模由建模组配合跟进"
+          tasks={relatedTasks}
+          members={members}
+          onJumpToTasks={onJumpToTasks}
+        />
+
+        <div className="rounded-2xl border border-blue-200 bg-gradient-to-br from-blue-50/70 via-white to-indigo-50/50 p-6 shadow-xs">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="space-y-2 max-w-3xl">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-blue-100/70 px-3 py-0.5 text-xs font-bold text-blue-800">
+                  <BookOpen className="h-3.5 w-3.5" />
+                  {guide?.statusBadge || '等待专人接管 · 兵种线设计规范'}
+                </span>
+                <span className="rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-xs font-medium text-slate-600">
+                  {data.modName}
+                </span>
+              </div>
+              <h2 className="text-xl font-bold text-slate-900">
+                {guide?.title || `${data.modName} 兵种线设计规范与接管说明`}
+              </h2>
+              <p className="text-xs leading-relaxed text-slate-600">
+                {guide?.summary || data.rulesSummary}
+              </p>
+              {guide?.ownerNote && (
+                <div className="rounded-xl border border-amber-200 bg-amber-50/80 px-3.5 py-2.5 text-xs font-medium text-amber-900">
+                  {guide.ownerNote}
+                </div>
+              )}
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              <button
+                onClick={onJumpToTasks}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-semibold text-white shadow-xs hover:bg-blue-700"
+              >
+                <ClipboardList className="h-4 w-4" />
+                去分工页认领本 Mod 兵种设计
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+              <button
+                onClick={onJumpToAssets}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              >
+                <Box className="h-4 w-4 text-blue-600" />
+                查看建模资产库现有甲胄
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Structured Design Spec Cards */}
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {(guide?.rules || []).map((sec, idx) => (
+            <div
+              key={sec.heading}
+              className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-2.5"
+            >
+              <div className="flex items-center gap-2">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-blue-50 font-mono text-xs font-bold text-blue-700">
+                  {idx + 1}
+                </span>
+                <h3 className="text-sm font-bold text-slate-900">{sec.heading}</h3>
+              </div>
+              <ul className="space-y-1.5 text-xs leading-relaxed text-slate-600">
+                {sec.points.map((pt) => (
+                  <li key={pt} className="flex items-start gap-2">
+                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   // ==================== LEVEL 2: SUB-LINE DETAIL VIEW ====================
   const activeSubLine = selectedSubLineId
     ? data.subLines.find((s) => s.id === selectedSubLineId) || null
@@ -304,7 +411,7 @@ export const ModUnitsWorkbench: React.FC<Props> = ({
                         <FolderArchive className="h-3 w-3" />
                         {boundAsset.packLocation || '包内部'}
                       </div>
-                    ) : (
+                    ) : boundAsset.externalUrl ? (
                       <a
                         href={boundAsset.externalUrl}
                         target="_blank"
@@ -315,6 +422,11 @@ export const ModUnitsWorkbench: React.FC<Props> = ({
                         外部网盘{boundAsset.extractCode ? `（码：${boundAsset.extractCode}）` : ''}
                         <ExternalLink className="h-3 w-3" />
                       </a>
+                    ) : (
+                      <div className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-800">
+                        <FolderArchive className="h-3 w-3" />
+                        {boundAsset.packLocation || '暂未入包 · 找大猷要'}
+                      </div>
                     )}
                   </div>
                 </div>
@@ -642,7 +754,11 @@ export const ModUnitsWorkbench: React.FC<Props> = ({
                                 : 'bg-slate-100 text-slate-600'
                             }`}
                           >
-                            {a.locationType === 'external_url' ? '外部网盘' : '包内部'}
+                            {a.locationType === 'external_url'
+                              ? a.externalUrl
+                                ? '外部网盘'
+                                : '暂未入包·找大猷要'
+                              : '包内部'}
                           </span>
                         </div>
                         <div className="truncate text-xs font-bold text-slate-900">{a.name}</div>
@@ -662,6 +778,14 @@ export const ModUnitsWorkbench: React.FC<Props> = ({
   // ==================== LEVEL 1: MAJOR LINES -> SUB-LINES OVERVIEW ====================
   return (
     <div className="space-y-5">
+      <SectionOwnersBanner
+        title={`${data.modName} 兵种设计与建模负责人`}
+        subtitle="兵种线规划/数值平衡与 3D 建模分开协作，点击右侧可随时去分工页加入小组"
+        tasks={relatedTasks}
+        members={members}
+        onJumpToTasks={onJumpToTasks}
+      />
+
       <ProgressBarCard
         title={`${data.modName} 兵种小线路配模与设计进度`}
         subtitle={`${data.rulesSummary}（本体按大线路 → 小线路折叠展示，点击任意小线路进入查看具体兵种数值、词条与配模）`}
@@ -942,7 +1066,11 @@ export const ModUnitsWorkbench: React.FC<Props> = ({
                                           : 'text-emerald-700'
                                       }
                                     >
-                                      {asset.locationType === 'external_url' ? '外部网盘' : '包内部'}
+                                      {asset.locationType === 'external_url'
+                                        ? asset.externalUrl
+                                          ? '外部网盘'
+                                          : '暂未入包·找大猷要'
+                                        : '包内部'}
                                     </span>
                                   </div>
                                 </div>

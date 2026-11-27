@@ -20,19 +20,25 @@ import type {
   ModUnitsData,
   SiteConfig,
   TeamMember,
+  TeamTask,
   UploadedImage,
   WorkStatus,
 } from '../types';
 import { ImageUploader } from './ImageUploader';
 import { resolveImageSrc } from '../lib/github';
+import { normalizeTaskCategory } from '../lib/taskHelpers';
 import { ProgressBarCard, StatusBadge } from './StatusBadge';
+import { SectionOwnersBanner } from './SectionOwnersBanner';
 
 interface Props {
   data: ModelAssetsData;
   allModUnits: ModUnitsData[];
+  tasks: TeamTask[];
+  members: TeamMember[];
   currentMember: TeamMember | null;
   cfg: SiteConfig;
   syncAuth: AuthState | null;
+  onJumpToTasks: () => void;
   onSave: (next: ModelAssetsData, msg: string) => Promise<void>;
   onToast: (msg: string, type?: 'ok' | 'err') => void;
   onRequireLogin: () => void;
@@ -49,9 +55,12 @@ const SCOPE_LABELS: Record<string, string> = {
 export const ModelAssetsPanel: React.FC<Props> = ({
   data,
   allModUnits,
+  tasks,
+  members,
   currentMember,
   cfg,
   syncAuth,
+  onJumpToTasks,
   onSave,
   onToast,
   onRequireLogin,
@@ -248,11 +257,28 @@ export const ModelAssetsPanel: React.FC<Props> = ({
     );
   };
 
+  const modelTasks = useMemo(
+    () =>
+      tasks.filter((t) => {
+        const c = normalizeTaskCategory(t.category);
+        return c === 'model' || c === 'animation';
+      }),
+    [tasks]
+  );
+
   return (
     <div className="space-y-5">
+      <SectionOwnersBanner
+        title="兵种建模 & 动作移植板块负责人与参与成员"
+        subtitle="建模资产验收、3D 人物制作与火器动作移植均由下方同学负责（与兵种数值设计分开协作）"
+        tasks={modelTasks}
+        members={members}
+        onJumpToTasks={onJumpToTasks}
+      />
+
       <ProgressBarCard
         title="建模资产库盘点与入库进度"
-        subtitle={`共 ${data.assets.length} 套写实可用建模（已剔除魔幻战锤甲；包内部 ${data.assets.length - externalCnt} 套 · 外部网盘 ${externalCnt} 套）。新建模先在此登记，再到兵种小线路绑定。`}
+        subtitle={`共 ${data.assets.length} 套写实可用建模（含《10个模型 4个盾牌.rar》全部 14 件实机贴图预览；包内部 ${data.assets.length - externalCnt} 套 · 外部网盘/待入包 ${externalCnt} 套）。新建模先在此登记，再到兵种小线路绑定。`}
         done={doneCnt}
         inProgress={ipCnt}
         total={filtered.length}
@@ -289,7 +315,7 @@ export const ModelAssetsPanel: React.FC<Props> = ({
           >
             <option value="all">全部位置</option>
             <option value="in_pack">仅看包内部资产</option>
-            <option value="external_url">仅看外部网盘上传</option>
+            <option value="external_url">仅看外部网盘 / 暂未入包（找大猷要）</option>
           </select>
 
           <select
@@ -582,13 +608,13 @@ export const ModelAssetsPanel: React.FC<Props> = ({
                     </button>
                   </div>
 
-                  {/* Location Block: In-Pack vs External Netdisk URL */}
+                  {/* Location Block: In-Pack vs External Netdisk URL / Pending Pack */}
                   {a.locationType === 'in_pack' ? (
                     <div className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[11px] text-slate-700">
                       <FolderArchive className="h-3.5 w-3.5 shrink-0 text-blue-600" />
                       <span className="truncate font-medium">{a.packLocation || '包内部'}</span>
                     </div>
-                  ) : (
+                  ) : a.externalUrl ? (
                     <div className="flex flex-wrap items-center justify-between gap-1.5 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-[11px] text-amber-900">
                       <a
                         href={a.externalUrl}
@@ -605,6 +631,11 @@ export const ModelAssetsPanel: React.FC<Props> = ({
                           提取码：{a.extractCode}
                         </span>
                       )}
+                    </div>
+                  ) : (
+                    <div className="flex items-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-[11px] font-semibold text-amber-900">
+                      <FolderArchive className="h-3.5 w-3.5 shrink-0 text-amber-600" />
+                      <span className="truncate">{a.packLocation || '暂未入包 · 源文件找大猷要'}</span>
                     </div>
                   )}
 

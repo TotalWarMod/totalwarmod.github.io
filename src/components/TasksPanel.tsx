@@ -8,18 +8,19 @@ import {
   Cog,
   Film,
   FlaskConical,
-  Hand,
   Map as MapIcon,
   Package,
   Plus,
-  Scale,
   ScrollText,
   Search,
+  Swords,
   Trash2,
   UserMinus,
+  UserPlus,
   X,
 } from 'lucide-react';
 import type { ModScopeId, TaskCategory, TasksData, TeamMember, TeamTask, WorkStatus } from '../types';
+import { getTaskAssignees, isMemberOnTask, normalizeTaskCategory } from '../lib/taskHelpers';
 import { ProgressBarCard, StatusBadge } from './StatusBadge';
 import { MemberAvatar } from './MembersPanel';
 
@@ -46,7 +47,7 @@ export const TASK_CATEGORY_META: Record<
   map: {
     label: '地图优化板块',
     short: '地图',
-    desc: '大地图地表颜色、地形山脉、海域港口与 AI 寻路优化',
+    desc: '大地图地表颜色、地形山脉、海域港口与 AI 寻址/寻路优化',
     badge: 'bg-teal-50 text-teal-700 border-teal-200',
     headerBg: 'bg-teal-50/70 border-teal-200/80',
     accentBar: 'bg-teal-500',
@@ -59,10 +60,18 @@ export const TASK_CATEGORY_META: Record<
     headerBg: 'bg-amber-50/70 border-amber-200/80',
     accentBar: 'bg-amber-500',
   },
+  unit_design: {
+    label: '兵种设计与数值平衡板块',
+    short: '兵种设计',
+    desc: '甲申/绍宋/元末兵种线规划（核心35-40 / 普通30-35）、词条阵型与 T1–T5 战斗数值平衡（与 3D 建模分离）',
+    badge: 'bg-rose-50 text-rose-700 border-rose-200',
+    headerBg: 'bg-rose-50/70 border-rose-200/80',
+    accentBar: 'bg-rose-500',
+  },
   model: {
-    label: '建模与验收板块',
+    label: '兵种建模与验收板块',
     short: '建模',
-    desc: '三作兵模重做、特殊名将 3D 人物、缺模小线补齐与验收迭代',
+    desc: '三作 3D 兵模重做、特殊名将 3D 人物、缺模小线补齐与验收迭代（纯美术建模工作）',
     badge: 'bg-orange-50 text-orange-800 border-orange-200',
     headerBg: 'bg-orange-50/70 border-orange-200/80',
     accentBar: 'bg-orange-500',
@@ -83,14 +92,6 @@ export const TASK_CATEGORY_META: Record<
     headerBg: 'bg-blue-50/70 border-blue-200/80',
     accentBar: 'bg-blue-600',
   },
-  balance: {
-    label: '兵种数值平衡板块',
-    short: '数值',
-    desc: '甲申/绍宋/元末全兵种 T1–T5 攻防、火器破甲与费用梯度重构',
-    badge: 'bg-rose-50 text-rose-700 border-rose-200',
-    headerBg: 'bg-rose-50/70 border-rose-200/80',
-    accentBar: 'bg-rose-500',
-  },
   qa: {
     label: '前期测试 QA 板块',
     short: '测试',
@@ -109,13 +110,13 @@ export const TASK_CATEGORY_META: Record<
   },
 };
 
-const CATEGORY_ORDER: TaskCategory[] = [
+export const CATEGORY_ORDER: TaskCategory[] = [
   'map',
   'scenario',
+  'unit_design',
   'model',
   'animation',
   'mechanics',
-  'balance',
   'qa',
   'integration',
 ];
@@ -123,10 +124,10 @@ const CATEGORY_ORDER: TaskCategory[] = [
 const CATEGORY_ICON: Record<TaskCategory, React.ReactNode> = {
   map: <MapIcon className="h-4 w-4 text-teal-700" />,
   scenario: <ScrollText className="h-4 w-4 text-amber-700" />,
+  unit_design: <Swords className="h-4 w-4 text-rose-700" />,
   model: <Box className="h-4 w-4 text-orange-700" />,
   animation: <Film className="h-4 w-4 text-purple-700" />,
   mechanics: <Cog className="h-4 w-4 text-blue-700" />,
-  balance: <Scale className="h-4 w-4 text-rose-700" />,
   qa: <FlaskConical className="h-4 w-4 text-sky-700" />,
   integration: <Package className="h-4 w-4 text-indigo-700" />,
 };
@@ -155,7 +156,7 @@ export const TasksPanel: React.FC<Props> = ({
   const [adding, setAdding] = useState(false);
   const [title, setTitle] = useState('');
   const [modId, setModId] = useState<ModScopeId>('all');
-  const [category, setCategory] = useState<TaskCategory>('model');
+  const [category, setCategory] = useState<TaskCategory>('unit_design');
   const [lineTag, setLineTag] = useState('');
   const [priority, setPriority] = useState<'P0' | 'P1' | 'P2'>('P1');
   const [description, setDescription] = useState('');
@@ -167,20 +168,30 @@ export const TasksPanel: React.FC<Props> = ({
     return m;
   }, [members]);
 
+  const normalizedTasks = useMemo(
+    () =>
+      data.tasks.map((t) => ({
+        ...t,
+        category: normalizeTaskCategory(t.category),
+      })),
+    [data.tasks]
+  );
+
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return data.tasks.filter((t) => {
+    return normalizedTasks.filter((t) => {
+      const owners = getTaskAssignees(t);
       if (catFilter !== 'all' && t.category !== catFilter) return false;
       if (modFilter !== 'all_mods' && t.modId !== modFilter) return false;
       if (statusFilter !== 'all' && t.status !== statusFilter) return false;
-      if (assigneeFilter === '__unclaimed__' && t.assignee) return false;
-      if (assigneeFilter === '__mine__' && (!currentMember || t.assignee !== currentMember.nickname))
+      if (assigneeFilter === '__unclaimed__' && owners.length > 0) return false;
+      if (assigneeFilter === '__mine__' && !isMemberOnTask(t, currentMember?.nickname))
         return false;
       if (
         assigneeFilter !== 'all' &&
         assigneeFilter !== '__unclaimed__' &&
         assigneeFilter !== '__mine__' &&
-        t.assignee !== assigneeFilter
+        !owners.includes(assigneeFilter)
       )
         return false;
       if (q) {
@@ -188,19 +199,19 @@ export const TasksPanel: React.FC<Props> = ({
           t.title.toLowerCase().includes(q) ||
           t.lineTag.toLowerCase().includes(q) ||
           t.description.toLowerCase().includes(q) ||
-          t.assignee.toLowerCase().includes(q)
+          owners.join(' ').toLowerCase().includes(q)
         );
       }
       return true;
     });
-  }, [data.tasks, catFilter, modFilter, statusFilter, assigneeFilter, search, currentMember]);
+  }, [normalizedTasks, catFilter, modFilter, statusFilter, assigneeFilter, search, currentMember]);
 
   const doneCnt = filtered.filter((t) => t.status === 'done').length;
   const ipCnt = filtered.filter((t) => t.status === 'in_progress').length;
 
   const ensureAuth = () => {
     if (!currentMember) {
-      onToast('请先注册或登录团队成员账号后再领取/编辑任务', 'err');
+      onToast('请先注册或登录团队成员账号后再加入或编辑任务', 'err');
       onRequireLogin();
       return false;
     }
@@ -218,8 +229,50 @@ export const TasksPanel: React.FC<Props> = ({
     if (!ensureAuth()) return;
     const today = new Date().toISOString().slice(0, 10);
     await onSave(
-      { ...data, tasks: data.tasks.map((t) => (t.id === id ? { ...t, ...patch, updatedAt: today } : t)) },
+      {
+        ...data,
+        tasks: data.tasks.map((t) =>
+          t.id === id
+            ? {
+                ...t,
+                category: normalizeTaskCategory(t.category),
+                ...patch,
+                updatedAt: today,
+              }
+            : t
+        ),
+      },
       msg
+    );
+  };
+
+  const handleToggleJoin = async (task: TeamTask) => {
+    if (!ensureAuth() || !currentMember) return;
+    const me = currentMember.nickname;
+    const cur = getTaskAssignees(task);
+    const alreadyIn = cur.includes(me);
+    const nextOwners = alreadyIn ? cur.filter((x) => x !== me) : [...cur, me];
+    const nextStatus: WorkStatus = alreadyIn
+      ? nextOwners.length === 0 && task.status === 'in_progress'
+        ? 'todo'
+        : task.status
+      : task.status === 'todo'
+      ? 'in_progress'
+      : task.status;
+
+    await updateTask(
+      task.id,
+      {
+        assignees: nextOwners,
+        assignee: nextOwners[0] || '',
+        status: nextStatus,
+      },
+      `tasks: ${me} ${alreadyIn ? 'left' : 'joined'} ${task.id}`
+    );
+    onToast(
+      alreadyIn
+        ? `已退出任务「${task.title}」`
+        : `已加入任务「${task.title}」！多人可共同协作完成此项任务。`
     );
   };
 
@@ -244,12 +297,16 @@ export const TasksPanel: React.FC<Props> = ({
       status: 'todo',
       priority,
       assignee: '',
+      assignees: [],
       description: description.trim(),
       skillDocHint: skillDocHint.trim(),
       createdBy: currentMember.nickname,
       updatedAt: today,
     };
-    await onSave({ ...data, tasks: [nextTask, ...data.tasks] }, `tasks: add ${nextTask.id} ${nextTask.title}`);
+    await onSave(
+      { ...data, tasks: [nextTask, ...data.tasks] },
+      `tasks: add ${nextTask.id} ${nextTask.title}`
+    );
     setTitle('');
     setLineTag('');
     setDescription('');
@@ -271,8 +328,8 @@ export const TasksPanel: React.FC<Props> = ({
   return (
     <div className="space-y-5">
       <ProgressBarCard
-        title="团队分工总进度（按专业板块分区管理）"
-        subtitle="已按「地图 / 剧本 / 建模 / 动作 / 机制 / 数值 / 测试 / 整合」拆分为独立工作区，大家可直接进入自己擅长的板块领取任务"
+        title="团队分工总进度（支持多人共同参与同一项任务）"
+        subtitle="已将「兵种设计与数值平衡」与「兵种建模与验收」独立分板块管理；每项任务允许多个队友同时点击「加入协作」，并在对应方案页顶部自动公示负责人！"
         done={doneCnt}
         inProgress={ipCnt}
         total={filtered.length}
@@ -289,14 +346,16 @@ export const TasksPanel: React.FC<Props> = ({
           }`}
         >
           <span className="text-xs font-bold">全部板块</span>
-          <span className={`mt-0.5 text-[11px] ${catFilter === 'all' ? 'text-blue-100' : 'text-slate-500'}`}>
-            {data.tasks.length} 项
+          <span
+            className={`mt-0.5 text-[11px] ${catFilter === 'all' ? 'text-blue-100' : 'text-slate-500'}`}
+          >
+            {normalizedTasks.length} 项
           </span>
         </button>
 
         {CATEGORY_ORDER.map((cat) => {
           const meta = TASK_CATEGORY_META[cat];
-          const allCat = data.tasks.filter((t) => t.category === cat);
+          const allCat = normalizedTasks.filter((t) => t.category === cat);
           const doneCat = allCat.filter((t) => t.status === 'done').length;
           const active = catFilter === cat;
           return (
@@ -329,7 +388,7 @@ export const TasksPanel: React.FC<Props> = ({
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="搜索任务、线路、负责人..."
+              placeholder="搜索任务、线路、参与人..."
               className="w-52 rounded-xl border border-slate-200 bg-slate-50 pl-8 pr-3 py-1.5 text-xs text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
             />
           </div>
@@ -352,7 +411,7 @@ export const TasksPanel: React.FC<Props> = ({
             className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-700"
           >
             <option value="all">全部状态</option>
-            <option value="todo">待开始 / 待领取</option>
+            <option value="todo">待开始 / 待认领</option>
             <option value="in_progress">进行中</option>
             <option value="done">已完成</option>
           </select>
@@ -364,7 +423,7 @@ export const TasksPanel: React.FC<Props> = ({
           >
             <option value="all">全部成员</option>
             <option value="__unclaimed__">待认领任务</option>
-            {currentMember && <option value="__mine__">只看我领取的</option>}
+            {currentMember && <option value="__mine__">只看我参与的</option>}
             {members.map((m) => (
               <option key={m.id} value={m.nickname}>
                 {m.nickname}
@@ -393,7 +452,7 @@ export const TasksPanel: React.FC<Props> = ({
         >
           <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
             <ClipboardList className="h-4 w-4 text-blue-600" />
-            发布新分工任务
+            发布新分工任务（支持多人共同加入协作）
           </div>
           <div className="grid grid-cols-1 gap-3 md:grid-cols-4">
             <input
@@ -428,7 +487,7 @@ export const TasksPanel: React.FC<Props> = ({
             <input
               value={lineTag}
               onChange={(e) => setLineTag(e.target.value)}
-              placeholder="对应细分模块（如：东南亚山脉、东宫小线）"
+              placeholder="对应细分模块（如：绍宋兵种设计、东南亚山脉）"
               className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900"
             />
             <input
@@ -472,7 +531,7 @@ export const TasksPanel: React.FC<Props> = ({
         </form>
       )}
 
-      {/* Grouped Modular Task Sections (Map / Scenario / Model / Animation / ...) */}
+      {/* Grouped Modular Task Sections */}
       <div className="space-y-6">
         {visibleCategories.map((cat) => {
           const meta = TASK_CATEGORY_META[cat];
@@ -493,7 +552,9 @@ export const TasksPanel: React.FC<Props> = ({
                   <div className="flex items-center gap-2">
                     {CATEGORY_ICON[cat]}
                     <h3 className="text-base font-bold text-slate-900">{meta.label}</h3>
-                    <span className={`rounded-md border px-2 py-0.5 text-[11px] font-semibold ${meta.badge}`}>
+                    <span
+                      className={`rounded-md border px-2 py-0.5 text-[11px] font-semibold ${meta.badge}`}
+                    >
                       {secTasks.length} 项任务
                     </span>
                   </div>
@@ -526,8 +587,8 @@ export const TasksPanel: React.FC<Props> = ({
               ) : (
                 <div className="grid grid-cols-1 gap-4 p-5 lg:grid-cols-2">
                   {secTasks.map((task) => {
-                    const isMine = currentMember && task.assignee === currentMember.nickname;
-                    const assigneeMember = task.assignee ? memberByName.get(task.assignee) : undefined;
+                    const owners = getTaskAssignees(task);
+                    const isMine = isMemberOnTask(task, currentMember?.nickname);
                     return (
                       <div
                         key={task.id}
@@ -558,7 +619,9 @@ export const TasksPanel: React.FC<Props> = ({
                           <h4 className="mt-2 text-sm font-bold text-slate-900">{task.title}</h4>
                           <div className="mt-1 text-[11px] text-slate-500">模块：{task.lineTag}</div>
                           {task.description && (
-                            <p className="mt-2 text-xs leading-relaxed text-slate-600">{task.description}</p>
+                            <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                              {task.description}
+                            </p>
                           )}
                           {task.skillDocHint && (
                             <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] text-slate-600">
@@ -569,53 +632,49 @@ export const TasksPanel: React.FC<Props> = ({
                         </div>
 
                         <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/70 pt-3">
-                          <div className="flex items-center gap-2 text-xs text-slate-600">
-                            {task.assignee ? (
+                          <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-600">
+                            {owners.length > 0 ? (
                               <>
-                                <MemberAvatar
-                                  member={assigneeMember}
-                                  nameFallback={task.assignee}
-                                  size="xs"
-                                />
-                                <strong className="text-blue-700">{task.assignee}</strong>
+                                <span className="text-[11px] text-slate-400">
+                                  参与（{owners.length}人）：
+                                </span>
+                                {owners.map((name) => (
+                                  <span
+                                    key={name}
+                                    className="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-white px-2 py-0.5 text-[11px] font-semibold text-blue-800 shadow-2xs"
+                                  >
+                                    <MemberAvatar
+                                      member={memberByName.get(name)}
+                                      nameFallback={name}
+                                      size="xs"
+                                    />
+                                    {name}
+                                  </span>
+                                ))}
                               </>
                             ) : (
-                              <span className="font-medium text-amber-700">待认领（点击右侧领取）</span>
+                              <span className="font-medium text-amber-700">
+                                待认领（支持多人共同加入）
+                              </span>
                             )}
                           </div>
 
                           <div className="flex flex-wrap items-center gap-1.5">
                             {!isMine ? (
                               <button
-                                onClick={() => {
-                                  if (!ensureAuth() || !currentMember) return;
-                                  updateTask(
-                                    task.id,
-                                    {
-                                      assignee: currentMember.nickname,
-                                      status: task.status === 'todo' ? 'in_progress' : task.status,
-                                    },
-                                    `tasks: ${currentMember.nickname} claimed ${task.id}`
-                                  );
-                                }}
+                                onClick={() => handleToggleJoin(task)}
                                 className="inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"
                               >
-                                <Hand className="h-3.5 w-3.5" />
-                                {task.assignee ? '接手' : '领取任务'}
+                                <UserPlus className="h-3.5 w-3.5" />
+                                {owners.length > 0 ? '加入协作' : '领取任务'}
                               </button>
                             ) : (
                               <button
-                                onClick={() =>
-                                  updateTask(
-                                    task.id,
-                                    { assignee: '', status: task.status === 'in_progress' ? 'todo' : task.status },
-                                    `tasks: ${currentMember?.nickname} released ${task.id}`
-                                  )
-                                }
+                                onClick={() => handleToggleJoin(task)}
                                 className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-600 hover:bg-slate-100"
                               >
                                 <UserMinus className="h-3.5 w-3.5" />
-                                释放
+                                退出协作
                               </button>
                             )}
 
@@ -632,7 +691,11 @@ export const TasksPanel: React.FC<Props> = ({
                             ) : (
                               <button
                                 onClick={() =>
-                                  updateTask(task.id, { status: 'in_progress' }, `tasks: reopen ${task.id}`)
+                                  updateTask(
+                                    task.id,
+                                    { status: 'in_progress' },
+                                    `tasks: reopen ${task.id}`
+                                  )
                                 }
                                 className="inline-flex items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-xs font-medium text-amber-700 hover:bg-amber-100"
                               >

@@ -84,14 +84,14 @@ export interface BugsData {
   bugs: BugItem[];
 }
 
-// 3. Team Task Division
+// 3. Team Task Division (Supports multiple participants per task!)
 export type TaskCategory =
   | 'map'
   | 'scenario'
+  | 'unit_design'
   | 'model'
   | 'animation'
   | 'mechanics'
-  | 'balance'
   | 'qa'
   | 'integration';
 
@@ -100,10 +100,11 @@ export interface TeamTask {
   title: string;
   modId: ModScopeId;
   lineTag: string;
-  category: TaskCategory;
+  category: TaskCategory | 'balance';
   status: WorkStatus;
   priority: 'P0' | 'P1' | 'P2';
-  assignee: string;
+  assignee?: string;
+  assignees?: string[];
   description: string;
   skillDocHint: string;
   createdBy: string;
@@ -216,6 +217,20 @@ export interface UnitItem {
   formations: string[];
 }
 
+export interface UnitDesignGuideSection {
+  heading: string;
+  points: string[];
+}
+
+export interface UnitDesignGuide {
+  title: string;
+  statusBadge: string;
+  ownerNote: string;
+  summary: string;
+  relatedTaskId?: string;
+  rules: UnitDesignGuideSection[];
+}
+
 export interface ModUnitsData {
   modId: 'jiashen' | 'shaosong' | 'yuanmo';
   modName: string;
@@ -225,9 +240,10 @@ export interface ModUnitsData {
   subLines: SubLine[];
   units: UnitItem[];
   playableFactions?: PlayableFactionRoster[];
+  designGuide?: UnitDesignGuide;
 }
 
-// 6. Map & Gallery (Kept & Restyled to Light Theme)
+// 6. Map & Gallery (Light Theme)
 export interface MapRegion {
   key: string;
   name: string;
