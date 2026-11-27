@@ -7158,5 +7158,19 @@
       "note": ""
     }
   ],
-  "mapImages": []
+  "mapImages": [
+    {
+      "id": "img_map_300_auto",
+      "url": "./uploads/map/map_300_redesign_preview.webp",
+      "rawUrl": "https://raw.githubusercontent.com/TotalWarMod/totalwarmod.github.io/main/public/uploads/map/map_300_redesign_preview.webp",
+      "repoPath": "public/uploads/map/map_300_redesign_preview.webp",
+      "caption": "基于 map_v4/map.hex 实图渲染：511 → 299 陆地城缩减对比（彩色=保留战区，暗红=拟删区域，青点=31处保留关隘）",
+      "category": "map",
+      "uploadedBy": "WhileBug",
+      "uploadedAt": "2026-11-27 10:45",
+      "width": 1600,
+      "height": 962,
+      "sizeKB": 92
+    }
+  ]
 }
