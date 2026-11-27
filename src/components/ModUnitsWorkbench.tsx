@@ -55,9 +55,13 @@ export const ModUnitsWorkbench: React.FC<Props> = ({
   onRequireLogin,
 }) => {
   const [selectedSubLineId, setSelectedSubLineId] = useState<string | null>(null);
+  const [selectedFactionId, setSelectedFactionId] = useState<string>('all');
   const [majorFilter, setMajorFilter] = useState<string>('all');
   const [statusFilter, setStatusFilter] = useState<'all' | WorkStatus>('all');
   const [modelFilter, setModelFilter] = useState<'all' | 'bound' | 'empty'>('all');
+  const [kindFilter, setKindFilter] = useState<'all' | 'personal' | 'gunpowder' | 'core'>('all');
+  const [subSearch, setSubSearch] = useState('');
+  const [showAllFactions, setShowAllFactions] = useState(true);
 
   // Asset picker modal state (can bind either a whole sub-line or override a single unit)
   const [pickerTarget, setPickerTarget] = useState<
@@ -78,15 +82,38 @@ export const ModUnitsWorkbench: React.FC<Props> = ({
     return m;
   }, [assets]);
 
+  const unitCountBySubLine = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const u of data.units) {
+      m.set(u.subLineId, (m.get(u.subLineId) || 0) + 1);
+    }
+    return m;
+  }, [data.units]);
+
+  const activeFaction = useMemo(
+    () => (data.playableFactions || []).find((f) => f.id === selectedFactionId) || null,
+    [data.playableFactions, selectedFactionId]
+  );
+
   const filteredSubLines = useMemo(() => {
+    const q = subSearch.trim().toLowerCase();
+    const facSet = activeFaction ? new Set(activeFaction.subLineIds) : null;
     return data.subLines.filter((sl) => {
+      if (facSet && !facSet.has(sl.id)) return false;
       if (majorFilter !== 'all' && sl.majorLineId !== majorFilter) return false;
       if (statusFilter !== 'all' && sl.status !== statusFilter) return false;
       if (modelFilter === 'bound' && !sl.modelAssetId) return false;
       if (modelFilter === 'empty' && sl.modelAssetId) return false;
+      if (kindFilter === 'personal' && !sl.isPersonal) return false;
+      if (kindFilter === 'gunpowder' && sl.lineKind !== 'gunpowder') return false;
+      if (kindFilter === 'core' && (sl.isPersonal || sl.lineKind === 'gunpowder')) return false;
+      if (q) {
+        const hay = `${sl.name} ${sl.factions} ${sl.note} ${sl.id}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
       return true;
     });
-  }, [data.subLines, majorFilter, statusFilter, modelFilter]);
+  }, [data.subLines, activeFaction, majorFilter, statusFilter, modelFilter, kindFilter, subSearch]);
 
   const doneCnt = filteredSubLines.filter((s) => s.status === 'done').length;
   const ipCnt = filteredSubLines.filter((s) => s.status === 'in_progress').length;
@@ -263,10 +290,10 @@ export const ModUnitsWorkbench: React.FC<Props> = ({
                     <img
                       src={resolveImageSrc(boundAsset.screenshots[0])}
                       alt={boundAsset.name}
-                      className="h-14 w-16 shrink-0 rounded-lg border border-slate-200 object-cover"
+                      className="h-24 w-20 shrink-0 rounded-lg border border-slate-200 bg-white object-contain p-0.5"
                     />
                   ) : (
-                    <div className="flex h-14 w-16 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-300">
+                    <div className="flex h-24 w-20 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-300">
                       <ImageIcon className="h-5 w-5" />
                     </div>
                   )}
@@ -592,12 +619,12 @@ export const ModUnitsWorkbench: React.FC<Props> = ({
                           : 'border-slate-200 bg-white hover:border-blue-400'
                       }`}
                     >
-                      <div className="h-24 w-full bg-slate-100">
+                      <div className="h-40 w-full bg-slate-100 border-b border-slate-100">
                         {a.screenshots?.[0] ? (
                           <img
                             src={resolveImageSrc(a.screenshots[0])}
                             alt={a.name}
-                            className="h-full w-full object-cover"
+                            className="h-full w-full object-contain p-1"
                           />
                         ) : (
                           <div className="flex h-full items-center justify-center text-[11px] text-slate-400">
@@ -643,9 +670,124 @@ export const ModUnitsWorkbench: React.FC<Props> = ({
         total={filteredSubLines.length}
       />
 
+      {/* Playable Factions Roster Quota Panel (Core 35-40 / Normal 30-35) */}
+      {(data.playableFactions?.length || 0) > 0 && (
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="text-sm font-bold text-slate-900">
+                可玩势力兵种编成核对（核心可玩 35–40 兵种 · 普通可玩 30–35 兵种）
+              </h3>
+              <p className="text-[11px] text-slate-500">
+                点击任意势力，即可筛选查看该势力实际可招募的全部小线（含独立个人专属小线）与精确兵种总数。
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              {selectedFactionId !== 'all' && (
+                <button
+                  onClick={() => setSelectedFactionId('all')}
+                  className="rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700 hover:bg-blue-100"
+                >
+                  取消势力筛选（查看全部）
+                </button>
+              )}
+              <button
+                onClick={() => setShowAllFactions((v) => !v)}
+                className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs text-slate-600 hover:bg-slate-100"
+              >
+                {showAllFactions ? '收起势力表' : `展开全部势力 (${data.playableFactions?.length})`}
+              </button>
+            </div>
+          </div>
+
+          {showAllFactions && (
+            <div className="space-y-2.5">
+              {(['core', 'normal'] as const).map((grp) => {
+                const list = (data.playableFactions || []).filter((f) => f.tierGroup === grp);
+                if (!list.length) return null;
+                return (
+                  <div key={grp}>
+                    <div className="mb-1.5 text-[11px] font-semibold text-slate-600">
+                      {grp === 'core'
+                        ? `核心可玩势力（${list.length} 家 · 目标 35–40 兵种）`
+                        : `普通可玩势力（${list.length} 家 · 目标 30–35 兵种）`}
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {list.map((fac) => {
+                        const cnt = fac.subLineIds.reduce(
+                          (acc, sid) => acc + (unitCountBySubLine.get(sid) || 0),
+                          0
+                        );
+                        const ok = cnt >= fac.targetMin && cnt <= fac.targetMax;
+                        const active = selectedFactionId === fac.id;
+                        return (
+                          <button
+                            key={fac.id}
+                            onClick={() => setSelectedFactionId(active ? 'all' : fac.id)}
+                            className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1 text-xs transition ${
+                              active
+                                ? 'border-blue-600 bg-blue-600 font-semibold text-white shadow-xs'
+                                : ok
+                                ? 'border-slate-200 bg-slate-50 text-slate-800 hover:border-blue-400 hover:bg-white'
+                                : 'border-amber-300 bg-amber-50 text-amber-900 hover:border-amber-400'
+                            }`}
+                            title={`${fac.name}（${fac.camp}）：${cnt} 兵种 / 目标 ${fac.targetMin}-${fac.targetMax} · ${fac.note}`}
+                          >
+                            <span>{fac.name}</span>
+                            <span
+                              className={`rounded-md px-1.5 py-0.5 font-mono text-[10px] font-bold ${
+                                active
+                                  ? 'bg-white/20 text-white'
+                                  : ok
+                                  ? 'bg-emerald-100 text-emerald-800'
+                                  : 'bg-amber-200 text-amber-900'
+                              }`}
+                            >
+                              {cnt}种
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          {activeFaction && (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-blue-200 bg-blue-50/70 px-3.5 py-2 text-xs text-blue-900">
+              <span>
+                正在查看 <strong>{activeFaction.name}</strong>（
+                {activeFaction.tierGroup === 'core' ? '核心可玩势力' : '普通可玩势力'} · 可招募{' '}
+                <strong>{activeFaction.subLineIds.length}</strong> 条小线，合计{' '}
+                <strong>
+                  {activeFaction.subLineIds.reduce(
+                    (acc, sid) => acc + (unitCountBySubLine.get(sid) || 0),
+                    0
+                  )}
+                </strong>{' '}
+                兵种 / 目标 {activeFaction.targetMin}–{activeFaction.targetMax}）
+              </span>
+              <span className="text-[11px] text-blue-700">{activeFaction.note}</span>
+            </div>
+          )}
+        </div>
+      )}
+
       {/* Filter Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
         <div className="flex flex-wrap items-center gap-2">
+          <div className="relative">
+            <Search className="pointer-events-none absolute left-3 top-2 h-3.5 w-3.5 text-slate-400" />
+            <input
+              value={subSearch}
+              onChange={(e) => setSubSearch(e.target.value)}
+              placeholder="搜将领/小线（如 高杰、火炮、鸟铳）..."
+              className="w-56 rounded-xl border border-slate-200 bg-slate-50 pl-8 pr-3 py-1.5 text-xs text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
+            />
+          </div>
+
           <select
             value={majorFilter}
             onChange={(e) => setMajorFilter(e.target.value)}
@@ -657,6 +799,17 @@ export const ModUnitsWorkbench: React.FC<Props> = ({
                 {m.name}
               </option>
             ))}
+          </select>
+
+          <select
+            value={kindFilter}
+            onChange={(e) => setKindFilter(e.target.value as any)}
+            className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-700"
+          >
+            <option value="all">全部类型小线</option>
+            <option value="personal">仅看个人专属小线</option>
+            <option value="gunpowder">仅看多样火炮 / 火器小线</option>
+            <option value="core">仅看常备 / 外藩小线</option>
           </select>
 
           <select
@@ -737,9 +890,23 @@ export const ModUnitsWorkbench: React.FC<Props> = ({
                       >
                         <div>
                           <div className="flex items-start justify-between gap-2">
-                            <h4 className="text-sm font-bold text-slate-900 group-hover:text-blue-700">
-                              {sl.name}
-                            </h4>
+                            <div className="space-y-1">
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                {sl.isPersonal && (
+                                  <span className="rounded bg-purple-100 px-1.5 py-0.5 text-[10px] font-bold text-purple-800">
+                                    个人专属小线
+                                  </span>
+                                )}
+                                {sl.lineKind === 'gunpowder' && (
+                                  <span className="rounded bg-orange-100 px-1.5 py-0.5 text-[10px] font-bold text-orange-800">
+                                    火炮 / 火器专精
+                                  </span>
+                                )}
+                              </div>
+                              <h4 className="text-sm font-bold text-slate-900 group-hover:text-blue-700">
+                                {sl.name}
+                              </h4>
+                            </div>
                             <StatusBadge status={sl.status} compact />
                           </div>
                           <div className="mt-1 text-[11px] text-slate-500">
@@ -754,10 +921,10 @@ export const ModUnitsWorkbench: React.FC<Props> = ({
                                   <img
                                     src={resolveImageSrc(asset.screenshots[0])}
                                     alt={asset.name}
-                                    className="h-10 w-12 shrink-0 rounded object-cover"
+                                    className="h-16 w-14 shrink-0 rounded border border-slate-100 bg-slate-50 object-contain p-0.5"
                                   />
                                 ) : (
-                                  <div className="flex h-10 w-12 shrink-0 items-center justify-center rounded bg-slate-100 text-slate-400">
+                                  <div className="flex h-16 w-14 shrink-0 items-center justify-center rounded bg-slate-100 text-slate-400">
                                     <Shield className="h-4 w-4" />
                                   </div>
                                 )}

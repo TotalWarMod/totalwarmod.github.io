@@ -164,6 +164,20 @@ export interface SubLine {
   status: WorkStatus;
   assignee: string;
   note: string;
+  isPersonal?: boolean;
+  lineKind?: 'core' | 'gunpowder' | 'personal' | 'frontier';
+}
+
+export interface PlayableFactionRoster {
+  id: string;
+  name: string;
+  camp: string;
+  tierGroup: 'core' | 'normal';
+  targetMin: number;
+  targetMax: number;
+  subLineIds: string[];
+  personalSubLineId?: string;
+  note: string;
 }
 
 export interface UnitStats {
@@ -208,6 +222,7 @@ export interface ModUnitsData {
   majorLines: MajorLine[];
   subLines: SubLine[];
   units: UnitItem[];
+  playableFactions?: PlayableFactionRoster[];
 }
 
 // 6. Map & Gallery (Kept & Restyled to Light Theme)

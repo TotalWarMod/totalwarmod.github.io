@@ -531,13 +531,13 @@ export const ModelAssetsPanel: React.FC<Props> = ({
             >
               <div>
                 {/* Screenshot Header */}
-                <div className="relative h-40 w-full bg-slate-100 border-b border-slate-100">
+                <div className="relative h-56 w-full bg-slate-100 border-b border-slate-100">
                   {cover ? (
                     <img
                       src={resolveImageSrc(cover)}
                       alt={a.name}
                       onClick={() => setLightbox(cover)}
-                      className="h-full w-full cursor-zoom-in object-cover"
+                      className="h-full w-full cursor-zoom-in object-contain p-1.5"
                     />
                   ) : (
                     <div className="flex h-full flex-col items-center justify-center text-slate-400">
