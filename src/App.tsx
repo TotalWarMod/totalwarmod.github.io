@@ -37,7 +37,7 @@ import {
   setSavedMemberId,
 } from './lib/teamSync';
 import { ProgressDashboard } from './components/ProgressDashboard';
-import { MembersPanel } from './components/MembersPanel';
+import { MemberAvatar, MembersPanel } from './components/MembersPanel';
 import { TasksPanel } from './components/TasksPanel';
 import { BugsPanel } from './components/BugsPanel';
 import { ModelAssetsPanel } from './components/ModelAssetsPanel';
@@ -407,13 +407,17 @@ export function App() {
 
             <button
               onClick={() => setTab('members')}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
+              className={`inline-flex items-center gap-2 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
                 currentMember
                   ? 'border border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
                   : 'bg-blue-600 text-white hover:bg-blue-700'
               }`}
             >
-              <UserCheck className="h-3.5 w-3.5" />
+              {currentMember ? (
+                <MemberAvatar member={currentMember} size="xs" />
+              ) : (
+                <UserCheck className="h-3.5 w-3.5" />
+              )}
               {currentMember ? `${currentMember.nickname} · ${currentMember.role}` : '成员注册 / 登录（免 GitHub）'}
             </button>
           </div>

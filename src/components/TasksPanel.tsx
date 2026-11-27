@@ -1,11 +1,19 @@
 import React, { useMemo, useState } from 'react';
 import {
   BookOpen,
+  Box,
   CheckCircle2,
   ClipboardList,
   Clock,
+  Cog,
+  Film,
+  FlaskConical,
   Hand,
+  Map as MapIcon,
+  Package,
   Plus,
+  Scale,
+  ScrollText,
   Search,
   Trash2,
   UserMinus,
@@ -13,6 +21,7 @@ import {
 } from 'lucide-react';
 import type { ModScopeId, TaskCategory, TasksData, TeamMember, TeamTask, WorkStatus } from '../types';
 import { ProgressBarCard, StatusBadge } from './StatusBadge';
+import { MemberAvatar } from './MembersPanel';
 
 interface Props {
   data: TasksData;
@@ -23,14 +32,103 @@ interface Props {
   onRequireLogin: () => void;
 }
 
-export const TASK_CATEGORY_META: Record<TaskCategory, { label: string; badge: string }> = {
-  map: { label: '1. 地图优化', badge: 'bg-teal-50 text-teal-700 border-teal-200' },
-  animation: { label: '2. 动作移植', badge: 'bg-purple-50 text-purple-700 border-purple-200' },
-  model: { label: '3. 模型与验收', badge: 'bg-amber-50 text-amber-800 border-amber-200' },
-  mechanics: { label: '4. 新机制修复', badge: 'bg-blue-50 text-blue-700 border-blue-200' },
-  balance: { label: '5. 数值平衡', badge: 'bg-rose-50 text-rose-700 border-rose-200' },
-  qa: { label: '6. 前期测试', badge: 'bg-sky-50 text-sky-700 border-sky-200' },
-  integration: { label: '7. 版本整合', badge: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
+export const TASK_CATEGORY_META: Record<
+  TaskCategory,
+  {
+    label: string;
+    short: string;
+    desc: string;
+    badge: string;
+    headerBg: string;
+    accentBar: string;
+  }
+> = {
+  map: {
+    label: '地图优化板块',
+    short: '地图',
+    desc: '大地图地表颜色、地形山脉、海域港口与 AI 寻路优化',
+    badge: 'bg-teal-50 text-teal-700 border-teal-200',
+    headerBg: 'bg-teal-50/70 border-teal-200/80',
+    accentBar: 'bg-teal-500',
+  },
+  scenario: {
+    label: '剧本与事件板块',
+    short: '剧本',
+    desc: '历史剧情事件链、双轨剧本分支、时代志与开局外交文案',
+    badge: 'bg-amber-50 text-amber-800 border-amber-200',
+    headerBg: 'bg-amber-50/70 border-amber-200/80',
+    accentBar: 'bg-amber-500',
+  },
+  model: {
+    label: '建模与验收板块',
+    short: '建模',
+    desc: '三作兵模重做、特殊名将 3D 人物、缺模小线补齐与验收迭代',
+    badge: 'bg-orange-50 text-orange-800 border-orange-200',
+    headerBg: 'bg-orange-50/70 border-orange-200/80',
+    accentBar: 'bg-orange-500',
+  },
+  animation: {
+    label: '动作移植板块',
+    short: '动作',
+    desc: '火枪齐射、火炮装填开火与特殊兵器动作移植优化',
+    badge: 'bg-purple-50 text-purple-700 border-purple-200',
+    headerBg: 'bg-purple-50/70 border-purple-200/80',
+    accentBar: 'bg-purple-500',
+  },
+  mechanics: {
+    label: '新机制与脚本修复板块',
+    short: '机制',
+    desc: '朝廷、国策、天命、技能树与玩家群反馈热修',
+    badge: 'bg-blue-50 text-blue-700 border-blue-200',
+    headerBg: 'bg-blue-50/70 border-blue-200/80',
+    accentBar: 'bg-blue-600',
+  },
+  balance: {
+    label: '兵种数值平衡板块',
+    short: '数值',
+    desc: '甲申/绍宋/元末全兵种 T1–T5 攻防、火器破甲与费用梯度重构',
+    badge: 'bg-rose-50 text-rose-700 border-rose-200',
+    headerBg: 'bg-rose-50/70 border-rose-200/80',
+    accentBar: 'bg-rose-500',
+  },
+  qa: {
+    label: '前期测试 QA 板块',
+    short: '测试',
+    desc: '发布前抽检开局技能点、招募、多回合战役与自定义战斗稳定性',
+    badge: 'bg-sky-50 text-sky-700 border-sky-200',
+    headerBg: 'bg-sky-50/70 border-sky-200/80',
+    accentBar: 'bg-sky-500',
+  },
+  integration: {
+    label: '版本整合与发布板块',
+    short: '整合',
+    desc: '按 3.1 等小版本汇总各板块成果、打包校验并发布创意工坊',
+    badge: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+    headerBg: 'bg-indigo-50/70 border-indigo-200/80',
+    accentBar: 'bg-indigo-600',
+  },
+};
+
+const CATEGORY_ORDER: TaskCategory[] = [
+  'map',
+  'scenario',
+  'model',
+  'animation',
+  'mechanics',
+  'balance',
+  'qa',
+  'integration',
+];
+
+const CATEGORY_ICON: Record<TaskCategory, React.ReactNode> = {
+  map: <MapIcon className="h-4 w-4 text-teal-700" />,
+  scenario: <ScrollText className="h-4 w-4 text-amber-700" />,
+  model: <Box className="h-4 w-4 text-orange-700" />,
+  animation: <Film className="h-4 w-4 text-purple-700" />,
+  mechanics: <Cog className="h-4 w-4 text-blue-700" />,
+  balance: <Scale className="h-4 w-4 text-rose-700" />,
+  qa: <FlaskConical className="h-4 w-4 text-sky-700" />,
+  integration: <Package className="h-4 w-4 text-indigo-700" />,
 };
 
 const MOD_LABELS: Record<ModScopeId, string> = {
@@ -62,6 +160,12 @@ export const TasksPanel: React.FC<Props> = ({
   const [priority, setPriority] = useState<'P0' | 'P1' | 'P2'>('P1');
   const [description, setDescription] = useState('');
   const [skillDocHint, setSkillDocHint] = useState('');
+
+  const memberByName = useMemo(() => {
+    const m = new Map<string, TeamMember>();
+    for (const mem of members) m.set(mem.nickname, mem);
+    return m;
+  }, [members]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -103,6 +207,13 @@ export const TasksPanel: React.FC<Props> = ({
     return true;
   };
 
+  const openAddForCategory = (cat: TaskCategory) => {
+    if (!ensureAuth()) return;
+    setCategory(cat);
+    setAdding(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const updateTask = async (id: string, patch: Partial<TeamTask>, msg: string) => {
     if (!ensureAuth()) return;
     const today = new Date().toISOString().slice(0, 10);
@@ -128,7 +239,7 @@ export const TasksPanel: React.FC<Props> = ({
       id: `TASK-${String(maxNum + 1).padStart(2, '0')}`,
       title: title.trim(),
       modId,
-      lineTag: lineTag.trim() || TASK_CATEGORY_META[category].label,
+      lineTag: lineTag.trim() || TASK_CATEGORY_META[category].short,
       category,
       status: 'todo',
       priority,
@@ -152,41 +263,59 @@ export const TasksPanel: React.FC<Props> = ({
     await onSave({ ...data, tasks: data.tasks.filter((t) => t.id !== id) }, `tasks: delete ${id}`);
   };
 
+  const visibleCategories = CATEGORY_ORDER.filter((cat) => {
+    if (catFilter !== 'all' && cat !== catFilter) return false;
+    return filtered.some((t) => t.category === cat) || catFilter === cat;
+  });
+
   return (
     <div className="space-y-5">
       <ProgressBarCard
-        title="团队分工完成度（当前筛选范围）"
-        subtitle="七大分工线（地图 / 动作 / 模型验收 / 机制修复 / 数值平衡 / 测试 / 3.1 整合）· 登录后可一键领取任务"
+        title="团队分工总进度（按专业板块分区管理）"
+        subtitle="已按「地图 / 剧本 / 建模 / 动作 / 机制 / 数值 / 测试 / 整合」拆分为独立工作区，大家可直接进入自己擅长的板块领取任务"
         done={doneCnt}
         inProgress={ipCnt}
         total={filtered.length}
       />
 
-      {/* Category quick pills */}
-      <div className="flex flex-wrap gap-1.5">
+      {/* Quick Module Switcher Grid */}
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-9">
         <button
           onClick={() => setCatFilter('all')}
-          className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
+          className={`flex flex-col items-center justify-center rounded-xl border p-2.5 text-center transition ${
             catFilter === 'all'
-              ? 'border-blue-600 bg-blue-600 text-white'
-              : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-100'
+              ? 'border-blue-600 bg-blue-600 text-white shadow-xs'
+              : 'border-slate-200 bg-white text-slate-700 hover:border-blue-300'
           }`}
         >
-          全部 7 大方向 ({data.tasks.length})
+          <span className="text-xs font-bold">全部板块</span>
+          <span className={`mt-0.5 text-[11px] ${catFilter === 'all' ? 'text-blue-100' : 'text-slate-500'}`}>
+            {data.tasks.length} 项
+          </span>
         </button>
-        {(Object.keys(TASK_CATEGORY_META) as TaskCategory[]).map((cat) => {
-          const cnt = data.tasks.filter((t) => t.category === cat).length;
+
+        {CATEGORY_ORDER.map((cat) => {
+          const meta = TASK_CATEGORY_META[cat];
+          const allCat = data.tasks.filter((t) => t.category === cat);
+          const doneCat = allCat.filter((t) => t.status === 'done').length;
+          const active = catFilter === cat;
           return (
             <button
               key={cat}
-              onClick={() => setCatFilter(cat)}
-              className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
-                catFilter === cat
-                  ? 'border-blue-600 bg-blue-600 text-white'
-                  : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-100'
+              onClick={() => setCatFilter(active ? 'all' : cat)}
+              className={`flex flex-col items-center justify-center rounded-xl border p-2.5 text-center transition ${
+                active
+                  ? 'border-blue-600 bg-blue-50 ring-2 ring-blue-200'
+                  : 'border-slate-200 bg-white hover:border-blue-300'
               }`}
             >
-              {TASK_CATEGORY_META[cat].label} ({cnt})
+              <div className="flex items-center gap-1">
+                {CATEGORY_ICON[cat]}
+                <span className="text-xs font-bold text-slate-900">{meta.short}</span>
+              </div>
+              <span className="mt-0.5 font-mono text-[10px] text-slate-500">
+                {doneCat}/{allCat.length} 完成
+              </span>
             </button>
           );
         })}
@@ -252,7 +381,7 @@ export const TasksPanel: React.FC<Props> = ({
           className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-blue-700"
         >
           {adding ? <X className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
-          {adding ? '收起' : '新增分工任务'}
+          {adding ? '收起表单' : '发布新分工任务'}
         </button>
       </div>
 
@@ -276,11 +405,11 @@ export const TasksPanel: React.FC<Props> = ({
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value as TaskCategory)}
-              className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800"
+              className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-800"
             >
-              {(Object.keys(TASK_CATEGORY_META) as TaskCategory[]).map((c) => (
+              {CATEGORY_ORDER.map((c) => (
                 <option key={c} value={c}>
-                  {TASK_CATEGORY_META[c].label}
+                  所属板块：{TASK_CATEGORY_META[c].label}
                 </option>
               ))}
             </select>
@@ -299,7 +428,7 @@ export const TasksPanel: React.FC<Props> = ({
             <input
               value={lineTag}
               onChange={(e) => setLineTag(e.target.value)}
-              placeholder="对应兵种线/模块（如：东宫小线、大宋线）"
+              placeholder="对应细分模块（如：东南亚山脉、东宫小线）"
               className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900"
             />
             <input
@@ -343,129 +472,190 @@ export const TasksPanel: React.FC<Props> = ({
         </form>
       )}
 
-      {/* Task Cards */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        {filtered.map((task) => {
-          const catMeta = TASK_CATEGORY_META[task.category];
-          const isMine = currentMember && task.assignee === currentMember.nickname;
+      {/* Grouped Modular Task Sections (Map / Scenario / Model / Animation / ...) */}
+      <div className="space-y-6">
+        {visibleCategories.map((cat) => {
+          const meta = TASK_CATEGORY_META[cat];
+          const secTasks = filtered.filter((t) => t.category === cat);
+          const secDone = secTasks.filter((t) => t.status === 'done').length;
+          const secPct = secTasks.length ? Math.round((secDone / secTasks.length) * 100) : 0;
+
           return (
-            <div
-              key={task.id}
-              className={`flex flex-col justify-between rounded-2xl border p-5 shadow-xs transition ${
-                task.status === 'done'
-                  ? 'border-emerald-200 bg-emerald-50/20'
-                  : 'border-slate-200 bg-white hover:border-blue-300'
-              }`}
+            <section
+              key={cat}
+              className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs"
             >
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="font-mono text-[11px] font-semibold text-slate-400">{task.id}</span>
-                    <span className={`rounded-md border px-2 py-0.5 text-[11px] font-medium ${catMeta.badge}`}>
-                      {catMeta.label}
+              {/* Section Header */}
+              <div
+                className={`flex flex-wrap items-center justify-between gap-3 border-b px-5 py-4 ${meta.headerBg}`}
+              >
+                <div>
+                  <div className="flex items-center gap-2">
+                    {CATEGORY_ICON[cat]}
+                    <h3 className="text-base font-bold text-slate-900">{meta.label}</h3>
+                    <span className={`rounded-md border px-2 py-0.5 text-[11px] font-semibold ${meta.badge}`}>
+                      {secTasks.length} 项任务
                     </span>
-                    <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700">
-                      {MOD_LABELS[task.modId]}
-                    </span>
-                    {task.priority === 'P0' && (
-                      <span className="rounded bg-red-50 px-1.5 py-0.5 text-[10px] font-bold text-red-700 border border-red-200">
-                        P0 核心
-                      </span>
-                    )}
                   </div>
-                  <StatusBadge status={task.status} compact />
+                  <p className="mt-1 text-xs text-slate-600">{meta.desc}</p>
                 </div>
 
-                <h4 className="mt-2.5 text-sm font-bold text-slate-900">{task.title}</h4>
-                <div className="mt-1 text-[11px] text-slate-500">涉及线路/模块：{task.lineTag}</div>
-                {task.description && (
-                  <p className="mt-2 text-xs leading-relaxed text-slate-600">{task.description}</p>
-                )}
-                {task.skillDocHint && (
-                  <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg bg-slate-50 px-2.5 py-1 text-[11px] text-slate-600 border border-slate-200">
-                    <BookOpen className="h-3.5 w-3.5 text-blue-600" />
-                    AI Skill 参考：{task.skillDocHint}
+                <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex items-center gap-2 text-xs">
+                    <span className="text-slate-500">本区进度</span>
+                    <div className="h-2 w-24 overflow-hidden rounded-full bg-white/90 ring-1 ring-slate-200">
+                      <div className={`h-full ${meta.accentBar}`} style={{ width: `${secPct}%` }} />
+                    </div>
+                    <span className="font-mono font-bold text-slate-800">{secPct}%</span>
                   </div>
-                )}
-              </div>
-
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
-                <div className="text-xs text-slate-600">
-                  认领人：
-                  {task.assignee ? (
-                    <strong className="text-blue-700">{task.assignee}</strong>
-                  ) : (
-                    <span className="text-amber-600 font-medium">虚位以待（点击右侧领取）</span>
-                  )}
-                </div>
-
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {!isMine ? (
-                    <button
-                      onClick={() => {
-                        if (!ensureAuth() || !currentMember) return;
-                        updateTask(
-                          task.id,
-                          {
-                            assignee: currentMember.nickname,
-                            status: task.status === 'todo' ? 'in_progress' : task.status,
-                          },
-                          `tasks: ${currentMember.nickname} claimed ${task.id}`
-                        );
-                      }}
-                      className="inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"
-                    >
-                      <Hand className="h-3.5 w-3.5" />
-                      {task.assignee ? '接手任务' : '领取任务'}
-                    </button>
-                  ) : (
-                    <button
-                      onClick={() =>
-                        updateTask(
-                          task.id,
-                          { assignee: '', status: task.status === 'in_progress' ? 'todo' : task.status },
-                          `tasks: ${currentMember?.nickname} released ${task.id}`
-                        )
-                      }
-                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs text-slate-600 hover:bg-slate-100"
-                    >
-                      <UserMinus className="h-3.5 w-3.5" />
-                      释放
-                    </button>
-                  )}
-
-                  {task.status !== 'done' ? (
-                    <button
-                      onClick={() =>
-                        updateTask(task.id, { status: 'done' }, `tasks: complete ${task.id}`)
-                      }
-                      className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-xs font-medium text-emerald-700 hover:bg-emerald-100"
-                    >
-                      <CheckCircle2 className="h-3.5 w-3.5" />
-                      标记完成
-                    </button>
-                  ) : (
-                    <button
-                      onClick={() =>
-                        updateTask(task.id, { status: 'in_progress' }, `tasks: reopen ${task.id}`)
-                      }
-                      className="inline-flex items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-xs font-medium text-amber-700 hover:bg-amber-100"
-                    >
-                      <Clock className="h-3.5 w-3.5" />
-                      改回进行中
-                    </button>
-                  )}
-
                   <button
-                    onClick={() => deleteTask(task.id)}
-                    className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
-                    title="删除任务"
+                    onClick={() => openAddForCategory(cat)}
+                    className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-50"
                   >
-                    <Trash2 className="h-3.5 w-3.5" />
+                    <Plus className="h-3 w-3" />
+                    在本区加任务
                   </button>
                 </div>
               </div>
-            </div>
+
+              {/* Tasks Grid inside this Module */}
+              {secTasks.length === 0 ? (
+                <div className="p-8 text-center text-xs text-slate-400">
+                  当前筛选条件下本板块暂无任务，点击右上角「在本区加任务」即可添加
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 gap-4 p-5 lg:grid-cols-2">
+                  {secTasks.map((task) => {
+                    const isMine = currentMember && task.assignee === currentMember.nickname;
+                    const assigneeMember = task.assignee ? memberByName.get(task.assignee) : undefined;
+                    return (
+                      <div
+                        key={task.id}
+                        className={`flex flex-col justify-between rounded-xl border p-4 transition ${
+                          task.status === 'done'
+                            ? 'border-emerald-200 bg-emerald-50/25'
+                            : 'border-slate-200 bg-slate-50/40 hover:border-blue-300 hover:bg-white'
+                        }`}
+                      >
+                        <div>
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="font-mono text-[11px] font-semibold text-slate-400">
+                                {task.id}
+                              </span>
+                              <span className="rounded-md bg-white px-2 py-0.5 text-[11px] font-medium text-slate-700 ring-1 ring-slate-200">
+                                {MOD_LABELS[task.modId]}
+                              </span>
+                              {task.priority === 'P0' && (
+                                <span className="rounded border border-red-200 bg-red-50 px-1.5 py-0.5 text-[10px] font-bold text-red-700">
+                                  P0 核心
+                                </span>
+                              )}
+                            </div>
+                            <StatusBadge status={task.status} compact />
+                          </div>
+
+                          <h4 className="mt-2 text-sm font-bold text-slate-900">{task.title}</h4>
+                          <div className="mt-1 text-[11px] text-slate-500">模块：{task.lineTag}</div>
+                          {task.description && (
+                            <p className="mt-2 text-xs leading-relaxed text-slate-600">{task.description}</p>
+                          )}
+                          {task.skillDocHint && (
+                            <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] text-slate-600">
+                              <BookOpen className="h-3.5 w-3.5 text-blue-600" />
+                              AI Skill 参考：{task.skillDocHint}
+                            </div>
+                          )}
+                        </div>
+
+                        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/70 pt-3">
+                          <div className="flex items-center gap-2 text-xs text-slate-600">
+                            {task.assignee ? (
+                              <>
+                                <MemberAvatar
+                                  member={assigneeMember}
+                                  nameFallback={task.assignee}
+                                  size="xs"
+                                />
+                                <strong className="text-blue-700">{task.assignee}</strong>
+                              </>
+                            ) : (
+                              <span className="font-medium text-amber-700">待认领（点击右侧领取）</span>
+                            )}
+                          </div>
+
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            {!isMine ? (
+                              <button
+                                onClick={() => {
+                                  if (!ensureAuth() || !currentMember) return;
+                                  updateTask(
+                                    task.id,
+                                    {
+                                      assignee: currentMember.nickname,
+                                      status: task.status === 'todo' ? 'in_progress' : task.status,
+                                    },
+                                    `tasks: ${currentMember.nickname} claimed ${task.id}`
+                                  );
+                                }}
+                                className="inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"
+                              >
+                                <Hand className="h-3.5 w-3.5" />
+                                {task.assignee ? '接手' : '领取任务'}
+                              </button>
+                            ) : (
+                              <button
+                                onClick={() =>
+                                  updateTask(
+                                    task.id,
+                                    { assignee: '', status: task.status === 'in_progress' ? 'todo' : task.status },
+                                    `tasks: ${currentMember?.nickname} released ${task.id}`
+                                  )
+                                }
+                                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-600 hover:bg-slate-100"
+                              >
+                                <UserMinus className="h-3.5 w-3.5" />
+                                释放
+                              </button>
+                            )}
+
+                            {task.status !== 'done' ? (
+                              <button
+                                onClick={() =>
+                                  updateTask(task.id, { status: 'done' }, `tasks: complete ${task.id}`)
+                                }
+                                className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-xs font-medium text-emerald-700 hover:bg-emerald-100"
+                              >
+                                <CheckCircle2 className="h-3.5 w-3.5" />
+                                完成
+                              </button>
+                            ) : (
+                              <button
+                                onClick={() =>
+                                  updateTask(task.id, { status: 'in_progress' }, `tasks: reopen ${task.id}`)
+                                }
+                                className="inline-flex items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-xs font-medium text-amber-700 hover:bg-amber-100"
+                              >
+                                <Clock className="h-3.5 w-3.5" />
+                                重开
+                              </button>
+                            )}
+
+                            <button
+                              onClick={() => deleteTask(task.id)}
+                              className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+                              title="删除任务"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </section>
           );
         })}
       </div>

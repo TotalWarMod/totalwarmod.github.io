@@ -35,6 +35,7 @@ export interface TeamMember {
   pinHash: string;
   specialty: string;
   contact: string;
+  avatarUrl?: string;
   isAdmin: boolean;
   joinedAt: string;
 }
@@ -86,8 +87,9 @@ export interface BugsData {
 // 3. Team Task Division
 export type TaskCategory =
   | 'map'
-  | 'animation'
+  | 'scenario'
   | 'model'
+  | 'animation'
   | 'mechanics'
   | 'balance'
   | 'qa'

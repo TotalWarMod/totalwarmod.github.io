@@ -1,5 +1,5 @@
 {
-  "version": "2.0",
+  "version": "2.1",
   "members": [
     {
       "id": "mem_whilebug",
@@ -8,17 +8,8 @@
       "pinHash": "0000",
       "specialty": "三作架构、小版本整合发布（3.1）、AI Agent 管线与数据校验",
       "contact": "项目群主 / GitHub @WhileBug",
+      "avatarUrl": "./uploads/avatars/whilebug.webp",
       "isAdmin": true,
-      "joinedAt": "2026-11-27"
-    },
-    {
-      "id": "mem_yuandayou",
-      "nickname": "缘大猷",
-      "role": "建模师 / 验收顾问",
-      "pinHash": "1234",
-      "specialty": "甲胄与特殊人物建模验收、细节审校与新建模制作",
-      "contact": "团队群 @缘大猷",
-      "isAdmin": false,
       "joinedAt": "2026-11-27"
     }
   ]

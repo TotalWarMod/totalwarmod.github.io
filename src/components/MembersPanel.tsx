@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  Camera,
   CheckCircle2,
   Cloud,
   CloudOff,
@@ -25,7 +26,7 @@ import type {
   TeamTask,
 } from '../types';
 import { buildTeamInviteUrl, setSavedSyncToken } from '../lib/teamSync';
-import { verifyGitHubToken } from '../lib/github';
+import { uploadImageToGitHub, verifyGitHubToken } from '../lib/github';
 
 interface Props {
   data: MembersData;
@@ -45,10 +46,10 @@ interface Props {
 
 const ROLE_OPTIONS = [
   '建模师',
-  '建模审核 / 验收顾问',
-  '兵种与数值策划',
   '大地图与地形优化',
+  '剧本与历史文案',
   '动作移植',
+  '兵种与数值策划',
   '机制与脚本程序',
   '兵牌与立绘美术',
   '测试 / QA',
@@ -69,6 +70,58 @@ function colorFor(name: string): string {
   let h = 0;
   for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
   return AVATAR_COLORS[h % AVATAR_COLORS.length];
+}
+
+export const MemberAvatar: React.FC<{
+  member?: Pick<TeamMember, 'nickname' | 'avatarUrl'> | null;
+  nameFallback?: string;
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+}> = ({ member, nameFallback, size = 'md' }) => {
+  const label = member?.nickname || nameFallback || '?';
+  const dim =
+    size === 'xs'
+      ? 'h-5 w-5 text-[10px]'
+      : size === 'sm'
+      ? 'h-7 w-7 text-xs'
+      : size === 'lg'
+      ? 'h-12 w-12 text-base'
+      : 'h-10 w-10 text-sm';
+
+  if (member?.avatarUrl) {
+    return (
+      <img
+        src={member.avatarUrl}
+        alt={label}
+        className={`${dim} shrink-0 rounded-full border border-slate-200 bg-white object-cover shadow-2xs`}
+      />
+    );
+  }
+  return (
+    <div
+      className={`${dim} flex shrink-0 items-center justify-center rounded-full font-bold text-white ${colorFor(
+        label
+      )}`}
+    >
+      {label.slice(0, 1).toUpperCase()}
+    </div>
+  );
+};
+
+async function cropSquareAvatarDataUrl(file: File, size = 200): Promise<string> {
+  const bitmap = await createImageBitmap(file);
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('浏览器不支持头像裁剪');
+  const side = Math.min(bitmap.width, bitmap.height);
+  const sx = Math.floor((bitmap.width - side) / 2);
+  const sy = Math.floor((bitmap.height - side) / 2);
+  ctx.drawImage(bitmap, sx, sy, side, side, 0, 0, size, size);
+  bitmap.close();
+  const webp = canvas.toDataURL('image/webp', 0.82);
+  if (webp.startsWith('data:image/webp')) return webp;
+  return canvas.toDataURL('image/jpeg', 0.82);
 }
 
 export const MembersPanel: React.FC<Props> = ({
@@ -92,15 +145,74 @@ export const MembersPanel: React.FC<Props> = ({
   const [pin, setPin] = useState('');
   const [specialty, setSpecialty] = useState('');
   const [contact, setContact] = useState('');
+  const [regAvatarUrl, setRegAvatarUrl] = useState('');
+  const [uploadingAvatar, setUploadingAvatar] = useState(false);
 
   // Login form
   const [loginName, setLoginName] = useState('');
   const [loginPin, setLoginPin] = useState('');
 
-  // Admin cloud sync setup (optional, hidden for normal modelers unless expanded)
+  // Admin cloud sync setup
   const [showSyncSetup, setShowSyncSetup] = useState(false);
   const [syncTokenInput, setSyncTokenInput] = useState('');
   const [verifyingSync, setVerifyingSync] = useState(false);
+
+  const processAvatarUpload = async (file: File, actorName: string): Promise<string> => {
+    setUploadingAvatar(true);
+    try {
+      const dataUrl = await cropSquareAvatarDataUrl(file, 200);
+      if (syncAuth) {
+        try {
+          const blob = await (await fetch(dataUrl)).blob();
+          const avatarFile = new File([blob], `avatar_${actorName || 'member'}.webp`, {
+            type: blob.type || 'image/webp',
+          });
+          const res = await uploadImageToGitHub(
+            avatarFile,
+            'avatars',
+            `${actorName || '成员'}头像`,
+            cfg,
+            syncAuth,
+            actorName || '成员'
+          );
+          return res.image.rawUrl || res.image.url;
+        } catch {
+          return dataUrl;
+        }
+      }
+      return dataUrl;
+    } finally {
+      setUploadingAvatar(false);
+    }
+  };
+
+  const handleRegisterAvatarFile = async (file: File) => {
+    try {
+      const url = await processAvatarUpload(file, nickname.trim() || 'new_member');
+      setRegAvatarUrl(url);
+      onToast('头像已上传预览，完成注册即可生效');
+    } catch (err: any) {
+      onToast(err?.message || '头像处理失败', 'err');
+    }
+  };
+
+  const handleChangeMyAvatar = async (member: TeamMember, file: File) => {
+    try {
+      const url = await processAvatarUpload(file, member.nickname);
+      const updated: TeamMember = { ...member, avatarUrl: url };
+      const nextData: MembersData = {
+        ...data,
+        members: data.members.map((m) => (m.id === member.id ? updated : m)),
+      };
+      if (currentMember?.id === member.id) {
+        onSelectMember(updated);
+      }
+      await onSaveMembers(nextData, `members: update avatar for ${member.nickname}`);
+      onToast(`${member.nickname} 的头像已更新！`);
+    } catch (err: any) {
+      onToast(err?.message || '更换头像失败', 'err');
+    }
+  };
 
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -127,6 +239,7 @@ export const MembersPanel: React.FC<Props> = ({
       pinHash: pin.trim(),
       specialty: specialty.trim() || role,
       contact: contact.trim(),
+      avatarUrl: regAvatarUrl || undefined,
       isAdmin: false,
       joinedAt: new Date().toISOString().slice(0, 10),
     };
@@ -140,6 +253,7 @@ export const MembersPanel: React.FC<Props> = ({
     setPin('');
     setSpecialty('');
     setContact('');
+    setRegAvatarUrl('');
     onToast(`欢迎加入团队，${nextMember.nickname}！你现在可以领取任务、记录 Bug 和管理建模资产了。`);
   };
 
@@ -201,18 +315,31 @@ export const MembersPanel: React.FC<Props> = ({
           <div>
             <h2 className="text-lg font-bold text-slate-900">团队成员注册与协作大厅</h2>
             <p className="mt-1 text-xs leading-relaxed text-slate-600">
-              <strong>不会用 GitHub 也能直接协作！</strong>只需用你的昵称注册并登录，即可领取分工任务、记录/认领 Bug、上传建模资产（截图+网盘链接）并在三大 Mod 兵种小线路中绑定模型。
+              <strong>不会用 GitHub 也能直接协作！</strong>只需用你的昵称注册、上传个性化头像并登录，即可在「团队分工」按地图/剧本/建模/动作板块领取任务，或在资产库上传模型。
             </p>
           </div>
           {currentMember ? (
             <div className="flex items-center gap-3 rounded-xl border border-emerald-200 bg-white px-4 py-2.5 shadow-xs">
-              <div className={`flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold text-white ${colorFor(currentMember.nickname)}`}>
-                {currentMember.nickname.slice(0, 1).toUpperCase()}
-              </div>
+              <label className="group relative cursor-pointer" title="点击更换我的头像">
+                <MemberAvatar member={currentMember} size="md" />
+                <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border border-white bg-blue-600 text-white shadow-xs group-hover:bg-blue-700">
+                  <Camera className="h-2.5 w-2.5" />
+                </span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={(e) => {
+                    const f = e.target.files?.[0];
+                    if (f) handleChangeMyAvatar(currentMember, f);
+                    e.target.value = '';
+                  }}
+                />
+              </label>
               <div>
                 <div className="flex items-center gap-1.5 text-sm font-semibold text-slate-900">
                   {currentMember.nickname}
-                  <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700 border border-emerald-200">
+                  <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700">
                     已登录
                   </span>
                 </div>
@@ -267,6 +394,34 @@ export const MembersPanel: React.FC<Props> = ({
 
           {mode === 'register' ? (
             <form onSubmit={handleRegister} className="space-y-4">
+              {/* Avatar upload row */}
+              <div className="flex items-center gap-4 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
+                <MemberAvatar
+                  member={{ nickname: nickname.trim() || '新', avatarUrl: regAvatarUrl || undefined }}
+                  size="lg"
+                />
+                <div className="flex-1">
+                  <div className="text-xs font-semibold text-slate-800">上传你的专属头像（选填）</div>
+                  <div className="mt-0.5 text-[11px] text-slate-500">
+                    支持 PNG / JPG / WebP，自动居中裁剪为正方形头像，显示在分工任务、Bug 与成员页中。
+                  </div>
+                </div>
+                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-blue-200 bg-white px-3.5 py-2 text-xs font-semibold text-blue-700 shadow-2xs hover:bg-blue-50">
+                  <Camera className="h-3.5 w-3.5" />
+                  {uploadingAvatar ? '处理中...' : regAvatarUrl ? '重新选择' : '选择头像'}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      if (f) handleRegisterAvatarFile(f);
+                      e.target.value = '';
+                    }}
+                  />
+                </label>
+              </div>
+
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label className="mb-1 block text-xs font-medium text-slate-700">
@@ -275,7 +430,7 @@ export const MembersPanel: React.FC<Props> = ({
                   <input
                     value={nickname}
                     onChange={(e) => setNickname(e.target.value)}
-                    placeholder="例如：阿明、老张、大猷..."
+                    placeholder="例如：阿明、老张..."
                     className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-500 focus:outline-none"
                   />
                 </div>
@@ -328,7 +483,7 @@ export const MembersPanel: React.FC<Props> = ({
                 <input
                   value={specialty}
                   onChange={(e) => setSpecialty(e.target.value)}
-                  placeholder="例如：Blender 甲胄绑骨 / 有 AI Agent 可跑批量任务 / 擅长全战数值平衡"
+                  placeholder="例如：Blender 甲胄绑骨 / 地图地形 / 剧本文案 / 有 AI Agent 可跑批量任务"
                   className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-500 focus:outline-none"
                 />
               </div>
@@ -371,7 +526,7 @@ export const MembersPanel: React.FC<Props> = ({
                 </div>
               </div>
               <p className="text-xs text-slate-500">
-                提示：预设成员口令可向主策划（WhileBug）获取；新成员请直接切到「新成员注册」。
+                提示：新成员请直接切到「新成员注册」，10 秒登记昵称、头像和分工角色即可开始协作。
               </p>
               <button
                 type="submit"
@@ -385,7 +540,7 @@ export const MembersPanel: React.FC<Props> = ({
         </div>
 
         {/* Cloud Sync Status & Zero-GitHub Invite Link Generator */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs lg:col-span-2 flex flex-col justify-between space-y-4">
+        <div className="flex flex-col justify-between space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs lg:col-span-2">
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-900">
@@ -397,10 +552,10 @@ export const MembersPanel: React.FC<Props> = ({
                 全队实时同步状态
               </h3>
               <span
-                className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium border ${
+                className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
                   syncAuth
-                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                    : 'bg-amber-50 text-amber-700 border-amber-200'
+                    ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                    : 'border-amber-200 bg-amber-50 text-amber-700'
                 }`}
               >
                 {syncAuth ? '云端实时共享已开启' : '本地保存模式'}
@@ -432,7 +587,7 @@ export const MembersPanel: React.FC<Props> = ({
                 </button>
               </div>
             ) : (
-              <div className="space-y-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs text-slate-600 leading-relaxed">
+              <div className="space-y-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs leading-relaxed text-slate-600">
                 <p>
                   <strong>建模师注意：</strong>请向主策划索要群里的「免配置邀请链接」点开即可全队同步；若直接打开网址，你的改动会先安全保存在当前浏览器，也可导出快照发群里合并。
                 </p>
@@ -469,7 +624,6 @@ export const MembersPanel: React.FC<Props> = ({
             )}
           </div>
 
-          {/* Local JSON snapshot backup/merge */}
           <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-3">
             <button
               onClick={onExportAllSnapshot}
@@ -503,7 +657,7 @@ export const MembersPanel: React.FC<Props> = ({
             <Users className="h-4 w-4 text-blue-600" />
             已加入团队成员（{data.members.length} 人）
           </h3>
-          <span className="text-xs text-slate-500">点击卡片可快速填充登录名</span>
+          <span className="text-xs text-slate-500">已登录成员可点击自己头像随时更换图片</span>
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -513,6 +667,7 @@ export const MembersPanel: React.FC<Props> = ({
             const myBugs = bugs.filter((b) => b.assignee === m.nickname);
             const myAssets = assets.filter((a) => a.uploadedBy === m.nickname);
             const isMe = currentMember?.id === m.id;
+            const canEditAvatar = isMe || Boolean(currentMember?.isAdmin);
             return (
               <div
                 key={m.id}
@@ -524,14 +679,31 @@ export const MembersPanel: React.FC<Props> = ({
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-3">
-                    <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white ${colorFor(m.nickname)}`}>
-                      {m.nickname.slice(0, 1).toUpperCase()}
-                    </div>
+                    {canEditAvatar ? (
+                      <label className="group relative cursor-pointer" title="点击上传/更换头像">
+                        <MemberAvatar member={m} size="lg" />
+                        <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border border-white bg-blue-600 text-white shadow-xs group-hover:bg-blue-700">
+                          <Camera className="h-2.5 w-2.5" />
+                        </span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          onChange={(e) => {
+                            const f = e.target.files?.[0];
+                            if (f) handleChangeMyAvatar(m, f);
+                            e.target.value = '';
+                          }}
+                        />
+                      </label>
+                    ) : (
+                      <MemberAvatar member={m} size="lg" />
+                    )}
                     <div>
                       <div className="flex items-center gap-1.5">
                         <span className="font-semibold text-slate-900">{m.nickname}</span>
                         {m.isAdmin && (
-                          <span className="inline-flex items-center gap-0.5 rounded bg-indigo-50 px-1.5 py-0.5 text-[10px] font-medium text-indigo-700 border border-indigo-200">
+                          <span className="inline-flex items-center gap-0.5 rounded border border-indigo-200 bg-indigo-50 px-1.5 py-0.5 text-[10px] font-medium text-indigo-700">
                             <ShieldCheck className="h-3 w-3" />
                             管理员
                           </span>
