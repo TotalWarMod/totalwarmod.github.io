@@ -26,7 +26,7 @@ import type {
   TeamTask,
 } from '../types';
 import { buildTeamInviteUrl, setSavedSyncToken } from '../lib/teamSync';
-import { uploadImageToGitHub, verifyGitHubToken } from '../lib/github';
+import { uploadImageAsset, verifyGitHubToken } from '../lib/github';
 
 interface Props {
   data: MembersData;
@@ -167,9 +167,9 @@ export const MembersPanel: React.FC<Props> = ({
           const avatarFile = new File([blob], `avatar_${actorName || 'member'}.webp`, {
             type: blob.type || 'image/webp',
           });
-          const res = await uploadImageToGitHub(
-            avatarFile,
+          const res = await uploadImageAsset(
             'avatars',
+            avatarFile,
             `${actorName || '成员'}头像`,
             cfg,
             syncAuth,
