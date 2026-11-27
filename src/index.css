@@ -3,22 +3,24 @@
 @layer base {
   body {
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
   }
 }
 
-.markdown-body h1 { @apply text-2xl font-bold text-amber-200 border-b border-stone-800 pb-2 mt-6 mb-4; }
-.markdown-body h2 { @apply text-xl font-bold text-amber-300/90 mt-6 mb-3 pb-1 border-b border-stone-800/70; }
-.markdown-body h3 { @apply text-lg font-semibold text-stone-100 mt-5 mb-2; }
-.markdown-body h4 { @apply text-base font-semibold text-amber-200/80 mt-4 mb-2; }
-.markdown-body p { @apply text-stone-300 leading-relaxed mb-3; }
-.markdown-body ul { @apply list-disc pl-6 mb-3 space-y-1 text-stone-300; }
-.markdown-body ol { @apply list-decimal pl-6 mb-3 space-y-1 text-stone-300; }
+.markdown-body h1 { @apply text-2xl font-bold text-slate-900 border-b border-slate-200 pb-2 mt-6 mb-4; }
+.markdown-body h2 { @apply text-xl font-bold text-slate-800 mt-6 mb-3 pb-1 border-b border-slate-200; }
+.markdown-body h3 { @apply text-lg font-semibold text-slate-800 mt-5 mb-2; }
+.markdown-body h4 { @apply text-base font-semibold text-slate-700 mt-4 mb-2; }
+.markdown-body p { @apply text-slate-600 leading-relaxed mb-3; }
+.markdown-body ul { @apply list-disc pl-6 mb-3 space-y-1 text-slate-600; }
+.markdown-body ol { @apply list-decimal pl-6 mb-3 space-y-1 text-slate-600; }
 .markdown-body li { @apply leading-relaxed; }
-.markdown-body strong { @apply text-stone-100 font-semibold; }
-.markdown-body code { @apply bg-stone-800/90 text-amber-300 px-1.5 py-0.5 rounded text-[0.85em] font-mono; }
-.markdown-body blockquote { @apply border-l-4 border-amber-500/70 bg-amber-950/20 px-4 py-2.5 my-3 text-stone-300 rounded-r; }
+.markdown-body strong { @apply text-slate-900 font-semibold; }
+.markdown-body code { @apply bg-slate-100 text-blue-700 px-1.5 py-0.5 rounded text-[0.85em] font-mono border border-slate-200; }
+.markdown-body blockquote { @apply border-l-4 border-blue-500 bg-blue-50/70 px-4 py-2.5 my-3 text-slate-700 rounded-r; }
 .markdown-body table { @apply w-full border-collapse my-4 text-sm; }
-.markdown-body th { @apply bg-stone-900 text-amber-200 font-semibold text-left px-3 py-2 border border-stone-800; }
-.markdown-body td { @apply px-3 py-2 border border-stone-800/80 text-stone-300 align-top; }
-.markdown-body tr:nth-child(even) td { @apply bg-stone-900/40; }
-.markdown-body hr { @apply border-stone-800 my-6; }
+.markdown-body th { @apply bg-slate-100 text-slate-800 font-semibold text-left px-3 py-2 border border-slate-200; }
+.markdown-body td { @apply px-3 py-2 border border-slate-200 text-slate-700 align-top bg-white; }
+.markdown-body tr:nth-child(even) td { @apply bg-slate-50/70; }
+.markdown-body hr { @apply border-slate-200 my-6; }

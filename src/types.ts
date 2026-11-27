@@ -6,34 +6,11 @@ export interface SiteConfig {
   subtitle: string;
   mapTargetMax: number;
   mapTargetIdeal: number;
+  syncApiUrl?: string;
 }
 
-export type MemberRole = 'admin' | 'editor' | 'viewer';
-export type EditScope =
-  | 'all'
-  | 'plan'
-  | 'map'
-  | 'armours'
-  | 'jiashen'
-  | 'shaosong'
-  | 'yuanmo'
-  | 'frontier'
-  | 'gallery';
-
-export interface PermissionMember {
-  username: string;
-  displayName: string;
-  role: MemberRole;
-  scopes: EditScope[];
-  note: string;
-}
-
-export interface PermissionsData {
-  updatedAt: string;
-  defaultPublishMode: 'direct' | 'pr';
-  members: PermissionMember[];
-  scopeLabels: Record<string, string>;
-}
+export type WorkStatus = 'todo' | 'in_progress' | 'done';
+export type ModScopeId = 'all' | 'jiashen' | 'shaosong' | 'yuanmo';
 
 export interface UploadedImage {
   id: string;
@@ -50,12 +27,196 @@ export interface UploadedImage {
   sizeKB?: number;
 }
 
+// 1. Team Members (Zero-GitHub registration & login)
+export interface TeamMember {
+  id: string;
+  nickname: string;
+  role: string;
+  pinHash: string;
+  specialty: string;
+  contact: string;
+  isAdmin: boolean;
+  joinedAt: string;
+}
+
+export interface MembersData {
+  version: string;
+  members: TeamMember[];
+}
+
+export interface AuthState {
+  token: string;
+  login: string;
+  name: string;
+  avatarUrl: string;
+  repoExists: boolean;
+  repoPerms: {
+    admin: boolean;
+    push: boolean;
+    pull: boolean;
+  };
+  publishMode: 'direct' | 'pr';
+}
+
+// 2. Bug Tracker
+export type BugSeverity = 'P0' | 'P1' | 'P2' | 'P3';
+export type BugStatus = 'open' | 'in_progress' | 'resolved' | 'wontfix';
+
+export interface BugItem {
+  id: string;
+  title: string;
+  modId: ModScopeId;
+  category: string;
+  severity: BugSeverity;
+  status: BugStatus;
+  assignee: string;
+  reporter: string;
+  description: string;
+  resolution: string;
+  screenshots: UploadedImage[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface BugsData {
+  version: string;
+  bugs: BugItem[];
+}
+
+// 3. Team Task Division
+export type TaskCategory =
+  | 'map'
+  | 'animation'
+  | 'model'
+  | 'mechanics'
+  | 'balance'
+  | 'qa'
+  | 'integration';
+
+export interface TeamTask {
+  id: string;
+  title: string;
+  modId: ModScopeId;
+  lineTag: string;
+  category: TaskCategory;
+  status: WorkStatus;
+  priority: 'P0' | 'P1' | 'P2';
+  assignee: string;
+  description: string;
+  skillDocHint: string;
+  createdBy: string;
+  updatedAt: string;
+}
+
+export interface TasksData {
+  version: string;
+  tasks: TeamTask[];
+}
+
+// 4. Standalone Model Assets Catalog
+export type AssetLocationType = 'in_pack' | 'external_url';
+
+export interface ModelAsset {
+  id: string;
+  name: string;
+  modScope: 'jiashen' | 'shaosong' | 'yuanmo' | 'shaosong_yuanmo' | 'shared' | string;
+  category: string;
+  realism: 'historical' | 'wh_usable' | string;
+  armourClass: string;
+  weight: string;
+  helmet: string;
+  colours: string;
+  channelMaskNote: string;
+  hasHuanbi: boolean;
+  banMongolHanStyle: boolean;
+  locationType: AssetLocationType;
+  packLocation: string;
+  externalUrl: string;
+  extractCode: string;
+  fileFormat: string;
+  status: WorkStatus;
+  note: string;
+  screenshots: UploadedImage[];
+  uploadedBy: string;
+  updatedAt: string;
+}
+
+export interface ModelAssetsData {
+  version: string;
+  assets: ModelAsset[];
+}
+
+// 5. Hierarchical Mod Units (MajorLine -> SubLine -> Unit with stats & traits)
+export interface MajorLine {
+  id: string;
+  name: string;
+  camp: string;
+  shared: boolean;
+  note: string;
+}
+
+export interface SubLine {
+  id: string;
+  majorLineId: string;
+  name: string;
+  factions: string;
+  modelAssetId: string;
+  status: WorkStatus;
+  assignee: string;
+  note: string;
+}
+
+export interface UnitStats {
+  men: number;
+  cost: number;
+  upkeep: number;
+  armour: number;
+  meleeAttack: number;
+  meleeDefence: number;
+  chargeBonus: number;
+  morale: number;
+  missileDamage: number;
+  ammo: number;
+  range: number;
+  shieldBlock: number;
+  speed: number;
+}
+
+export interface UnitItem {
+  id: string;
+  name: string;
+  lineId: string;
+  subLineId: string;
+  tier: number;
+  role: string;
+  factions: string;
+  armourId: string;
+  overrideLook: string;
+  cap: number;
+  note: string;
+  cardImage: string;
+  stats: UnitStats;
+  traits: string[];
+  formations: string[];
+}
+
+export interface ModUnitsData {
+  modId: 'jiashen' | 'shaosong' | 'yuanmo';
+  modName: string;
+  maxTier: number;
+  rulesSummary: string;
+  majorLines: MajorLine[];
+  subLines: SubLine[];
+  units: UnitItem[];
+}
+
+// 6. Map & Gallery (Kept & Restyled to Light Theme)
 export interface MapRegion {
   key: string;
   name: string;
   province: string;
   theater: string;
-  source: 'vanilla' | 'rtz' | 'mea' | 'syx' | string;
+  source: string;
   isPass: boolean;
   isCapital: boolean;
   status: 'keep' | 'delete';
@@ -73,75 +234,9 @@ export interface MapRegionsData {
   mapImages: UploadedImage[];
 }
 
-export interface ArmourItem {
-  id: string;
-  name: string;
-  modScope: 'jiashen' | 'shaosong_yuanmo' | string;
-  pool: string;
-  armourClass: string;
-  weight: 'light' | 'medium' | 'heavy' | string;
-  helmet: string;
-  colours: string;
-  channelMaskNote: string;
-  hasHuanbi: boolean;
-  banMongolHanStyle: boolean;
-  note: string;
-  images: UploadedImage[];
-}
-
-export interface ArmoursData {
-  version: string;
-  armours: ArmourItem[];
-}
-
-export interface UnitLine {
-  id: string;
-  name: string;
-  camp: string;
-  shared: boolean;
-  note: string;
-}
-
-export interface UnitItem {
-  id: string;
-  name: string;
-  lineId: string;
-  tier: number;
-  role: string;
-  factions: string;
-  armourId: string;
-  overrideLook: string;
-  cap: number;
-  note: string;
-  cardImage: string;
-}
-
-export interface ModUnitsData {
-  modId: 'jiashen' | 'shaosong' | 'yuanmo' | 'frontier';
-  modName: string;
-  maxTier: number;
-  rulesSummary: string;
-  lines: UnitLine[];
-  units: UnitItem[];
-}
-
 export interface GalleryData {
   version: string;
   items: UploadedImage[];
-}
-
-export interface AuthState {
-  token: string;
-  login: string;
-  name: string;
-  avatarUrl: string;
-  repoExists: boolean;
-  repoPerms: {
-    admin: boolean;
-    push: boolean;
-    pull: boolean;
-  };
-  publishMode: 'direct' | 'pr';
 }
 
 export interface CommitEntry {

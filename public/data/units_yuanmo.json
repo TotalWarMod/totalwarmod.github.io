@@ -3,6 +3,205 @@
   "modName": "元末 1360",
   "maxTier": 5,
   "rulesSummary": "统一取消 T6（原 12 支 T6 合入 T5 势力专属并限募）；【硬红线】元军蒙古部队严禁使用中国味道浓的甲（明光甲/山文甲/汉风龙肩凤翅盔），全部改用纯草原/锁甲/铁网面具甲。",
+  "majorLines": [
+    {
+      "id": "ym_han_south",
+      "name": "南方汉人 / 红巾起义线",
+      "camp": "南方汉人/红巾",
+      "shared": true,
+      "note": "朱、陈、张、韩、明、方、何共用 T1–T4（通道色区分），T5 各家专属"
+    },
+    {
+      "id": "ym_yuan_han",
+      "name": "蒙元·北方汉军线",
+      "camp": "大元/汉军",
+      "shared": true,
+      "note": "汉军军户、城守、北方义兵、关陕边军（穿元制汉甲）"
+    },
+    {
+      "id": "ym_yuan_mongol",
+      "name": "蒙元·蒙古与色目线（严禁汉风甲）",
+      "camp": "大元/蒙古",
+      "shared": true,
+      "note": "仅限 sy_y01~y05、sy_j08、purchase_m07、ym_cw_ue_006、ym_cw_wuh_025/028 等草原/锁甲"
+    },
+    {
+      "id": "ym_sw",
+      "name": "西南大理 / 土司线",
+      "camp": "西南",
+      "shared": true,
+      "note": "大理段氏与云南土军"
+    },
+    {
+      "id": "yuanmo_frontier",
+      "name": "外藩四文化线（蒙古 / 朝鲜 / 日本 / 东南亚）",
+      "camp": "外藩",
+      "shared": true,
+      "note": "周边势力统一使用 T1–T3 精简外藩线，按各小线独立配模"
+    }
+  ],
+  "subLines": [
+    {
+      "id": "ym_sl_south_base",
+      "majorLineId": "ym_han_south",
+      "name": "乡兵与红巾常备小线（T1–T2）",
+      "factions": "南方全势力",
+      "modelAssetId": "ym_cw_ue_014",
+      "status": "done",
+      "assignee": "",
+      "note": "起义乡兵、城守军与汉地制式步弩"
+    },
+    {
+      "id": "ym_sl_south_reg",
+      "majorLineId": "ym_han_south",
+      "name": "战区水师火器与中原重甲小线（T3–T4）",
+      "factions": "南方核心与主力",
+      "modelAssetId": "purchase_m04",
+      "status": "in_progress",
+      "assignee": "",
+      "note": "楼船水师、早期火铳回回砲、重步强弩"
+    },
+    {
+      "id": "ym_sl_south_zhu",
+      "majorLineId": "ym_han_south",
+      "name": "朱元璋·帐前虎士与淮西骁骑小线（T5）",
+      "factions": "朱元璋",
+      "modelAssetId": "",
+      "status": "todo",
+      "assignee": "",
+      "note": "大明御前双王牌"
+    },
+    {
+      "id": "ym_sl_south_chen",
+      "majorLineId": "ym_han_south",
+      "name": "陈友谅·大汉水陆铁卫小线（T5）",
+      "factions": "陈友谅",
+      "modelAssetId": "",
+      "status": "todo",
+      "assignee": "",
+      "note": "陈氏铁卫与楼船强弩卫"
+    },
+    {
+      "id": "ym_sl_south_zhang",
+      "majorLineId": "ym_han_south",
+      "name": "张士诚·平江铁卫小线（T5）",
+      "factions": "张士诚",
+      "modelAssetId": "",
+      "status": "todo",
+      "assignee": "",
+      "note": "平江铁卫与平江劲弩"
+    },
+    {
+      "id": "ym_sl_south_other",
+      "majorLineId": "ym_han_south",
+      "name": "韩 / 明 / 方 / 何南方王牌小线（T5）",
+      "factions": "韩林儿 / 明玉珍 / 方国珍 / 何真",
+      "modelAssetId": "sy_s06",
+      "status": "in_progress",
+      "assignee": "",
+      "note": "龙凤护军、青山卫、浙东跳荡、岭海藤盾"
+    },
+    {
+      "id": "ym_sl_yh_base",
+      "majorLineId": "ym_yuan_han",
+      "name": "北方汉军军户与关陕边军小线（T1–T3）",
+      "factions": "元廷 / 北方军阀",
+      "modelAssetId": "ym_cw_ue_014",
+      "status": "done",
+      "assignee": "",
+      "note": "军户步弩与北方义兵"
+    },
+    {
+      "id": "ym_sl_yh_elite",
+      "majorLineId": "ym_yuan_han",
+      "name": "关中军阀与亦思巴奚王牌小线（T5）",
+      "factions": "李思齐 / 张良弼 / 亦思巴奚",
+      "modelAssetId": "sy_x09",
+      "status": "in_progress",
+      "assignee": "",
+      "note": "凤翔骁骑、关中铁壁、泉州锁甲卫"
+    },
+    {
+      "id": "ym_sl_mg_light",
+      "majorLineId": "ym_yuan_mongol",
+      "name": "蒙古牧民与草原游骑小线（T1–T2）",
+      "factions": "元廷 / 察罕 / 孛罗 / 梁王",
+      "modelAssetId": "sy_y04",
+      "status": "done",
+      "assignee": "",
+      "note": "纯草原羊皮袄与游射轻骑（严禁汉风）"
+    },
+    {
+      "id": "ym_sl_mg_heavy",
+      "majorLineId": "ym_yuan_mongol",
+      "name": "探马赤与色目锁甲重骑小线（T3–T4）",
+      "factions": "元廷 / 察罕 / 孛罗",
+      "modelAssetId": "sy_y02",
+      "status": "in_progress",
+      "assignee": "",
+      "note": "探马赤重骑与色目锁甲诸军"
+    },
+    {
+      "id": "ym_sl_mg_keshig",
+      "majorLineId": "ym_yuan_mongol",
+      "name": "怯薛宿卫与大元铁骑小线（T5）",
+      "factions": "元廷 / 察罕 / 孛罗",
+      "modelAssetId": "sy_y03",
+      "status": "in_progress",
+      "assignee": "",
+      "note": "怯薛宿卫、侍卫亲军、河南/大同铁骑"
+    },
+    {
+      "id": "ym_sl_sw_dali",
+      "majorLineId": "ym_sw",
+      "name": "大理段氏与西南土军小线（T2–T5）",
+      "factions": "大理段氏 / 云南梁王",
+      "modelAssetId": "V49",
+      "status": "in_progress",
+      "assignee": "",
+      "note": "寸白军、段氏苍山亲兵与白蛮战象"
+    },
+    {
+      "id": "yuanmo_sl_fr_mongol",
+      "majorLineId": "yuanmo_frontier",
+      "name": "蒙古游牧线（T1–T3）",
+      "factions": "蒙古",
+      "modelAssetId": "sy_y04",
+      "status": "done",
+      "assignee": "",
+      "note": "全草原甲，严禁汉风"
+    },
+    {
+      "id": "yuanmo_sl_fr_korea",
+      "majorLineId": "yuanmo_frontier",
+      "name": "朝鲜 / 高丽线（T1–T3）",
+      "factions": "朝鲜",
+      "modelAssetId": "",
+      "status": "todo",
+      "assignee": "",
+      "note": "10城体量配套"
+    },
+    {
+      "id": "yuanmo_sl_fr_japan",
+      "majorLineId": "yuanmo_frontier",
+      "name": "日本列岛线（T1–T3）",
+      "factions": "日本",
+      "modelAssetId": "",
+      "status": "todo",
+      "assignee": "",
+      "note": "20城体量配套"
+    },
+    {
+      "id": "yuanmo_sl_fr_seasia",
+      "majorLineId": "yuanmo_frontier",
+      "name": "东南亚诸国线（T1–T3）",
+      "factions": "东南亚",
+      "modelAssetId": "",
+      "status": "todo",
+      "assignee": "",
+      "note": "20城越/占/真腊/暹/缅共用"
+    }
+  ],
   "lines": [
     {
       "id": "ym_han_south",
@@ -45,7 +244,32 @@
       "overrideLook": "乡兵 ym_cw_ue_014；红巾 V16 红包巾皮甲（通道色）",
       "cap": 0,
       "note": "前期廉价人海",
-      "cardImage": ""
+      "cardImage": "",
+      "subLineId": "ym_sl_south_base",
+      "stats": {
+        "men": 160,
+        "cost": 420,
+        "upkeep": 110,
+        "armour": 24,
+        "meleeAttack": 27,
+        "meleeDefence": 24,
+        "chargeBonus": 100,
+        "morale": 26,
+        "missileDamage": 50,
+        "ammo": 0,
+        "range": 160,
+        "shieldBlock": 45,
+        "speed": 36
+      },
+      "traits": [
+        "森林隐蔽",
+        "反骑兵",
+        "低维护填线"
+      ],
+      "formations": [
+        "枪墙",
+        "空心方阵"
+      ]
     },
     {
       "id": "ym_s_t2_gar",
@@ -58,7 +282,29 @@
       "overrideLook": "城守 sy_s01；汉地步 sy_s03；旧卒 ym_cw_ue_162（通道色）",
       "cap": 0,
       "note": "南方常备战线骨干",
-      "cardImage": ""
+      "cardImage": "",
+      "subLineId": "ym_sl_south_base",
+      "stats": {
+        "men": 160,
+        "cost": 840,
+        "upkeep": 191,
+        "armour": 40,
+        "meleeAttack": 30,
+        "meleeDefence": 26,
+        "chargeBonus": 38,
+        "morale": 44,
+        "missileDamage": 50,
+        "ammo": 30,
+        "range": 165,
+        "shieldBlock": 0,
+        "speed": 36
+      },
+      "traits": [
+        "高破甲远程"
+      ],
+      "formations": [
+        "疏散阵"
+      ]
     },
     {
       "id": "ym_s_t3_reg",
@@ -71,7 +317,32 @@
       "overrideLook": "水师 purchase_m04；火器 V08；器械 ym_wh_tgr_031；江淮 ym_cw_ue_048",
       "cap": 0,
       "note": "区域特色与早期火药",
-      "cardImage": ""
+      "cardImage": "",
+      "subLineId": "ym_sl_south_reg",
+      "stats": {
+        "men": 16,
+        "cost": 1400,
+        "upkeep": 249,
+        "armour": 50,
+        "meleeAttack": 39,
+        "meleeDefence": 34,
+        "chargeBonus": 46,
+        "morale": 55,
+        "missileDamage": 120,
+        "ammo": 18,
+        "range": 240,
+        "shieldBlock": 0,
+        "speed": 26
+      },
+      "traits": [
+        "火药破甲",
+        "攻城器械",
+        "水战/湿地适应"
+      ],
+      "formations": [
+        "疏散阵",
+        "三段齐射阵"
+      ]
     },
     {
       "id": "ym_s_t4_heavy",
@@ -84,7 +355,32 @@
       "overrideLook": "重步 sy_s02；强弩 sy_s05；骑营 purchase_m02 / ym_cw_ue_040",
       "cap": 0,
       "note": "汉人政权高级精锐",
-      "cardImage": ""
+      "cardImage": "",
+      "subLineId": "ym_sl_south_reg",
+      "stats": {
+        "men": 60,
+        "cost": 1540,
+        "upkeep": 352,
+        "armour": 81,
+        "meleeAttack": 56,
+        "meleeDefence": 60,
+        "chargeBonus": 224,
+        "morale": 66,
+        "missileDamage": 64,
+        "ammo": 30,
+        "range": 165,
+        "shieldBlock": 50,
+        "speed": 78
+      },
+      "traits": [
+        "高抗箭格挡",
+        "高破甲远程",
+        "重骑冲击"
+      ],
+      "formations": [
+        "楔形冲锋阵",
+        "疏散阵"
+      ]
     },
     {
       "id": "ym_s_t5_zhu",
@@ -93,11 +389,35 @@
       "tier": 5,
       "role": "朱元璋王牌（原T6合入）",
       "factions": "朱元璋",
-      "armourId": "ym_cw_ue_181",
+      "armourId": "",
       "overrideLook": "金鳞红边甲·双翅红缨盔（汉风华甲）",
       "cap": 2,
       "note": "大明御前双王牌",
-      "cardImage": ""
+      "cardImage": "",
+      "subLineId": "ym_sl_south_zhu",
+      "stats": {
+        "men": 60,
+        "cost": 1350,
+        "upkeep": 360,
+        "armour": 70,
+        "meleeAttack": 69,
+        "meleeDefence": 58,
+        "chargeBonus": 122,
+        "morale": 58,
+        "missileDamage": 0,
+        "ammo": 0,
+        "range": 0,
+        "shieldBlock": 0,
+        "speed": 78
+      },
+      "traits": [
+        "高抗箭格挡",
+        "精锐王牌"
+      ],
+      "formations": [
+        "楔形冲锋阵",
+        "疏散阵"
+      ]
     },
     {
       "id": "ym_s_t5_chen",
@@ -106,11 +426,38 @@
       "tier": 5,
       "role": "陈友谅王牌（原T6合入）",
       "factions": "陈友谅",
-      "armourId": "ym_cw_wuh_030",
+      "armourId": "",
       "overrideLook": "铁卫 ym_cw_ue_179；楼船强弩 ym_cw_wuh_030",
       "cap": 2,
       "note": "大汉水陆双王牌",
-      "cardImage": ""
+      "cardImage": "",
+      "subLineId": "ym_sl_south_chen",
+      "stats": {
+        "men": 160,
+        "cost": 1440,
+        "upkeep": 385,
+        "armour": 70,
+        "meleeAttack": 63,
+        "meleeDefence": 48,
+        "chargeBonus": 100,
+        "morale": 50,
+        "missileDamage": 82,
+        "ammo": 32,
+        "range": 165,
+        "shieldBlock": 0,
+        "speed": 36
+      },
+      "traits": [
+        "森林隐蔽",
+        "高抗箭格挡",
+        "高破甲远程",
+        "水战/湿地适应",
+        "精锐王牌"
+      ],
+      "formations": [
+        "盾墙",
+        "龟甲阵"
+      ]
     },
     {
       "id": "ym_s_t5_zhang",
@@ -119,11 +466,38 @@
       "tier": 5,
       "role": "张士诚王牌（原T6合入）",
       "factions": "张士诚",
-      "armourId": "ym_cw_ue_091",
+      "armourId": "",
       "overrideLook": "白银鱼鳞长身甲·金龙肩",
       "cap": 2,
       "note": "吴王守城点杀双王牌",
-      "cardImage": ""
+      "cardImage": "",
+      "subLineId": "ym_sl_south_zhang",
+      "stats": {
+        "men": 160,
+        "cost": 1000,
+        "upkeep": 265,
+        "armour": 70,
+        "meleeAttack": 63,
+        "meleeDefence": 58,
+        "chargeBonus": 122,
+        "morale": 58,
+        "missileDamage": 82,
+        "ammo": 0,
+        "range": 165,
+        "shieldBlock": 0,
+        "speed": 36
+      },
+      "traits": [
+        "森林隐蔽",
+        "惊骇敌军",
+        "纪律严明",
+        "高抗箭格挡",
+        "高破甲远程"
+      ],
+      "formations": [
+        "盾墙",
+        "龟甲阵"
+      ]
     },
     {
       "id": "ym_s_t5_other",
@@ -136,7 +510,33 @@
       "overrideLook": "韩 sy_s06；明 ym_cw_wuh_008；方 ym_cw_ue_033；何 V47",
       "cap": 2,
       "note": "南方主力各 1 支招牌",
-      "cardImage": ""
+      "cardImage": "",
+      "subLineId": "ym_sl_south_other",
+      "stats": {
+        "men": 160,
+        "cost": 1000,
+        "upkeep": 265,
+        "armour": 28,
+        "meleeAttack": 63,
+        "meleeDefence": 55,
+        "chargeBonus": 125,
+        "morale": 49,
+        "missileDamage": 0,
+        "ammo": 0,
+        "range": 0,
+        "shieldBlock": 45,
+        "speed": 36
+      },
+      "traits": [
+        "森林隐蔽",
+        "先锋部署",
+        "高抗箭格挡",
+        "精锐王牌"
+      ],
+      "formations": [
+        "盾墙",
+        "龟甲阵"
+      ]
     },
     {
       "id": "ym_yh_t1_lev",
@@ -149,7 +549,29 @@
       "overrideLook": "灰衣毛领布衣（通道色）",
       "cap": 0,
       "note": "州县基础兵",
-      "cardImage": ""
+      "cardImage": "",
+      "subLineId": "ym_sl_yh_base",
+      "stats": {
+        "men": 160,
+        "cost": 580,
+        "upkeep": 133,
+        "armour": 19,
+        "meleeAttack": 29,
+        "meleeDefence": 26,
+        "chargeBonus": 30,
+        "morale": 33,
+        "missileDamage": 0,
+        "ammo": 0,
+        "range": 0,
+        "shieldBlock": 0,
+        "speed": 36
+      },
+      "traits": [
+        "低维护填线"
+      ],
+      "formations": [
+        "疏散阵"
+      ]
     },
     {
       "id": "ym_yh_t2_junhu",
@@ -162,7 +584,33 @@
       "overrideLook": "蓝袖褐垂帘尖盔札甲（通道色）",
       "cap": 0,
       "note": "元朝北方常备汉军",
-      "cardImage": ""
+      "cardImage": "",
+      "subLineId": "ym_sl_yh_base",
+      "stats": {
+        "men": 60,
+        "cost": 600,
+        "upkeep": 160,
+        "armour": 71,
+        "meleeAttack": 42,
+        "meleeDefence": 36,
+        "chargeBonus": 115,
+        "morale": 34,
+        "missileDamage": 58,
+        "ammo": 0,
+        "range": 165,
+        "shieldBlock": 45,
+        "speed": 78
+      },
+      "traits": [
+        "森林隐蔽",
+        "反骑兵",
+        "高抗箭格挡",
+        "高破甲远程"
+      ],
+      "formations": [
+        "楔形冲锋阵",
+        "疏散阵"
+      ]
     },
     {
       "id": "ym_yh_t3_bian",
@@ -175,7 +623,29 @@
       "overrideLook": "北方义兵 sy_s04；关陕 ym_wh_extra_045（通道色）",
       "cap": 0,
       "note": "北方步弩支柱",
-      "cardImage": ""
+      "cardImage": "",
+      "subLineId": "ym_sl_yh_base",
+      "stats": {
+        "men": 160,
+        "cost": 1100,
+        "upkeep": 249,
+        "armour": 33,
+        "meleeAttack": 39,
+        "meleeDefence": 34,
+        "chargeBonus": 46,
+        "morale": 55,
+        "missileDamage": 57,
+        "ammo": 30,
+        "range": 165,
+        "shieldBlock": 0,
+        "speed": 36
+      },
+      "traits": [
+        "高破甲远程"
+      ],
+      "formations": [
+        "疏散阵"
+      ]
     },
     {
       "id": "ym_yh_t5_shaan",
@@ -188,7 +658,33 @@
       "overrideLook": "李 sy_x09；张 ym_cw_ue_055；泉州 purchase_m07 锁子甲",
       "cap": 2,
       "note": "军阀专属王牌",
-      "cardImage": ""
+      "cardImage": "",
+      "subLineId": "ym_sl_yh_elite",
+      "stats": {
+        "men": 60,
+        "cost": 1350,
+        "upkeep": 360,
+        "armour": 75,
+        "meleeAttack": 69,
+        "meleeDefence": 10,
+        "chargeBonus": 272,
+        "morale": 46,
+        "missileDamage": 0,
+        "ammo": 0,
+        "range": 0,
+        "shieldBlock": 0,
+        "speed": 78
+      },
+      "traits": [
+        "森林隐蔽",
+        "惊骇敌军",
+        "高抗箭格挡",
+        "精锐王牌"
+      ],
+      "formations": [
+        "楔形冲锋阵",
+        "疏散阵"
+      ]
     },
     {
       "id": "ym_mg_t1_mumin",
@@ -201,7 +697,31 @@
       "overrideLook": "纯蒙古羊皮袄 + 毛皮风帽（0 汉风）",
       "cap": 0,
       "note": "廉价草原骑射",
-      "cardImage": ""
+      "cardImage": "",
+      "subLineId": "ym_sl_mg_light",
+      "stats": {
+        "men": 60,
+        "cost": 760,
+        "upkeep": 178,
+        "armour": 19,
+        "meleeAttack": 29,
+        "meleeDefence": 26,
+        "chargeBonus": 146,
+        "morale": 33,
+        "missileDamage": 43,
+        "ammo": 30,
+        "range": 170,
+        "shieldBlock": 0,
+        "speed": 78
+      },
+      "traits": [
+        "骑射游击",
+        "低维护填线"
+      ],
+      "formations": [
+        "楔形冲锋阵",
+        "疏散阵"
+      ]
     },
     {
       "id": "ym_mg_t2_youqi",
@@ -214,7 +734,30 @@
       "overrideLook": "蒙古镶铁皮甲 + 毛边皮帽（0 汉风，通道色）",
       "cap": 0,
       "note": "风筝控场主力",
-      "cardImage": ""
+      "cardImage": "",
+      "subLineId": "ym_sl_mg_light",
+      "stats": {
+        "men": 60,
+        "cost": 1020,
+        "upkeep": 150,
+        "armour": 30,
+        "meleeAttack": 42,
+        "meleeDefence": 42,
+        "chargeBonus": 225,
+        "morale": 38,
+        "missileDamage": 58,
+        "ammo": 42,
+        "range": 160,
+        "shieldBlock": 0,
+        "speed": 78
+      },
+      "traits": [
+        "骑射游击"
+      ],
+      "formations": [
+        "楔形冲锋阵",
+        "疏散阵"
+      ]
     },
     {
       "id": "ym_mg_t3_tamma",
@@ -227,7 +770,33 @@
       "overrideLook": "蒙古镶钉皮甲·护心镜·尖顶红缨盔（0 汉风）",
       "cap": 0,
       "note": "探马赤主力，云南梁王蒙骑亦限用 sy_y01/y02/y05",
-      "cardImage": ""
+      "cardImage": "",
+      "subLineId": "ym_sl_mg_heavy",
+      "stats": {
+        "men": 60,
+        "cost": 1050,
+        "upkeep": 280,
+        "armour": 36,
+        "meleeAttack": 51,
+        "meleeDefence": 8,
+        "chargeBonus": 235,
+        "morale": 30,
+        "missileDamage": 66,
+        "ammo": 0,
+        "range": 160,
+        "shieldBlock": 0,
+        "speed": 78
+      },
+      "traits": [
+        "森林隐蔽",
+        "反骑兵",
+        "骑射游击",
+        "重骑冲击"
+      ],
+      "formations": [
+        "楔形冲锋阵",
+        "疏散阵"
+      ]
     },
     {
       "id": "ym_mg_t4_semu",
@@ -240,7 +809,30 @@
       "overrideLook": "色目 purchase_m07 锁子甲；北廷重骑 sy_j08 / ym_cw_wuh_028 锁子兜鍪（0 汉风）",
       "cap": 0,
       "note": "阿速/钦察锁甲军与草原重甲",
-      "cardImage": ""
+      "cardImage": "",
+      "subLineId": "ym_sl_mg_heavy",
+      "stats": {
+        "men": 60,
+        "cost": 1540,
+        "upkeep": 352,
+        "armour": 81,
+        "meleeAttack": 56,
+        "meleeDefence": 60,
+        "chargeBonus": 224,
+        "morale": 66,
+        "missileDamage": 0,
+        "ammo": 0,
+        "range": 0,
+        "shieldBlock": 30,
+        "speed": 78
+      },
+      "traits": [
+        "重骑冲击"
+      ],
+      "formations": [
+        "楔形冲锋阵",
+        "疏散阵"
+      ]
     },
     {
       "id": "ym_mg_t5_keshig",
@@ -253,7 +845,34 @@
       "overrideLook": "【去汉风修正】纯蒙古铁网重甲·面具盔锁子护颈（禁用原汉风金冠紫缨）",
       "cap": 2,
       "note": "大元怯薛三骑，纯草原帝王重甲",
-      "cardImage": ""
+      "cardImage": "",
+      "subLineId": "ym_sl_mg_keshig",
+      "stats": {
+        "men": 60,
+        "cost": 1050,
+        "upkeep": 280,
+        "armour": 48,
+        "meleeAttack": 69,
+        "meleeDefence": 8,
+        "chargeBonus": 235,
+        "morale": 30,
+        "missileDamage": 82,
+        "ammo": 0,
+        "range": 160,
+        "shieldBlock": 0,
+        "speed": 78
+      },
+      "traits": [
+        "森林隐蔽",
+        "反骑兵",
+        "高抗箭格挡",
+        "骑射游击",
+        "精锐王牌"
+      ],
+      "formations": [
+        "楔形冲锋阵",
+        "疏散阵"
+      ]
     },
     {
       "id": "ym_mg_t5_shiwei",
@@ -262,11 +881,33 @@
       "tier": 5,
       "role": "元廷中军禁卫",
       "factions": "元廷",
-      "armourId": "ym_cw_ue_006",
+      "armourId": "",
       "overrideLook": "黑甲白皮毛领（草原寒地侍卫风，禁用汉风龙肩）",
       "cap": 2,
       "note": "元廷精锐步弩卫队",
-      "cardImage": ""
+      "cardImage": "",
+      "subLineId": "ym_sl_mg_keshig",
+      "stats": {
+        "men": 160,
+        "cost": 1620,
+        "upkeep": 365,
+        "armour": 70,
+        "meleeAttack": 65,
+        "meleeDefence": 58,
+        "chargeBonus": 62,
+        "morale": 77,
+        "missileDamage": 0,
+        "ammo": 0,
+        "range": 0,
+        "shieldBlock": 0,
+        "speed": 36
+      },
+      "traits": [
+        "精锐王牌"
+      ],
+      "formations": [
+        "疏散阵"
+      ]
     },
     {
       "id": "ym_mg_t5_chahan",
@@ -279,7 +920,33 @@
       "overrideLook": "【去汉风修正】尖顶锁子护面重甲 sy_j08 / 锁子兜帽分片札甲 ym_cw_wuh_025",
       "cap": 2,
       "note": "中原铁骑双绝",
-      "cardImage": ""
+      "cardImage": "",
+      "subLineId": "ym_sl_mg_keshig",
+      "stats": {
+        "men": 60,
+        "cost": 1700,
+        "upkeep": 455,
+        "armour": 70,
+        "meleeAttack": 69,
+        "meleeDefence": 9,
+        "chargeBonus": 300,
+        "morale": 54,
+        "missileDamage": 0,
+        "ammo": 0,
+        "range": 0,
+        "shieldBlock": 45,
+        "speed": 78
+      },
+      "traits": [
+        "森林隐蔽",
+        "高抗箭格挡",
+        "重骑冲击",
+        "精锐王牌"
+      ],
+      "formations": [
+        "楔形冲锋阵",
+        "疏散阵"
+      ]
     },
     {
       "id": "ym_mg_t5_boluo",
@@ -292,7 +959,33 @@
       "overrideLook": "【去汉风修正】银灰锁子兜鍪长身重甲（硬撞碾压型）",
       "cap": 2,
       "note": "塞外重甲铁骑",
-      "cardImage": ""
+      "cardImage": "",
+      "subLineId": "ym_sl_mg_keshig",
+      "stats": {
+        "men": 60,
+        "cost": 1875,
+        "upkeep": 500,
+        "armour": 95,
+        "meleeAttack": 69,
+        "meleeDefence": 10,
+        "chargeBonus": 287,
+        "morale": 54,
+        "missileDamage": 0,
+        "ammo": 0,
+        "range": 0,
+        "shieldBlock": 45,
+        "speed": 78
+      },
+      "traits": [
+        "森林隐蔽",
+        "高抗箭格挡",
+        "重骑冲击",
+        "精锐王牌"
+      ],
+      "formations": [
+        "楔形冲锋阵",
+        "疏散阵"
+      ]
     },
     {
       "id": "ym_sw_t2_tu",
@@ -305,7 +998,29 @@
       "overrideLook": "全身藤甲/竹片甲",
       "cap": 0,
       "note": "山地不减速",
-      "cardImage": ""
+      "cardImage": "",
+      "subLineId": "ym_sl_sw_dali",
+      "stats": {
+        "men": 160,
+        "cost": 840,
+        "upkeep": 191,
+        "armour": 26,
+        "meleeAttack": 30,
+        "meleeDefence": 26,
+        "chargeBonus": 38,
+        "morale": 44,
+        "missileDamage": 50,
+        "ammo": 30,
+        "range": 170,
+        "shieldBlock": 0,
+        "speed": 36
+      },
+      "traits": [
+        "远程曲射压制"
+      ],
+      "formations": [
+        "疏散阵"
+      ]
     },
     {
       "id": "ym_sw_t5_duan",
@@ -314,11 +1029,482 @@
       "tier": 5,
       "role": "大理专属王牌",
       "factions": "大理段氏",
-      "armourId": "ym_cw_ue_154",
+      "armourId": "",
       "overrideLook": "大理褐金鳞甲凤翅盔 / 战象队",
       "cap": 2,
       "note": "段氏南诏传统华甲",
-      "cardImage": ""
+      "cardImage": "",
+      "subLineId": "ym_sl_sw_dali",
+      "stats": {
+        "men": 24,
+        "cost": 1620,
+        "upkeep": 365,
+        "armour": 70,
+        "meleeAttack": 65,
+        "meleeDefence": 58,
+        "chargeBonus": 125,
+        "morale": 77,
+        "missileDamage": 0,
+        "ammo": 0,
+        "range": 0,
+        "shieldBlock": 50,
+        "speed": 44
+      },
+      "traits": [
+        "高抗箭格挡",
+        "巨兽践踏",
+        "惊骇敌军",
+        "精锐王牌"
+      ],
+      "formations": [
+        "盾墙",
+        "龟甲阵"
+      ]
+    },
+    {
+      "id": "yuanmo_fr_mg_t1",
+      "name": "牧民弓骑 / 部落轻骑",
+      "lineId": "yuanmo_frontier",
+      "tier": 1,
+      "role": "草原征发骑",
+      "factions": "漠北/漠南诸部",
+      "armourId": "sy_y04",
+      "overrideLook": "蒙古羊皮袄",
+      "cap": 0,
+      "note": "T1 游射",
+      "cardImage": "",
+      "subLineId": "yuanmo_sl_fr_mongol",
+      "stats": {
+        "men": 60,
+        "cost": 760,
+        "upkeep": 178,
+        "armour": 19,
+        "meleeAttack": 29,
+        "meleeDefence": 26,
+        "chargeBonus": 146,
+        "morale": 33,
+        "missileDamage": 43,
+        "ammo": 30,
+        "range": 170,
+        "shieldBlock": 0,
+        "speed": 78
+      },
+      "traits": [
+        "骑射游击",
+        "低维护填线"
+      ],
+      "formations": [
+        "楔形冲锋阵",
+        "疏散阵"
+      ]
+    },
+    {
+      "id": "yuanmo_fr_mg_t2",
+      "name": "常备蒙古骑射 / 草原刀骑",
+      "lineId": "yuanmo_frontier",
+      "tier": 2,
+      "role": "草原常备骑",
+      "factions": "漠北/漠南诸部",
+      "armourId": "sy_y01",
+      "overrideLook": "蒙古镶铁皮甲+皮帽",
+      "cap": 0,
+      "note": "T2 主力",
+      "cardImage": "",
+      "subLineId": "yuanmo_sl_fr_mongol",
+      "stats": {
+        "men": 60,
+        "cost": 1020,
+        "upkeep": 236,
+        "armour": 40,
+        "meleeAttack": 38,
+        "meleeDefence": 34,
+        "chargeBonus": 172,
+        "morale": 44,
+        "missileDamage": 50,
+        "ammo": 30,
+        "range": 170,
+        "shieldBlock": 0,
+        "speed": 78
+      },
+      "traits": [
+        "骑射游击"
+      ],
+      "formations": [
+        "楔形冲锋阵",
+        "疏散阵"
+      ]
+    },
+    {
+      "id": "yuanmo_fr_mg_t3",
+      "name": "那可儿披甲重骑",
+      "lineId": "yuanmo_frontier",
+      "tier": 3,
+      "role": "汗庭重骑上限",
+      "factions": "漠北/漠南诸部",
+      "armourId": "sy_y02",
+      "overrideLook": "镶钉皮甲/铁网甲(sy_y03)",
+      "cap": 2,
+      "note": "T3 精锐上限",
+      "cardImage": "",
+      "subLineId": "yuanmo_sl_fr_mongol",
+      "stats": {
+        "men": 60,
+        "cost": 1280,
+        "upkeep": 294,
+        "armour": 72,
+        "meleeAttack": 47,
+        "meleeDefence": 52,
+        "chargeBonus": 198,
+        "morale": 55,
+        "missileDamage": 0,
+        "ammo": 0,
+        "range": 0,
+        "shieldBlock": 0,
+        "speed": 78
+      },
+      "traits": [
+        "重骑冲击"
+      ],
+      "formations": [
+        "楔形冲锋阵",
+        "疏散阵"
+      ]
+    },
+    {
+      "id": "yuanmo_fr_kr_t1",
+      "name": "州县枪兵 / 乡弓手",
+      "lineId": "yuanmo_frontier",
+      "tier": 1,
+      "role": "地方征发",
+      "factions": "高丽/朝鲜",
+      "armourId": "V06",
+      "overrideLook": "朝鲜外藩轻甲（M2TW池）",
+      "cap": 0,
+      "note": "T1 守城",
+      "cardImage": "",
+      "subLineId": "yuanmo_sl_fr_korea",
+      "stats": {
+        "men": 160,
+        "cost": 270,
+        "upkeep": 70,
+        "armour": 12,
+        "meleeAttack": 27,
+        "meleeDefence": 5,
+        "chargeBonus": 12,
+        "morale": 19,
+        "missileDamage": 50,
+        "ammo": 19,
+        "range": 160,
+        "shieldBlock": 0,
+        "speed": 36
+      },
+      "traits": [
+        "森林隐蔽",
+        "反骑兵",
+        "低维护填线"
+      ],
+      "formations": [
+        "枪墙",
+        "空心方阵"
+      ]
+    },
+    {
+      "id": "yuanmo_fr_kr_t2",
+      "name": "朝鲜刀盾 / 劲弩（甲申为火绳枪）",
+      "lineId": "yuanmo_frontier",
+      "tier": 2,
+      "role": "常备步射",
+      "factions": "高丽/朝鲜",
+      "armourId": "sy_s01",
+      "overrideLook": "朝鲜外藩中札甲（M2TW池）",
+      "cap": 0,
+      "note": "T2 主力",
+      "cardImage": "",
+      "subLineId": "yuanmo_sl_fr_korea",
+      "stats": {
+        "men": 160,
+        "cost": 980,
+        "upkeep": 260,
+        "armour": 30,
+        "meleeAttack": 36,
+        "meleeDefence": 25,
+        "chargeBonus": 65,
+        "morale": 41,
+        "missileDamage": 58,
+        "ammo": 25,
+        "range": 165,
+        "shieldBlock": 0,
+        "speed": 36
+      },
+      "traits": [
+        "森林隐蔽",
+        "纪律严明",
+        "反骑兵",
+        "高抗箭格挡",
+        "高破甲远程"
+      ],
+      "formations": [
+        "枪墙",
+        "空心方阵"
+      ]
+    },
+    {
+      "id": "yuanmo_fr_kr_t3",
+      "name": "东北面甲骑 / 忠勇卫",
+      "lineId": "yuanmo_frontier",
+      "tier": 3,
+      "role": "王京精锐",
+      "factions": "高丽/朝鲜",
+      "armourId": "sy_l07",
+      "overrideLook": "朝鲜重札甲（M2TW池）",
+      "cap": 2,
+      "note": "T3 精锐上限",
+      "cardImage": "",
+      "subLineId": "yuanmo_sl_fr_korea",
+      "stats": {
+        "men": 60,
+        "cost": 1280,
+        "upkeep": 294,
+        "armour": 72,
+        "meleeAttack": 47,
+        "meleeDefence": 42,
+        "chargeBonus": 198,
+        "morale": 55,
+        "missileDamage": 0,
+        "ammo": 0,
+        "range": 0,
+        "shieldBlock": 0,
+        "speed": 78
+      },
+      "traits": [
+        "重骑冲击"
+      ],
+      "formations": [
+        "楔形冲锋阵",
+        "疏散阵"
+      ]
+    },
+    {
+      "id": "yuanmo_fr_jp_t1",
+      "name": "足轻长枪 / 足轻弓手",
+      "lineId": "yuanmo_frontier",
+      "tier": 1,
+      "role": "足轻征发",
+      "factions": "日本诸势力",
+      "armourId": "V07",
+      "overrideLook": "日本足轻具足+阵笠（M2TW池）",
+      "cap": 0,
+      "note": "T1 主力填线",
+      "cardImage": "",
+      "subLineId": "yuanmo_sl_fr_japan",
+      "stats": {
+        "men": 160,
+        "cost": 580,
+        "upkeep": 133,
+        "armour": 19,
+        "meleeAttack": 21,
+        "meleeDefence": 18,
+        "chargeBonus": 30,
+        "morale": 33,
+        "missileDamage": 43,
+        "ammo": 30,
+        "range": 170,
+        "shieldBlock": 0,
+        "speed": 36
+      },
+      "traits": [
+        "反骑兵",
+        "低维护填线"
+      ],
+      "formations": [
+        "枪墙",
+        "空心方阵"
+      ]
+    },
+    {
+      "id": "yuanmo_fr_jp_t2",
+      "name": "徒武者 / 铁炮足轻（甲申）或野伏弓",
+      "lineId": "yuanmo_frontier",
+      "tier": 2,
+      "role": "常备武士/火器",
+      "factions": "日本诸势力",
+      "armourId": "V21",
+      "overrideLook": "胴丸武士甲（M2TW池）",
+      "cap": 0,
+      "note": "T2 核心",
+      "cardImage": "",
+      "subLineId": "yuanmo_sl_fr_japan",
+      "stats": {
+        "men": 16,
+        "cost": 1140,
+        "upkeep": 191,
+        "armour": 63,
+        "meleeAttack": 30,
+        "meleeDefence": 26,
+        "chargeBonus": 38,
+        "morale": 44,
+        "missileDamage": 120,
+        "ammo": 18,
+        "range": 240,
+        "shieldBlock": 0,
+        "speed": 26
+      },
+      "traits": [
+        "火药破甲",
+        "攻城器械"
+      ],
+      "formations": [
+        "疏散阵",
+        "三段齐射阵"
+      ]
+    },
+    {
+      "id": "yuanmo_fr_jp_t3",
+      "name": "骑马武士 / 藩士精锐",
+      "lineId": "yuanmo_frontier",
+      "tier": 3,
+      "role": "大铠武士",
+      "factions": "日本诸势力",
+      "armourId": "purchase_m02",
+      "overrideLook": "大铠武士（M2TW池）",
+      "cap": 2,
+      "note": "T3 精锐上限",
+      "cardImage": "",
+      "subLineId": "yuanmo_sl_fr_japan",
+      "stats": {
+        "men": 60,
+        "cost": 1280,
+        "upkeep": 294,
+        "armour": 50,
+        "meleeAttack": 47,
+        "meleeDefence": 42,
+        "chargeBonus": 198,
+        "morale": 55,
+        "missileDamage": 0,
+        "ammo": 0,
+        "range": 0,
+        "shieldBlock": 0,
+        "speed": 78
+      },
+      "traits": [
+        "快速机动突击"
+      ],
+      "formations": [
+        "楔形冲锋阵",
+        "疏散阵"
+      ]
+    },
+    {
+      "id": "yuanmo_fr_sa_t1",
+      "name": "南洋乡兵矛手 / 山林弓手",
+      "lineId": "yuanmo_frontier",
+      "tier": 1,
+      "role": "部民征发",
+      "factions": "越/占/真腊/暹/缅",
+      "armourId": "V50",
+      "overrideLook": "东南亚短褂轻装（M2TW池）",
+      "cap": 0,
+      "note": "T1 填线",
+      "cardImage": "",
+      "subLineId": "yuanmo_sl_fr_seasia",
+      "stats": {
+        "men": 160,
+        "cost": 580,
+        "upkeep": 133,
+        "armour": 19,
+        "meleeAttack": 21,
+        "meleeDefence": 18,
+        "chargeBonus": 30,
+        "morale": 33,
+        "missileDamage": 43,
+        "ammo": 30,
+        "range": 170,
+        "shieldBlock": 0,
+        "speed": 36
+      },
+      "traits": [
+        "反骑兵",
+        "低维护填线"
+      ],
+      "formations": [
+        "疏散阵"
+      ]
+    },
+    {
+      "id": "yuanmo_fr_sa_t2",
+      "name": "王军刀盾 / 劲弩（甲申为火绳枪）/ 水兵",
+      "lineId": "yuanmo_frontier",
+      "tier": 2,
+      "role": "常备主力",
+      "factions": "越/占/真腊/暹/缅",
+      "armourId": "V46",
+      "overrideLook": "藤甲/王军皮甲（M2TW池）",
+      "cap": 0,
+      "note": "T2 主力",
+      "cardImage": "",
+      "subLineId": "yuanmo_sl_fr_seasia",
+      "stats": {
+        "men": 160,
+        "cost": 980,
+        "upkeep": 260,
+        "armour": 30,
+        "meleeAttack": 36,
+        "meleeDefence": 25,
+        "chargeBonus": 65,
+        "morale": 41,
+        "missileDamage": 58,
+        "ammo": 25,
+        "range": 165,
+        "shieldBlock": 0,
+        "speed": 36
+      },
+      "traits": [
+        "森林隐蔽",
+        "纪律严明",
+        "反骑兵",
+        "高抗箭格挡",
+        "高破甲远程"
+      ],
+      "formations": [
+        "枪墙",
+        "空心方阵"
+      ]
+    },
+    {
+      "id": "yuanmo_fr_sa_t3",
+      "name": "王家近卫步兵 / 战象队",
+      "lineId": "yuanmo_frontier",
+      "tier": 3,
+      "role": "精锐近卫/战象",
+      "factions": "越/占/真腊/暹/缅",
+      "armourId": "V49",
+      "overrideLook": "王家华甲 + 战象模板（限募）",
+      "cap": 2,
+      "note": "T3 精锐上限",
+      "cardImage": "",
+      "subLineId": "yuanmo_sl_fr_seasia",
+      "stats": {
+        "men": 24,
+        "cost": 1100,
+        "upkeep": 249,
+        "armour": 50,
+        "meleeAttack": 47,
+        "meleeDefence": 42,
+        "chargeBonus": 109,
+        "morale": 55,
+        "missileDamage": 0,
+        "ammo": 0,
+        "range": 0,
+        "shieldBlock": 0,
+        "speed": 44
+      },
+      "traits": [
+        "巨兽践踏",
+        "惊骇敌军"
+      ],
+      "formations": [
+        "疏散阵"
+      ]
     }
   ]
 }

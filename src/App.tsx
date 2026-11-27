@@ -1,66 +1,80 @@
 import React, { useEffect, useState } from 'react';
 import {
   BookOpen,
+  Box,
+  Bug,
+  ClipboardList,
+  Cloud,
+  CloudOff,
   ExternalLink,
   Image as ImageIcon,
-  KeyRound,
-  Layers,
   Map as MapIcon,
   RefreshCw,
-  Shield,
   Swords,
+  TrendingUp,
+  UserCheck,
   Users,
 } from 'lucide-react';
 import type {
-  ArmoursData,
   AuthState,
+  BugsData,
   GalleryData,
   MapRegionsData,
+  MembersData,
+  ModelAssetsData,
   ModUnitsData,
-  PermissionsData,
   SiteConfig,
+  TasksData,
+  TeamMember,
 } from './types';
 import {
-  fetchDataJson,
-  fetchDataText,
-  resolveEffectiveAccess,
-  saveDataJson,
-  saveDataText,
-  verifyGitHubToken,
-} from './lib/github';
-import { LoginModal } from './components/LoginModal';
-import { PlanView } from './components/PlanView';
+  getSavedMemberId,
+  initSyncAuth,
+  loadJsonWithLocalFallback,
+  loadTextWithLocalFallback,
+  persistJson,
+  persistText,
+  setSavedMemberId,
+} from './lib/teamSync';
+import { ProgressDashboard } from './components/ProgressDashboard';
+import { MembersPanel } from './components/MembersPanel';
+import { TasksPanel } from './components/TasksPanel';
+import { BugsPanel } from './components/BugsPanel';
+import { ModelAssetsPanel } from './components/ModelAssetsPanel';
+import { ModUnitsWorkbench } from './components/ModUnitsWorkbench';
 import { MapWorkbench } from './components/MapWorkbench';
-import { ArmourCatalog } from './components/ArmourCatalog';
-import { UnitsWorkbench } from './components/UnitsWorkbench';
+import { PlanView } from './components/PlanView';
 import { MediaGallery } from './components/MediaGallery';
-import { PermissionsPanel } from './components/PermissionsPanel';
 
 type TabId =
-  | 'plan'
-  | 'map'
-  | 'armours'
+  | 'dashboard'
+  | 'members'
+  | 'tasks'
+  | 'bugs'
+  | 'assets'
   | 'jiashen'
   | 'shaosong'
   | 'yuanmo'
-  | 'frontier'
-  | 'gallery'
-  | 'permissions';
+  | 'map'
+  | 'plan'
+  | 'gallery';
 
 export function App() {
-  const [tab, setTab] = useState<TabId>('plan');
-  const [loginOpen, setLoginOpen] = useState(false);
+  const [tab, setTab] = useState<TabId>('dashboard');
 
   const [cfg, setCfg] = useState<SiteConfig | null>(null);
-  const [auth, setAuth] = useState<AuthState | null>(null);
-  const [perms, setPerms] = useState<PermissionsData | null>(null);
-  const [planMd, setPlanMd] = useState('');
-  const [mapData, setMapData] = useState<MapRegionsData | null>(null);
-  const [armoursData, setArmoursData] = useState<ArmoursData | null>(null);
+  const [syncAuth, setSyncAuth] = useState<AuthState | null>(null);
+  const [membersData, setMembersData] = useState<MembersData | null>(null);
+  const [currentMember, setCurrentMember] = useState<TeamMember | null>(null);
+
+  const [tasksData, setTasksData] = useState<TasksData | null>(null);
+  const [bugsData, setBugsData] = useState<BugsData | null>(null);
+  const [assetsData, setAssetsData] = useState<ModelAssetsData | null>(null);
   const [jiashenData, setJiashenData] = useState<ModUnitsData | null>(null);
   const [shaosongData, setShaosongData] = useState<ModUnitsData | null>(null);
   const [yuanmoData, setYuanmoData] = useState<ModUnitsData | null>(null);
-  const [frontierData, setFrontierData] = useState<ModUnitsData | null>(null);
+  const [mapData, setMapData] = useState<MapRegionsData | null>(null);
+  const [planMd, setPlanMd] = useState('');
   const [galleryData, setGalleryData] = useState<GalleryData | null>(null);
 
   const [loading, setLoading] = useState(true);
@@ -70,34 +84,42 @@ export function App() {
     setToast({ msg, type, link });
     window.setTimeout(() => {
       setToast((cur) => (cur?.msg === msg ? null : cur));
-    }, 5500);
+    }, 5000);
   };
 
-  const loadAll = async (activeCfg: SiteConfig, activeAuth: AuthState | null) => {
+  const loadAll = async (activeCfg: SiteConfig, activeSync: AuthState | null) => {
     setLoading(true);
     try {
-      const [p, md, mp, ar, js, ss, ym, fr, gal] = await Promise.all([
-        fetchDataJson<PermissionsData>('permissions.json', activeCfg, activeAuth),
-        fetchDataText('plan.md', activeCfg, activeAuth),
-        fetchDataJson<MapRegionsData>('map_regions.json', activeCfg, activeAuth),
-        fetchDataJson<ArmoursData>('armours.json', activeCfg, activeAuth),
-        fetchDataJson<ModUnitsData>('units_jiashen.json', activeCfg, activeAuth),
-        fetchDataJson<ModUnitsData>('units_shaosong.json', activeCfg, activeAuth),
-        fetchDataJson<ModUnitsData>('units_yuanmo.json', activeCfg, activeAuth),
-        fetchDataJson<ModUnitsData>('units_frontier.json', activeCfg, activeAuth),
-        fetchDataJson<GalleryData>('gallery.json', activeCfg, activeAuth),
+      const [mem, tsk, bug, ast, js, ss, ym, mp, md, gal] = await Promise.all([
+        loadJsonWithLocalFallback<MembersData>('members.json', activeCfg, activeSync),
+        loadJsonWithLocalFallback<TasksData>('tasks.json', activeCfg, activeSync),
+        loadJsonWithLocalFallback<BugsData>('bugs.json', activeCfg, activeSync),
+        loadJsonWithLocalFallback<ModelAssetsData>('model_assets.json', activeCfg, activeSync),
+        loadJsonWithLocalFallback<ModUnitsData>('units_jiashen.json', activeCfg, activeSync),
+        loadJsonWithLocalFallback<ModUnitsData>('units_shaosong.json', activeCfg, activeSync),
+        loadJsonWithLocalFallback<ModUnitsData>('units_yuanmo.json', activeCfg, activeSync),
+        loadJsonWithLocalFallback<MapRegionsData>('map_regions.json', activeCfg, activeSync),
+        loadTextWithLocalFallback('plan.md', activeCfg, activeSync),
+        loadJsonWithLocalFallback<GalleryData>('gallery.json', activeCfg, activeSync),
       ]);
-      setPerms(p);
-      setPlanMd(md);
-      setMapData(mp);
-      setArmoursData(ar);
+      setMembersData(mem);
+      setTasksData(tsk);
+      setBugsData(bug);
+      setAssetsData(ast);
       setJiashenData(js);
       setShaosongData(ss);
       setYuanmoData(ym);
-      setFrontierData(fr);
+      setMapData(mp);
+      setPlanMd(md);
       setGalleryData(gal);
+
+      const savedId = getSavedMemberId();
+      if (savedId) {
+        const found = mem.members.find((m) => m.id === savedId) || null;
+        setCurrentMember(found);
+      }
     } catch (err: any) {
-      showToast(err?.message || '加载数据失败', 'err');
+      showToast(err?.message || '加载协作数据失败', 'err');
     } finally {
       setLoading(false);
     }
@@ -109,29 +131,22 @@ export function App() {
         const res = await fetch(`./data/config.json?_t=${Date.now()}`);
         const loadedCfg = (await res.json()) as SiteConfig;
         setCfg(loadedCfg);
-
-        let restoredAuth: AuthState | null = null;
-        const savedToken = localStorage.getItem('twm_gh_token');
-        const savedMode = (localStorage.getItem('twm_publish_mode') as 'direct' | 'pr') || 'direct';
-        if (savedToken) {
-          try {
-            restoredAuth = await verifyGitHubToken(savedToken, loadedCfg, savedMode);
-            setAuth(restoredAuth);
-          } catch {
-            localStorage.removeItem('twm_gh_token');
-          }
-        }
-        await loadAll(loadedCfg, restoredAuth);
+        const restoredSync = await initSyncAuth(loadedCfg);
+        setSyncAuth(restoredSync);
+        await loadAll(loadedCfg, restoredSync);
       } catch (err: any) {
-        showToast(err?.message || '初始化失败', 'err');
+        showToast(err?.message || '站点初始化失败', 'err');
         setLoading(false);
       }
     })();
   }, []);
 
-  const access = resolveEffectiveAccess(auth, perms);
+  const selectMember = (m: TeamMember | null) => {
+    setCurrentMember(m);
+    setSavedMemberId(m?.id || '');
+  };
 
-  const commitJson = async <T,>(
+  const saveJson = async <T,>(
     fileName: string,
     nextData: T,
     setter: (v: T) => void,
@@ -139,283 +154,442 @@ export function App() {
   ) => {
     if (!cfg) return;
     setter(nextData);
-    if (!auth) {
-      showToast('未登录 GitHub，改动仅保留在当前浏览器预览中', 'err');
-      return;
-    }
     try {
-      const res = await saveDataJson(fileName, nextData, `${message} (by @${auth.login})`, cfg, auth);
-      if (res.mode === 'pr') {
-        showToast('已自动创建审核 PR，等待管理员合并', 'ok', res.prUrl);
+      const actor = currentMember?.nickname || '匿名成员';
+      const res = await persistJson(fileName, nextData, message, actor, cfg, syncAuth);
+      if (res.mode === 'cloud') {
+        showToast('已实时同步到团队仓库（全员可见）', 'ok', res.link);
       } else {
-        showToast('已直接提交至 GitHub 仓库（约 30 秒自动发布）', 'ok', res.commitUrl);
+        showToast('已保存到当前浏览器（如需全队共享，请点击「团队成员」配置同步链接或导出快照）', 'ok');
       }
     } catch (err: any) {
-      showToast(err?.message || '提交失败', 'err');
+      showToast(err?.message || '保存失败', 'err');
     }
   };
 
-  const commitPlan = async (nextMd: string) => {
+  const savePlan = async (nextMd: string) => {
     if (!cfg) return;
     setPlanMd(nextMd);
-    if (!auth) {
-      showToast('未登录 GitHub，改动仅保留在本地预览', 'err');
-      return;
-    }
     try {
-      const res = await saveDataText('plan.md', nextMd, `docs: update redesign plan by @${auth.login}`, cfg, auth);
-      if (res.mode === 'pr') {
-        showToast('文档修改已发起 PR 审核', 'ok', res.prUrl);
-      } else {
-        showToast('总设计文档已提交到 GitHub', 'ok', res.commitUrl);
-      }
+      const actor = currentMember?.nickname || '匿名成员';
+      const res = await persistText('plan.md', nextMd, 'docs: update master plan', actor, cfg, syncAuth);
+      showToast(res.mode === 'cloud' ? '总设计文档已同步到云端' : '文档已保存到本地浏览器', 'ok', res.link);
     } catch (err: any) {
       showToast(err?.message || '保存文档失败', 'err');
     }
   };
 
-  const navItems: { id: TabId; label: string; icon: React.ReactNode; badge?: string }[] = [
-    { id: 'plan', label: '总设计文档', icon: <BookOpen className="h-4 w-4" /> },
+  const exportSnapshot = () => {
+    const bundle = {
+      exportedAt: new Date().toISOString(),
+      exportedBy: currentMember?.nickname || 'guest',
+      members: membersData,
+      tasks: tasksData,
+      bugs: bugsData,
+      model_assets: assetsData,
+      units_jiashen: jiashenData,
+      units_shaosong: shaosongData,
+      units_yuanmo: yuanmoData,
+    };
+    const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `TotalWarMod_collab_snapshot_${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('已导出全站协作快照 JSON，可发群里合并');
+  };
+
+  const importSnapshot = async (file: File) => {
+    try {
+      const parsed = JSON.parse(await file.text());
+      if (parsed.members) await saveJson('members.json', parsed.members, setMembersData, 'import: members');
+      if (parsed.tasks) await saveJson('tasks.json', parsed.tasks, setTasksData, 'import: tasks');
+      if (parsed.bugs) await saveJson('bugs.json', parsed.bugs, setBugsData, 'import: bugs');
+      if (parsed.model_assets)
+        await saveJson('model_assets.json', parsed.model_assets, setAssetsData, 'import: model_assets');
+      if (parsed.units_jiashen)
+        await saveJson('units_jiashen.json', parsed.units_jiashen, setJiashenData, 'import: jiashen');
+      if (parsed.units_shaosong)
+        await saveJson('units_shaosong.json', parsed.units_shaosong, setShaosongData, 'import: shaosong');
+      if (parsed.units_yuanmo)
+        await saveJson('units_yuanmo.json', parsed.units_yuanmo, setYuanmoData, 'import: yuanmo');
+      showToast('协作快照已成功导入并更新！');
+    } catch {
+      showToast('快照 JSON 格式无效', 'err');
+    }
+  };
+
+  const openBugs = bugsData?.bugs.filter((b) => b.status === 'open' || b.status === 'in_progress').length;
+  const navGroups: {
+    group: string;
+    items: { id: TabId; label: string; icon: React.ReactNode; badge?: string }[];
+  }[] = [
     {
-      id: 'map',
-      label: '大地图 300 城',
-      icon: <MapIcon className="h-4 w-4" />,
-      badge: mapData
-        ? `${mapData.regions.filter((r) => r.status === 'keep' && r.theater !== '海域与水系' && r.theater !== '不可通行区域').length}`
-        : undefined,
+      group: '团队协作',
+      items: [
+        { id: 'dashboard', label: '总进度与筛选看板', icon: <TrendingUp className="h-4 w-4" /> },
+        {
+          id: 'members',
+          label: '团队成员（注册/登录）',
+          icon: <Users className="h-4 w-4" />,
+          badge: membersData ? `${membersData.members.length}` : undefined,
+        },
+        {
+          id: 'tasks',
+          label: '团队分工与任务领取',
+          icon: <ClipboardList className="h-4 w-4" />,
+          badge: tasksData ? `${tasksData.tasks.filter((t) => t.status !== 'done').length}` : undefined,
+        },
+        {
+          id: 'bugs',
+          label: 'Bug 记录与追踪',
+          icon: <Bug className="h-4 w-4" />,
+          badge: openBugs ? `${openBugs}` : undefined,
+        },
+      ],
     },
     {
-      id: 'armours',
-      label: '甲胄图库 & 规范',
-      icon: <Shield className="h-4 w-4" />,
-      badge: armoursData ? `${armoursData.armours.length}` : undefined,
+      group: '建模资产 & 三大 Mod 兵种',
+      items: [
+        {
+          id: 'assets',
+          label: '建模资产库',
+          icon: <Box className="h-4 w-4" />,
+          badge: assetsData ? `${assetsData.assets.length}` : undefined,
+        },
+        {
+          id: 'jiashen',
+          label: '甲申 1644 兵种线',
+          icon: <Swords className="h-4 w-4" />,
+          badge: jiashenData ? `${jiashenData.subLines.length}线` : undefined,
+        },
+        {
+          id: 'shaosong',
+          label: '绍宋 1127 兵种线',
+          icon: <Swords className="h-4 w-4" />,
+          badge: shaosongData ? `${shaosongData.subLines.length}线` : undefined,
+        },
+        {
+          id: 'yuanmo',
+          label: '元末 1360 兵种线',
+          icon: <Swords className="h-4 w-4" />,
+          badge: yuanmoData ? `${yuanmoData.subLines.length}线` : undefined,
+        },
+      ],
     },
     {
-      id: 'jiashen',
-      label: '甲申 1644 兵种',
-      icon: <Swords className="h-4 w-4" />,
-      badge: jiashenData ? `${jiashenData.units.length}` : undefined,
+      group: '地图与文档',
+      items: [
+        { id: 'map', label: '大地图 300 城', icon: <MapIcon className="h-4 w-4" /> },
+        { id: 'plan', label: '总设计文档', icon: <BookOpen className="h-4 w-4" /> },
+        { id: 'gallery', label: '共享参考图库', icon: <ImageIcon className="h-4 w-4" /> },
+      ],
     },
-    {
-      id: 'shaosong',
-      label: '绍宋 1127 兵种',
-      icon: <Swords className="h-4 w-4" />,
-      badge: shaosongData ? `${shaosongData.units.length}` : undefined,
-    },
-    {
-      id: 'yuanmo',
-      label: '元末 1360 兵种',
-      icon: <Swords className="h-4 w-4" />,
-      badge: yuanmoData ? `${yuanmoData.units.length}` : undefined,
-    },
-    {
-      id: 'frontier',
-      label: '外藩 T1–T3 简线',
-      icon: <Layers className="h-4 w-4" />,
-      badge: frontierData ? `${frontierData.units.length}` : undefined,
-    },
-    {
-      id: 'gallery',
-      label: '团队共享图库',
-      icon: <ImageIcon className="h-4 w-4" />,
-      badge: galleryData ? `${galleryData.items.length}` : undefined,
-    },
-    { id: 'permissions', label: '权限与修改日志', icon: <Users className="h-4 w-4" /> },
   ];
 
+  const allNavItems = navGroups.flatMap((g) => g.items);
+
   return (
-    <div className="flex min-h-screen flex-col bg-stone-950 text-stone-100 lg:flex-row">
-      {/* Sidebar */}
-      <aside className="flex w-full shrink-0 flex-col border-b border-stone-800 bg-stone-950 lg:w-64 lg:border-b-0 lg:border-r">
-        <div className="border-b border-stone-800 px-5 py-4">
+    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 lg:flex-row">
+      {/* Crisp White Sidebar */}
+      <aside className="flex w-full shrink-0 flex-col border-b border-slate-200 bg-white lg:w-64 lg:border-b-0 lg:border-r">
+        <div className="border-b border-slate-200 px-5 py-4">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-sm font-black text-stone-950 shadow">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-sm font-black text-white shadow-xs">
               TW
             </div>
             <div>
-              <div className="text-sm font-bold text-stone-100">{cfg?.siteTitle || 'TotalWarMod Hub'}</div>
-              <div className="text-[11px] text-stone-400">{cfg?.subtitle || '甲申 · 绍宋 · 元末'}</div>
+              <div className="text-sm font-bold text-slate-900">
+                {cfg?.siteTitle || 'TotalWarMod 团队协作中心'}
+              </div>
+              <div className="text-[11px] text-slate-500">
+                {cfg?.subtitle || '甲申 · 绍宋 · 元末'}
+              </div>
             </div>
           </div>
         </div>
 
-        <nav className="flex flex-1 gap-1 overflow-x-auto p-3 lg:flex-col">
-          {navItems.map((item) => (
-            <button
-              key={item.id}
-              onClick={() => setTab(item.id)}
-              className={`flex shrink-0 items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs font-medium transition ${
-                tab === item.id
-                  ? 'bg-amber-500/15 text-amber-200 ring-1 ring-amber-500/40'
-                  : 'text-stone-400 hover:bg-stone-900 hover:text-stone-100'
-              }`}
-            >
-              <span className="flex items-center gap-2.5">
-                {item.icon}
-                {item.label}
-              </span>
-              {item.badge && (
-                <span className="rounded-md bg-stone-900 px-1.5 py-0.5 font-mono text-[10px] text-stone-400">
-                  {item.badge}
-                </span>
-              )}
-            </button>
+        <nav className="flex-1 space-y-4 overflow-y-auto p-3">
+          {navGroups.map((grp) => (
+            <div key={grp.group}>
+              <div className="mb-1.5 px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                {grp.group}
+              </div>
+              <div className="flex gap-1 overflow-x-auto lg:flex-col">
+                {grp.items.map((item) => (
+                  <button
+                    key={item.id}
+                    onClick={() => setTab(item.id)}
+                    className={`flex shrink-0 items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs font-medium transition ${
+                      tab === item.id
+                        ? 'bg-blue-50 text-blue-700 ring-1 ring-blue-200'
+                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                    }`}
+                  >
+                    <span className="flex items-center gap-2.5">
+                      {item.icon}
+                      {item.label}
+                    </span>
+                    {item.badge && (
+                      <span
+                        className={`rounded-md px-1.5 py-0.5 font-mono text-[10px] ${
+                          tab === item.id
+                            ? 'bg-blue-100 text-blue-800'
+                            : 'bg-slate-100 text-slate-500'
+                        }`}
+                      >
+                        {item.badge}
+                      </span>
+                    )}
+                  </button>
+                ))}
+              </div>
+            </div>
           ))}
         </nav>
 
-        <div className="hidden border-t border-stone-800 p-4 text-[11px] text-stone-500 lg:block">
-          <div>Hosted on GitHub Pages</div>
-          {cfg && (
+        <div className="hidden border-t border-slate-200 p-4 text-[11px] text-slate-500 lg:block">
+          <div className="flex items-center justify-between">
+            <span>TotalWarMod Org</span>
             <a
-              href={`https://github.com/${cfg.owner}/${cfg.repo}`}
+              href="https://github.com/TotalWarMod"
               target="_blank"
               rel="noreferrer"
-              className="mt-1 inline-flex items-center gap-1 text-stone-400 hover:text-amber-300"
+              className="inline-flex items-center gap-0.5 font-medium text-blue-600 hover:underline"
             >
-              {cfg.owner}/{cfg.repo}
+              GitHub
               <ExternalLink className="h-3 w-3" />
             </a>
-          )}
+          </div>
+          <a
+            href="https://github.com/TotalWarMod/TotalWarModSkill"
+            target="_blank"
+            rel="noreferrer"
+            className="mt-1 inline-flex items-center gap-1 text-slate-500 hover:text-blue-600"
+          >
+            AI Skill 教程库
+            <ExternalLink className="h-3 w-3" />
+          </a>
         </div>
       </aside>
 
       {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-3 border-b border-stone-800 bg-stone-950/90 px-5 py-3 backdrop-blur">
-          <div className="flex items-center gap-2 text-sm font-semibold text-stone-200">
-            {navItems.find((n) => n.id === tab)?.label}
-            {auth && (
-              <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
-                {access.role === 'admin' ? '管理员模式' : access.role === 'editor' ? '编辑模式' : '只读模式'}
-              </span>
-            )}
+        <header className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white/95 px-5 py-3 backdrop-blur">
+          <div className="flex items-center gap-2.5">
+            <h1 className="text-sm font-bold text-slate-900">
+              {allNavItems.find((n) => n.id === tab)?.label}
+            </h1>
+            <span
+              className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
+                syncAuth
+                  ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                  : 'border-amber-200 bg-amber-50 text-amber-700'
+              }`}
+            >
+              {syncAuth ? <Cloud className="h-3 w-3" /> : <CloudOff className="h-3 w-3" />}
+              {syncAuth ? '云端实时同步' : '本地保存模式'}
+            </span>
           </div>
 
           <div className="flex items-center gap-2">
             {cfg && (
               <button
-                onClick={() => loadAll(cfg, auth)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-stone-800 bg-stone-900 px-3 py-1.5 text-xs text-stone-300 hover:bg-stone-800"
-                title="拉取最新仓库数据"
+                onClick={() => loadAll(cfg, syncAuth)}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
               >
                 <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
-                同步数据
+                刷新
               </button>
             )}
 
             <button
-              onClick={() => setLoginOpen(true)}
-              className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
-                auth
-                  ? 'border border-emerald-700/60 bg-emerald-950/50 text-emerald-200 hover:bg-emerald-900/50'
-                  : 'bg-amber-500 text-stone-950 hover:bg-amber-400'
+              onClick={() => setTab('members')}
+              className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
+                currentMember
+                  ? 'border border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
+                  : 'bg-blue-600 text-white hover:bg-blue-700'
               }`}
             >
-              {auth?.avatarUrl ? (
-                <img src={auth.avatarUrl} alt="" className="h-4 w-4 rounded-full" />
-              ) : (
-                <KeyRound className="h-3.5 w-3.5" />
-              )}
-              {auth ? `@${auth.login}` : '登录编辑 / 传图'}
+              <UserCheck className="h-3.5 w-3.5" />
+              {currentMember ? `${currentMember.nickname} · ${currentMember.role}` : '成员注册 / 登录（免 GitHub）'}
             </button>
           </div>
         </header>
 
+        {/* Prompt banner for unregistered teammates */}
+        {!loading && !currentMember && tab !== 'members' && (
+          <div className="border-b border-blue-100 bg-blue-50/70 px-5 py-2.5 text-xs text-blue-900">
+            <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
+              <span>
+                欢迎来到 TotalWarMod 协作站！<strong>无需 GitHub 账号</strong>，先登记你的昵称和分工，即可领取任务、记录 Bug、上传建模资产与绑定兵种线路。
+              </span>
+              <button
+                onClick={() => setTab('members')}
+                className="rounded-lg bg-blue-600 px-3 py-1 text-xs font-semibold text-white hover:bg-blue-700"
+              >
+                去注册 / 登录 →
+              </button>
+            </div>
+          </div>
+        )}
+
         <main className="mx-auto w-full max-w-7xl flex-1 p-5">
           {loading ? (
-            <div className="flex h-64 items-center justify-center text-sm text-stone-400">
+            <div className="flex h-64 items-center justify-center text-sm text-slate-500">
               正在加载三大 Mod 协作数据...
             </div>
           ) : (
             <>
-              {tab === 'plan' && (
-                <PlanView markdown={planMd} canEdit={access.canEditScope('plan')} onSave={commitPlan} />
+              {tab === 'dashboard' &&
+                jiashenData &&
+                shaosongData &&
+                yuanmoData &&
+                tasksData &&
+                bugsData &&
+                assetsData &&
+                membersData && (
+                  <ProgressDashboard
+                    jiashen={jiashenData}
+                    shaosong={shaosongData}
+                    yuanmo={yuanmoData}
+                    tasks={tasksData.tasks}
+                    bugs={bugsData.bugs}
+                    assets={assetsData.assets}
+                    members={membersData.members}
+                    onNavigate={(t) => setTab(t as TabId)}
+                  />
+                )}
+
+              {tab === 'members' && membersData && tasksData && bugsData && assetsData && cfg && (
+                <MembersPanel
+                  data={membersData}
+                  currentMember={currentMember}
+                  tasks={tasksData.tasks}
+                  bugs={bugsData.bugs}
+                  assets={assetsData.assets}
+                  cfg={cfg}
+                  syncAuth={syncAuth}
+                  onSelectMember={selectMember}
+                  onSaveMembers={(next, msg) => saveJson('members.json', next, setMembersData, msg)}
+                  onSyncAuthChange={(next) => {
+                    setSyncAuth(next);
+                    if (next) loadAll(cfg, next);
+                  }}
+                  onExportAllSnapshot={exportSnapshot}
+                  onImportAllSnapshot={importSnapshot}
+                  onToast={showToast}
+                />
               )}
+
+              {tab === 'tasks' && tasksData && membersData && (
+                <TasksPanel
+                  data={tasksData}
+                  members={membersData.members}
+                  currentMember={currentMember}
+                  onSave={(next, msg) => saveJson('tasks.json', next, setTasksData, msg)}
+                  onToast={showToast}
+                  onRequireLogin={() => setTab('members')}
+                />
+              )}
+
+              {tab === 'bugs' && bugsData && membersData && cfg && (
+                <BugsPanel
+                  data={bugsData}
+                  members={membersData.members}
+                  currentMember={currentMember}
+                  cfg={cfg}
+                  syncAuth={syncAuth}
+                  onSave={(next, msg) => saveJson('bugs.json', next, setBugsData, msg)}
+                  onToast={showToast}
+                  onRequireLogin={() => setTab('members')}
+                />
+              )}
+
+              {tab === 'assets' && assetsData && jiashenData && shaosongData && yuanmoData && cfg && (
+                <ModelAssetsPanel
+                  data={assetsData}
+                  allModUnits={[jiashenData, shaosongData, yuanmoData]}
+                  currentMember={currentMember}
+                  cfg={cfg}
+                  syncAuth={syncAuth}
+                  onSave={(next, msg) => saveJson('model_assets.json', next, setAssetsData, msg)}
+                  onToast={showToast}
+                  onRequireLogin={() => setTab('members')}
+                />
+              )}
+
+              {tab === 'jiashen' && jiashenData && assetsData && membersData && (
+                <ModUnitsWorkbench
+                  key="jiashen"
+                  data={jiashenData}
+                  assets={assetsData.assets}
+                  members={membersData.members}
+                  currentMember={currentMember}
+                  onSave={(next, msg) => saveJson('units_jiashen.json', next, setJiashenData, msg)}
+                  onJumpToAssets={() => setTab('assets')}
+                  onToast={showToast}
+                  onRequireLogin={() => setTab('members')}
+                />
+              )}
+
+              {tab === 'shaosong' && shaosongData && assetsData && membersData && (
+                <ModUnitsWorkbench
+                  key="shaosong"
+                  data={shaosongData}
+                  assets={assetsData.assets}
+                  members={membersData.members}
+                  currentMember={currentMember}
+                  onSave={(next, msg) => saveJson('units_shaosong.json', next, setShaosongData, msg)}
+                  onJumpToAssets={() => setTab('assets')}
+                  onToast={showToast}
+                  onRequireLogin={() => setTab('members')}
+                />
+              )}
+
+              {tab === 'yuanmo' && yuanmoData && assetsData && membersData && (
+                <ModUnitsWorkbench
+                  key="yuanmo"
+                  data={yuanmoData}
+                  assets={assetsData.assets}
+                  members={membersData.members}
+                  currentMember={currentMember}
+                  onSave={(next, msg) => saveJson('units_yuanmo.json', next, setYuanmoData, msg)}
+                  onJumpToAssets={() => setTab('assets')}
+                  onToast={showToast}
+                  onRequireLogin={() => setTab('members')}
+                />
+              )}
+
               {tab === 'map' && mapData && cfg && (
                 <MapWorkbench
                   data={mapData}
                   cfg={cfg}
-                  auth={auth}
-                  canEdit={access.canEditScope('map')}
-                  onSave={(next, msg) => commitJson('map_regions.json', next, setMapData, msg)}
+                  auth={syncAuth}
+                  canEdit={Boolean(currentMember)}
+                  onSave={(next, msg) => saveJson('map_regions.json', next, setMapData, msg)}
                   onToast={showToast}
                 />
               )}
-              {tab === 'armours' && armoursData && cfg && (
-                <ArmourCatalog
-                  data={armoursData}
-                  cfg={cfg}
-                  auth={auth}
-                  canEdit={access.canEditScope('armours')}
-                  onSave={(next, msg) => commitJson('armours.json', next, setArmoursData, msg)}
-                  onToast={showToast}
+
+              {tab === 'plan' && (
+                <PlanView
+                  markdown={planMd}
+                  canEdit={Boolean(currentMember)}
+                  onSave={savePlan}
                 />
               )}
-              {tab === 'jiashen' && jiashenData && armoursData && cfg && (
-                <UnitsWorkbench
-                  key="jiashen"
-                  data={jiashenData}
-                  armours={armoursData.armours}
-                  cfg={cfg}
-                  auth={auth}
-                  canEdit={access.canEditScope('jiashen')}
-                  onSave={(next, msg) => commitJson('units_jiashen.json', next, setJiashenData, msg)}
-                  onToast={showToast}
-                />
-              )}
-              {tab === 'shaosong' && shaosongData && armoursData && cfg && (
-                <UnitsWorkbench
-                  key="shaosong"
-                  data={shaosongData}
-                  armours={armoursData.armours}
-                  cfg={cfg}
-                  auth={auth}
-                  canEdit={access.canEditScope('shaosong')}
-                  onSave={(next, msg) => commitJson('units_shaosong.json', next, setShaosongData, msg)}
-                  onToast={showToast}
-                />
-              )}
-              {tab === 'yuanmo' && yuanmoData && armoursData && cfg && (
-                <UnitsWorkbench
-                  key="yuanmo"
-                  data={yuanmoData}
-                  armours={armoursData.armours}
-                  cfg={cfg}
-                  auth={auth}
-                  canEdit={access.canEditScope('yuanmo')}
-                  onSave={(next, msg) => commitJson('units_yuanmo.json', next, setYuanmoData, msg)}
-                  onToast={showToast}
-                />
-              )}
-              {tab === 'frontier' && frontierData && armoursData && cfg && (
-                <UnitsWorkbench
-                  key="frontier"
-                  data={frontierData}
-                  armours={armoursData.armours}
-                  cfg={cfg}
-                  auth={auth}
-                  canEdit={access.canEditScope('frontier')}
-                  onSave={(next, msg) => commitJson('units_frontier.json', next, setFrontierData, msg)}
-                  onToast={showToast}
-                />
-              )}
+
               {tab === 'gallery' && galleryData && cfg && (
                 <MediaGallery
                   data={galleryData}
                   cfg={cfg}
-                  auth={auth}
-                  canEdit={access.canEditScope('gallery')}
-                  onSave={(next, msg) => commitJson('gallery.json', next, setGalleryData, msg)}
+                  auth={syncAuth}
+                  canEdit={Boolean(currentMember)}
+                  onSave={(next, msg) => saveJson('gallery.json', next, setGalleryData, msg)}
                   onToast={showToast}
-                />
-              )}
-              {tab === 'permissions' && perms && cfg && (
-                <PermissionsPanel
-                  data={perms}
-                  cfg={cfg}
-                  auth={auth}
-                  canManage={access.canManagePermissions}
-                  onSave={(next, msg) => commitJson('permissions.json', next, setPerms, msg)}
                 />
               )}
             </>
@@ -423,25 +597,12 @@ export function App() {
         </main>
       </div>
 
-      {cfg && (
-        <LoginModal
-          open={loginOpen}
-          onClose={() => setLoginOpen(false)}
-          cfg={cfg}
-          auth={auth}
-          onAuthChange={(next) => {
-            setAuth(next);
-            if (next) loadAll(cfg, next);
-          }}
-        />
-      )}
-
       {toast && (
         <div
-          className={`fixed bottom-5 right-5 z-50 flex max-w-md items-center gap-3 rounded-xl border px-4 py-3 text-xs shadow-2xl ${
+          className={`fixed bottom-5 right-5 z-50 flex max-w-md items-center gap-3 rounded-xl border px-4 py-3 text-xs shadow-xl ${
             toast.type === 'err'
-              ? 'border-red-700 bg-red-950/95 text-red-100'
-              : 'border-emerald-700 bg-emerald-950/95 text-emerald-100'
+              ? 'border-rose-200 bg-rose-50 text-rose-900'
+              : 'border-emerald-200 bg-white text-slate-900'
           }`}
         >
           <span>{toast.msg}</span>
@@ -450,7 +611,7 @@ export function App() {
               href={toast.link}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex shrink-0 items-center gap-1 rounded bg-white/10 px-2 py-0.5 font-medium underline"
+              className="inline-flex shrink-0 items-center gap-1 rounded bg-blue-50 px-2 py-0.5 font-semibold text-blue-700 underline"
             >
               查看
               <ExternalLink className="h-3 w-3" />
@@ -461,4 +622,5 @@ export function App() {
     </div>
   );
 }
+
 export default App;

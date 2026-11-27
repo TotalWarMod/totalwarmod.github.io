@@ -1,12 +1,4 @@
-import type {
-  AuthState,
-  CommitEntry,
-  EditScope,
-  MemberRole,
-  PermissionsData,
-  SiteConfig,
-  UploadedImage,
-} from '../types';
+import type { AuthState, CommitEntry, SiteConfig, UploadedImage } from '../types';
 import { optimizeImageForGitHub, slugifyFilename } from './image';
 
 const GH_API = 'https://api.github.com';
@@ -48,7 +40,7 @@ export async function verifyGitHubToken(
   const cleanToken = token.trim();
   const userRes = await fetch(`${GH_API}/user`, { headers: ghHeaders(cleanToken) });
   if (!userRes.ok) {
-    throw new Error(`Token 验证失败（HTTP ${userRes.status}），请确认 Token 未过期且格式正确`);
+    throw new Error(`同步口令验证失败（HTTP ${userRes.status}），请确认 Token 未过期`);
   }
   const user = await userRes.json();
 
@@ -80,75 +72,11 @@ export async function verifyGitHubToken(
   };
 }
 
-/**
- * Resolve effective user role & scopes from GitHub repo permissions + permissions.json
- */
-export function resolveEffectiveAccess(
-  auth: AuthState | null,
-  perms: PermissionsData | null
-): {
-  role: MemberRole;
-  scopes: EditScope[];
-  canManagePermissions: boolean;
-  canEditScope: (scope: EditScope) => boolean;
-} {
-  if (!auth) {
-    return {
-      role: 'viewer',
-      scopes: [],
-      canManagePermissions: false,
-      canEditScope: () => false,
-    };
-  }
-
-  const loginLower = auth.login.toLowerCase();
-  const entry = perms?.members.find((m) => m.username.toLowerCase() === loginLower);
-
-  // GitHub repo admin always has admin power
-  if (auth.repoPerms.admin || entry?.role === 'admin') {
-    return {
-      role: 'admin',
-      scopes: ['all'],
-      canManagePermissions: true,
-      canEditScope: () => true,
-    };
-  }
-
-  if (entry) {
-    const canEdit = entry.role === 'editor';
-    return {
-      role: entry.role,
-      scopes: entry.scopes,
-      canManagePermissions: false,
-      canEditScope: (scope: EditScope) =>
-        canEdit && (entry.scopes.includes('all') || entry.scopes.includes(scope)),
-    };
-  }
-
-  // Anyone with GitHub Write access not explicitly listed defaults to editor(all)
-  if (auth.repoPerms.push) {
-    return {
-      role: 'editor',
-      scopes: ['all'],
-      canManagePermissions: false,
-      canEditScope: () => true,
-    };
-  }
-
-  return {
-    role: 'viewer',
-    scopes: [],
-    canManagePermissions: false,
-    canEditScope: () => false,
-  };
-}
-
 export async function fetchDataText(
   relativeDataPath: string,
   cfg: SiteConfig,
   auth: AuthState | null
 ): Promise<string> {
-  // When signed in and repo exists, fetch live from GitHub API to avoid stale Pages cache
   if (auth?.token && auth.repoExists) {
     const repoPath = `public/data/${relativeDataPath}`;
     const res = await fetch(
@@ -191,53 +119,6 @@ async function getFileSha(
   return data.sha;
 }
 
-async function createTempBranch(cfg: SiteConfig, auth: AuthState): Promise<string> {
-  const refRes = await fetch(
-    `${GH_API}/repos/${cfg.owner}/${cfg.repo}/git/ref/heads/${cfg.branch}`,
-    { headers: ghHeaders(auth.token) }
-  );
-  if (!refRes.ok) throw new Error('获取主分支 HEAD 失败');
-  const refData = await refRes.json();
-  const baseSha = refData.object.sha;
-
-  const branchName = `edit/${auth.login.toLowerCase()}-${Date.now().toString(36)}`;
-  const createRes = await fetch(`${GH_API}/repos/${cfg.owner}/${cfg.repo}/git/refs`, {
-    method: 'POST',
-    headers: { ...ghHeaders(auth.token), 'Content-Type': 'application/json' },
-    body: JSON.stringify({ ref: `refs/heads/${branchName}`, sha: baseSha }),
-  });
-  if (!createRes.ok) {
-    const err = await createRes.json().catch(() => ({}));
-    throw new Error(`创建 PR 分支失败：${err.message || createRes.status}`);
-  }
-  return branchName;
-}
-
-async function openPullRequest(
-  branchName: string,
-  title: string,
-  body: string,
-  cfg: SiteConfig,
-  auth: AuthState
-): Promise<string> {
-  const res = await fetch(`${GH_API}/repos/${cfg.owner}/${cfg.repo}/pulls`, {
-    method: 'POST',
-    headers: { ...ghHeaders(auth.token), 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      title,
-      body,
-      head: branchName,
-      base: cfg.branch,
-    }),
-  });
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({}));
-    throw new Error(`创建 PR 失败：${err.message || res.status}`);
-  }
-  const pr = await res.json();
-  return pr.html_url;
-}
-
 export interface SaveResult {
   mode: 'direct' | 'pr';
   commitUrl?: string;
@@ -252,13 +133,9 @@ export async function commitRepoFileBase64(
   auth: AuthState
 ): Promise<SaveResult> {
   if (!auth.repoExists) {
-    throw new Error(
-      `远程仓库 ${cfg.owner}/${cfg.repo} 尚未创建，请先将本项目推送到 GitHub 后再在线提交`
-    );
+    throw new Error(`远程仓库 ${cfg.owner}/${cfg.repo} 未连通`);
   }
-
-  const usePr = auth.publishMode === 'pr' || !auth.repoPerms.push;
-  const targetBranch = usePr ? await createTempBranch(cfg, auth) : cfg.branch;
+  const targetBranch = cfg.branch;
   const existingSha = await getFileSha(repoPath, targetBranch, cfg, auth.token);
 
   const putRes = await fetch(`${GH_API}/repos/${cfg.owner}/${cfg.repo}/contents/${repoPath}`, {
@@ -274,21 +151,10 @@ export async function commitRepoFileBase64(
 
   if (!putRes.ok) {
     const err = await putRes.json().catch(() => ({}));
-    throw new Error(`GitHub 写入失败（HTTP ${putRes.status}）：${err.message || '权限不足或分支受保护'}`);
+    throw new Error(`云端写入失败（HTTP ${putRes.status}）：${err.message || '权限不足或冲突，请刷新后重试'}`);
   }
 
   const putJson = await putRes.json();
-  if (usePr) {
-    const prUrl = await openPullRequest(
-      targetBranch,
-      commitMessage,
-      `由 **@${auth.login}** 通过 TotalWarMod 协作网站提交审核。\n\n变更文件：\`${repoPath}\``,
-      cfg,
-      auth
-    );
-    return { mode: 'pr', prUrl };
-  }
-
   return { mode: 'direct', commitUrl: putJson.commit?.html_url };
 }
 
@@ -324,7 +190,8 @@ export async function uploadImageAsset(
   file: File,
   caption: string,
   cfg: SiteConfig,
-  auth: AuthState | null
+  auth: AuthState | null,
+  uploaderName?: string
 ): Promise<{ image: UploadedImage; saveResult?: SaveResult; localOnly: boolean }> {
   const processed = await optimizeImageForGitHub(file);
   const stamp = Date.now().toString(36);
@@ -333,8 +200,8 @@ export async function uploadImageAsset(
   const repoPath = `public/uploads/${category}/${fileName}`;
   const publicUrl = `./uploads/${category}/${fileName}`;
   const rawUrl = `https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/${cfg.branch}/${repoPath}`;
+  const actor = uploaderName || auth?.login || '成员';
 
-  // If not signed in or repo not yet created on GitHub, allow local preview with dataUrl
   if (!auth || !auth.repoExists) {
     return {
       localOnly: true,
@@ -345,7 +212,7 @@ export async function uploadImageAsset(
         repoPath,
         caption: caption || file.name,
         category,
-        uploadedBy: auth?.login || 'local-preview',
+        uploadedBy: actor,
         uploadedAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
         width: processed.width,
         height: processed.height,
@@ -357,7 +224,7 @@ export async function uploadImageAsset(
   const saveResult = await commitRepoFileBase64(
     repoPath,
     processed.base64,
-    `upload(${category}): ${caption || file.name} by @${auth.login}`,
+    `upload(${category}): ${caption || file.name} [by ${actor}]`,
     cfg,
     auth
   );
@@ -372,7 +239,7 @@ export async function uploadImageAsset(
       repoPath,
       caption: caption || file.name,
       category,
-      uploadedBy: auth.login,
+      uploadedBy: actor,
       uploadedAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
       width: processed.width,
       height: processed.height,
@@ -386,7 +253,7 @@ export async function fetchRecentCommits(
   token?: string
 ): Promise<CommitEntry[]> {
   const res = await fetch(
-    `${GH_API}/repos/${cfg.owner}/${cfg.repo}/commits?sha=${cfg.branch}&per_page=30`,
+    `${GH_API}/repos/${cfg.owner}/${cfg.repo}/commits?sha=${cfg.branch}&per_page=20`,
     { headers: ghHeaders(token) }
   );
   if (!res.ok) return [];
@@ -404,7 +271,6 @@ export async function fetchRecentCommits(
 }
 
 export function resolveImageSrc(img: { url: string; rawUrl?: string }): string {
-  // Prefer rawUrl for freshly uploaded images so users don't wait 30s for Pages rebuild
   if (img.url.startsWith('data:') || img.url.startsWith('http')) return img.url;
   return img.rawUrl || img.url;
 }

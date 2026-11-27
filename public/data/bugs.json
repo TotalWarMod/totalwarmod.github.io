@@ -1,0 +1,80 @@
+{
+  "version": "2.0",
+  "bugs": [
+    {
+      "id": "BUG-001",
+      "title": "元末/绍宋/甲申开局高阶名将技能点显示为 0（如 5 级朱元璋 0 点）",
+      "modId": "all",
+      "category": "技能树与数值",
+      "severity": "P0",
+      "status": "resolved",
+      "assignee": "WhileBug",
+      "reporter": "WhileBug",
+      "description": "原 startpos_romance.esf 开局点为 0 且旧技能坐标与压缩后技能树不匹配，导致 reset_skills() 退还 0 点；同时原版 data__ 未置空且 Lua c:rank() 偏高 1 级。",
+      "resolution": "已直接原位修复 6 个 startpos_romance.esf 的 CAMPAIGN_SKILLS[4] 与根节点坐标，补齐 0 行 data__，脚本改读 CCO Rank。新开档 5 级将领原生即有 13 点。",
+      "screenshots": [],
+      "createdAt": "2026-11-26",
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "BUG-002",
+      "title": "技能树图标全为默认相同图标、缺乏个人专属线",
+      "modId": "all",
+      "category": "技能树与UI",
+      "severity": "P1",
+      "status": "resolved",
+      "assignee": "WhileBug",
+      "reporter": "WhileBug",
+      "description": "绍宋/元末技能路径多余 .png 后缀导致图标失效，且三作技能节点为孤立加数值。",
+      "resolution": "已参照缥缈录重做 310 名名将个人线并绑定原版三国名将 3 主动技，全量替换有效无后缀原版图标，实机截图已确认图标与新效果生效。",
+      "screenshots": [],
+      "createdAt": "2026-11-26",
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "BUG-003",
+      "title": "火枪与火炮兵种战场动作较为草台，缺少专门齐射与炮组动画",
+      "modId": "jiashen",
+      "category": "动作与动画",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "WhileBug",
+      "description": "鸟铳/火铳与红夷大炮目前借用弩兵或简化器械动作，表现力不足，需要从其他全战作品移植正规火枪/火炮动作。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-11-27",
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "BUG-004",
+      "title": "大地图扩展区域色彩过渡生硬、局部地形与 AI 寻址路径需优化",
+      "modId": "all",
+      "category": "大地图与寻路",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "WhileBug",
+      "description": "Map 3.0（sy_map_v4）部分新增地区地图色调与原版中原反差大，且部分地形起伏与 AI 寻址路线仍需打磨。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-11-27",
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "BUG-005",
+      "title": "三作部分兵种沿用原版三国模板微调，战斗数值平衡失调",
+      "modId": "all",
+      "category": "数值平衡",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "WhileBug",
+      "description": "部分 T2–T5 兵种攻防、护甲、火器伤害与维护费曲线未拉开合理梯度，需系统重构平衡表。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-11-27",
+      "updatedAt": "2026-11-27"
+    }
+  ]
+}

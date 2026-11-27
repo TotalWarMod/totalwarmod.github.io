@@ -1,37 +1,30 @@
-# TotalWarMod 协作设计中心 (`totalwarmod.github.io`)
+# TotalWarMod 团队协作中心 (`https://totalwarmod.github.io`)
 
-面向 **`TotalWarMod`** 组织的零服务器多人协作网站（托管于 GitHub Pages），用于统筹管理 **甲申 1644 / 绍宋 1127 / 元末 1360** 三大 Mod 的重做设计：
+面向 **`TotalWarMod`** 组织的多人协作站点（纯白浅色界面，托管于 GitHub Pages），专为包括**不熟悉 GitHub 的建模师、策划、动作与测试同学**在内的全体成员打造，统筹推进 **甲申 1644 / 绍宋 1127 / 元末 1360** 三大 Mod 迭代：
 
-- **总设计文档**：在线 Markdown 阅读、分屏实时编辑并提交到仓库。
-- **大地图 300 城工作台**：511 → 302 区域（299 陆地城 + 31 战略关隘）交互式审阅、保留/删减切换、TSV 导出、地图截图上传。
-- **甲胄图库 & 规范**：甲申 35 套 + 绍宋/元末 82 套独立甲胄，支持批量拖拽 / `Ctrl+V` 上传实拍图与参考图、通道染色区说明、禁宋环臂铠 & 禁蒙古汉风筛选。
-- **三大 Mod 兵种树（T1–T5）+ 外藩（T1–T3）**：按阵营线与 Tier 展示、实时红线违规校验、关联甲胄卡片、上传兵牌图、导出 TSV。
-- **团队共享图库**：自动压缩为轻量化 WebP 上传至 `public/uploads/`，一键复制 Markdown 链接。
-- **权限与修改日志**：结合 GitHub 组织仓库权限 + `public/data/permissions.json` 分模块授权，支持直推 `main` 或自动发起 PR 审核，并实时展示 Git Commit 操作记录。
+## 核心功能模块
 
-## 本地运行
+1. **总进度与多维筛选看板**：按 **Mod / 兵种线路 / 任务类型 / 状态标签（已完成·进行中·待开始）/ 负责人** 实时筛选并动态计算完成度进度条。
+2. **团队成员（免 GitHub 注册与登录）**：成员直接用昵称 + 分工角色 + 个人口令注册登录，无需 GitHub 账号；管理员可在页面绑定一次组织仓库同步通道并生成「免配置邀请链接」发到群里，建模师点开链接即可实现全队云端实时同步（未配云端时自动本地保存并支持一键导入/导出协作快照）。
+3. **团队分工与任务领取**：内置七大核心方向（地图优化、火枪/火炮动作移植、模型重做与大猷大佬验收/特殊人物建模、新机制修复、兵种数值平衡、前期测试、3.1 小版本整合），登录后一键领取/释放任务、标记进行中/已完成。
+4. **Bug 记录与追踪**：支持按 Mod/分类/严重度登记 Bug、上传截图、指派或一键认领负责人、更新解决状态与修复说明，实时统计修复率。
+5. **建模资产库**：盘点当前 107 套写实可用建模（已自动剔除战锤魔幻甲），成员可自由新增和删除建模资产；支持「包内部」与「外部网盘 URL + 提取码」两种位置表单，并支持粘贴/拖拽建模截图与引用关系追踪。
+6. **三大 Mod 兵种线（大线路 → 小线路 → 兵种数值与词条）**：
+   - 甲申 1644、绍宋 1127、元末 1360 各自独立页面；
+   - 页面本体按「大线路 → 小线路」折叠呈现，点击进入小线路后展示完整兵种数值（人数/费用/护甲/攻防/冲锋/士气/盾挡/远程/射程）与中文词条/阵型；
+   - 登录后可直接在小线路（或单兵）中从**建模资产库**选择绑定/更换对应建模（缺失合适写实甲的小线路留空待配模，如东宫专属小线等）。
+7. **大地图 300 城 / 总设计文档 / 共享参考图库**：完整保留并统一升级为清爽白色主题。
+
+## 本地开发与构建
 
 ```bash
-npm install
+npm ci
 npm run dev
+npm run build
 ```
 
-重新从上游三个 Mod 仓库同步初始数据：
+重新从上游数据重建 v2 协作数据：
 
 ```bash
-python3 scripts/seed_data.py
+python scripts/build_hub_v2_data.py
 ```
-
-## 上线到 `https://totalwarmod.github.io`
-
-1. 在 GitHub 组织 `TotalWarMod` 下创建公开仓库 **`totalwarmod.github.io`**（或直接用 `gh repo create TotalWarMod/totalwarmod.github.io --public`）。
-2. 推送本目录代码到 `main` 分支：
-   ```bash
-   git init -b main
-   git add .
-   git commit -m "Initial TotalWarMod collaborative hub"
-   git remote add origin git@github.com:TotalWarMod/totalwarmod.github.io.git
-   git push -u origin main
-   ```
-3. 打开仓库 **Settings → Pages → Build and deployment → Source**，选择 **GitHub Actions**，等待约 1 分钟即可访问 `https://totalwarmod.github.io`。
-4. 在 **Settings → Collaborators and teams** 中把协作者加为 `Write` / `Admin`，再在网站「权限与修改日志」页分配各自负责的编辑模块即可。

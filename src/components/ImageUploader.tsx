@@ -7,6 +7,7 @@ interface Props {
   category: string;
   cfg: SiteConfig;
   auth: AuthState | null;
+  uploaderName?: string;
   disabled?: boolean;
   compact?: boolean;
   placeholder?: string;
@@ -18,6 +19,7 @@ export const ImageUploader: React.FC<Props> = ({
   category,
   cfg,
   auth,
+  uploaderName,
   disabled,
   compact,
   placeholder,
@@ -39,7 +41,14 @@ export const ImageUploader: React.FC<Props> = ({
     setBusy(true);
     try {
       for (const file of list) {
-        const res = await uploadImageAsset(category, file, caption.trim() || file.name, cfg, auth);
+        const res = await uploadImageAsset(
+          category,
+          file,
+          caption.trim() || file.name,
+          cfg,
+          auth,
+          uploaderName
+        );
         onUploaded(res.image, res.localOnly);
       }
       setCaption('');
@@ -81,10 +90,10 @@ export const ImageUploader: React.FC<Props> = ({
           type="button"
           disabled={disabled || busy}
           onClick={() => inputRef.current?.click()}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-1.5 text-xs font-medium text-amber-200 hover:bg-amber-500/20 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 text-[11px] font-medium text-blue-700 hover:bg-blue-100 disabled:cursor-not-allowed disabled:opacity-40"
         >
-          {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ImagePlus className="h-3.5 w-3.5" />}
-          {busy ? '压缩上传中...' : placeholder || '上传图片'}
+          {busy ? <Loader2 className="h-3 w-3 animate-spin" /> : <ImagePlus className="h-3 w-3" />}
+          {busy ? '处理中...' : placeholder || '上传图片'}
         </button>
       </div>
     );
@@ -105,10 +114,10 @@ export const ImageUploader: React.FC<Props> = ({
       }}
       className={`rounded-xl border-2 border-dashed p-4 transition ${
         disabled
-          ? 'border-stone-800 bg-stone-900/40 opacity-50'
+          ? 'border-slate-200 bg-slate-50 opacity-60'
           : dragOver
-          ? 'border-amber-400 bg-amber-500/10'
-          : 'border-stone-700 bg-stone-900/60 hover:border-stone-600'
+          ? 'border-blue-500 bg-blue-50'
+          : 'border-slate-300 bg-slate-50/70 hover:border-blue-400 hover:bg-white'
       }`}
     >
       <input
@@ -121,33 +130,32 @@ export const ImageUploader: React.FC<Props> = ({
       />
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-amber-500/15 text-amber-300">
-            {busy ? <Loader2 className="h-5 w-5 animate-spin" /> : <Upload className="h-5 w-5" />}
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 border border-blue-100">
+            {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
           </div>
           <div>
-            <div className="text-sm font-medium text-stone-200">
-              {busy ? '正在压缩为 WebP 并上传到仓库...' : placeholder || '拖拽图片到这里，或点击这里按 Ctrl+V 粘贴截图'}
+            <div className="text-xs font-medium text-slate-800">
+              {placeholder || '点击选择、拖拽图片，或在此区域 Ctrl+V 粘贴截图'}
             </div>
-            <div className="text-xs text-stone-400">
-              自动压缩至 1600px 以内 WebP（约 100–250KB），直传 GitHub 仓库并秒级预览
+            <div className="text-[11px] text-slate-500">
+              自动压缩为轻量 WebP，建模师无需手动压图
             </div>
           </div>
         </div>
-
         <div className="flex items-center gap-2">
           <input
             type="text"
             value={caption}
             disabled={disabled || busy}
             onChange={(e) => setCaption(e.target.value)}
-            placeholder="图片备注（可选）"
-            className="w-40 rounded-lg border border-stone-700 bg-stone-950 px-2.5 py-1.5 text-xs text-stone-200 placeholder-stone-500 focus:border-amber-500 focus:outline-none"
+            placeholder="截图说明（选填）"
+            className="w-36 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-800 placeholder-slate-400 focus:border-blue-500 focus:outline-none"
           />
           <button
             type="button"
             disabled={disabled || busy}
             onClick={() => inputRef.current?.click()}
-            className="shrink-0 rounded-lg bg-amber-500 px-3.5 py-1.5 text-xs font-semibold text-stone-950 hover:bg-amber-400 disabled:opacity-40"
+            className="rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-40"
           >
             选择图片
           </button>
