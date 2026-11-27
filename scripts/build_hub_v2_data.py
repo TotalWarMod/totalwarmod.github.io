@@ -25,32 +25,153 @@ HUB = WORKSPACE / "_publish_repos/TotalWarMod.github.io"
 DATA = HUB / "public/data"
 ASSET_IMG_DIR = HUB / "public/uploads/assets"
 
-# Overly fantasy / magical WH3 armours that MUST NOT be included or applied to historical lines
-WH_FANTASY_EXCLUDED = {
-    "ym_wh_tgr_035",   # 高脊金盔战锤震旦式+金龙肩
-    "ym_wh_tgr_021",   # 金龙盔华饰奇幻
-    "ym_wh_tgr_031",   # 道袍木人活马非甲
-    "ym_wh_tgr_020",   # 卡通双髻女兵
-    "ym_wh_ming_006",  # 金龙肩饰+红珠触须
-    "ym_wh_ming_007",  # 金龙盔红珠触须
-    "ym_wh_ming_014",  # 金龙纹浮夸将甲
-    "ym_wh_ming_028",  # 骷髅状金兽头肩甲
-    "ym_cw_extra_100", # 天庭门将金龙肩披风
-    "ym_cw_wuh_002",   # 金龙胸纹金肩金臂偏浮夸
-    "ym_cw_wuh_030",   # 龙卫多彩奇幻
-    "ym_cw_wuh_065",   # 秦俑方片甲时代不符
-    "ym_cw_wuh_067",   # 秦汉紫缨时代不符
-    "ym_cw_ue_031",    # 双角凤翅金龙饰过多
-    "ym_cw_ue_036",    # 金龙肩
-    "ym_cw_ue_040",    # 战锤天廷龙卫兽面腰牌兽头护膝
-    "ym_cw_ue_048",    # 战锤玉勇
-    "ym_cw_ue_091",    # 战锤金龙长甲
-    "ym_cw_ue_116",    # 金兽胸饰金龙盔
-    "ym_cw_ue_135",    # 兽面腰牌紫缨龙卫
-    "ym_cw_ue_154",    # 绿襟赤金浮夸
-    "ym_cw_ue_166",    # 绿龙肩饰
-    "ym_cw_ue_181",    # 红底金鳞戏服感
+# STRICT VISUALLY-VERIFIED, ZERO-DUPLICATE REALISTIC WHITELIST (audited directly against a_0.webp & a_1.webp!)
+# Explicitly REMOVED per user visual audit:
+# - purchase_m07 (锁子甲 — rejected!)
+# - ym_cw_wuh_008 (白金鳞甲冠盔浮剑盾 — non-realistic!)
+# - ym_cw_ue_147 (银札赤绳长甲 — non-realistic!)
+# - ym_cw_ue_033 (步人甲 — never used in late Ming; Song uses sy_s02!)
+# - All 45+ duplicate/cartoon/floating-shield WH3 models and 44 near-identical vanilla duplicates!
+REALISTIC_ATLAS_WHITELIST = {
+    # 购买·明 (5 sets — purchase_m07 锁子甲 strictly removed!)
+    "purchase_m01", "purchase_m02", "purchase_m03", "purchase_m04", "purchase_m06",
+    # 购买·清 (4 distinct historical sets)
+    "purchase_q01", "purchase_q02", "purchase_q04", "purchase_q06",
+    # 购买·宋元金辽夏 (14 distinct historical sets — sy_s02 strictly Song-only!)
+    "sy_s01", "sy_s02", "sy_s03", "sy_s04", "sy_s05", "sy_s06",
+    "sy_j08", "sy_l07", "sy_x09",
+    "sy_y01", "sy_y02", "sy_y03", "sy_y04", "sy_y05",
+    # 战锤授权包 — ONLY the 7 visually verified, genuinely realistic, non-duplicate sets!
+    "ym_wh_tgr_083",   # 灰短袖布面甲配子药袋（鸟铳手/火器兵）
+    "ym_wh_ming_039",  # 黑短钉布面甲素盔（卫所/降军/流民，已去重 040/041/101/009/002/007）
+    "ym_wh_ming_012",  # 黑长身钉布面甲圆胸标（明营兵/浙兵，已去重 wuh_013/007/tgr_013/054/ming_013）
+    "ym_cw_ue_018",    # 蓑衣披肩黑札边兵（山民/土兵/太行义军）
+    "ym_cw_ue_128",    # 灰黑朴素短札甲（无奇幻饰，川兵/步甲）
+    "ym_cw_ue_162",    # 素帽灰长衣轻护胸甲（大顺/大西正兵，已去重 wuh_031/ue_124）
+    "ym_wh_tgr_003",   # 素衣红巾短甲（义军/炮手/元末红巾，已去重 tgr_023/ue_014）
+    # 山河明月 / 藩镇起义 — 22 distinct realistic frontier/ethnic/European sets
+    "shanhemingyue:Steppe_Archers", "shanhemingyue:Steppe_herdsman", "shanhemingyue:Oirat_Peasant",
+    "shanhemingyue:tubo_tribal_spear", "shanhemingyue:tibet_heavy_spear", "shanhemingyue:Khoja_Lancers",
+    "shanhemingyue:korea_sword_infantry", "shanhemingyue:Korea_halberder", "shanhemingyue:Korea_marine",
+    "fanzhenqiyi:mamluks",
+    "shanhemingyue:zuqing", "shanhemingyue:gong_wushi", "fanzhenqiyi:chibeiqibing", "shanhemingyue:Japan_pirate",
+    "shanhemingyue:Miao_crossbow", "shanhemingyue:viet_regular_pike", "shanhemingyue:Le_Heavy_infantry",
+    "shanhemingyue:Myanmar_musketeers", "fanzhenqiyi:Siam_swordman", "shanhemingyue:Lanxang_swordman",
+    "shanhemingyue:Dutch_levy_muskteers", "fanzhenqiyi:soeldner_reg_vohenstein_m",
+    # 三国原版 — strictly deduplicated from 48 down to 4 visually distinct base outfits!
+    "vanilla_unit_water_archer_militia",
+    "vanilla_3k_dlc06_unit_metal_wuling_fighters",
+    "vanilla_unit_wood_peasant_band",
+    "vanilla_mh_unit_wood_qiang_polearms",
 }
+
+# Gifted Ming armours (模型.zip -> dyzz/) + real 3D Ming cannon models ALREADY inside jiashen_v3_models.pack!
+PACK_NEW_MODELS = [
+    {
+        "id": "dyzz_jy", "name": "东宫龙纹金甲（新包明甲）", "modScope": "jiashen",
+        "category": "赠送新甲（dyzz）", "realism": "historical", "armourClass": "明式重罩甲/鳞甲",
+        "weight": "heavy", "helmet": "明式龙纹金顶尖盔",
+        "packLocation": "jiashen_v3_models.pack → dyzz/jy/dyzz_jy.wsmodel（包内部）",
+        "note": "朋友赠送新甲包（模型.zip）最华丽明末甲胄，黑金龙纹长罩甲配红裙，已接入甲申包内，专配东宫太子亲军与朱慈烺。",
+        "imgFile": "dyzz_jy.webp",
+    },
+    {
+        "id": "dyzz_drj", "name": "郑家板胸铁人甲（新包明甲）", "modScope": "jiashen",
+        "category": "赠送新甲（dyzz）", "realism": "historical", "armourClass": "明式板胸甲",
+        "weight": "heavy", "helmet": "明式铁尖盔护项",
+        "packLocation": "jiashen_v3_models.pack → dyzz/drj/dyzz_drj.wsmodel（包内部）",
+        "note": "朋友赠送新甲包（模型.zip）乌黑板胸甲配银肩褐裙，已接入甲申包内，专配郑芝龙/郑成功铁人军与海卒精锐。",
+        "imgFile": "dyzz_drj.webp",
+    },
+    {
+        "id": "dyzz_gnj", "name": "关宁军重甲（新包明甲）", "modScope": "jiashen",
+        "category": "赠送新甲（dyzz）", "realism": "historical", "armourClass": "明式重札甲/护心镜",
+        "weight": "heavy", "helmet": "明式边镇高顶尖盔",
+        "packLocation": "jiashen_v3_models.pack → dyzz/gnj/dyzz_gnj.wsmodel（包内部）",
+        "note": "朋友赠送新甲包（模型.zip）护心镜重札甲配金肩黑裙，已接入甲申包内，专配关宁铁骑、关宁车营与吴三桂部。",
+        "imgFile": "dyzz_gnj.webp",
+    },
+    {
+        "id": "dyzz_jd", "name": "家丁素黑鳞甲（新包明甲）", "modScope": "jiashen",
+        "category": "赠送新甲（dyzz）", "realism": "historical", "armourClass": "明式素黑布面/鳞甲",
+        "weight": "medium", "helmet": "明式铁尖盔",
+        "packLocation": "jiashen_v3_models.pack → dyzz/jd/jd.wsmodel（包内部）",
+        "note": "朋友赠送新甲包（模型.zip）去浮夸兽面金饰的极朴素黑甲白衬，已接入甲申包内，适配明镇标家丁、御营、五营与大西老营。",
+        "imgFile": "dyzz_jd.webp",
+    },
+    {
+        "id": "dyzz_gj", "name": "明式实用银札甲（新包明甲）", "modScope": "jiashen",
+        "category": "赠送新甲（dyzz）", "realism": "historical", "armourClass": "明式银肩札甲",
+        "weight": "medium", "helmet": "明式银顶尖盔",
+        "packLocation": "jiashen_v3_models.pack → dyzz/mx1/dyzz_gj.wsmodel（包内部）",
+        "note": "朋友赠送新甲包（模型.zip）实用银肩札甲配圆护心镜褐裙，已接入甲申包内，适配高杰老营、史可法督标、大顺标营与大西宿卫。",
+        "imgFile": "dyzz_gj.webp",
+    },
+    {
+        "id": "cannon_dajiangjun", "name": "无敌大将军炮 / 红夷重炮（3D 炮模）", "modScope": "jiashen",
+        "category": "明清火炮 3D 模型", "realism": "historical", "armourClass": "重型攻城火炮",
+        "weight": "heavy", "helmet": "炮架与实心弹",
+        "packLocation": "jiashen_v3_models.pack → mod/ming/cannons/dajiangjun/intact.wsmodel（包内部）",
+        "note": "重型红夷/无敌大将军炮 3D 实机模型，含完好与损毁两态，射程 450–520m。",
+        "imgFile": "cannon_dajiangjun.webp",
+    },
+    {
+        "id": "cannon_mielu", "name": "灭虏炮（野战穿甲轻炮 3D 炮模）", "modScope": "jiashen",
+        "category": "明清火炮 3D 模型", "realism": "historical", "armourClass": "野战轻型火炮",
+        "weight": "medium", "helmet": "四轮轻炮架",
+        "packLocation": "jiashen_v3_models.pack → mod/ming/cannons/mielu/intact.wsmodel（包内部）",
+        "note": "明军灭虏野战穿甲炮 3D 实机模型，射速快，专打野战步骑方阵。",
+        "imgFile": "cannon_mielu.webp",
+    },
+    {
+        "id": "cannon_wankou", "name": "碗口铳（近防霰弹短炮 3D 炮模）", "modScope": "shared",
+        "category": "明清火炮 3D 模型", "realism": "historical", "armourClass": "短身霰弹火炮",
+        "weight": "medium", "helmet": "木架短炮",
+        "packLocation": "jiashen_v3_models.pack → mod/ming/cannons/wankou/intact.wsmodel（包内部）",
+        "note": "明初至明末通用碗口铳 3D 实机模型，160–185m 扇形霰弹反冲锋清场，元末亦可共用。",
+        "imgFile": "cannon_wankou.webp",
+    },
+    {
+        "id": "cannon_folangji", "name": "佛朗机子母炮（3D 炮模）", "modScope": "jiashen",
+        "category": "明清火炮 3D 模型", "realism": "historical", "armourClass": "后装子母快炮",
+        "weight": "medium", "helmet": "双轮野战架",
+        "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/jiashen_rebuild_20261118/engines/folangji/intact.wsmodel（包内部）",
+        "note": "后装子铳佛朗机野战快炮 3D 实机模型，高射速持续火力压制。",
+        "imgFile": "cannon_folangji.webp",
+    },
+    {
+        "id": "cannon_hudun", "name": "虎蹲炮（山地便携轻炮 3D 炮模）", "modScope": "jiashen",
+        "category": "明清火炮 3D 模型", "realism": "historical", "armourClass": "便携山地轻炮",
+        "weight": "light", "helmet": "铁爪撑地架",
+        "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/jiashen_rebuild_20261118/engines/hudun/intact.wsmodel（包内部）",
+        "note": "戚家军虎蹲炮 3D 实机模型，便携快速架设，山地/前线霰弹与轻实心弹压制。",
+        "imgFile": "cannon_hudun.webp",
+    },
+    {
+        "id": "cannon_culverin", "name": "西洋长管重炮 / 郑家舰炮（3D 炮模）", "modScope": "jiashen",
+        "category": "明清火炮 3D 模型", "realism": "historical", "armourClass": "长管高精重炮",
+        "weight": "heavy", "helmet": "长管炮架",
+        "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/jiashen_rebuild_20261118/engines/culverin/intact.wsmodel（包内部）",
+        "note": "长管西洋重炮 3D 实机模型，适合郑家西洋长炮与清红衣大炮。",
+        "imgFile": "cannon_culverin.webp",
+    },
+    {
+        "id": "cannon_short_heavy", "name": "攻城重臼炮 / 开花弹炮（3D 炮模）", "modScope": "jiashen",
+        "category": "明清火炮 3D 模型", "realism": "historical", "armourClass": "高抛攻城臼炮",
+        "weight": "heavy", "helmet": "重型炮座",
+        "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/jiashen_rebuild_20261118/engines/short_heavy/intact.wsmodel（包内部）",
+        "note": "高抛物线越墙攻城重臼炮 3D 实机模型，轰击城内守军。",
+        "imgFile": "cannon_short_heavy.webp",
+    },
+    {
+        "id": "cannon_xunlei", "name": "迅雷铳 / 车营多管火器车（3D 模型）", "modScope": "jiashen",
+        "category": "明清火炮 3D 模型", "realism": "historical", "armourClass": "多管车载火器",
+        "weight": "medium", "helmet": "偏厢火器车",
+        "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/jiashen_rebuild_20261118/engines/xunlei/intact.wsmodel（包内部）",
+        "note": "晚明车营迅雷多管火器车 3D 实机模型，适配明军特种火器与偏厢车营。",
+        "imgFile": "cannon_xunlei.webp",
+    },
+]
 
 
 def safe_slug(aid: str) -> str:
@@ -66,11 +187,15 @@ def load_ud_and_yf():
 
 
 def slice_and_build_model_assets(ud: dict, yf: dict) -> tuple[set[str], int]:
-    """Slice real 3D armour renders into public/uploads/assets/*.webp and build model_assets.json."""
+    """Build strictly visually-verified, zero-duplicate model_assets.json with real 3D screenshots:
+    - 5 gifted Ming armours (dyzz_jy/drj/gnj/jd/gj) + 8 real 3D cannon models from jiashen_v3_models.pack
+    - 56 deduplicated realistic historical armours sliced from a_0.webp / a_1.webp
+    """
     ASSET_IMG_DIR.mkdir(parents=True, exist_ok=True)
-    # Remove stale files
+    preserve = {m["imgFile"] for m in PACK_NEW_MODELS}
     for old in ASSET_IMG_DIR.glob("*.webp"):
-        old.unlink()
+        if old.name not in preserve:
+            old.unlink()
 
     ud_atlas = ud["armour_atlas"]
     w, h = ud_atlas["w"], ud_atlas["h"]
@@ -78,18 +203,60 @@ def slice_and_build_model_assets(ud: dict, yf: dict) -> tuple[set[str], int]:
         Image.open(WORKSPACE / "design/unit_design_20261121/site/arm/a_0.webp"),
         Image.open(WORKSPACE / "design/unit_design_20261121/site/arm/a_1.webp"),
     ]
-    yf_page = Image.open(WORKSPACE / "design/unit_design_20261121/frontier_songyuan/site_yuanmo/arm_0.webp")
 
     assets = []
     seen = set()
 
+    # 0. Put the 5 gifted Ming armours & 8 real 3D cannon models FIRST in the catalog!
+    for m in PACK_NEW_MODELS:
+        img_path = ASSET_IMG_DIR / m["imgFile"]
+        size_kb = max(1, round(img_path.stat().st_size / 1024)) if img_path.exists() else 2
+        seen.add(m["id"])
+        assets.append({
+            "id": m["id"],
+            "name": m["name"],
+            "modScope": m["modScope"],
+            "category": m["category"],
+            "realism": m["realism"],
+            "armourClass": m["armourClass"],
+            "weight": m["weight"],
+            "helmet": m["helmet"],
+            "colours": "实机贴图原色 / 支持阵营通道",
+            "channelMaskNote": m["note"],
+            "hasHuanbi": False,
+            "banMongolHanStyle": False,
+            "locationType": "in_pack",
+            "packLocation": m["packLocation"],
+            "externalUrl": "",
+            "extractCode": "",
+            "fileFormat": "RMV2 + DDS + WSMODEL",
+            "status": "done",
+            "note": m["note"],
+            "screenshots": [
+                {
+                    "id": f"scr_{m['id']}",
+                    "url": f"./uploads/assets/{m['imgFile']}",
+                    "rawUrl": "",
+                    "repoPath": f"public/uploads/assets/{m['imgFile']}",
+                    "caption": f"{m['name']}（包内 3D 实机模型渲染）",
+                    "category": "armour_preview",
+                    "uploadedBy": "WhileBug",
+                    "uploadedAt": "2026-11-27",
+                    "width": 160,
+                    "height": 208,
+                    "sizeKB": size_kb,
+                }
+            ],
+            "uploadedBy": "WhileBug",
+            "updatedAt": "2026-11-27",
+        })
+
     def add_asset(aid: str, info: dict, img_crop: Image.Image):
-        if aid in seen or aid in WH_FANTASY_EXCLUDED:
+        if aid in seen or aid not in REALISTIC_ATLAS_WHITELIST:
             return
         src = (info.get("source") or "").strip()
         if not src:
             return
-        # Keep only useful realistic vanilla subset (skip redundant duplicate vanilla robes if too many)
         slug = safe_slug(aid)
         out_name = f"{slug}.webp"
         out_path = ASSET_IMG_DIR / out_name
@@ -108,12 +275,9 @@ def slice_and_build_model_assets(ud: dict, yf: dict) -> tuple[set[str], int]:
         elif src in ("山河明月", "藩镇起义"):
             mod_scope = "shared"
             pack_loc = "三作共享外藩模型包（包内部）"
-        elif src == "三国原版":
-            mod_scope = "shared"
-            pack_loc = "三国原版内置资产（包内部）"
         else:
             mod_scope = "shared"
-            pack_loc = "三作共享模型包（包内部）"
+            pack_loc = "三国原版内置资产（包内部）"
 
         cls_str = info.get("cls") or "甲胄"
         if any(k in cls_str for k in ("重", "铁", "板", "锁")):
@@ -163,7 +327,6 @@ def slice_and_build_model_assets(ud: dict, yf: dict) -> tuple[set[str], int]:
             "updatedAt": "2026-11-27",
         })
 
-    # 1. Process UD 168 armours (prioritize non-vanilla first so catalog opens with rich historical armours!)
     ordered_ud = sorted(
         ud["armour"].items(),
         key=lambda kv: (
@@ -181,19 +344,7 @@ def slice_and_build_model_assets(ud: dict, yf: dict) -> tuple[set[str], int]:
         crop = ud_pages[p].crop((c * w, r * h, (c + 1) * w, (r + 1) * h))
         add_asset(aid, info, crop)
 
-    # 2. Process YF extra frontier armours from arm_0.webp
-    yf_atlas = yf.get("atlas", {"w": 160, "h": 208})
-    yw, yh = yf_atlas.get("w", 160), yf_atlas.get("h", 208)
-    for aid, info in yf.get("armour", {}).items():
-        if aid in seen:
-            continue
-        c, r = info.get("c"), info.get("r")
-        if c is None or r is None:
-            continue
-        crop = yf_page.crop((c * yw, r * yh, (c + 1) * yw, (r + 1) * yh))
-        add_asset(aid, info, crop)
-
-    out = {"version": "2.1", "assets": assets}
+    out = {"version": "2.2", "assets": assets}
     (DATA / "model_assets.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", "utf-8")
     return seen, len(assets)
 
@@ -475,7 +626,7 @@ def build_jiashen(asset_ids: set[str]):
         ("营兵步弓手", 2, "常备步弓"),
         ("营骑马兵", 2, "常备刀骑"),
     ])
-    add_sub("js_sl_ming_nanjun", "js_ming_core", "南军·浙兵战区小线（T3）", "江南/东南/湖广明军", "ym_cw_ue_033", "done", "戚家军鸳鸯阵与水战藤牌", [
+    add_sub("js_sl_ming_nanjun", "js_ming_core", "南军·浙兵战区小线（T3）", "江南/东南/湖广明军", "ym_wh_ming_012", "done", "戚家军黑长身钉布面甲、鸳鸯阵与水战藤牌（绝不使用宋步人甲）", [
         ("南军·浙兵鸳鸯阵", 3, "南军精锐长枪"),
         ("南军·浙兵藤牌手", 3, "抗箭近战藤牌"),
         ("南军·江防步弓", 3, "水陆精锐弓手"),
@@ -485,13 +636,13 @@ def build_jiashen(asset_ids: set[str]):
         ("北军·夜不收斥候", 3, "先锋侦察骑射"),
         ("北军·鞭锏重骑", 3, "破甲近战骑兵"),
     ])
-    add_sub("js_sl_ming_zhenbiao", "js_ming_core", "镇标与家丁精锐小线（T4）", "明方全势力", "ym_cw_wuh_008", "in_progress", "各镇总兵直属亲兵与家丁铁骑", [
+    add_sub("js_sl_ming_zhenbiao", "js_ming_core", "镇标与家丁精锐小线（T4）", "明方全势力", "dyzz_jd", "done", "采用赠送新甲包·家丁素黑鳞甲（dyzz_jd，朴素去兽面金饰）", [
         ("镇标亲兵", 4, "重装长枪刀盾"),
         ("镇标骑兵", 4, "主力冲击骑兵"),
         ("家丁步甲", 4, "重甲死战步兵"),
         ("家丁铁骑", 4, "重装冲击铁骑"),
     ])
-    add_sub("js_sl_ming_yuying", "js_ming_core", "大明天子御营与锦衣卫（称帝公用 T4–T5）", "弘光 / 东宫太子（称帝解锁）", "purchase_m07", "in_progress", "天子亲卫御营与锦衣卫缇骑", [
+    add_sub("js_sl_ming_yuying", "js_ming_core", "大明天子御营与锦衣卫（称帝公用 T4–T5）", "弘光 / 东宫太子（称帝解锁）", "dyzz_jy", "done", "采用赠送新甲包·东宫龙纹金甲（dyzz_jy，已禁用原锁子甲）", [
         ("锦衣卫缇骑", 5, "天子亲卫重骑"),
         ("御营重甲长枪手", 4, "盾枪禁卫步兵"),
         ("御营刀卫", 4, "重甲近战卫士"),
@@ -505,14 +656,14 @@ def build_jiashen(asset_ids: set[str]):
         ("浙兵精选鸟铳手", 3, "高精快射鸟铳", {"range": 160, "ammo": 30, "missileDamage": 74}),
         ("北军·三眼铳骑", 3, "近距三连发火骑", {"range": 95, "ammo": 18, "missileDamage": 88, "speed": 74}),
     ], kind="gunpowder")
-    add_sub("js_sl_ming_firearms_spec", "js_ming_gun", "明军·特种多样火器与车营小线（T3–T4）", "明方全势力", "ym_cw_wuh_013", "in_progress", "掣电迅雷多管铳、噜密重枪、一窝蜂火箭、震天雷与偏厢车营", [
+    add_sub("js_sl_ming_firearms_spec", "js_ming_gun", "明军·特种多样火器与车营小线（T3–T4）", "明方全势力", "cannon_xunlei", "done", "掣电迅雷多管铳车、噜密重枪、一窝蜂火箭、震天雷与偏厢车营", [
         ("迅雷铳 / 掣电多管铳手", 3, "多管连发火力压制", {"range": 135, "ammo": 32, "missileDamage": 76}),
         ("噜密铳重枪手", 4, "超长管远射破甲狙击", {"range": 185, "ammo": 24, "missileDamage": 96}),
         ("一窝蜂火箭营", 3, "集束火箭纵火惊骇", {"range": 220, "ammo": 20, "missileDamage": 82}),
         ("震天雷 / 火罐掷弹手", 3, "近距爆裂火药破阵", {"range": 75, "ammo": 12, "missileDamage": 135}),
         ("车营火器队（偏厢战车）", 4, "车阵反骑+车载火器", {"range": 155, "ammo": 30, "missileDamage": 78, "armour": 76}),
     ], kind="gunpowder")
-    add_sub("js_sl_ming_cannons", "js_ming_gun", "明军·多样火炮营小线（T2–T5）", "明方全势力", "purchase_m06", "in_progress", "虎蹲轻炮、碗口霰弹炮、佛朗机子母炮、灭虏穿甲炮、无敌大将军红夷炮与攻城重臼炮", [
+    add_sub("js_sl_ming_cannons", "js_ming_gun", "明军·多样火炮营小线（T2–T5）", "明方全势力", "cannon_dajiangjun", "done", "6 类实机 3D 火炮模型：虎蹲、碗口、佛朗机、灭虏、无敌大将军红夷炮与攻城重臼炮", [
         ("虎蹲炮营（山地轻炮）", 2, "便携前线压制轻炮", {"range": 260, "ammo": 20, "missileDamage": 130, "speed": 34}),
         ("碗口铳（近防霰弹短炮）", 3, "160m 扇形霰弹清场", {"range": 160, "ammo": 16, "missileDamage": 165}),
         ("佛朗机炮营（子母快炮）", 3, "后装子铳高射速野战炮", {"range": 340, "ammo": 22, "missileDamage": 155}),
@@ -523,7 +674,7 @@ def build_jiashen(asset_ids: set[str]):
 
     # --- 大明诸将独立个人专属小线（一人一线！） ---
     ming_personals = [
-        ("js_sl_p_prince", "东宫（大明太子）专属小线", "大明太子", "", "todo", "东宫侍卫与重甲勇卫营（建模师重点新建模目标，暂空待补）", [
+        ("js_sl_p_prince", "东宫（大明太子）专属小线", "大明太子", "dyzz_jy", "done", "已应用赠送新甲包·东宫龙纹金甲（dyzz_jy）！", [
             ("勤王义师精卒", 2, "太子勤王步兵"),
             ("东宫枪卫（勇卫营）", 4, "太子亲军重枪"),
             ("东宫铳卫（勇卫营）", 5, "重甲齐射鸟铳", {"range": 160, "ammo": 32, "missileDamage": 84, "armour": 78}),
@@ -536,12 +687,12 @@ def build_jiashen(asset_ids: set[str]):
             ("中军披甲铳手", 5, "重甲精锐鸟铳", {"range": 160, "ammo": 30, "missileDamage": 80, "armour": 72}),
             ("弘光中军骁骑", 5, "中军护卫铁骑"),
         ]),
-        ("js_sl_p_shikefa", "史可法个人小线", "史可法", "", "todo", "督标重枪、督标精练鸟铳与赤心报国死战步兵（待配专属青甲）", [
+        ("js_sl_p_shikefa", "史可法个人小线", "史可法", "dyzz_gj", "done", "采用赠送新甲包·明式实用银札甲（dyzz_gj），督标重枪与赤心报国军", [
             ("督标重枪营", 4, "督师亲卫长枪"),
             ("督标精练鸟铳", 4, "高纪律齐射鸟铳", {"range": 160, "ammo": 30, "missileDamage": 78}),
             ("赤心报国军", 5, "死战不退重甲步兵"),
         ]),
-        ("js_sl_p_gaojie", "高杰（兴平伯）个人小线", "高杰", "", "todo", "高家老营骑、兴平突骑与老营刀手（独立小线，待配专属青袍老营甲）", [
+        ("js_sl_p_gaojie", "高杰（兴平伯）个人小线", "高杰", "dyzz_gj", "done", "独立个人小线，采用赠送新甲包·明式实用银札甲（dyzz_gj）", [
             ("老营斩马刀手", 3, "老营狂战重步"),
             ("兴平突骑", 4, "高速侧翼突击骑"),
             ("高家老营骑", 5, "高杰王牌冲击铁骑"),
@@ -556,12 +707,12 @@ def build_jiashen(asset_ids: set[str]):
             ("花马弓骑", 4, "高机动游射骑兵"),
             ("花马骑", 5, "广昌镇王牌轻重骑"),
         ]),
-        ("js_sl_p_liuzeqing", "刘泽清（东平伯）个人小线", "刘泽清", "ym_wh_tgr_005", "in_progress", "淮上刀牌手、守垒鸟铳手与淮上游骑", [
+        ("js_sl_p_liuzeqing", "刘泽清（东平伯）个人小线", "刘泽清", "dyzz_jd", "in_progress", "淮上刀牌手、守垒鸟铳手与淮上游骑（采用家丁素黑鳞甲 dyzz_jd）", [
             ("淮上刀牌手", 3, "重盾攻守步兵"),
             ("守垒鸟铳手", 4, "据守齐射火铳", {"range": 160, "ammo": 30, "missileDamage": 76}),
             ("淮上游骑", 4, "江淮机动骑兵"),
         ]),
-        ("js_sl_p_zuoliangyu", "左良玉（宁南侯）个人小线", "左良玉", "ym_wh_tgr_013", "in_progress", "左营兵、宁南亲军、左营铁骑与左营精铳", [
+        ("js_sl_p_zuoliangyu", "左良玉（宁南侯）个人小线", "左良玉", "dyzz_jd", "in_progress", "左营兵、宁南亲军、左营铁骑与左营精铳（采用素黑鳞甲 dyzz_jd）", [
             ("左营刀枪兵", 2, "廉价海量老兵"),
             ("左营精铳手", 4, "宁南镇火绳枪", {"range": 155, "ammo": 28, "missileDamage": 74}),
             ("宁南亲军铁骑", 5, "左良玉嫡系冲阵重骑"),
@@ -571,7 +722,7 @@ def build_jiashen(asset_ids: set[str]):
             ("永顺保靖土兵", 4, "凶悍山地大刀长枪"),
             ("湖广督标忠义营", 5, "死战重装步兵"),
         ]),
-        ("js_sl_p_zhengzhilong", "郑芝龙 / 郑成功个人小线", "郑芝龙 / 郑成功", "purchase_m04", "in_progress", "郑家藤牌、海卒鸟铳、西洋长炮与铁人军", [
+        ("js_sl_p_zhengzhilong", "郑芝龙 / 郑成功个人小线", "郑芝龙 / 郑成功", "dyzz_drj", "done", "已应用赠送新甲包·郑家板胸铁人甲（dyzz_drj）！", [
             ("郑家海卒鸟铳手", 3, "水陆高精鸟铳", {"range": 160, "ammo": 30, "missileDamage": 76}),
             ("郑家西洋长炮队", 4, "高精远射船载长炮", {"range": 430, "ammo": 14, "missileDamage": 270}),
             ("郑家铁人军", 5, "全身铁甲斩马步兵"),
@@ -586,7 +737,7 @@ def build_jiashen(asset_ids: set[str]):
             ("沐府骑卫", 4, "西南贵族甲骑"),
             ("沐府战象队", 5, "惊骇破阵披甲战象"),
         ]),
-        ("js_sl_p_dezhou", "济王（山东德州）个人小线", "济王 / 山东", "ym_cw_wuh_009", "in_progress", "山东长竿义勇、山东义营弓与济藩护卫", [
+        ("js_sl_p_dezhou", "济王（山东德州）个人小线", "济王 / 山东", "ym_wh_ming_039", "in_progress", "山东长竿义勇、山东义营弓与济藩护卫", [
             ("德州长竿义勇", 2, "超长竹竿反骑步兵"),
             ("山东义营弓手", 3, "华北坚韧步弓"),
             ("济藩亲卫营", 4, "宗藩重甲护卫"),
@@ -606,7 +757,7 @@ def build_jiashen(asset_ids: set[str]):
             ("川南鸟铳手", 4, "巴蜀精练火铳", {"range": 155, "ammo": 28, "missileDamage": 74}),
             ("蜀府山地轻炮", 4, "巴蜀关隘轻炮", {"range": 310, "ammo": 18, "missileDamage": 165}),
         ]),
-        ("js_sl_p_jiangxi", "江西赣南个人小线", "江西", "ym_cw_ue_124", "in_progress", "赣南义勇枪、守城铳手与赣南弓手", [
+        ("js_sl_p_jiangxi", "江西赣南个人小线", "江西", "ym_cw_ue_162", "in_progress", "赣南义勇枪、守城铳手与赣南弓手", [
             ("赣南义勇枪", 3, "山地守隘长枪"),
             ("赣南弓手", 3, "丘陵隐蔽步弓"),
             ("赣南守城铳手", 4, "据守齐射鸟铳", {"range": 155, "ammo": 30, "missileDamage": 74}),
@@ -645,20 +796,20 @@ def build_jiashen(asset_ids: set[str]):
         ("巴牙喇护军", 5, "顶阶破阵冲击重骑"),
         ("索伦猎手骑射", 4, "东北林海高精弓骑"),
     ])
-    add_sub("js_sl_qing_laomanzhou", "js_qing_banner", "老满洲（1644 真满洲精锐，开局专属）", "清廷 / 多尔衮", "ym_cw_wuh_021", "in_progress", "1644 入关老满洲宿将精锐，数值顶尖、补员缓慢", [
+    add_sub("js_sl_qing_laomanzhou", "js_qing_banner", "老满洲（1644 真满洲精锐，开局专属）", "清廷 / 多尔衮", "purchase_q06", "done", "1644 入关老满洲宿将精锐（采用购买清将官缎面甲，数值顶尖、补员缓慢）", [
         ("老满洲·巴牙喇", 5, "关外真满洲王牌骑"),
         ("老满洲·马甲", 5, "真满洲百战马甲"),
         ("老满洲·重甲兵", 5, "披重铠先登步兵"),
         ("老满洲·步射", 5, "真满洲重箭步射"),
     ])
-    add_sub("js_sl_p_dorgon", "js_qing_banner", "多尔衮（睿亲王）个人小线", "多尔衮", "ym_cw_wuh_001", "in_progress", "摄政王两白旗精骑与睿王护军前锋（独立个人线）", [
+    add_sub("js_sl_p_dorgon", "js_qing_banner", "多尔衮（睿亲王）个人小线", "多尔衮", "purchase_q06", "in_progress", "摄政王两白旗精骑与睿王护军前锋（独立个人线，纯正清甲）", [
         ("两白旗精骑", 4, "睿亲王嫡系骑兵"),
         ("摄政王亲军侍卫", 5, "两白旗重甲步骑"),
         ("睿王白甲巴牙喇", 5, "摄政王王牌突击骑"),
     ], is_personal=True, kind="personal")
 
     # --- 绿营 / 汉军乌真超哈 / 三藩个人线 ---
-    add_sub("js_sl_green_std", "js_qing_green", "投诚降军与绿营常备小线（T1–T2）", "清廷 / 多尔衮 / 吴三桂 / 三顺王 / 姜瓖", "ym_wh_ming_041", "done", "明甲换清帽降军与绿营步骑", [
+    add_sub("js_sl_green_std", "js_qing_green", "投诚降军与绿营常备小线（T1–T2）", "清廷 / 多尔衮 / 吴三桂 / 三顺王 / 姜瓖", "purchase_q01", "done", "降军与绿营步骑", [
         ("投诚兵刀盾", 1, "降军刀盾填线"),
         ("投诚枪兵", 1, "降军长枪反骑"),
         ("投诚弓手", 1, "降军步弓手"),
@@ -673,14 +824,14 @@ def build_jiashen(asset_ids: set[str]):
         ("神威无敌大将军炮", 4, "清军野战主力铜炮", {"range": 430, "ammo": 14, "missileDamage": 270}),
         ("红衣大炮（天佑助威）", 5, "520m 最远最重攻城炮", {"range": 520, "ammo": 10, "missileDamage": 400}),
     ], kind="gunpowder")
-    add_sub("js_sl_qing_guanning_core", "js_qing_green", "关宁军车营与常备小线（T3–T4）", "吴三桂 / 姜瓖", "ym_cw_wuh_007", "in_progress", "辽东关宁系重枪、鸟铳、佛朗机与抬枪", [
+    add_sub("js_sl_qing_guanning_core", "js_qing_green", "关宁军车营与常备小线（T3–T4）", "吴三桂 / 姜瓖", "dyzz_gnj", "done", "采用赠送新甲包·关宁军重甲（dyzz_gnj），辽东重枪、鸟铳、佛朗机与抬枪", [
         ("关宁重枪手", 3, "重甲反骑长枪"),
         ("关宁鸟铳手", 3, "辽东精练火铳", {"range": 160, "ammo": 28, "missileDamage": 74}),
         ("关宁三眼铳骑", 4, "辽东近战火器骑", {"range": 95, "ammo": 20, "missileDamage": 92, "speed": 76}),
         ("关宁佛朗机炮", 4, "关宁野战连射炮", {"range": 350, "ammo": 20, "missileDamage": 170}),
         ("关宁抬枪手", 4, "重口径双人远射火枪", {"range": 195, "ammo": 20, "missileDamage": 115}),
     ])
-    add_sub("js_sl_p_wusangui", "js_qing_green", "吴三桂（平西王）个人小线", "吴三桂", "ym_cw_wuh_008", "in_progress", "关宁铁骑、夷丁突骑与平西亲军（独立个人线）", [
+    add_sub("js_sl_p_wusangui", "js_qing_green", "吴三桂（平西王）个人小线", "吴三桂", "dyzz_gnj", "done", "采用赠送新甲包·关宁军重甲（dyzz_gnj），关宁铁骑、夷丁突骑与平西亲军", [
         ("关宁夷丁突骑", 4, "高速骑射突击骑"),
         ("关宁铁骑", 5, "辽东重甲冲击王牌"),
         ("平西亲军重骑", 5, "吴三桂嫡系铁骑"),
@@ -697,7 +848,7 @@ def build_jiashen(asset_ids: set[str]):
     ], is_personal=True, kind="personal")
 
     # --- 大顺闯军 ---
-    add_sub("js_sl_shun_base", "js_shun", "大顺流民与闯营正兵小线（T1–T2）", "大顺", "ym_cw_ue_014", "done", "流民步弓、闯营刀枪弓与马兵", [
+    add_sub("js_sl_shun_base", "js_shun", "大顺流民与闯营正兵小线（T1–T2）", "大顺", "ym_cw_ue_162", "done", "流民步弓、闯营刀枪弓与马兵", [
         ("裹挟饥民", 1, "极廉价炮灰填线"),
         ("流民长枪手", 1, "廉价反骑枪兵"),
         ("流民弓手", 1, "廉价步弓手"),
@@ -717,7 +868,7 @@ def build_jiashen(asset_ids: set[str]):
         ("缴获大将军炮", 4, "夺获明军主力铜炮", {"range": 420, "ammo": 14, "missileDamage": 260}),
         ("缴获红夷大炮", 4, "夺获重型攻城红夷炮", {"range": 460, "ammo": 10, "missileDamage": 340}),
     ], kind="gunpowder")
-    add_sub("js_sl_p_lizicheng", "js_shun", "李自成（大顺老营与中权亲军）个人小线（T3–T5）", "大顺（李自成）", "ym_wh_tgr_052", "in_progress", "标营兵、孩儿兵、老营精骑、三堵墙与中权亲军（独立个人线）", [
+    add_sub("js_sl_p_lizicheng", "js_shun", "李自成（大顺老营与中权亲军）个人小线（T3–T5）", "大顺（李自成）", "dyzz_gj", "done", "采用赠送新甲包·明式实用银札甲（dyzz_gj），去除魔幻兽面金甲！", [
         ("大顺标营精步", 3, "披甲常备精锐步"),
         ("孩儿兵", 3, "悍不畏死突击步"),
         ("闯营老营精骑", 4, "李自成嫡系主力重骑"),
@@ -736,7 +887,7 @@ def build_jiashen(asset_ids: set[str]):
         ("里兵斩马刀手", 3, "反骑重刃突击步"),
         ("大西川地弩手", 3, "巴蜀破甲强弩"),
     ])
-    add_sub("js_sl_xi_gun", "js_xi", "大西·多样火器与炮营小线（T2–T4）", "大西", "ym_wh_tgr_023", "in_progress", "西营鸟铳、里兵三眼铳、水营火罐与大西佛朗机/将军/红夷炮", [
+    add_sub("js_sl_xi_gun", "js_xi", "大西·多样火器与炮营小线（T2–T4）", "大西", "cannon_folangji", "in_progress", "西营鸟铳、里兵三眼铳、水营火罐与大西佛朗机/将军/红夷炮", [
         ("西营鸟铳手", 2, "大西火绳枪主力", {"range": 148, "ammo": 26, "missileDamage": 64}),
         ("里兵三眼铳手", 3, "近战齐射三眼铳", {"range": 100, "ammo": 22, "missileDamage": 86}),
         ("水营火罐掷弹手", 3, "水陆火药罐破阵", {"range": 75, "ammo": 12, "missileDamage": 135}),
@@ -744,7 +895,7 @@ def build_jiashen(asset_ids: set[str]):
         ("大西将军炮", 4, "中重型野战攻城炮", {"range": 410, "ammo": 14, "missileDamage": 255}),
         ("大西红夷大炮", 4, "重型攻城红夷炮", {"range": 455, "ammo": 10, "missileDamage": 335}),
     ], kind="gunpowder")
-    add_sub("js_sl_p_zhangxianzhong", "js_xi", "张献忠（西营老营与一堵墙宿卫）个人小线（T3–T5）", "大西（张献忠）", "ym_cw_ue_179", "in_progress", "西营老营铁骑、龙韬/鹰扬/豹韬、虎威宿卫与一堵墙（独立个人线）", [
+    add_sub("js_sl_p_zhangxianzhong", "js_xi", "张献忠（西营老营与一堵墙宿卫）个人小线（T3–T5）", "大西（张献忠）", "dyzz_jd", "done", "采用赠送新甲包·素黑鳞甲（dyzz_jd）与实用银札甲（dyzz_gj），去除魔幻甲！", [
         ("西营老营铁骑", 4, "大西嫡系冲击重骑"),
         ("龙韬宿卫骑", 4, "四营主力重枪骑"),
         ("鹰扬宿卫步", 4, "重甲突击亲卫步"),
@@ -1042,7 +1193,7 @@ def build_shaosong(asset_ids: set[str]):
     ], is_personal=True, kind="personal")
 
     # --- 草莽义军（梁山 / 洞庭独立！） ---
-    add_sub("ss_sl_p_liangshan", "ss_rebel", "梁山泊义军个人小线（T1–T5）", "梁山泊", "ym_cw_ue_124", "done", "梁山渔民、水泊好汉、轰天雷炮与簪花亲兵（独立个人线）", [
+    add_sub("ss_sl_p_liangshan", "ss_rebel", "梁山泊义军个人小线（T1–T5）", "梁山泊", "ym_cw_ue_162", "done", "梁山渔民、水泊好汉、轰天雷炮与簪花亲兵（独立个人线）", [
         ("梁山渔民刀枪", 1, "水泊民兵填线"),
         ("渔家弓手", 1, "水乡步弓"),
         ("水泊好汉", 3, "凶悍近战搏杀步"),
@@ -1159,7 +1310,7 @@ def build_yuanmo(asset_ids: set[str]):
         ("城守弩手", 2, "城防常备弩"),
         ("巡哨马军", 1, "轻骑斥候"),
     ])
-    add_sub("ym_sl_red_south", "ym_south_core", "红巾营军与南方募军小线（T2）", "南方红巾与割据", "ym_cw_ue_124", "done", "红巾旧卒与南方募军步弩马卒", [
+    add_sub("ym_sl_red_south", "ym_south_core", "红巾营军与南方募军小线（T2）", "南方红巾与割据", "ym_cw_ue_162", "done", "红巾旧卒与南方募军步弩马卒", [
         ("红巾刀枪旧卒", 2, "常备主力步兵"),
         ("红巾马军", 2, "红巾机动刀骑"),
         ("红巾骑射", 2, "轻装游射弓骑"),
@@ -1184,7 +1335,7 @@ def build_yuanmo(asset_ids: set[str]):
         ("水师火箭 / 火罐营", 3, "焚船纵火与士气打击", {"range": 165, "ammo": 18, "missileDamage": 95}),
         ("应天精锐火铳营", 4, "齐射破甲铜火铳精锐", {"range": 135, "ammo": 26, "missileDamage": 88}),
     ], kind="gunpowder")
-    add_sub("ym_sl_gun_cannons", "ym_south_gun", "元末·多样早期火炮与回回砲小线（T3–T4）", "全元末势力", "ym_wh_tgr_023", "in_progress", "青铜碗口铳、洪武大将军铜炮、炮军回回砲与床子重弩炮", [
+    add_sub("ym_sl_gun_cannons", "ym_south_gun", "元末·多样早期火炮与回回砲小线（T3–T4）", "全元末势力", "cannon_wankou", "done", "青铜碗口铳、洪武大将军铜炮、炮军回回砲与床子重弩炮", [
         ("碗口铳炮军（青铜短炮）", 3, "早期青铜霰弹/石弹短炮", {"range": 185, "ammo": 18, "missileDamage": 170}),
         ("床子重弩炮", 3, "平射穿甲巨型弩炮", {"range": 340, "ammo": 18, "missileDamage": 180}),
         ("洪武大将军铜炮", 4, "元末明初大型青铜攻城炮", {"range": 380, "ammo": 14, "missileDamage": 270}),
@@ -1227,7 +1378,7 @@ def build_yuanmo(asset_ids: set[str]):
             ("益都突骑", 4, "齐鲁机动突击骑"),
             ("齐鲁劲弩", 5, "山东王牌破甲强弩"),
         ]),
-        ("ym_sl_p_central", "关先生 / 破头潘（中路北征红巾）个人小线", "中路红巾", "ym_cw_ue_147", "in_progress", "北征锐卒、龙凤陷阵军与辽东骁骑", [
+        ("ym_sl_p_central", "关先生 / 破头潘（中路北征红巾）个人小线", "中路红巾", "ym_cw_ue_128", "in_progress", "北征锐卒、龙凤陷阵军与辽东骁骑（采用写实灰黑短札甲，已移除战锤银札赤绳长甲）", [
             ("北征行营长兵", 3, "千里远征步兵"),
             ("北征劲弓", 4, "远征精锐步弓"),
             ("辽东骁骑", 4, "转战塞外冲击骑"),
@@ -1271,13 +1422,13 @@ def build_yuanmo(asset_ids: set[str]):
         ("北地突骑", 3, "北方机动刀骑"),
         ("关陕边军游骑", 3, "西北边防弓骑"),
     ])
-    add_sub("ym_sl_p_lisiqi", "ym_north_han", "李思齐（凤翔）个人小线", "李思齐", "ym_cw_ue_055", "in_progress", "罗山旧卒、罗山长枪、陇右游骑与凤翔骁骑（独立个人线）", [
+    add_sub("ym_sl_p_lisiqi", "ym_north_han", "李思齐（凤翔）个人小线", "李思齐", "sy_l07", "in_progress", "罗山旧卒、罗山长枪、陇右游骑与凤翔骁骑（独立个人线）", [
         ("罗山旧卒", 3, "李氏起家义兵老卒"),
         ("罗山长枪", 4, "反骑重装枪兵"),
         ("陇右游骑", 4, "西北高速游击骑"),
         ("凤翔骁骑", 5, "李思齐嫡系冲阵铁骑"),
     ], is_personal=True, kind="personal")
-    add_sub("ym_sl_p_zhangliangbi", "ym_north_han", "张良弼（关中泾原）个人小线", "张良弼", "ym_cw_ue_055", "in_progress", "关中长兵、关中劲弩、泾原刀骑与泾原骁骑（独立个人线）", [
+    add_sub("ym_sl_p_zhangliangbi", "ym_north_han", "张良弼（关中泾原）个人小线", "张良弼", "sy_l07", "in_progress", "关中长兵、关中劲弩、泾原刀骑与泾原骁骑（独立个人线）", [
         ("关中长兵", 3, "关中守备长兵"),
         ("关中劲弩", 4, "关中破甲重弩"),
         ("泾原刀骑", 4, "西北精锐近战骑"),
