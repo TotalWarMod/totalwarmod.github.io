@@ -1,0 +1,194 @@
+{
+  "modId": "frontier",
+  "modName": "外藩四文化（三作通用 T1–T3）",
+  "maxTier": 3,
+  "rulesSummary": "蒙古游牧、朝鲜/高丽、日本、东南亚四文化圈统一仅做 T1–T3 三档极简线，通道染色区分具体外藩小国，不设 T4/T5。",
+  "lines": [
+    {
+      "id": "fr_mongol",
+      "name": "蒙古游牧线（T1–T3）",
+      "camp": "蒙古",
+      "shared": true,
+      "note": "全草原甲，严禁汉风"
+    },
+    {
+      "id": "fr_korea",
+      "name": "朝鲜 / 高丽线（T1–T3）",
+      "camp": "朝鲜",
+      "shared": true,
+      "note": "10城体量配套"
+    },
+    {
+      "id": "fr_japan",
+      "name": "日本列岛线（T1–T3）",
+      "camp": "日本",
+      "shared": true,
+      "note": "20城体量配套"
+    },
+    {
+      "id": "fr_seasia",
+      "name": "东南亚诸国线（T1–T3）",
+      "camp": "东南亚",
+      "shared": true,
+      "note": "20城越/占/真腊/暹/缅共用"
+    }
+  ],
+  "units": [
+    {
+      "id": "fr_mg_t1",
+      "name": "牧民弓骑 / 部落轻骑",
+      "lineId": "fr_mongol",
+      "tier": 1,
+      "role": "草原征发骑",
+      "factions": "漠北/漠南诸部",
+      "armourId": "sy_y04",
+      "overrideLook": "蒙古羊皮袄",
+      "cap": 0,
+      "note": "T1 游射",
+      "cardImage": ""
+    },
+    {
+      "id": "fr_mg_t2",
+      "name": "常备蒙古骑射 / 草原刀骑",
+      "lineId": "fr_mongol",
+      "tier": 2,
+      "role": "草原常备骑",
+      "factions": "漠北/漠南诸部",
+      "armourId": "sy_y01",
+      "overrideLook": "蒙古镶铁皮甲+皮帽",
+      "cap": 0,
+      "note": "T2 主力",
+      "cardImage": ""
+    },
+    {
+      "id": "fr_mg_t3",
+      "name": "那可儿披甲重骑",
+      "lineId": "fr_mongol",
+      "tier": 3,
+      "role": "汗庭重骑上限",
+      "factions": "漠北/漠南诸部",
+      "armourId": "sy_y02",
+      "overrideLook": "镶钉皮甲/铁网甲(sy_y03)",
+      "cap": 2,
+      "note": "T3 精锐上限",
+      "cardImage": ""
+    },
+    {
+      "id": "fr_kr_t1",
+      "name": "州县枪兵 / 乡弓手",
+      "lineId": "fr_korea",
+      "tier": 1,
+      "role": "地方征发",
+      "factions": "高丽/朝鲜",
+      "armourId": "V06",
+      "overrideLook": "朝鲜外藩轻甲（M2TW池）",
+      "cap": 0,
+      "note": "T1 守城",
+      "cardImage": ""
+    },
+    {
+      "id": "fr_kr_t2",
+      "name": "朝鲜刀盾 / 劲弩（甲申为火绳枪）",
+      "lineId": "fr_korea",
+      "tier": 2,
+      "role": "常备步射",
+      "factions": "高丽/朝鲜",
+      "armourId": "sy_s01",
+      "overrideLook": "朝鲜外藩中札甲（M2TW池）",
+      "cap": 0,
+      "note": "T2 主力",
+      "cardImage": ""
+    },
+    {
+      "id": "fr_kr_t3",
+      "name": "东北面甲骑 / 忠勇卫",
+      "lineId": "fr_korea",
+      "tier": 3,
+      "role": "王京精锐",
+      "factions": "高丽/朝鲜",
+      "armourId": "sy_l07",
+      "overrideLook": "朝鲜重札甲（M2TW池）",
+      "cap": 2,
+      "note": "T3 精锐上限",
+      "cardImage": ""
+    },
+    {
+      "id": "fr_jp_t1",
+      "name": "足轻长枪 / 足轻弓手",
+      "lineId": "fr_japan",
+      "tier": 1,
+      "role": "足轻征发",
+      "factions": "日本诸势力",
+      "armourId": "V07",
+      "overrideLook": "日本足轻具足+阵笠（M2TW池）",
+      "cap": 0,
+      "note": "T1 主力填线",
+      "cardImage": ""
+    },
+    {
+      "id": "fr_jp_t2",
+      "name": "徒武者 / 铁炮足轻（甲申）或野伏弓",
+      "lineId": "fr_japan",
+      "tier": 2,
+      "role": "常备武士/火器",
+      "factions": "日本诸势力",
+      "armourId": "V21",
+      "overrideLook": "胴丸武士甲（M2TW池）",
+      "cap": 0,
+      "note": "T2 核心",
+      "cardImage": ""
+    },
+    {
+      "id": "fr_jp_t3",
+      "name": "骑马武士 / 藩士精锐",
+      "lineId": "fr_japan",
+      "tier": 3,
+      "role": "大铠武士",
+      "factions": "日本诸势力",
+      "armourId": "purchase_m02",
+      "overrideLook": "大铠武士（M2TW池）",
+      "cap": 2,
+      "note": "T3 精锐上限",
+      "cardImage": ""
+    },
+    {
+      "id": "fr_sa_t1",
+      "name": "南洋乡兵矛手 / 山林弓手",
+      "lineId": "fr_seasia",
+      "tier": 1,
+      "role": "部民征发",
+      "factions": "越/占/真腊/暹/缅",
+      "armourId": "V50",
+      "overrideLook": "东南亚短褂轻装（M2TW池）",
+      "cap": 0,
+      "note": "T1 填线",
+      "cardImage": ""
+    },
+    {
+      "id": "fr_sa_t2",
+      "name": "王军刀盾 / 劲弩（甲申为火绳枪）/ 水兵",
+      "lineId": "fr_seasia",
+      "tier": 2,
+      "role": "常备主力",
+      "factions": "越/占/真腊/暹/缅",
+      "armourId": "V46",
+      "overrideLook": "藤甲/王军皮甲（M2TW池）",
+      "cap": 0,
+      "note": "T2 主力",
+      "cardImage": ""
+    },
+    {
+      "id": "fr_sa_t3",
+      "name": "王家近卫步兵 / 战象队",
+      "lineId": "fr_seasia",
+      "tier": 3,
+      "role": "精锐近卫/战象",
+      "factions": "越/占/真腊/暹/缅",
+      "armourId": "V49",
+      "overrideLook": "王家华甲 + 战象模板（限募）",
+      "cap": 2,
+      "note": "T3 精锐上限",
+      "cardImage": ""
+    }
+  ]
+}

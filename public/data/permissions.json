@@ -1,0 +1,26 @@
+{
+  "updatedAt": "2026-11-27",
+  "defaultPublishMode": "direct",
+  "members": [
+    {
+      "username": "WhileBug",
+      "displayName": "WhileBug (主策划)",
+      "role": "admin",
+      "scopes": [
+        "all"
+      ],
+      "note": "组织管理员，拥有全部模块编辑、传图与权限分配权限"
+    }
+  ],
+  "scopeLabels": {
+    "all": "全部模块",
+    "plan": "总设计文档",
+    "map": "大地图 300 城",
+    "armours": "甲胄图库",
+    "jiashen": "甲申兵种线",
+    "shaosong": "绍宋兵种线",
+    "yuanmo": "元末兵种线",
+    "frontier": "外藩兵种线",
+    "gallery": "公共图库"
+  }
+}
