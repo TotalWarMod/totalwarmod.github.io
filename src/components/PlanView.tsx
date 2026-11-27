@@ -11,6 +11,7 @@ interface Props {
   tasks: TeamTask[];
   members: TeamMember[];
   onJumpToTasks: () => void;
+  onRequireLogin?: () => void;
   onSave: (nextMd: string) => Promise<void>;
 }
 
@@ -20,6 +21,7 @@ export const PlanView: React.FC<Props> = ({
   tasks,
   members,
   onJumpToTasks,
+  onRequireLogin,
   onSave,
 }) => {
   const [editing, setEditing] = useState(false);
@@ -95,6 +97,15 @@ export const PlanView: React.FC<Props> = ({
             >
               <Edit3 className="h-3.5 w-3.5" />
               在线编辑文档
+            </button>
+          )}
+          {!canEdit && onRequireLogin && (
+            <button
+              onClick={onRequireLogin}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100"
+            >
+              <Edit3 className="h-3.5 w-3.5" />
+              登录后可在线编辑
             </button>
           )}
           {editing && (

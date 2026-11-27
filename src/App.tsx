@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import {
+  AlertCircle,
   BookOpen,
   Box,
   Bug,
+  CheckCircle2,
   ClipboardList,
   Cloud,
   CloudOff,
@@ -10,11 +12,13 @@ import {
   ExternalLink,
   Image as ImageIcon,
   Map as MapIcon,
+  Menu,
   RefreshCw,
   Swords,
   TrendingUp,
   UserCheck,
   Users,
+  X,
 } from 'lucide-react';
 import type {
   AuthState,
@@ -25,6 +29,7 @@ import type {
   ModelAssetsData,
   ModUnitsData,
   SiteConfig,
+  TaskCategory,
   TasksData,
   TeamMember,
 } from './types';
@@ -61,8 +66,40 @@ type TabId =
   | 'plan'
   | 'gallery';
 
+const VALID_TABS: TabId[] = [
+  'dashboard',
+  'members',
+  'tasks',
+  'bugs',
+  'assets',
+  'jiashen',
+  'shaosong',
+  'yuanmo',
+  'map',
+  'plan',
+  'gallery',
+];
+
+function getInitialTab(): TabId {
+  try {
+    const t = new URLSearchParams(window.location.search).get('tab') as TabId | null;
+    if (t && VALID_TABS.includes(t)) return t;
+  } catch {}
+  return 'dashboard';
+}
+
 export function App() {
-  const [tab, setTab] = useState<TabId>('dashboard');
+  const [tab, setTabState] = useState<TabId>(getInitialTab);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [returnTab, setReturnTab] = useState<TabId | null>(null);
+  const [deepTaskCat, setDeepTaskCat] = useState<{ cat: 'all' | TaskCategory; nonce: number }>({
+    cat: 'all',
+    nonce: 0,
+  });
+  const [deepSubLine, setDeepSubLine] = useState<{ subLineId: string | null; nonce: number }>({
+    subLineId: null,
+    nonce: 0,
+  });
 
   const [cfg, setCfg] = useState<SiteConfig | null>(null);
   const [syncAuth, setSyncAuth] = useState<AuthState | null>(null);
@@ -82,6 +119,47 @@ export function App() {
   const [loading, setLoading] = useState(true);
   const [guideOpen, setGuideOpen] = useState(false);
   const [toast, setToast] = useState<{ msg: string; type: 'ok' | 'err'; link?: string } | null>(null);
+
+  const setTab = (next: TabId, opts?: { keepDeep?: boolean; keepReturn?: boolean }) => {
+    setTabState(next);
+    setMobileMenuOpen(false);
+    if (!opts?.keepDeep) {
+      setDeepSubLine({ subLineId: null, nonce: 0 });
+      setDeepTaskCat({ cat: 'all', nonce: 0 });
+    }
+    if (!opts?.keepReturn && next !== 'members') {
+      setReturnTab(null);
+    }
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set('tab', next);
+      window.history.replaceState(null, '', url.toString());
+    } catch {}
+  };
+
+  const jumpToTasks = (cat: 'all' | TaskCategory = 'all') => {
+    setDeepTaskCat((prev) => ({ cat, nonce: prev.nonce + 1 }));
+    setTab('tasks', { keepDeep: true });
+  };
+
+  const jumpToSubLine = (modId: 'jiashen' | 'shaosong' | 'yuanmo', subLineId: string) => {
+    setDeepSubLine((prev) => ({ subLineId, nonce: prev.nonce + 1 }));
+    setTab(modId, { keepDeep: true });
+  };
+
+  const requireLoginFrom = (fromTab: TabId) => {
+    setReturnTab(fromTab);
+    setTab('members', { keepReturn: true });
+  };
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [mobileMenuOpen]);
 
   const showToast = (msg: string, type: 'ok' | 'err' = 'ok', link?: string) => {
     setToast({ msg, type, link });
@@ -144,9 +222,14 @@ export function App() {
     })();
   }, []);
 
-  const selectMember = (m: TeamMember | null) => {
+  const selectMember = (m: TeamMember | null, opts?: { skipRedirect?: boolean }) => {
     setCurrentMember(m);
     setSavedMemberId(m?.id || '');
+    if (m && !opts?.skipRedirect && returnTab && returnTab !== 'members') {
+      const target = returnTab;
+      setReturnTab(null);
+      setTab(target);
+    }
   };
 
   const saveJson = async <T,>(
@@ -163,7 +246,7 @@ export function App() {
       if (res.mode === 'cloud') {
         showToast('已实时同步到团队仓库（全员可见）', 'ok', res.link);
       } else {
-        showToast('已保存到当前浏览器（如需全队共享，请点击「团队成员」配置同步链接或导出快照）', 'ok');
+        showToast('已保存到当前浏览器（可在「团队成员」配置同步链接或导出快照）', 'ok');
       }
     } catch (err: any) {
       showToast(err?.message || '保存失败', 'err');
@@ -232,29 +315,29 @@ export function App() {
     {
       group: '团队协作',
       items: [
-        { id: 'dashboard', label: '总进度与筛选看板', icon: <TrendingUp className="h-4 w-4" /> },
+        { id: 'dashboard', label: '进度看板', icon: <TrendingUp className="h-4 w-4" /> },
         {
           id: 'members',
-          label: '团队成员（注册/登录）',
+          label: '团队成员',
           icon: <Users className="h-4 w-4" />,
           badge: membersData ? `${membersData.members.length}` : undefined,
         },
         {
           id: 'tasks',
-          label: '团队分工与任务领取',
+          label: '团队分工',
           icon: <ClipboardList className="h-4 w-4" />,
           badge: tasksData ? `${tasksData.tasks.filter((t) => t.status !== 'done').length}` : undefined,
         },
         {
           id: 'bugs',
-          label: 'Bug 记录与追踪',
+          label: 'Bug 追踪',
           icon: <Bug className="h-4 w-4" />,
           badge: openBugs ? `${openBugs}` : undefined,
         },
       ],
     },
     {
-      group: '建模资产 & 三大 Mod 兵种',
+      group: '资产与三大 Mod 兵种',
       items: [
         {
           id: 'assets',
@@ -264,13 +347,13 @@ export function App() {
         },
         {
           id: 'jiashen',
-          label: '甲申 1644 兵种线',
+          label: '甲申 1644',
           icon: <Swords className="h-4 w-4" />,
           badge: jiashenData ? `${jiashenData.subLines.length}线` : undefined,
         },
         {
           id: 'shaosong',
-          label: '绍宋 1127 兵种线',
+          label: '绍宋 1127',
           icon: <Swords className="h-4 w-4" />,
           badge: shaosongData
             ? shaosongData.subLines.length > 0
@@ -280,7 +363,7 @@ export function App() {
         },
         {
           id: 'yuanmo',
-          label: '元末 1360 兵种线',
+          label: '元末 1360',
           icon: <Swords className="h-4 w-4" />,
           badge: yuanmoData
             ? yuanmoData.subLines.length > 0
@@ -295,75 +378,80 @@ export function App() {
       items: [
         { id: 'map', label: '大地图 300 城', icon: <MapIcon className="h-4 w-4" /> },
         { id: 'plan', label: '总设计文档', icon: <BookOpen className="h-4 w-4" /> },
-        { id: 'gallery', label: '共享参考图库', icon: <ImageIcon className="h-4 w-4" /> },
+        { id: 'gallery', label: '参考图库', icon: <ImageIcon className="h-4 w-4" /> },
       ],
     },
   ];
 
-  const allNavItems = navGroups.flatMap((g) => g.items);
+  const activeNavMeta = navGroups
+    .flatMap((g) => g.items.map((it) => ({ ...it, group: g.group })))
+    .find((n) => n.id === tab);
+
+  const renderNavList = () => (
+    <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-4">
+      {navGroups.map((grp) => (
+        <div key={grp.group}>
+          <div className="mb-1.5 px-2.5 text-[10.5px] font-semibold tracking-wider text-slate-400">
+            {grp.group}
+          </div>
+          <div className="space-y-0.5">
+            {grp.items.map((item) => {
+              const active = tab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => setTab(item.id)}
+                  className={`relative flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-[13px] transition ${
+                    active
+                      ? 'bg-blue-50/85 font-semibold text-blue-700 before:absolute before:bottom-1.5 before:left-0 before:top-1.5 before:w-[3px] before:rounded-r-full before:bg-blue-600'
+                      : 'font-medium text-slate-600 hover:bg-slate-100/80 hover:text-slate-900'
+                  }`}
+                >
+                  <span className="flex items-center gap-2.5">
+                    <span className={active ? 'text-blue-600' : 'text-slate-400'}>{item.icon}</span>
+                    {item.label}
+                  </span>
+                  {item.badge && (
+                    <span
+                      className={`rounded-md px-1.5 py-0.5 font-mono text-[10.5px] tabular-nums ${
+                        active ? 'bg-blue-100/90 text-blue-800' : 'bg-slate-100 text-slate-500'
+                      }`}
+                    >
+                      {item.badge}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+    </nav>
+  );
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 lg:flex-row">
-      {/* Crisp White Sidebar */}
-      <aside className="flex w-full shrink-0 flex-col border-b border-slate-200 bg-white lg:w-64 lg:border-b-0 lg:border-r">
-        <div className="border-b border-slate-200 px-5 py-4">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-sm font-black text-white shadow-xs">
-              TW
+    <div className="flex min-h-screen bg-[#F7F8FA] text-slate-900">
+      {/* Desktop Sticky Sidebar (Linear-inspired light chrome) */}
+      <aside className="hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-60 lg:shrink-0 lg:flex-col lg:border-r lg:border-slate-200/80 lg:bg-[#FBFBFD]">
+        <div className="flex h-14 items-center gap-2.5 border-b border-slate-200/80 px-4">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-xs font-black tracking-tight text-white shadow-2xs">
+            TW
+          </div>
+          <div className="min-w-0">
+            <div className="truncate text-[13px] font-bold text-slate-900">
+              {cfg?.siteTitle || 'TotalWarMod 协作中心'}
             </div>
-            <div>
-              <div className="text-sm font-bold text-slate-900">
-                {cfg?.siteTitle || 'TotalWarMod 团队协作中心'}
-              </div>
-              <div className="text-[11px] text-slate-500">
-                {cfg?.subtitle || '甲申 · 绍宋 · 元末'}
-              </div>
+            <div className="truncate text-[11px] text-slate-500">
+              {cfg?.subtitle || '甲申 · 绍宋 · 元末'}
             </div>
           </div>
         </div>
 
-        <nav className="flex-1 space-y-4 overflow-y-auto p-3">
-          {navGroups.map((grp) => (
-            <div key={grp.group}>
-              <div className="mb-1.5 px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                {grp.group}
-              </div>
-              <div className="flex gap-1 overflow-x-auto lg:flex-col">
-                {grp.items.map((item) => (
-                  <button
-                    key={item.id}
-                    onClick={() => setTab(item.id)}
-                    className={`flex shrink-0 items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs font-medium transition ${
-                      tab === item.id
-                        ? 'bg-blue-50 text-blue-700 ring-1 ring-blue-200'
-                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                    }`}
-                  >
-                    <span className="flex items-center gap-2.5">
-                      {item.icon}
-                      {item.label}
-                    </span>
-                    {item.badge && (
-                      <span
-                        className={`rounded-md px-1.5 py-0.5 font-mono text-[10px] ${
-                          tab === item.id
-                            ? 'bg-blue-100 text-blue-800'
-                            : 'bg-slate-100 text-slate-500'
-                        }`}
-                      >
-                        {item.badge}
-                      </span>
-                    )}
-                  </button>
-                ))}
-              </div>
-            </div>
-          ))}
-        </nav>
+        {renderNavList()}
 
-        <div className="hidden border-t border-slate-200 p-4 text-[11px] text-slate-500 lg:block">
+        <div className="border-t border-slate-200/80 px-4 py-3 text-[11px] text-slate-500">
           <div className="flex items-center justify-between">
-            <span>TotalWarMod Org</span>
+            <span className="font-medium text-slate-600">TotalWarMod Org</span>
             <a
               href="https://github.com/TotalWarMod"
               target="_blank"
@@ -378,58 +466,97 @@ export function App() {
             href="https://github.com/TotalWarMod/TotalWarModSkill"
             target="_blank"
             rel="noreferrer"
-            className="mt-1 inline-flex items-center gap-1 text-slate-500 hover:text-blue-600"
+            className="mt-1 inline-flex items-center gap-1 text-slate-500 transition hover:text-blue-600"
           >
-            AI Skill 教程库
+            AI Skill 开发文档库
             <ExternalLink className="h-3 w-3" />
           </a>
         </div>
       </aside>
 
-      {/* Main Content */}
+      {/* Mobile Slide-Over Drawer */}
+      {mobileMenuOpen && (
+        <div
+          onClick={() => setMobileMenuOpen(false)}
+          className="fixed inset-0 z-50 flex bg-slate-900/35 backdrop-blur-xs lg:hidden"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="flex h-full w-64 flex-col bg-white shadow-2xl"
+          >
+            <div className="flex h-14 items-center justify-between border-b border-slate-200 px-4">
+              <div className="flex items-center gap-2">
+                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-900 text-xs font-black text-white">
+                  TW
+                </div>
+                <span className="text-sm font-bold text-slate-900">TotalWarMod</span>
+              </div>
+              <button
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            {renderNavList()}
+          </div>
+        </div>
+      )}
+
+      {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white/95 px-5 py-3 backdrop-blur">
-          <div className="flex items-center gap-2.5">
-            <h1 className="text-sm font-bold text-slate-900">
-              {allNavItems.find((n) => n.id === tab)?.label}
-            </h1>
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-slate-200/80 bg-white/85 px-4 backdrop-blur-md lg:px-6">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <button
+              onClick={() => setMobileMenuOpen(true)}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 lg:hidden"
+              title="打开菜单"
+            >
+              <Menu className="h-4 w-4" />
+            </button>
+            <div className="flex min-w-0 items-center gap-1.5 text-xs">
+              <span className="hidden text-slate-400 sm:inline">{activeNavMeta?.group}</span>
+              <span className="hidden text-slate-300 sm:inline">/</span>
+              <h1 className="truncate text-sm font-bold text-slate-900">{activeNavMeta?.label}</h1>
+            </div>
             <span
-              className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
+              className={`hidden items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium sm:inline-flex ${
                 syncAuth
-                  ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
-                  : 'border-amber-200 bg-amber-50 text-amber-700'
+                  ? 'border-emerald-200/90 bg-emerald-50 text-emerald-700'
+                  : 'border-slate-200 bg-slate-50 text-slate-500'
               }`}
+              title={syncAuth ? '已开启全队实时云端同步' : '当前为本地浏览器保存模式'}
             >
               {syncAuth ? <Cloud className="h-3 w-3" /> : <CloudOff className="h-3 w-3" />}
-              {syncAuth ? '云端实时同步' : '本地保存模式'}
+              {syncAuth ? '云端同步' : '本地模式'}
             </span>
           </div>
 
           <div className="flex items-center gap-2">
             <button
               onClick={() => setGuideOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-100"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-200/90 bg-white px-2.5 text-xs font-medium text-slate-700 transition hover:border-slate-300 hover:bg-slate-50"
             >
-              <Compass className="h-3.5 w-3.5" />
-              使用教程
+              <Compass className="h-3.5 w-3.5 text-blue-600" />
+              <span className="hidden sm:inline">使用教程</span>
             </button>
 
             {cfg && (
               <button
                 onClick={() => loadAll(cfg, syncAuth)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200/90 bg-white text-slate-600 transition hover:border-slate-300 hover:bg-slate-50"
+                title="刷新数据"
               >
                 <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
-                刷新
               </button>
             )}
 
             <button
               onClick={() => setTab('members')}
-              className={`inline-flex items-center gap-2 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
+              className={`inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition ${
                 currentMember
-                  ? 'border border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
-                  : 'bg-blue-600 text-white hover:bg-blue-700'
+                  ? 'border border-slate-200 bg-white text-slate-800 hover:border-slate-300 hover:bg-slate-50'
+                  : 'bg-blue-600 text-white shadow-2xs hover:bg-blue-700'
               }`}
             >
               {currentMember ? (
@@ -437,32 +564,50 @@ export function App() {
               ) : (
                 <UserCheck className="h-3.5 w-3.5" />
               )}
-              {currentMember ? `${currentMember.nickname} · ${currentMember.role}` : '成员注册 / 登录（免 GitHub）'}
+              <span className="max-w-[140px] truncate">
+                {currentMember ? currentMember.nickname : '注册 / 登录'}
+              </span>
             </button>
           </div>
         </header>
 
-        {/* Prompt banner for unregistered teammates */}
-        {!loading && !currentMember && tab !== 'members' && (
-          <div className="border-b border-blue-100 bg-blue-50/70 px-5 py-2.5 text-xs text-blue-900">
+        {/* Unregistered helper strip (hidden on dashboard & members to avoid stacked banners) */}
+        {!loading && !currentMember && tab !== 'members' && tab !== 'dashboard' && (
+          <div className="border-b border-blue-100 bg-blue-50/60 px-4 py-2 text-xs text-blue-900 lg:px-6">
             <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
               <span>
-                欢迎来到 TotalWarMod 协作站！<strong>无需 GitHub 账号</strong>，先登记你的昵称和分工，即可领取任务、记录 Bug、上传建模资产与绑定兵种线路。
+                <strong>无需 GitHub 账号</strong>：登记昵称与头像后，即可加入任务协作、上传模型与绑定兵种线。
               </span>
               <button
-                onClick={() => setTab('members')}
-                className="rounded-lg bg-blue-600 px-3 py-1 text-xs font-semibold text-white hover:bg-blue-700"
+                onClick={() => requireLoginFrom(tab)}
+                className="rounded-lg bg-blue-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-blue-700"
               >
-                去注册 / 登录 →
+                10 秒注册 / 登录 →
               </button>
             </div>
           </div>
         )}
 
-        <main className="mx-auto w-full max-w-7xl flex-1 p-5">
+        <main className="mx-auto w-full max-w-7xl flex-1 p-4 lg:p-6">
           {loading ? (
-            <div className="flex h-64 items-center justify-center text-sm text-slate-500">
-              正在加载三大 Mod 协作数据...
+            <div className="animate-pulse space-y-4">
+              <div className="h-24 rounded-2xl border border-slate-200/80 bg-white p-5">
+                <div className="h-4 w-48 rounded bg-slate-200" />
+                <div className="mt-4 h-2.5 w-full rounded-full bg-slate-100" />
+              </div>
+              <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+                {[1, 2, 3, 4].map((i) => (
+                  <div key={i} className="h-24 rounded-2xl border border-slate-200/80 bg-white p-4">
+                    <div className="h-3.5 w-24 rounded bg-slate-200" />
+                    <div className="mt-4 h-2 w-full rounded-full bg-slate-100" />
+                  </div>
+                ))}
+              </div>
+              <div className="h-64 rounded-2xl border border-slate-200/80 bg-white p-5 space-y-3">
+                {[1, 2, 3, 4, 5].map((i) => (
+                  <div key={i} className="h-8 w-full rounded-lg bg-slate-100/80" />
+                ))}
+              </div>
             </div>
           ) : (
             <>
@@ -482,7 +627,9 @@ export function App() {
                     bugs={bugsData.bugs}
                     assets={assetsData.assets}
                     members={membersData.members}
+                    currentMember={currentMember}
                     onNavigate={(t) => setTab(t as TabId)}
+                    onJumpToSubLine={jumpToSubLine}
                     onOpenGuide={() => setGuideOpen(true)}
                   />
                 )}
@@ -496,6 +643,11 @@ export function App() {
                   assets={assetsData.assets}
                   cfg={cfg}
                   syncAuth={syncAuth}
+                  returnTabLabel={
+                    returnTab
+                      ? navGroups.flatMap((g) => g.items).find((i) => i.id === returnTab)?.label
+                      : undefined
+                  }
                   onSelectMember={selectMember}
                   onSaveMembers={(next, msg) => saveJson('members.json', next, setMembersData, msg)}
                   onSyncAuthChange={(next) => {
@@ -513,9 +665,11 @@ export function App() {
                   data={tasksData}
                   members={membersData.members}
                   currentMember={currentMember}
+                  initialCategory={deepTaskCat.cat}
+                  navNonce={deepTaskCat.nonce}
                   onSave={(next, msg) => saveJson('tasks.json', next, setTasksData, msg)}
                   onToast={showToast}
-                  onRequireLogin={() => setTab('members')}
+                  onRequireLogin={() => requireLoginFrom('tasks')}
                 />
               )}
 
@@ -528,7 +682,7 @@ export function App() {
                   syncAuth={syncAuth}
                   onSave={(next, msg) => saveJson('bugs.json', next, setBugsData, msg)}
                   onToast={showToast}
-                  onRequireLogin={() => setTab('members')}
+                  onRequireLogin={() => requireLoginFrom('bugs')}
                 />
               )}
 
@@ -548,10 +702,11 @@ export function App() {
                     currentMember={currentMember}
                     cfg={cfg}
                     syncAuth={syncAuth}
-                    onJumpToTasks={() => setTab('tasks')}
+                    onJumpToTasks={() => jumpToTasks('model')}
+                    onJumpToSubLine={jumpToSubLine}
                     onSave={(next, msg) => saveJson('model_assets.json', next, setAssetsData, msg)}
                     onToast={showToast}
-                    onRequireLogin={() => setTab('members')}
+                    onRequireLogin={() => requireLoginFrom('assets')}
                   />
                 )}
 
@@ -563,11 +718,13 @@ export function App() {
                   tasks={tasksData.tasks}
                   members={membersData.members}
                   currentMember={currentMember}
+                  initialSubLineId={deepSubLine.subLineId}
+                  navNonce={deepSubLine.nonce}
                   onSave={(next, msg) => saveJson('units_jiashen.json', next, setJiashenData, msg)}
                   onJumpToAssets={() => setTab('assets')}
-                  onJumpToTasks={() => setTab('tasks')}
+                  onJumpToTasks={() => jumpToTasks('unit_design')}
                   onToast={showToast}
-                  onRequireLogin={() => setTab('members')}
+                  onRequireLogin={() => requireLoginFrom('jiashen')}
                 />
               )}
 
@@ -579,11 +736,13 @@ export function App() {
                   tasks={tasksData.tasks}
                   members={membersData.members}
                   currentMember={currentMember}
+                  initialSubLineId={deepSubLine.subLineId}
+                  navNonce={deepSubLine.nonce}
                   onSave={(next, msg) => saveJson('units_shaosong.json', next, setShaosongData, msg)}
                   onJumpToAssets={() => setTab('assets')}
-                  onJumpToTasks={() => setTab('tasks')}
+                  onJumpToTasks={() => jumpToTasks('unit_design')}
                   onToast={showToast}
-                  onRequireLogin={() => setTab('members')}
+                  onRequireLogin={() => requireLoginFrom('shaosong')}
                 />
               )}
 
@@ -595,11 +754,13 @@ export function App() {
                   tasks={tasksData.tasks}
                   members={membersData.members}
                   currentMember={currentMember}
+                  initialSubLineId={deepSubLine.subLineId}
+                  navNonce={deepSubLine.nonce}
                   onSave={(next, msg) => saveJson('units_yuanmo.json', next, setYuanmoData, msg)}
                   onJumpToAssets={() => setTab('assets')}
-                  onJumpToTasks={() => setTab('tasks')}
+                  onJumpToTasks={() => jumpToTasks('unit_design')}
                   onToast={showToast}
-                  onRequireLogin={() => setTab('members')}
+                  onRequireLogin={() => requireLoginFrom('yuanmo')}
                 />
               )}
 
@@ -611,7 +772,7 @@ export function App() {
                   canEdit={Boolean(currentMember)}
                   tasks={tasksData.tasks}
                   members={membersData.members}
-                  onJumpToTasks={() => setTab('tasks')}
+                  onJumpToTasks={() => jumpToTasks('map')}
                   onSave={(next, msg) => saveJson('map_regions.json', next, setMapData, msg)}
                   onToast={showToast}
                 />
@@ -623,7 +784,8 @@ export function App() {
                   canEdit={Boolean(currentMember)}
                   tasks={tasksData.tasks}
                   members={membersData.members}
-                  onJumpToTasks={() => setTab('tasks')}
+                  onJumpToTasks={() => jumpToTasks('scenario')}
+                  onRequireLogin={() => requireLoginFrom('plan')}
                   onSave={savePlan}
                 />
               )}
@@ -651,24 +813,35 @@ export function App() {
 
       {toast && (
         <div
-          className={`fixed bottom-5 right-5 z-50 flex max-w-md items-center gap-3 rounded-xl border px-4 py-3 text-xs shadow-xl ${
+          className={`animate-fade-up fixed bottom-5 right-5 z-50 flex max-w-md items-center gap-2.5 rounded-xl border px-4 py-3 text-xs shadow-xl backdrop-blur-md ${
             toast.type === 'err'
-              ? 'border-rose-200 bg-rose-50 text-rose-900'
-              : 'border-emerald-200 bg-white text-slate-900'
+              ? 'border-rose-200 bg-rose-50/95 text-rose-900'
+              : 'border-slate-200 bg-white/95 text-slate-900'
           }`}
         >
-          <span>{toast.msg}</span>
+          {toast.type === 'err' ? (
+            <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" />
+          ) : (
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+          )}
+          <span className="flex-1 leading-relaxed">{toast.msg}</span>
           {toast.link && (
             <a
               href={toast.link}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex shrink-0 items-center gap-1 rounded bg-blue-50 px-2 py-0.5 font-semibold text-blue-700 underline"
+              className="inline-flex shrink-0 items-center gap-1 rounded bg-blue-50 px-2 py-0.5 font-semibold text-blue-700 hover:underline"
             >
               查看
               <ExternalLink className="h-3 w-3" />
             </a>
           )}
+          <button
+            onClick={() => setToast(null)}
+            className="rounded p-0.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
         </div>
       )}
     </div>

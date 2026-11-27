@@ -87,7 +87,7 @@ export const MediaGallery: React.FC<Props> = ({ data, cfg, auth, canEdit, onSave
               <button
                 disabled={!dirty || saving}
                 onClick={handleSave}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-emerald-400 disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-40"
               >
                 {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
                 {dirty ? '保存图库索引' : '已同步'}
@@ -118,9 +118,9 @@ export const MediaGallery: React.FC<Props> = ({ data, cfg, auth, canEdit, onSave
             <button
               key={c.id}
               onClick={() => setFilterCat(c.id)}
-              className={`rounded-full px-3 py-1 text-xs font-medium ${
+              className={`rounded-full px-3 py-1 text-xs font-medium transition ${
                 filterCat === c.id
-                  ? 'bg-blue-600 text-white'
+                  ? 'bg-slate-900 text-white shadow-2xs'
                   : 'border border-slate-200 bg-white text-slate-700 hover:border-slate-300'
               }`}
             >
@@ -129,12 +129,12 @@ export const MediaGallery: React.FC<Props> = ({ data, cfg, auth, canEdit, onSave
           ))}
         </div>
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3 top-2 h-3.5 w-3.5 text-slate-500" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="搜索备注 / 上传者..."
-            className="w-48 rounded-xl border border-slate-300 bg-slate-50 py-1 pl-8 pr-3 text-xs text-slate-800 focus:border-amber-500 focus:outline-none"
+            className="h-9 w-48 rounded-lg border border-slate-200/90 bg-white pl-8 pr-3 text-xs text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:ring-3 focus:ring-blue-500/12 focus:outline-none"
           />
         </div>
       </div>
@@ -183,7 +183,7 @@ export const MediaGallery: React.FC<Props> = ({ data, cfg, auth, canEdit, onSave
                           setItems((prev) => prev.filter((x) => x.id !== img.id));
                           setDirty(true);
                         }}
-                        className="text-slate-500 hover:text-red-400"
+                        className="text-slate-400 hover:text-rose-600"
                         title="移出列表"
                       >
                         <Trash2 className="h-3.5 w-3.5" />

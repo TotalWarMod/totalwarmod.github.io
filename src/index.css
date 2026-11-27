@@ -1,26 +1,93 @@
 @import "tailwindcss";
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
   body {
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
-    background-color: #f8fafc;
+    background-color: #f7f8fa;
     color: #0f172a;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  button:not(:disabled),
+  [role="button"] {
+    cursor: pointer;
   }
 }
 
-.markdown-body h1 { @apply text-2xl font-bold text-slate-900 border-b border-slate-200 pb-2 mt-6 mb-4; }
-.markdown-body h2 { @apply text-xl font-bold text-slate-800 mt-6 mb-3 pb-1 border-b border-slate-200; }
-.markdown-body h3 { @apply text-lg font-semibold text-slate-800 mt-5 mb-2; }
-.markdown-body h4 { @apply text-base font-semibold text-slate-700 mt-4 mb-2; }
-.markdown-body p { @apply text-slate-600 leading-relaxed mb-3; }
-.markdown-body ul { @apply list-disc pl-6 mb-3 space-y-1 text-slate-600; }
-.markdown-body ol { @apply list-decimal pl-6 mb-3 space-y-1 text-slate-600; }
-.markdown-body li { @apply leading-relaxed; }
+/* Crisp thin light-mode scrollbars for Windows & macOS */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Subtle studio dot-grid background for 3D model preview cards */
+.studio-grid-bg {
+  background-color: #f8fafc;
+  background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/* Crisp entrance micro-animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeInUp 0.18s ease-out both;
+}
+
+.animate-modal-pop {
+  animation: modalPop 0.15s ease-out both;
+}
+
+.markdown-body h1 { @apply text-2xl font-bold text-slate-900 border-b border-slate-200 pb-2.5 mt-6 mb-4 tracking-tight; }
+.markdown-body h2 { @apply text-lg font-bold text-slate-900 mt-6 mb-3 pb-1.5 border-b border-slate-200/80; }
+.markdown-body h3 { @apply text-base font-semibold text-slate-800 mt-5 mb-2; }
+.markdown-body h4 { @apply text-sm font-semibold text-slate-700 mt-4 mb-2; }
+.markdown-body p { @apply text-[13.5px] text-slate-600 leading-[1.7] mb-3; }
+.markdown-body ul { @apply list-disc pl-6 mb-3 space-y-1.5 text-[13.5px] text-slate-600; }
+.markdown-body ol { @apply list-decimal pl-6 mb-3 space-y-1.5 text-[13.5px] text-slate-600; }
+.markdown-body li { @apply leading-[1.7]; }
 .markdown-body strong { @apply text-slate-900 font-semibold; }
-.markdown-body code { @apply bg-slate-100 text-blue-700 px-1.5 py-0.5 rounded text-[0.85em] font-mono border border-slate-200; }
-.markdown-body blockquote { @apply border-l-4 border-blue-500 bg-blue-50/70 px-4 py-2.5 my-3 text-slate-700 rounded-r; }
-.markdown-body table { @apply w-full border-collapse my-4 text-sm; }
-.markdown-body th { @apply bg-slate-100 text-slate-800 font-semibold text-left px-3 py-2 border border-slate-200; }
+.markdown-body code { @apply bg-slate-100 text-blue-700 px-1.5 py-0.5 rounded text-[0.85em] font-mono border border-slate-200/80; }
+.markdown-body blockquote { @apply border-l-[3px] border-blue-500 bg-blue-50/60 px-4 py-2.5 my-3 text-[13.5px] text-slate-700 rounded-r-lg; }
+.markdown-body table { @apply w-full border-collapse my-4 text-xs; }
+.markdown-body th { @apply bg-slate-50 text-slate-700 font-semibold text-left px-3 py-2 border border-slate-200; }
 .markdown-body td { @apply px-3 py-2 border border-slate-200 text-slate-700 align-top bg-white; }
-.markdown-body tr:nth-child(even) td { @apply bg-slate-50/70; }
-.markdown-body hr { @apply border-slate-200 my-6; }
+.markdown-body tr:nth-child(even) td { @apply bg-slate-50/50; }
+.markdown-body hr { @apply border-slate-200/80 my-6; }

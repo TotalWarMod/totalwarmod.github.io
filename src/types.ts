@@ -116,12 +116,14 @@ export interface TasksData {
   tasks: TeamTask[];
 }
 
-// 4. Standalone Model Assets Catalog
+// 4. Standalone Model Assets Catalog (Split into Troop / Weapon / Hero Head)
 export type AssetLocationType = 'in_pack' | 'external_url';
+export type ModelAssetType = 'troop' | 'weapon' | 'hero_head';
 
 export interface ModelAsset {
   id: string;
   name: string;
+  assetType?: ModelAssetType;
   modScope: 'jiashen' | 'shaosong' | 'yuanmo' | 'shaosong_yuanmo' | 'shared' | string;
   category: string;
   realism: 'historical' | 'wh_usable' | string;

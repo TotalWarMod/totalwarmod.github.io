@@ -1,0 +1,1761 @@
+{
+  "weapons": [
+    {
+      "id": "wp_gun_01",
+      "name": "晚明鸟铳 / 火枪 3D 武器模 #1",
+      "modScope": "jiashen",
+      "category": "火器枪械 3D 武器模",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/jiashen_rebuild_20261118/props/0798f78c71a9_gun/weighted.wsmodel（包内部）",
+      "note": "甲申实机 3D 火枪模型（0798f78c71a9_gun），适配明/清/顺/西各档火绳鸟铳与火器队。",
+      "imgFile": "wp_gun_01.webp"
+    },
+    {
+      "id": "wp_gun_02",
+      "name": "晚明鸟铳 / 火枪 3D 武器模 #2",
+      "modScope": "jiashen",
+      "category": "火器枪械 3D 武器模",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/jiashen_rebuild_20261118/props/1c3e1fca2be6_gun/weighted.wsmodel（包内部）",
+      "note": "甲申实机 3D 火枪模型（1c3e1fca2be6_gun），适配明/清/顺/西各档火绳鸟铳与火器队。",
+      "imgFile": "wp_gun_02.webp"
+    },
+    {
+      "id": "wp_gun_03",
+      "name": "晚明鸟铳 / 火枪 3D 武器模 #3",
+      "modScope": "jiashen",
+      "category": "火器枪械 3D 武器模",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/jiashen_rebuild_20261118/props/405a620b9c26_gun/weighted.wsmodel（包内部）",
+      "note": "甲申实机 3D 火枪模型（405a620b9c26_gun），适配明/清/顺/西各档火绳鸟铳与火器队。",
+      "imgFile": "wp_gun_03.webp"
+    },
+    {
+      "id": "wp_gun_04",
+      "name": "晚明鸟铳 / 火枪 3D 武器模 #4",
+      "modScope": "jiashen",
+      "category": "火器枪械 3D 武器模",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/jiashen_rebuild_20261118/props/5a8e9a539b20_gun/weighted.wsmodel（包内部）",
+      "note": "甲申实机 3D 火枪模型（5a8e9a539b20_gun），适配明/清/顺/西各档火绳鸟铳与火器队。",
+      "imgFile": "wp_gun_04.webp"
+    },
+    {
+      "id": "wp_gun_05",
+      "name": "晚明鸟铳 / 火枪 3D 武器模 #5",
+      "modScope": "jiashen",
+      "category": "火器枪械 3D 武器模",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/jiashen_rebuild_20261118/props/60ff3e1c0bdf_gun/weighted.wsmodel（包内部）",
+      "note": "甲申实机 3D 火枪模型（60ff3e1c0bdf_gun），适配明/清/顺/西各档火绳鸟铳与火器队。",
+      "imgFile": "wp_gun_05.webp"
+    },
+    {
+      "id": "wp_gun_06",
+      "name": "晚明鸟铳 / 火枪 3D 武器模 #6",
+      "modScope": "jiashen",
+      "category": "火器枪械 3D 武器模",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/jiashen_rebuild_20261118/props/e8f536fda9ba_gun/weighted.wsmodel（包内部）",
+      "note": "甲申实机 3D 火枪模型（e8f536fda9ba_gun），适配明/清/顺/西各档火绳鸟铳与火器队。",
+      "imgFile": "wp_gun_06.webp"
+    },
+    {
+      "id": "wp_bow_01",
+      "name": "传统角弓 / 强弓 3D 武器模 #1",
+      "modScope": "shared",
+      "category": "弓弩冷兵器 3D 武器模",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/jiashen_rebuild_20261118/approved_v3/props/03635b95b572_bow/weighted.wsmodel（包内部）",
+      "note": "实机 3D 传统复合弓模型（03635b95b572_bow），三作步弓/骑射均可共用。",
+      "imgFile": "wp_bow_01.webp"
+    },
+    {
+      "id": "wp_bow_02",
+      "name": "传统角弓 / 强弓 3D 武器模 #2",
+      "modScope": "shared",
+      "category": "弓弩冷兵器 3D 武器模",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/jiashen_rebuild_20261118/approved_v3/props/2c82384af3d2_bow/weighted.wsmodel（包内部）",
+      "note": "实机 3D 传统复合弓模型（2c82384af3d2_bow），三作步弓/骑射均可共用。",
+      "imgFile": "wp_bow_02.webp"
+    },
+    {
+      "id": "wp_bow_03",
+      "name": "传统角弓 / 强弓 3D 武器模 #3",
+      "modScope": "shared",
+      "category": "弓弩冷兵器 3D 武器模",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/jiashen_rebuild_20261118/approved_v3/props/84264d254aa4_bow/weighted.wsmodel（包内部）",
+      "note": "实机 3D 传统复合弓模型（84264d254aa4_bow），三作步弓/骑射均可共用。",
+      "imgFile": "wp_bow_03.webp"
+    },
+    {
+      "id": "wp_bow_04",
+      "name": "传统角弓 / 强弓 3D 武器模 #4",
+      "modScope": "shared",
+      "category": "弓弩冷兵器 3D 武器模",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/jiashen_rebuild_20261118/approved_v3/props/be46028a0764_bow/weighted.wsmodel（包内部）",
+      "note": "实机 3D 传统复合弓模型（be46028a0764_bow），三作步弓/骑射均可共用。",
+      "imgFile": "wp_bow_04.webp"
+    }
+  ],
+  "hero_heads": [
+    {
+      "id": "head_ji_chen_yuanyuan",
+      "name": "陈圆圆（chen_yuanyuan） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/female/chinese/mod/v09/hero_heads/chen_yuanyuan/chen_yuanyuan.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_chen_yuanyuan.webp"
+    },
+    {
+      "id": "head_ji_liu_rushi",
+      "name": "柳如是（liu_rushi） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/female/chinese/mod/v09/hero_heads/liu_rushi/liu_rushi.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_liu_rushi.webp"
+    },
+    {
+      "id": "head_ji_qin_liangyu",
+      "name": "秦良玉（qin_liangyu） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/female/chinese/mod/v09/hero_heads/qin_liangyu/qin_liangyu.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_qin_liangyu.webp"
+    },
+    {
+      "id": "head_ji_xiaozhuang",
+      "name": "孝庄太后（xiaozhuang） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/female/chinese/mod/v09/hero_heads/xiaozhuang/xiaozhuang.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_xiaozhuang.webp"
+    },
+    {
+      "id": "head_ji_zhu_meichu",
+      "name": "朱媺娖（长平公主）（zhu_meichu） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/female/chinese/mod/v09/hero_heads/zhu_meichu/zhu_meichu.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_zhu_meichu.webp"
+    },
+    {
+      "id": "head_ji_abatai",
+      "name": "阿巴泰（abatai） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/abatai/abatai.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_abatai.webp"
+    },
+    {
+      "id": "head_ji_ai_nengqi",
+      "name": "艾能奇（ai_nengqi） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/ai_nengqi/ai_nengqi.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_ai_nengqi.webp"
+    },
+    {
+      "id": "head_ji_ajige",
+      "name": "阿济格（ajige） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/ajige/ajige.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_ajige.webp"
+    },
+    {
+      "id": "head_ji_bai_wenxuan",
+      "name": "白文选（bai_wenxuan） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/bai_wenxuan/bai_wenxuan.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_bai_wenxuan.webp"
+    },
+    {
+      "id": "head_ji_daisan",
+      "name": "代善（daisan） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/daisan/daisan.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_daisan.webp"
+    },
+    {
+      "id": "head_ji_ding_kuichu",
+      "name": "丁魁楚（ding_kuichu） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/ding_kuichu/ding_kuichu.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_ding_kuichu.webp"
+    },
+    {
+      "id": "head_ji_dodo",
+      "name": "多铎（dodo） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/dodo/dodo.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_dodo.webp"
+    },
+    {
+      "id": "head_ji_dorgon",
+      "name": "多尔衮（dorgon） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/dorgon/dorgon.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_dorgon.webp"
+    },
+    {
+      "id": "head_ji_du_yinxi",
+      "name": "堵胤锡（du_yinxi） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/du_yinxi/du_yinxi.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_du_yinxi.webp"
+    },
+    {
+      "id": "head_ji_ebilun",
+      "name": "遏必隆（ebilun） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/ebilun/ebilun.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_ebilun.webp"
+    },
+    {
+      "id": "head_ji_erinchin",
+      "name": "erinchin · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/erinchin/erinchin.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_erinchin.webp"
+    },
+    {
+      "id": "head_ji_fan_wencheng",
+      "name": "范文程（fan_wencheng） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/fan_wencheng/fan_wencheng.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_fan_wencheng.webp"
+    },
+    {
+      "id": "head_ji_fan_yiheng",
+      "name": "樊一蘅（fan_yiheng） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/fan_yiheng/fan_yiheng.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_fan_yiheng.webp"
+    },
+    {
+      "id": "head_ji_feng_quan",
+      "name": "冯铨（feng_quan） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/feng_quan/feng_quan.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_feng_quan.webp"
+    },
+    {
+      "id": "head_ji_gansu_commander",
+      "name": "卫承恩（gansu_commander） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/gansu_commander/gansu_commander.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_gansu_commander.webp"
+    },
+    {
+      "id": "head_ji_gao_hongtu",
+      "name": "高弘图（gao_hongtu） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/gao_hongtu/gao_hongtu.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_gao_hongtu.webp"
+    },
+    {
+      "id": "head_ji_gao_jie",
+      "name": "高杰（gao_jie） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/gao_jie/gao_jie.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_gao_jie.webp"
+    },
+    {
+      "id": "head_ji_geng_zhongming",
+      "name": "耿仲明（geng_zhongming） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/geng_zhongming/geng_zhongming.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_geng_zhongming.webp"
+    },
+    {
+      "id": "head_ji_gu_junen",
+      "name": "顾君恩（gu_junen） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/gu_junen/gu_junen.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_gu_junen.webp"
+    },
+    {
+      "id": "head_ji_haoge",
+      "name": "豪格（haoge） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/haoge/haoge.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_haoge.webp"
+    },
+    {
+      "id": "head_ji_he_tengjiao",
+      "name": "何腾蛟（he_tengjiao） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/he_tengjiao/he_tengjiao.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_he_tengjiao.webp"
+    },
+    {
+      "id": "head_ji_hong_chengchou",
+      "name": "洪承畴（hong_chengchou） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/hong_chengchou/hong_chengchou.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_hong_chengchou.webp"
+    },
+    {
+      "id": "head_ji_huang_degong",
+      "name": "黄得功（huang_degong） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/huang_degong/huang_degong.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_huang_degong.webp"
+    },
+    {
+      "id": "head_ji_jiang_xiang",
+      "name": "姜瓖（jiang_xiang） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/jiang_xiang/jiang_xiang.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_jiang_xiang.webp"
+    },
+    {
+      "id": "head_ji_jin_shenghuan",
+      "name": "金声桓（jin_shenghuan） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/jin_shenghuan/jin_shenghuan.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_jin_shenghuan.webp"
+    },
+    {
+      "id": "head_ji_jirgalang",
+      "name": "济尔哈朗（jirgalang） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/jirgalang/jirgalang.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_jirgalang.webp"
+    },
+    {
+      "id": "head_ji_kong_youde",
+      "name": "孔有德（kong_youde） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/kong_youde/kong_youde.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_kong_youde.webp"
+    },
+    {
+      "id": "head_ji_li_chengdong",
+      "name": "李成栋（li_chengdong） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/li_chengdong/li_chengdong.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_li_chengdong.webp"
+    },
+    {
+      "id": "head_ji_li_dingguo",
+      "name": "李定国（li_dingguo） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/li_dingguo/li_dingguo.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_li_dingguo.webp"
+    },
+    {
+      "id": "head_ji_li_guo",
+      "name": "李过（li_guo） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/li_guo/li_guo.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_li_guo.webp"
+    },
+    {
+      "id": "head_ji_li_jiyu",
+      "name": "李际遇（li_jiyu） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/li_jiyu/li_jiyu.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_li_jiyu.webp"
+    },
+    {
+      "id": "head_ji_li_laiheng",
+      "name": "李来亨（li_laiheng） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/li_laiheng/li_laiheng.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_li_laiheng.webp"
+    },
+    {
+      "id": "head_ji_li_yan",
+      "name": "李岩（li_yan） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/li_yan/li_yan.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_li_yan.webp"
+    },
+    {
+      "id": "head_ji_li_zicheng",
+      "name": "李自成（li_zicheng） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/li_zicheng/li_zicheng.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_li_zicheng.webp"
+    },
+    {
+      "id": "head_ji_liu_liangzuo",
+      "name": "刘良佐（liu_liangzuo） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/liu_liangzuo/liu_liangzuo.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_liu_liangzuo.webp"
+    },
+    {
+      "id": "head_ji_liu_wenxiu",
+      "name": "刘文秀（liu_wenxiu） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/liu_wenxiu/liu_wenxiu.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_liu_wenxiu.webp"
+    },
+    {
+      "id": "head_ji_liu_zeqing",
+      "name": "刘泽清（liu_zeqing） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/liu_zeqing/liu_zeqing.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_liu_zeqing.webp"
+    },
+    {
+      "id": "head_ji_liu_zongmin",
+      "name": "刘宗敏（liu_zongmin） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/liu_zongmin/liu_zongmin.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_liu_zongmin.webp"
+    },
+    {
+      "id": "head_ji_ma_shiying",
+      "name": "马士英（ma_shiying） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/ma_shiying/ma_shiying.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_ma_shiying.webp"
+    },
+    {
+      "id": "head_ji_mu_tianbo",
+      "name": "沐天波（mu_tianbo） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/mu_tianbo/mu_tianbo.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_mu_tianbo.webp"
+    },
+    {
+      "id": "head_ji_ningxia_commander",
+      "name": "马宗义（ningxia_commander） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/ningxia_commander/ningxia_commander.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_ningxia_commander.webp"
+    },
+    {
+      "id": "head_ji_niu_jinxing",
+      "name": "牛金星（niu_jinxing） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/niu_jinxing/niu_jinxing.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_niu_jinxing.webp"
+    },
+    {
+      "id": "head_ji_oboi",
+      "name": "鳌拜（oboi） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/oboi/oboi.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_oboi.webp"
+    },
+    {
+      "id": "head_ji_qi_tingjian",
+      "name": "祁廷谏（qi_tingjian） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/qi_tingjian/qi_tingjian.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_qi_tingjian.webp"
+    },
+    {
+      "id": "head_ji_qian_qianyi",
+      "name": "钱谦益（qian_qianyi） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/qian_qianyi/qian_qianyi.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_qian_qianyi.webp"
+    },
+    {
+      "id": "head_ji_qu_shisi",
+      "name": "瞿式耜（qu_shisi） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/qu_shisi/qu_shisi.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_qu_shisi.webp"
+    },
+    {
+      "id": "head_ji_ruan_dacheng",
+      "name": "阮大铖（ruan_dacheng） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/ruan_dacheng/ruan_dacheng.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_ruan_dacheng.webp"
+    },
+    {
+      "id": "head_ji_sha_dingzhou",
+      "name": "sha_dingzhou · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/sha_dingzhou/sha_dingzhou.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_sha_dingzhou.webp"
+    },
+    {
+      "id": "head_ji_shang_kexi",
+      "name": "尚可喜（shang_kexi） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/shang_kexi/shang_kexi.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_shang_kexi.webp"
+    },
+    {
+      "id": "head_ji_shen_tingyang",
+      "name": "shen_tingyang · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/shen_tingyang/shen_tingyang.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_shen_tingyang.webp"
+    },
+    {
+      "id": "head_ji_shi_kefa",
+      "name": "史可法（shi_kefa） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/shi_kefa/shi_kefa.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_shi_kefa.webp"
+    },
+    {
+      "id": "head_ji_shi_lang",
+      "name": "施琅（shi_lang） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/shi_lang/shi_lang.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_shi_lang.webp"
+    },
+    {
+      "id": "head_ji_song_xiance",
+      "name": "宋献策（song_xiance） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/song_xiance/song_xiance.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_song_xiance.webp"
+    },
+    {
+      "id": "head_ji_soni",
+      "name": "soni · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/soni/soni.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_soni.webp"
+    },
+    {
+      "id": "head_ji_sun_kewang",
+      "name": "孙可望（sun_kewang） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/sun_kewang/sun_kewang.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_sun_kewang.webp"
+    },
+    {
+      "id": "head_ji_sun_zhixie",
+      "name": "sun_zhixie · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/sun_zhixie/sun_zhixie.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_sun_zhixie.webp"
+    },
+    {
+      "id": "head_ji_trinh_trang",
+      "name": "trinh_trang · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/trinh_trang/trinh_trang.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_trinh_trang.webp"
+    },
+    {
+      "id": "head_ji_wang_yingxiong",
+      "name": "王应熊（wang_yingxiong） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/wang_yingxiong/wang_yingxiong.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_wang_yingxiong.webp"
+    },
+    {
+      "id": "head_ji_wu_sangui",
+      "name": "吴三桂（wu_sangui） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/wu_sangui/wu_sangui.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_wu_sangui.webp"
+    },
+    {
+      "id": "head_ji_yan_yingyuan",
+      "name": "阎应元（yan_yingyuan） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/yan_yingyuan/yan_yingyuan.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_yan_yingyuan.webp"
+    },
+    {
+      "id": "head_ji_yang_tinglin",
+      "name": "杨廷麟（yang_tinglin） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/yang_tinglin/yang_tinglin.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_yang_tinglin.webp"
+    },
+    {
+      "id": "head_ji_yang_zhan",
+      "name": "杨展（yang_zhan） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/yang_zhan/yang_zhan.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_yang_zhan.webp"
+    },
+    {
+      "id": "head_ji_zhang_huangyan",
+      "name": "张煌言（zhang_huangyan） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/zhang_huangyan/zhang_huangyan.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_zhang_huangyan.webp"
+    },
+    {
+      "id": "head_ji_zhang_xianzhong",
+      "name": "张献忠（zhang_xianzhong） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/zhang_xianzhong/zhang_xianzhong.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_zhang_xianzhong.webp"
+    },
+    {
+      "id": "head_ji_zheng_chenggong",
+      "name": "郑成功（zheng_chenggong） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/zheng_chenggong/zheng_chenggong.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_zheng_chenggong.webp"
+    },
+    {
+      "id": "head_ji_zheng_zhilong",
+      "name": "郑芝龙（zheng_zhilong） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/zheng_zhilong/zheng_zhilong.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_zheng_zhilong.webp"
+    },
+    {
+      "id": "head_ji_zhu_changying",
+      "name": "朱常瀛（zhu_changying） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/zhu_changying/zhu_changying.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_zhu_changying.webp"
+    },
+    {
+      "id": "head_ji_zhu_cilang",
+      "name": "朱慈烺（东宫太子）（zhu_cilang） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/zhu_cilang/zhu_cilang.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_zhu_cilang.webp"
+    },
+    {
+      "id": "head_ji_zhu_shuaiqin",
+      "name": "朱帅钦（zhu_shuaiqin） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/zhu_shuaiqin/zhu_shuaiqin.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_zhu_shuaiqin.webp"
+    },
+    {
+      "id": "head_ji_zhu_youlang",
+      "name": "朱由榔（永历帝）（zhu_youlang） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/zhu_youlang/zhu_youlang.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_zhu_youlang.webp"
+    },
+    {
+      "id": "head_ji_zhu_yousong",
+      "name": "朱由崧（弘光帝）（zhu_yousong） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/zhu_yousong/zhu_yousong.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_zhu_yousong.webp"
+    },
+    {
+      "id": "head_ji_zhu_yujian",
+      "name": "朱聿键（隆武帝）（zhu_yujian） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/zhu_yujian/zhu_yujian.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_zhu_yujian.webp"
+    },
+    {
+      "id": "head_ji_zhu_zhishu",
+      "name": "朱至澍（zhu_zhishu） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/zhu_zhishu/zhu_zhishu.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_zhu_zhishu.webp"
+    },
+    {
+      "id": "head_ji_zu_dashou",
+      "name": "祖大寿（zu_dashou） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/zu_dashou/zu_dashou.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_zu_dashou.webp"
+    },
+    {
+      "id": "head_ji_zuo_liangyu",
+      "name": "左良玉（zuo_liangyu） · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/zuo_liangyu/zuo_liangyu.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_zuo_liangyu.webp"
+    },
+    {
+      "id": "head_ji_zuo_maodi",
+      "name": "zuo_maodi · 3D 头模",
+      "modScope": "jiashen",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "jiashen_v3_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/v09/hero_heads/zuo_maodi/zuo_maodi.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_ji_zuo_maodi.webp"
+    },
+    {
+      "id": "head_sh_liang_hongyu",
+      "name": "梁红玉（liang_hongyu） · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/female/chinese/mod/sy_heads_v4/ss_head_liang_hongyu/ss_head_liang_hongyu.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_liang_hongyu.webp"
+    },
+    {
+      "id": "head_sh_yi_zhangqing",
+      "name": "一丈青（yi_zhangqing） · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/female/chinese/mod/sy_heads_v4/ss_head_yi_zhangqing/ss_head_yi_zhangqing.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_yi_zhangqing.webp"
+    },
+    {
+      "id": "head_sh_chen_gui",
+      "name": "陈规（chen_gui） · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_chen_gui/ss_head_chen_gui.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_chen_gui.webp"
+    },
+    {
+      "id": "head_sh_fr_alaungsithu",
+      "name": "fr_alaungsithu · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_fr_alaungsithu/ss_head_fr_alaungsithu.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_fr_alaungsithu.webp"
+    },
+    {
+      "id": "head_sh_fr_bilge",
+      "name": "fr_bilge · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_fr_bilge/ss_head_fr_bilge.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_fr_bilge.webp"
+    },
+    {
+      "id": "head_sh_fr_fujiwara_kiyohira",
+      "name": "fr_fujiwara_kiyohira · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_fr_fujiwara_kiyohira/ss_head_fr_fujiwara_kiyohira.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_fr_fujiwara_kiyohira.webp"
+    },
+    {
+      "id": "head_sh_fr_goryeo_injong",
+      "name": "fr_goryeo_injong · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_fr_goryeo_injong/ss_head_fr_goryeo_injong.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_fr_goryeo_injong.webp"
+    },
+    {
+      "id": "head_sh_fr_minamoto_tameyoshi",
+      "name": "fr_minamoto_tameyoshi · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_fr_minamoto_tameyoshi/ss_head_fr_minamoto_tameyoshi.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_fr_minamoto_tameyoshi.webp"
+    },
+    {
+      "id": "head_sh_fr_shirakawa",
+      "name": "fr_shirakawa · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_fr_shirakawa/ss_head_fr_shirakawa.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_fr_shirakawa.webp"
+    },
+    {
+      "id": "head_sh_fr_suryavarman_ii",
+      "name": "fr_suryavarman_ii · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_fr_suryavarman_ii/ss_head_fr_suryavarman_ii.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_fr_suryavarman_ii.webp"
+    },
+    {
+      "id": "head_sh_fr_taira_tadamori",
+      "name": "fr_taira_tadamori · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_fr_taira_tadamori/ss_head_fr_taira_tadamori.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_fr_taira_tadamori.webp"
+    },
+    {
+      "id": "head_sh_han_shizhong",
+      "name": "韩世忠（han_shizhong） · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_han_shizhong/ss_head_han_shizhong.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_han_shizhong.webp"
+    },
+    {
+      "id": "head_sh_he_bulei",
+      "name": "he_bulei · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_he_bulei/ss_head_he_bulei.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_he_bulei.webp"
+    },
+    {
+      "id": "head_sh_hu_yin",
+      "name": "hu_yin · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_hu_yin/ss_head_hu_yin.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_hu_yin.webp"
+    },
+    {
+      "id": "head_sh_li_bao",
+      "name": "li_bao · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_li_bao/ss_head_li_bao.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_li_bao.webp"
+    },
+    {
+      "id": "head_sh_li_gang",
+      "name": "李纲（li_gang） · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_li_gang/ss_head_li_gang.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_li_gang.webp"
+    },
+    {
+      "id": "head_sh_li_qianshun",
+      "name": "李乾顺（西夏）（li_qianshun） · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_li_qianshun/ss_head_li_qianshun.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_li_qianshun.webp"
+    },
+    {
+      "id": "head_sh_li_qiong",
+      "name": "li_qiong · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_li_qiong/ss_head_li_qiong.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_li_qiong.webp"
+    },
+    {
+      "id": "head_sh_li_yanxian",
+      "name": "李彦仙（li_yanxian） · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_li_yanxian/ss_head_li_yanxian.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_li_yanxian.webp"
+    },
+    {
+      "id": "head_sh_lin_jingmo",
+      "name": "lin_jingmo · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_lin_jingmo/ss_head_lin_jingmo.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_lin_jingmo.webp"
+    },
+    {
+      "id": "head_sh_liu_qi",
+      "name": "刘锜（liu_qi） · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_liu_qi/ss_head_liu_qi.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_liu_qi.webp"
+    },
+    {
+      "id": "head_sh_liu_yan",
+      "name": "liu_yan · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_liu_yan/ss_head_liu_yan.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_liu_yan.webp"
+    },
+    {
+      "id": "head_sh_liu_yu",
+      "name": "刘豫（liu_yu） · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_liu_yu/ss_head_liu_yu.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_liu_yu.webp"
+    },
+    {
+      "id": "head_sh_liu_ziyu",
+      "name": "liu_ziyu · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_liu_ziyu/ss_head_liu_ziyu.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_liu_ziyu.webp"
+    },
+    {
+      "id": "head_sh_lv_haowen",
+      "name": "lv_haowen · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_lv_haowen/ss_head_lv_haowen.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_lv_haowen.webp"
+    },
+    {
+      "id": "head_sh_lv_yihao",
+      "name": "lv_yihao · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_lv_yihao/ss_head_lv_yihao.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_lv_yihao.webp"
+    },
+    {
+      "id": "head_sh_niu_gao",
+      "name": "牛皋（niu_gao） · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_niu_gao/ss_head_niu_gao.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_niu_gao.webp"
+    },
+    {
+      "id": "head_sh_qin_gui",
+      "name": "qin_gui · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_qin_gui/ss_head_qin_gui.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_qin_gui.webp"
+    },
+    {
+      "id": "head_sh_qu_duan",
+      "name": "曲端（qu_duan） · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_qu_duan/ss_head_qu_duan.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_qu_duan.webp"
+    },
+    {
+      "id": "head_sh_ta_lan",
+      "name": "ta_lan · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_ta_lan/ss_head_ta_lan.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_ta_lan.webp"
+    },
+    {
+      "id": "head_sh_wang_de",
+      "name": "王德（wang_de） · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_wang_de/ss_head_wang_de.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_wang_de.webp"
+    },
+    {
+      "id": "head_sh_wang_gui",
+      "name": "wang_gui · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_wang_gui/ss_head_wang_gui.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_wang_gui.webp"
+    },
+    {
+      "id": "head_sh_wang_yan",
+      "name": "王彦（wang_yan） · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_wang_yan/ss_head_wang_yan.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_wang_yan.webp"
+    },
+    {
+      "id": "head_sh_wanyan_loushi",
+      "name": "完颜娄室（wanyan_loushi） · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_wanyan_loushi/ss_head_wanyan_loushi.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_wanyan_loushi.webp"
+    },
+    {
+      "id": "head_sh_wanyan_wushu",
+      "name": "wanyan_wushu · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_wanyan_wushu/ss_head_wanyan_wushu.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_wanyan_wushu.webp"
+    },
+    {
+      "id": "head_sh_wanyan_xiyin",
+      "name": "完颜希尹（wanyan_xiyin） · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_wanyan_xiyin/ss_head_wanyan_xiyin.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_wanyan_xiyin.webp"
+    },
+    {
+      "id": "head_sh_weiming_chage",
+      "name": "weiming_chage · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_weiming_chage/ss_head_weiming_chage.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_weiming_chage.webp"
+    },
+    {
+      "id": "head_sh_wu_jie",
+      "name": "吴玠（wu_jie） · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_wu_jie/ss_head_wu_jie.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_wu_jie.webp"
+    },
+    {
+      "id": "head_sh_wu_lin",
+      "name": "吴璘（wu_lin） · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_wu_lin/ss_head_wu_lin.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_wu_lin.webp"
+    },
+    {
+      "id": "head_sh_wu_qimai",
+      "name": "wu_qimai · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_wu_qimai/ss_head_wu_qimai.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_wu_qimai.webp"
+    },
+    {
+      "id": "head_sh_yang_yao",
+      "name": "杨幺（yang_yao） · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_yang_yao/ss_head_yang_yao.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_yang_yao.webp"
+    },
+    {
+      "id": "head_sh_yang_yizhong",
+      "name": "yang_yizhong · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_yang_yizhong/ss_head_yang_yizhong.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_yang_yizhong.webp"
+    },
+    {
+      "id": "head_sh_yang_zaixing",
+      "name": "杨再兴（yang_zaixing） · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_yang_zaixing/ss_head_yang_zaixing.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_yang_zaixing.webp"
+    },
+    {
+      "id": "head_sh_yelv_dashi",
+      "name": "耶律大石（yelv_dashi） · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_yelv_dashi/ss_head_yelv_dashi.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_yelv_dashi.webp"
+    },
+    {
+      "id": "head_sh_yin_shuke",
+      "name": "yin_shuke · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_yin_shuke/ss_head_yin_shuke.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_yin_shuke.webp"
+    },
+    {
+      "id": "head_sh_yue_fei",
+      "name": "岳飞（yue_fei） · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_yue_fei/ss_head_yue_fei.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_yue_fei.webp"
+    },
+    {
+      "id": "head_sh_yue_yun",
+      "name": "岳云（yue_yun） · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_yue_yun/ss_head_yue_yun.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_yue_yun.webp"
+    },
+    {
+      "id": "head_sh_zhan_han",
+      "name": "zhan_han · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_zhan_han/ss_head_zhan_han.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_zhan_han.webp"
+    },
+    {
+      "id": "head_sh_zhang_jun",
+      "name": "张俊（zhang_jun） · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_zhang_jun/ss_head_zhang_jun.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_zhang_jun.webp"
+    },
+    {
+      "id": "head_sh_zhang_jun_deyuan",
+      "name": "zhang_jun_deyuan · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_zhang_jun_deyuan/ss_head_zhang_jun_deyuan.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_zhang_jun_deyuan.webp"
+    },
+    {
+      "id": "head_sh_zhang_rong",
+      "name": "zhang_rong · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_zhang_rong/ss_head_zhang_rong.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_zhang_rong.webp"
+    },
+    {
+      "id": "head_sh_zhang_xian",
+      "name": "张宪（zhang_xian） · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_zhang_xian/ss_head_zhang_xian.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_zhang_xian.webp"
+    },
+    {
+      "id": "head_sh_zhao_ding",
+      "name": "赵鼎（zhao_ding） · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_zhao_ding/ss_head_zhao_ding.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_zhao_ding.webp"
+    },
+    {
+      "id": "head_sh_zhao_jiu",
+      "name": "赵玖（宋高宗）（zhao_jiu） · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_zhao_jiu/ss_head_zhao_jiu.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_zhao_jiu.webp"
+    },
+    {
+      "id": "head_sh_zhong_xiang",
+      "name": "钟相（zhong_xiang） · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_zhong_xiang/ss_head_zhong_xiang.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_zhong_xiang.webp"
+    },
+    {
+      "id": "head_sh_zong_ze",
+      "name": "宗泽（zong_ze） · 3D 头模",
+      "modScope": "shaosong",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "shaosong_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ss_head_zong_ze/ss_head_zong_ze.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_sh_zong_ze.webp"
+    },
+    {
+      "id": "head_yu_ma_fu_ren",
+      "name": "马皇后（马秀英）（ma_fu_ren） · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/female/chinese/mod/sy_heads_v4/ym_head_ma_fu_ren/ym_head_ma_fu_ren.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_ma_fu_ren.webp"
+    },
+    {
+      "id": "head_yu_qi_huang_hou",
+      "name": "奇皇后（qi_huang_hou） · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/female/chinese/mod/sy_heads_v4/ym_head_qi_huang_hou/ym_head_qi_huang_hou.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_qi_huang_hou.webp"
+    },
+    {
+      "id": "head_yu_ai_you_shi_li_da_la",
+      "name": "ai_you_shi_li_da_la · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_ai_you_shi_li_da_la/ym_head_ai_you_shi_li_da_la.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_ai_you_shi_li_da_la.webp"
+    },
+    {
+      "id": "head_yu_ba_za_la_wa_er_mi",
+      "name": "把匝剌瓦尔密（梁王）（ba_za_la_wa_er_mi） · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_ba_za_la_wa_er_mi/ym_head_ba_za_la_wa_er_mi.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_ba_za_la_wa_er_mi.webp"
+    },
+    {
+      "id": "head_yu_bei_luo_tie_mu_er",
+      "name": "bei_luo_tie_mu_er · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_bei_luo_tie_mu_er/ym_head_bei_luo_tie_mu_er.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_bei_luo_tie_mu_er.webp"
+    },
+    {
+      "id": "head_yu_cha_han_tie_mu_er",
+      "name": "察罕帖木儿（cha_han_tie_mu_er） · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_cha_han_tie_mu_er/ym_head_cha_han_tie_mu_er.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_cha_han_tie_mu_er.webp"
+    },
+    {
+      "id": "head_yu_chang_yu_chun",
+      "name": "常遇春（chang_yu_chun） · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_chang_yu_chun/ym_head_chang_yu_chun.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_chang_yu_chun.webp"
+    },
+    {
+      "id": "head_yu_chen_you_ding",
+      "name": "陈友定（chen_you_ding） · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_chen_you_ding/ym_head_chen_you_ding.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_chen_you_ding.webp"
+    },
+    {
+      "id": "head_yu_chen_you_liang",
+      "name": "陈友谅（chen_you_liang） · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_chen_you_liang/ym_head_chen_you_liang.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_chen_you_liang.webp"
+    },
+    {
+      "id": "head_yu_deng_yu",
+      "name": "邓愈（deng_yu） · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_deng_yu/ym_head_deng_yu.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_deng_yu.webp"
+    },
+    {
+      "id": "head_yu_duan_gong",
+      "name": "段功（duan_gong） · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_duan_gong/ym_head_duan_gong.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_duan_gong.webp"
+    },
+    {
+      "id": "head_yu_fang_guo_zhen",
+      "name": "方国珍（fang_guo_zhen） · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_fang_guo_zhen/ym_head_fang_guo_zhen.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_fang_guo_zhen.webp"
+    },
+    {
+      "id": "head_yu_feng_sheng",
+      "name": "冯胜（feng_sheng） · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_feng_sheng/ym_head_feng_sheng.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_feng_sheng.webp"
+    },
+    {
+      "id": "head_yu_fr_ashikaga_yoshiakira",
+      "name": "fr_ashikaga_yoshiakira · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_fr_ashikaga_yoshiakira/ym_head_fr_ashikaga_yoshiakira.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_fr_ashikaga_yoshiakira.webp"
+    },
+    {
+      "id": "head_yu_fr_changchub_gyaltsen",
+      "name": "fr_changchub_gyaltsen · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_fr_changchub_gyaltsen/ym_head_fr_changchub_gyaltsen.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_fr_changchub_gyaltsen.webp"
+    },
+    {
+      "id": "head_yu_fr_che_bong_nga",
+      "name": "fr_che_bong_nga · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_fr_che_bong_nga/ym_head_fr_che_bong_nga.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_fr_che_bong_nga.webp"
+    },
+    {
+      "id": "head_yu_fr_gongmin",
+      "name": "fr_gongmin · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_fr_gongmin/ym_head_fr_gongmin.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_fr_gongmin.webp"
+    },
+    {
+      "id": "head_yu_fr_kaneyoshi",
+      "name": "fr_kaneyoshi · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_fr_kaneyoshi/ym_head_fr_kaneyoshi.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_fr_kaneyoshi.webp"
+    },
+    {
+      "id": "head_yu_fr_tran_du_tong",
+      "name": "fr_tran_du_tong · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_fr_tran_du_tong/ym_head_fr_tran_du_tong.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_fr_tran_du_tong.webp"
+    },
+    {
+      "id": "head_yu_fr_tughlugh_timur",
+      "name": "fr_tughlugh_timur · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_fr_tughlugh_timur/ym_head_fr_tughlugh_timur.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_fr_tughlugh_timur.webp"
+    },
+    {
+      "id": "head_yu_fr_u_thong",
+      "name": "fr_u_thong · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_fr_u_thong/ym_head_fr_u_thong.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_fr_u_thong.webp"
+    },
+    {
+      "id": "head_yu_fu_you_de",
+      "name": "傅友德（fu_you_de） · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_fu_you_de/ym_head_fu_you_de.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_fu_you_de.webp"
+    },
+    {
+      "id": "head_yu_guan_xian_sheng",
+      "name": "关先生（guan_xian_sheng） · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_guan_xian_sheng/ym_head_guan_xian_sheng.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_guan_xian_sheng.webp"
+    },
+    {
+      "id": "head_yu_han_lin_er",
+      "name": "韩林儿（han_lin_er） · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_han_lin_er/ym_head_han_lin_er.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_han_lin_er.webp"
+    },
+    {
+      "id": "head_yu_he_zhen",
+      "name": "何真（he_zhen） · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_he_zhen/ym_head_he_zhen.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_he_zhen.webp"
+    },
+    {
+      "id": "head_yu_hu_da_hai",
+      "name": "胡大海（hu_da_hai） · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_hu_da_hai/ym_head_hu_da_hai.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_hu_da_hai.webp"
+    },
+    {
+      "id": "head_yu_kuo_kuo_tie_mu_er",
+      "name": "扩廓帖木儿（王保保）（kuo_kuo_tie_mu_er） · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_kuo_kuo_tie_mu_er/ym_head_kuo_kuo_tie_mu_er.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_kuo_kuo_tie_mu_er.webp"
+    },
+    {
+      "id": "head_yu_li_shan_chang",
+      "name": "李善长（li_shan_chang） · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_li_shan_chang/ym_head_li_shan_chang.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_li_shan_chang.webp"
+    },
+    {
+      "id": "head_yu_li_si_qi",
+      "name": "李思齐（li_si_qi） · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_li_si_qi/ym_head_li_si_qi.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_li_si_qi.webp"
+    },
+    {
+      "id": "head_yu_li_wen_zhong",
+      "name": "李文忠（li_wen_zhong） · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_li_wen_zhong/ym_head_li_wen_zhong.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_li_wen_zhong.webp"
+    },
+    {
+      "id": "head_yu_liu_fu_tong",
+      "name": "刘福通（liu_fu_tong） · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_liu_fu_tong/ym_head_liu_fu_tong.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_liu_fu_tong.webp"
+    },
+    {
+      "id": "head_yu_liu_ji",
+      "name": "刘基（刘伯温）（liu_ji） · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_liu_ji/ym_head_liu_ji.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_liu_ji.webp"
+    },
+    {
+      "id": "head_yu_lv_zhen",
+      "name": "吕珍（lv_zhen） · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_lv_zhen/ym_head_lv_zhen.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_lv_zhen.webp"
+    },
+    {
+      "id": "head_yu_ming_yu_zhen",
+      "name": "明玉珍（ming_yu_zhen） · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_ming_yu_zhen/ym_head_ming_yu_zhen.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_ming_yu_zhen.webp"
+    },
+    {
+      "id": "head_yu_na_ha_chu",
+      "name": "纳哈出（na_ha_chu） · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_na_ha_chu/ym_head_na_ha_chu.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_na_ha_chu.webp"
+    },
+    {
+      "id": "head_yu_sai_fu_ding",
+      "name": "赛甫丁（sai_fu_ding） · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_sai_fu_ding/ym_head_sai_fu_ding.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_sai_fu_ding.webp"
+    },
+    {
+      "id": "head_yu_song_lian",
+      "name": "宋濂（song_lian） · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_song_lian/ym_head_song_lian.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_song_lian.webp"
+    },
+    {
+      "id": "head_yu_tai_ping",
+      "name": "太平（tai_ping） · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_tai_ping/ym_head_tai_ping.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_tai_ping.webp"
+    },
+    {
+      "id": "head_yu_tang_he",
+      "name": "汤和（tang_he） · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_tang_he/ym_head_tang_he.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_tang_he.webp"
+    },
+    {
+      "id": "head_yu_tian_feng",
+      "name": "田丰（tian_feng） · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_tian_feng/ym_head_tian_feng.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_tian_feng.webp"
+    },
+    {
+      "id": "head_yu_tuo_huan_tie_mu_er",
+      "name": "妥懽帖睦尔（元顺帝）（tuo_huan_tie_mu_er） · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_tuo_huan_tie_mu_er/ym_head_tuo_huan_tie_mu_er.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_tuo_huan_tie_mu_er.webp"
+    },
+    {
+      "id": "head_yu_wan_sheng",
+      "name": "万胜（wan_sheng） · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_wan_sheng/ym_head_wan_sheng.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_wan_sheng.webp"
+    },
+    {
+      "id": "head_yu_xu_da",
+      "name": "徐达（xu_da） · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_xu_da/ym_head_xu_da.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_xu_da.webp"
+    },
+    {
+      "id": "head_yu_zhang_ding_bian",
+      "name": "张定边（zhang_ding_bian） · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_zhang_ding_bian/ym_head_zhang_ding_bian.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_zhang_ding_bian.webp"
+    },
+    {
+      "id": "head_yu_zhang_liang_bi",
+      "name": "张良弼（zhang_liang_bi） · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_zhang_liang_bi/ym_head_zhang_liang_bi.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_zhang_liang_bi.webp"
+    },
+    {
+      "id": "head_yu_zhang_shi_cheng",
+      "name": "张士诚（zhang_shi_cheng） · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_zhang_shi_cheng/ym_head_zhang_shi_cheng.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_zhang_shi_cheng.webp"
+    },
+    {
+      "id": "head_yu_zhu_wen_zheng",
+      "name": "朱文正（zhu_wen_zheng） · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_zhu_wen_zheng/ym_head_zhu_wen_zheng.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_zhu_wen_zheng.webp"
+    },
+    {
+      "id": "head_yu_zhu_yuan_zhang",
+      "name": "朱元璋（zhu_yuan_zhang） · 3D 头模",
+      "modScope": "yuanmo",
+      "category": "特殊名将 3D 头模（已入包·待核查拼接）",
+      "packLocation": "yuanmo_models.pack → variantmeshes/_variantmodels/character/human/male/chinese/mod/sy_heads_v4/ym_head_zhu_yuan_zhang/ym_head_zhu_yuan_zhang.wsmodel（包内部）",
+      "note": "pack 内已有专属 3D 名将头模；部分名将头身/冠盔拼接尚需优化，建模/Agent 可逐个验收修复。",
+      "imgFile": "head_yu_zhu_yuan_zhang.webp"
+    }
+  ]
+}

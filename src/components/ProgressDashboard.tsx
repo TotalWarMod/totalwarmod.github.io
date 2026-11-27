@@ -8,8 +8,10 @@ import {
   ClipboardList,
   Compass,
   Filter,
+  RotateCcw,
   Swords,
   TrendingUp,
+  UserCheck,
 } from 'lucide-react';
 import type {
   BugItem,
@@ -20,7 +22,7 @@ import type {
   TeamTask,
   WorkStatus,
 } from '../types';
-import { getTaskAssignees, normalizeTaskCategory } from '../lib/taskHelpers';
+import { getTaskAssignees, inferAssetType, normalizeTaskCategory } from '../lib/taskHelpers';
 import { ProgressBarCard, StatusBadge } from './StatusBadge';
 import { TASK_CATEGORY_META } from './TasksPanel';
 
@@ -32,7 +34,9 @@ interface Props {
   bugs: BugItem[];
   assets: ModelAsset[];
   members: TeamMember[];
+  currentMember: TeamMember | null;
   onNavigate: (tab: string) => void;
+  onJumpToSubLine: (modId: 'jiashen' | 'shaosong' | 'yuanmo', subLineId: string) => void;
   onOpenGuide: () => void;
 }
 
@@ -46,6 +50,7 @@ interface UnifiedWorkItem {
   status: WorkStatus;
   assignees: string[];
   targetTab: string;
+  subLineId?: string;
 }
 
 const MOD_LABELS: Record<ModScopeId, string> = {
@@ -53,6 +58,12 @@ const MOD_LABELS: Record<ModScopeId, string> = {
   jiashen: '甲申 1644',
   shaosong: '绍宋 1127',
   yuanmo: '元末 1360',
+};
+
+const ASSET_TYPE_LABELS = {
+  troop: '兵模 · 甲胄',
+  weapon: '武器模 · 盾炮火器',
+  hero_head: '特殊名将头模',
 };
 
 export const ProgressDashboard: React.FC<Props> = ({
@@ -63,7 +74,9 @@ export const ProgressDashboard: React.FC<Props> = ({
   bugs,
   assets,
   members,
+  currentMember,
   onNavigate,
+  onJumpToSubLine,
   onOpenGuide,
 }) => {
   const [modFilter, setModFilter] = useState<'all_mods' | ModScopeId>('all_mods');
@@ -97,13 +110,14 @@ export const ProgressDashboard: React.FC<Props> = ({
         list.push({
           id: sl.id,
           kind: 'subline',
-          kindLabel: '兵种小线路',
+          kindLabel: '兵种小线',
           title: `${sl.name}${sl.modelAssetId ? `（${sl.modelAssetId}）` : '（暂缺建模）'}`,
           modId: mod.modId,
           lineName: majorMap.get(sl.majorLineId) || sl.majorLineId,
           status: sl.status,
           assignees: sl.assignee ? [sl.assignee] : [],
           targetTab: mod.modId,
+          subLineId: sl.id,
         });
       }
     }
@@ -136,7 +150,7 @@ export const ProgressDashboard: React.FC<Props> = ({
         kindLabel: '建模资产',
         title: `${a.id} · ${a.name}`,
         modId: m,
-        lineName: a.locationType === 'external_url' ? '外部网盘 / 待入包' : a.category,
+        lineName: ASSET_TYPE_LABELS[inferAssetType(a)],
         status: a.status,
         assignees: a.uploadedBy ? [a.uploadedBy] : [],
         targetTab: 'assets',
@@ -193,6 +207,20 @@ export const ProgressDashboard: React.FC<Props> = ({
 
   const doneCnt = filtered.filter((i) => i.status === 'done').length;
   const ipCnt = filtered.filter((i) => i.status === 'in_progress').length;
+  const hasFilters =
+    modFilter !== 'all_mods' ||
+    kindFilter !== 'all' ||
+    lineFilter !== 'all' ||
+    statusFilter !== 'all' ||
+    assigneeFilter !== 'all';
+
+  const resetAll = () => {
+    setModFilter('all_mods');
+    setKindFilter('all');
+    setLineFilter('all');
+    setStatusFilter('all');
+    setAssigneeFilter('all');
+  };
 
   const byKind = (k: UnifiedWorkItem['kind']) => {
     const sub = filtered.filter((i) => i.kind === k);
@@ -209,26 +237,30 @@ export const ProgressDashboard: React.FC<Props> = ({
   const statBug = byKind('bug');
 
   return (
-    <div className="space-y-6">
-      {/* Friendly Quick-Start Onboarding Banner */}
-      <div className="rounded-2xl border border-blue-200 bg-gradient-to-r from-blue-50/80 via-white to-indigo-50/70 p-4 shadow-xs">
+    <div className="space-y-5">
+      {/* Friendly Collapsible Onboarding Card (the ONLY blue-tinted onboarding surface) */}
+      <div className="rounded-2xl border border-blue-200/80 bg-gradient-to-r from-blue-50/75 via-white to-indigo-50/50 p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Compass className="h-4 w-4 text-blue-600" />
-            <span className="text-sm font-bold text-slate-900">
-              新手协作 4 步快速指南（免 GitHub · 建模师 / 策划 / 程序一看就会）
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-600 text-white">
+              <Compass className="h-4 w-4" />
             </span>
+            <div>
+              <span className="text-[13.5px] font-bold text-slate-900">
+                新手 4 步上手指南（免 GitHub · 建模师 / 策划 / 程序一看就会）
+              </span>
+            </div>
           </div>
           <div className="flex items-center gap-2">
             <button
               onClick={onOpenGuide}
-              className="rounded-lg bg-blue-600 px-3 py-1 text-xs font-semibold text-white hover:bg-blue-700"
+              className="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-slate-800"
             >
-              打开完整角色教程
+              分角色详细教程
             </button>
             <button
               onClick={toggleOnboarding}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-600 hover:bg-slate-50"
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50"
             >
               {showOnboarding ? (
                 <>
@@ -237,7 +269,7 @@ export const ProgressDashboard: React.FC<Props> = ({
                 </>
               ) : (
                 <>
-                  展开步骤
+                  展开
                   <ChevronDown className="h-3.5 w-3.5" />
                 </>
               )}
@@ -249,48 +281,50 @@ export const ProgressDashboard: React.FC<Props> = ({
           <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
-                step: 'STEP 1',
+                step: '01',
                 title: '10 秒注册 + 上传头像',
-                desc: '免 GitHub！填昵称、角色和头像，之后所有任务与方案页都会显示你的身份。',
+                desc: '免 GitHub！登记昵称、角色与头像，全站自动显示你的身份。',
                 btn: '去注册 / 登录',
                 tab: 'members',
               },
               {
-                step: 'STEP 2',
-                title: '按板块加入多人协作',
-                desc: '地图/剧本/兵种设计/建模/动作分板块清晰列出，同一任务支持多人一起点「加入协作」。',
-                btn: '去分工页领任务',
+                step: '02',
+                title: '按板块多人加入协作',
+                desc: '8 大分工专区清晰明了，同一项任务支持多名队友一起加入。',
+                btn: '去分工页',
                 tab: 'tasks',
               },
               {
-                step: 'STEP 3',
-                title: '先传资产库，再绑小线',
-                desc: '建模师先在「建模资产库」贴截图+网盘/包内路径，再去甲申/绍宋/元末小线一键绑定。',
+                step: '03',
+                title: '三大分区管理建模资产',
+                desc: '兵模、武器模、名将头模分库盘点；新模型入库后即可去兵种线绑定。',
                 btn: '去建模资产库',
                 tab: 'assets',
               },
               {
-                step: 'STEP 4',
+                step: '04',
                 title: '看页面顶部找对接人',
-                desc: '兵种页、建模库、大地图顶部均列出当前任务参与者头像，有疑问立刻知道该找谁。',
-                btn: '看甲申 1644 兵种',
+                desc: '兵种页、建模库、大地图顶部均列出当前任务参与人，随时找对人。',
+                btn: '看甲申 1644',
                 tab: 'jiashen',
               },
             ].map((item) => (
               <div
                 key={item.step}
-                className="flex flex-col justify-between rounded-xl border border-slate-200/90 bg-white p-3.5"
+                className="flex flex-col justify-between rounded-xl border border-slate-200/80 bg-white p-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.02)]"
               >
                 <div>
-                  <span className="rounded bg-blue-50 px-1.5 py-0.5 font-mono text-[10px] font-bold text-blue-700">
-                    {item.step}
-                  </span>
-                  <div className="mt-1.5 text-xs font-bold text-slate-900">{item.title}</div>
-                  <p className="mt-1 text-[11px] leading-relaxed text-slate-600">{item.desc}</p>
+                  <div className="flex items-center gap-1.5">
+                    <span className="rounded bg-blue-50 px-1.5 py-0.5 font-mono text-[10px] font-bold text-blue-700">
+                      STEP {item.step}
+                    </span>
+                    <span className="text-xs font-bold text-slate-900">{item.title}</span>
+                  </div>
+                  <p className="mt-1.5 text-[12px] leading-relaxed text-slate-600">{item.desc}</p>
                 </div>
                 <button
                   onClick={() => onNavigate(item.tab)}
-                  className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-semibold text-blue-600 hover:underline"
+                  className="mt-2.5 inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:underline"
                 >
                   {item.btn}
                   <ArrowRight className="h-3 w-3" />
@@ -301,35 +335,51 @@ export const ProgressDashboard: React.FC<Props> = ({
         )}
       </div>
 
-      {/* Global Filter Bar */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-3">
+      {/* Global Multi-Dimensional Filter Bar */}
+      <div className="space-y-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
+          <div className="flex items-center gap-2 text-[13.5px] font-bold text-slate-900">
             <Filter className="h-4 w-4 text-blue-600" />
-            全局多维进度筛选（按 Mod / 兵种线 / 任务类型 / 状态 / 成员实时计算完成度）
+            多维进度筛选（按 Mod / 兵种线 / 资产 / 任务实时计算完成度）
           </div>
-          <button
-            onClick={() => {
-              setModFilter('all_mods');
-              setKindFilter('all');
-              setLineFilter('all');
-              setStatusFilter('all');
-              setAssigneeFilter('all');
-            }}
-            className="text-xs font-medium text-blue-600 hover:underline"
-          >
-            重置全部筛选
-          </button>
+          <div className="flex items-center gap-2">
+            {currentMember && (
+              <button
+                onClick={() =>
+                  setAssigneeFilter((cur) =>
+                    cur === currentMember.nickname ? 'all' : currentMember.nickname
+                  )
+                }
+                className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
+                  assigneeFilter === currentMember.nickname
+                    ? 'border-blue-600 bg-blue-50 text-blue-700'
+                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                }`}
+              >
+                <UserCheck className="h-3.5 w-3.5" />
+                只看我参与的
+              </button>
+            )}
+            {hasFilters && (
+              <button
+                onClick={resetAll}
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-100"
+              >
+                <RotateCcw className="h-3 w-3" />
+                重置筛选
+              </button>
+            )}
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5">
           <select
             value={modFilter}
             onChange={(e) => {
               setModFilter(e.target.value as any);
               setLineFilter('all');
             }}
-            className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-800"
+            className="h-9 rounded-lg border border-slate-200/90 bg-white px-3 text-xs font-medium text-slate-800 focus:border-blue-500 focus:outline-none"
           >
             <option value="all_mods">Mod：全部三大作 + 通用</option>
             <option value="jiashen">甲申 1644</option>
@@ -344,7 +394,7 @@ export const ProgressDashboard: React.FC<Props> = ({
               setKindFilter(e.target.value as any);
               setLineFilter('all');
             }}
-            className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-800"
+            className="h-9 rounded-lg border border-slate-200/90 bg-white px-3 text-xs font-medium text-slate-800 focus:border-blue-500 focus:outline-none"
           >
             <option value="all">维度：全部工作项</option>
             <option value="subline">兵种小线路配模</option>
@@ -356,7 +406,7 @@ export const ProgressDashboard: React.FC<Props> = ({
           <select
             value={lineFilter}
             onChange={(e) => setLineFilter(e.target.value)}
-            className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-800"
+            className="h-9 rounded-lg border border-slate-200/90 bg-white px-3 text-xs text-slate-800 focus:border-blue-500 focus:outline-none"
           >
             <option value="all">线路 / 分类：全部 ({lineOptions.length})</option>
             {lineOptions.map((ln) => (
@@ -369,7 +419,7 @@ export const ProgressDashboard: React.FC<Props> = ({
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as any)}
-            className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-800"
+            className="h-9 rounded-lg border border-slate-200/90 bg-white px-3 text-xs text-slate-800 focus:border-blue-500 focus:outline-none"
           >
             <option value="all">状态：全部</option>
             <option value="done">已完成</option>
@@ -380,7 +430,7 @@ export const ProgressDashboard: React.FC<Props> = ({
           <select
             value={assigneeFilter}
             onChange={(e) => setAssigneeFilter(e.target.value)}
-            className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-800"
+            className="h-9 rounded-lg border border-slate-200/90 bg-white px-3 text-xs text-slate-800 focus:border-blue-500 focus:outline-none"
           >
             <option value="all">参与人：全部成员</option>
             <option value="__unassigned__">未认领 / 暂无参与人</option>
@@ -396,102 +446,138 @@ export const ProgressDashboard: React.FC<Props> = ({
       {/* Main Hero Progress Bar */}
       <ProgressBarCard
         title="当前筛选范围总完成度"
-        subtitle={`已动态统计 ${filtered.length} 项工作（涵盖所选 Mod、线路与任务类型），每推进一项都会实时上涨！`}
+        subtitle={`已动态统计 ${filtered.length} 项工作（含兵种小线、团队分工、三大类建模资产与 Bug 修复），每推进一项进度条都会实时上涨`}
         done={doneCnt}
         inProgress={ipCnt}
         total={filtered.length}
       />
 
-      {/* 4 Pillar Mini Progress Cards */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      {/* 4 Pillar Mini Progress Cards (with dual done + in_progress bar & tinted squircle icons!) */}
+      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
         {[
           {
             title: '兵种小线路配模',
             icon: <Swords className="h-4 w-4 text-blue-600" />,
+            iconBg: 'bg-blue-50',
             stat: statSub,
             tab: modFilter === 'shaosong' ? 'shaosong' : modFilter === 'yuanmo' ? 'yuanmo' : 'jiashen',
           },
           {
             title: '团队分工任务',
             icon: <ClipboardList className="h-4 w-4 text-indigo-600" />,
+            iconBg: 'bg-indigo-50',
             stat: statTask,
             tab: 'tasks',
           },
           {
             title: '建模资产库',
-            icon: <Box className="h-4 w-4 text-amber-600" />,
+            icon: <Box className="h-4 w-4 text-orange-600" />,
+            iconBg: 'bg-orange-50',
             stat: statAsset,
             tab: 'assets',
           },
           {
             title: 'Bug 修复进度',
             icon: <Bug className="h-4 w-4 text-rose-600" />,
+            iconBg: 'bg-rose-50',
             stat: statBug,
             tab: 'bugs',
           },
         ].map((card) => {
           const pct = card.stat.total > 0 ? Math.round((card.stat.done / card.stat.total) * 100) : 0;
+          const ipPct = card.stat.total > 0 ? Math.round((card.stat.ip / card.stat.total) * 100) : 0;
           return (
             <button
               key={card.title}
               onClick={() => onNavigate(card.tab)}
-              className="rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-xs transition hover:border-blue-300 hover:shadow-sm"
+              className="group rounded-2xl border border-slate-200/80 bg-white p-4 text-left shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md"
             >
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700">
-                  {card.icon}
+                <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-slate-800">
+                  <span className={`flex h-7 w-7 items-center justify-center rounded-lg ${card.iconBg}`}>
+                    {card.icon}
+                  </span>
                   {card.title}
                 </span>
-                <span className="font-mono text-sm font-bold text-blue-600">{pct}%</span>
+                <span className="font-mono text-sm font-bold text-slate-900 tabular-nums">{pct}%</span>
               </div>
-              <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+              <div className="mt-3 flex h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
                 <div className="h-full bg-emerald-500 transition-all" style={{ width: `${pct}%` }} />
+                <div
+                  className="h-full bg-amber-400 transition-all"
+                  style={{ width: `${Math.min(100 - pct, ipPct)}%` }}
+                />
               </div>
-              <div className="mt-2 flex items-center justify-between text-[11px] text-slate-500">
+              <div className="mt-2.5 flex items-center justify-between text-[11.5px] text-slate-500 tabular-nums">
                 <span>
-                  完成 {card.stat.done}/{card.stat.total} · 进行中 {card.stat.ip}
+                  完成 <strong className="text-slate-700">{card.stat.done}</strong>/{card.stat.total} · 进行中{' '}
+                  {card.stat.ip}
                 </span>
-                <ArrowRight className="h-3.5 w-3.5 text-slate-400" />
+                <ArrowRight className="h-3.5 w-3.5 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-blue-600" />
               </div>
             </button>
           );
         })}
       </div>
 
-      {/* Filtered Items Table */}
-      <div className="rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden">
+      {/* Grid-Aligned Linear-Style Filtered Work Table */}
+      <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
         <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3.5">
-          <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900">
+          <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900 tabular-nums">
             <TrendingUp className="h-4 w-4 text-blue-600" />
             筛选明细（共 {filtered.length} 项）
           </h3>
-          <span className="text-xs text-slate-500">点击条目直达对应工作页</span>
+          <span className="text-xs text-slate-500">点击条目直达对应工作页或小线路</span>
         </div>
-        <div className="max-h-[480px] overflow-y-auto divide-y divide-slate-100">
+
+        <div className="hidden border-b border-slate-100 bg-slate-50/90 px-5 py-2 text-[11px] font-semibold text-slate-500 md:grid md:grid-cols-[80px_84px_1fr_140px_90px] md:gap-3">
+          <span>类型</span>
+          <span>Mod</span>
+          <span>工作项 / 所属线路</span>
+          <span>参与人</span>
+          <span className="text-right">状态</span>
+        </div>
+
+        <div className="max-h-[460px] divide-y divide-slate-100 overflow-y-auto">
           {filtered.slice(0, 120).map((it) => (
             <div
               key={`${it.kind}_${it.id}`}
-              onClick={() => onNavigate(it.targetTab)}
-              className="flex cursor-pointer flex-wrap items-center justify-between gap-2 px-5 py-3 text-xs transition hover:bg-slate-50"
+              onClick={() => {
+                if (
+                  it.kind === 'subline' &&
+                  it.subLineId &&
+                  (it.modId === 'jiashen' || it.modId === 'shaosong' || it.modId === 'yuanmo')
+                ) {
+                  onJumpToSubLine(it.modId, it.subLineId);
+                } else {
+                  onNavigate(it.targetTab);
+                }
+              }}
+              className="flex cursor-pointer flex-wrap items-center justify-between gap-2 px-5 py-2.5 text-xs transition hover:bg-slate-50/90 md:grid md:grid-cols-[80px_84px_1fr_140px_90px] md:gap-3"
             >
-              <div className="flex flex-wrap items-center gap-2 min-w-0">
-                <span className="rounded bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700">
-                  {it.kindLabel}
-                </span>
-                <span className="rounded bg-blue-50 px-2 py-0.5 text-[11px] font-medium text-blue-700">
-                  {MOD_LABELS[it.modId]}
-                </span>
-                <span className="text-[11px] text-slate-400">{it.lineName}</span>
-                <span className="truncate font-semibold text-slate-900">{it.title}</span>
+              <span className="w-fit rounded bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700">
+                {it.kindLabel}
+              </span>
+              <span className="w-fit rounded bg-blue-50 px-2 py-0.5 text-[11px] font-medium text-blue-700">
+                {MOD_LABELS[it.modId]}
+              </span>
+              <div className="min-w-0">
+                <div className="truncate font-semibold text-slate-900">{it.title}</div>
+                <div className="truncate text-[11px] text-slate-400">{it.lineName}</div>
               </div>
-              <div className="flex items-center gap-3 shrink-0">
-                <span className="text-[11px] text-slate-500">
-                  {it.assignees.length > 0 ? `参与：${it.assignees.join('、')}` : '待认领'}
-                </span>
-                <StatusBadge status={it.status} compact />
+              <span className="truncate text-[11.5px] text-slate-500">
+                {it.assignees.length > 0 ? it.assignees.join('、') : '待认领'}
+              </span>
+              <div className="flex justify-end">
+                <StatusBadge status={it.status} compact dot />
               </div>
             </div>
           ))}
+          {filtered.length === 0 && (
+            <div className="py-12 text-center text-xs text-slate-400">
+              当前筛选条件下没有工作项，点击右上角「重置筛选」查看全部
+            </div>
+          )}
           {filtered.length > 120 && (
             <div className="px-5 py-3 text-center text-xs text-slate-400">
               仅展示前 120 条，请使用上方筛选器缩小范围

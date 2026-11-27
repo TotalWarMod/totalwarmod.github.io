@@ -50,10 +50,10 @@ const BUG_STATUS_META: Record<BugStatus, { label: string; cls: string }> = {
 };
 
 const SEV_META: Record<BugSeverity, string> = {
-  P0: 'bg-red-600 text-white',
-  P1: 'bg-orange-500 text-white',
-  P2: 'bg-blue-500 text-white',
-  P3: 'bg-slate-400 text-white',
+  P0: 'border border-rose-200 bg-rose-50 text-rose-700',
+  P1: 'border border-orange-200 bg-orange-50 text-orange-700',
+  P2: 'border border-blue-200 bg-blue-50 text-blue-700',
+  P3: 'border border-slate-200 bg-slate-100 text-slate-600',
 };
 
 const CATEGORIES = [
@@ -179,8 +179,9 @@ export const BugsPanel: React.FC<Props> = ({
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <ProgressBarCard
+        compact
         title="当前筛选范围 Bug 修复进度"
         subtitle="记录三大 Mod 测试发现的各类 Bug，支持认领负责与状态追踪"
         done={resolvedCount}
@@ -189,22 +190,22 @@ export const BugsPanel: React.FC<Props> = ({
       />
 
       {/* Filter & Action Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white p-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="搜索 Bug 标题、编号、负责人..."
-              className="w-56 rounded-xl border border-slate-200 bg-slate-50 pl-8 pr-3 py-1.5 text-xs text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
+              className="h-9 w-56 rounded-lg border border-slate-200/90 bg-white pl-8 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:ring-3 focus:ring-blue-500/12 focus:outline-none"
             />
           </div>
 
           <select
             value={modFilter}
             onChange={(e) => setModFilter(e.target.value as any)}
-            className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-700"
+            className="h-9 rounded-lg border border-slate-200/90 bg-white px-3 text-xs text-slate-700 focus:border-blue-500 focus:outline-none"
           >
             <option value="all_mods">全部 Mod</option>
             <option value="jiashen">甲申 1644</option>
@@ -216,7 +217,7 @@ export const BugsPanel: React.FC<Props> = ({
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as any)}
-            className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-700"
+            className="h-9 rounded-lg border border-slate-200/90 bg-white px-3 text-xs text-slate-700 focus:border-blue-500 focus:outline-none"
           >
             <option value="all">全部状态</option>
             <option value="open">待处理</option>
@@ -228,7 +229,7 @@ export const BugsPanel: React.FC<Props> = ({
           <select
             value={assigneeFilter}
             onChange={(e) => setAssigneeFilter(e.target.value)}
-            className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-700"
+            className="h-9 rounded-lg border border-slate-200/90 bg-white px-3 text-xs text-slate-700 focus:border-blue-500 focus:outline-none"
           >
             <option value="all">全部负责人</option>
             <option value="__unassigned__">无人认领</option>
@@ -238,6 +239,20 @@ export const BugsPanel: React.FC<Props> = ({
               </option>
             ))}
           </select>
+
+          {(modFilter !== 'all_mods' || statusFilter !== 'all' || assigneeFilter !== 'all' || search.trim() !== '') && (
+            <button
+              onClick={() => {
+                setModFilter('all_mods');
+                setStatusFilter('all');
+                setAssigneeFilter('all');
+                setSearch('');
+              }}
+              className="h-9 rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs font-medium text-slate-600 hover:bg-slate-100"
+            >
+              重置
+            </button>
+          )}
         </div>
 
         <button
@@ -245,7 +260,7 @@ export const BugsPanel: React.FC<Props> = ({
             if (!ensureAuth()) return;
             setAdding((v) => !v);
           }}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-blue-700"
+          className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 text-xs font-semibold text-white shadow-2xs hover:bg-blue-700"
         >
           {adding ? <X className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
           {adding ? '收起表单' : '提交新 Bug'}
@@ -368,7 +383,13 @@ export const BugsPanel: React.FC<Props> = ({
           return (
             <div
               key={bug.id}
-              className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs transition hover:border-slate-300"
+              className={`group rounded-2xl border border-slate-200/80 border-l-[3px] bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition hover:border-y-slate-300 hover:border-r-slate-300 ${
+                bug.severity === 'P0'
+                  ? 'border-l-rose-500'
+                  : bug.severity === 'P1'
+                  ? 'border-l-orange-400'
+                  : 'border-l-slate-200'
+              }`}
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="space-y-1.5">

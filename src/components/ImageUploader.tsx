@@ -82,9 +82,12 @@ export const ImageUploader: React.FC<Props> = ({
           ref={inputRef}
           type="file"
           accept="image/*"
-          multiple
+          multiple={!compact}
           className="hidden"
-          onChange={(e) => e.target.files && handleFiles(e.target.files)}
+          onChange={(e) => {
+            if (e.target.files?.length) handleFiles(e.target.files);
+            e.target.value = '';
+          }}
         />
         <button
           type="button"
@@ -126,7 +129,10 @@ export const ImageUploader: React.FC<Props> = ({
         accept="image/*"
         multiple
         className="hidden"
-        onChange={(e) => e.target.files && handleFiles(e.target.files)}
+        onChange={(e) => {
+          if (e.target.files?.length) handleFiles(e.target.files);
+          e.target.value = '';
+        }}
       />
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">

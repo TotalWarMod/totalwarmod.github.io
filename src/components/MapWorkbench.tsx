@@ -168,27 +168,27 @@ export const MapWorkbench: React.FC<Props> = ({
       />
       {/* Top metrics bar */}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <div className="rounded-2xl border border-slate-200 bg-white p-4">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
           <div className="text-xs text-slate-500">可玩陆地城池（目标 ~300）</div>
-          <div className={`mt-1 text-2xl font-bold ${overBudget ? 'text-red-400' : 'text-emerald-700'}`}>
+          <div className={`mt-1 text-2xl font-bold tabular-nums ${overBudget ? 'text-rose-600' : 'text-emerald-700'}`}>
             {stats.landKept}
             <span className="ml-1.5 text-xs font-normal text-slate-500">/ 上限 {data.targetMax}</span>
           </div>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-4">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
           <div className="text-xs text-slate-500">原生 ESF 区域总数</div>
-          <div className="mt-1 text-2xl font-bold text-blue-700">
+          <div className="mt-1 text-2xl font-bold text-blue-700 tabular-nums">
             {stats.kept}
             <span className="ml-1.5 text-xs font-normal text-slate-500">/ 原 {stats.total}</span>
           </div>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-4">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
           <div className="text-xs text-slate-500">保留战略关隘</div>
-          <div className="mt-1 text-2xl font-bold text-sky-700">{stats.passesKept}</div>
+          <div className="mt-1 text-2xl font-bold text-sky-700 tabular-nums">{stats.passesKept}</div>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-4">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
           <div className="text-xs text-slate-500">已删减冗余城池</div>
-          <div className="mt-1 text-2xl font-bold text-slate-700">{stats.total - stats.kept}</div>
+          <div className="mt-1 text-2xl font-bold text-slate-700 tabular-nums">{stats.total - stats.kept}</div>
         </div>
       </div>
 
@@ -197,7 +197,9 @@ export const MapWorkbench: React.FC<Props> = ({
         <div className="flex items-center justify-between">
           <h3 className="text-sm font-semibold text-slate-900">地图规划截图与战区标注图（{mapImages.length}）</h3>
           {dirty && canEdit && (
-            <span className="text-xs text-amber-400">● 有未保存修改，请点击下方保存按钮提交到仓库</span>
+            <span className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-700">
+              ● 有未保存修改，请点击下方保存按钮提交到仓库
+            </span>
           )}
         </div>
         <ImageUploader
@@ -231,7 +233,7 @@ export const MapWorkbench: React.FC<Props> = ({
                         setMapImages((prev) => prev.filter((x) => x.id !== img.id));
                         setDirty(true);
                       }}
-                      className="text-slate-500 hover:text-red-400"
+                      className="text-slate-500 hover:text-rose-600"
                       title="移除"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
@@ -250,7 +252,7 @@ export const MapWorkbench: React.FC<Props> = ({
           onClick={() => setSelectedTheater('全部')}
           className={`rounded-full px-3 py-1 text-xs font-medium transition ${
             selectedTheater === '全部'
-              ? 'bg-blue-600 text-white'
+              ? 'bg-slate-900 text-white shadow-2xs'
               : 'border border-slate-200 bg-white text-slate-700 hover:border-slate-300'
           }`}
         >
@@ -262,7 +264,7 @@ export const MapWorkbench: React.FC<Props> = ({
             onClick={() => setSelectedTheater(th)}
             className={`rounded-full px-3 py-1 text-xs font-medium transition ${
               selectedTheater === th
-                ? 'bg-blue-600 text-white'
+                ? 'bg-slate-900 text-white shadow-2xs'
                 : c.kept === 0
                 ? 'border border-slate-200 bg-slate-50 text-slate-500 hover:border-slate-300'
                 : 'border border-slate-200 bg-white text-slate-700 hover:border-slate-300'
@@ -277,12 +279,12 @@ export const MapWorkbench: React.FC<Props> = ({
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-3.5">
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-500" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="搜索城名 / 郡名 / key..."
-              className="w-56 rounded-xl border border-slate-300 bg-slate-50 py-1.5 pl-9 pr-3 text-sm text-slate-800 placeholder-stone-500 focus:border-amber-500 focus:outline-none"
+              className="h-9 w-56 rounded-lg border border-slate-200/90 bg-white pl-8 pr-3 text-xs text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:ring-3 focus:ring-blue-500/12 focus:outline-none"
             />
           </div>
           {(['all', 'keep', 'delete', 'pass'] as const).map((st) => (
@@ -291,7 +293,7 @@ export const MapWorkbench: React.FC<Props> = ({
               onClick={() => setStatusFilter(st)}
               className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
                 statusFilter === st
-                  ? 'bg-blue-600 text-white'
+                  ? 'bg-slate-900 text-white'
                   : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
               }`}
             >
@@ -312,7 +314,7 @@ export const MapWorkbench: React.FC<Props> = ({
             <button
               disabled={!dirty || saving}
               onClick={handleSave}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-emerald-400 disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-40"
             >
               {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
               {dirty ? '保存大地图改动' : '已同步'}
@@ -386,7 +388,7 @@ export const MapWorkbench: React.FC<Props> = ({
                         value={r.note}
                         onChange={(e) => updateNote(r.key, e.target.value)}
                         placeholder="添加评审备注..."
-                        className="w-40 rounded border border-slate-200 bg-slate-50 px-2 py-1 text-xs text-slate-800 focus:border-amber-500 focus:outline-none"
+                        className="w-40 rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-xs text-slate-800 focus:border-blue-500 focus:bg-white focus:outline-none"
                       />
                     ) : (
                       <span className="text-slate-500">{r.note || '—'}</span>
@@ -405,21 +407,24 @@ export const MapWorkbench: React.FC<Props> = ({
       {lightbox && (
         <div
           onClick={() => setLightbox(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-6 backdrop-blur-sm"
         >
-          <div className="max-h-[90vh] max-w-5xl space-y-2" onClick={(e) => e.stopPropagation()}>
+          <div
+            className="animate-modal-pop max-h-[90vh] max-w-5xl space-y-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
             <img
               src={resolveImageSrc(lightbox)}
               alt={lightbox.caption}
-              className="max-h-[80vh] rounded-xl border border-slate-300 object-contain"
+              className="max-h-[78vh] rounded-xl border border-slate-200 object-contain"
             />
-            <div className="flex items-center justify-between text-xs text-white">
+            <div className="flex items-center justify-between px-1 text-xs text-slate-600">
               <span>
                 {lightbox.caption} · 上传者 @{lightbox.uploadedBy} ({lightbox.uploadedAt})
               </span>
               <button
                 onClick={() => setLightbox(null)}
-                className="rounded-lg bg-white/15 px-3 py-1 text-white hover:bg-white/25"
+                className="rounded-lg bg-slate-100 px-3 py-1 font-medium text-slate-700 hover:bg-slate-200"
               >
                 关闭
               </button>

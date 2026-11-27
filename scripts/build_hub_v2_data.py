@@ -281,7 +281,13 @@ def slice_and_build_model_assets(ud: dict, yf: dict) -> tuple[set[str], int]:
     - 56 deduplicated realistic historical armours sliced from a_0.webp / a_1.webp
     """
     ASSET_IMG_DIR.mkdir(parents=True, exist_ok=True)
-    preserve = {m["imgFile"] for m in PACK_NEW_MODELS}
+    wh_man_path = HUB / "scripts/weapons_and_heads_manifest.json"
+    wh_man = json.loads(wh_man_path.read_text("utf-8")) if wh_man_path.exists() else {"weapons": [], "hero_heads": []}
+    preserve = (
+        {m["imgFile"] for m in PACK_NEW_MODELS}
+        | {w["imgFile"] for w in wh_man.get("weapons", [])}
+        | {h["imgFile"] for h in wh_man.get("hero_heads", [])}
+    )
     for old in ASSET_IMG_DIR.glob("*.webp"):
         if old.name not in preserve:
             old.unlink()
@@ -301,9 +307,11 @@ def slice_and_build_model_assets(ud: dict, yf: dict) -> tuple[set[str], int]:
         img_path = ASSET_IMG_DIR / m["imgFile"]
         size_kb = max(1, round(img_path.stat().st_size / 1024)) if img_path.exists() else 2
         seen.add(m["id"])
+        m_type = "weapon" if (m["id"].startswith("cannon_") or m["id"].startswith("dyzz_dp")) else "troop"
         assets.append({
             "id": m["id"],
             "name": m["name"],
+            "assetType": m_type,
             "modScope": m["modScope"],
             "category": m["category"],
             "realism": m["realism"],
@@ -380,6 +388,7 @@ def slice_and_build_model_assets(ud: dict, yf: dict) -> tuple[set[str], int]:
         assets.append({
             "id": aid,
             "name": info.get("name") or aid,
+            "assetType": "troop",
             "modScope": mod_scope,
             "category": src,
             "realism": realism,
@@ -433,7 +442,97 @@ def slice_and_build_model_assets(ud: dict, yf: dict) -> tuple[set[str], int]:
         crop = ud_pages[p].crop((c * w, r * h, (c + 1) * w, (r + 1) * h))
         add_asset(aid, info, crop)
 
-    out = {"version": "2.2", "assets": assets}
+    # Append pack 3D weapons (firearms + bows)
+    for w_item in wh_man.get("weapons", []):
+        if w_item["id"] in seen:
+            continue
+        img_path = ASSET_IMG_DIR / w_item["imgFile"]
+        size_kb = max(1, round(img_path.stat().st_size / 1024)) if img_path.exists() else 2
+        seen.add(w_item["id"])
+        assets.append({
+            "id": w_item["id"],
+            "name": w_item["name"],
+            "assetType": "weapon",
+            "modScope": w_item["modScope"],
+            "category": w_item["category"],
+            "realism": "historical",
+            "armourClass": "武器模",
+            "weight": "medium",
+            "helmet": "",
+            "colours": "实机贴图原色",
+            "channelMaskNote": "",
+            "hasHuanbi": False,
+            "banMongolHanStyle": False,
+            "locationType": "in_pack",
+            "packLocation": w_item["packLocation"],
+            "externalUrl": "",
+            "extractCode": "",
+            "fileFormat": "RMV2 + DDS + WSMODEL",
+            "status": "done",
+            "note": w_item["note"],
+            "screenshots": [{
+                "id": f"scr_{w_item['id']}",
+                "url": f"./uploads/assets/{w_item['imgFile']}",
+                "rawUrl": "",
+                "repoPath": f"public/uploads/assets/{w_item['imgFile']}",
+                "caption": f"{w_item['name']}（包内 3D 武器实机渲染）",
+                "category": "weapon_preview",
+                "uploadedBy": "WhileBug",
+                "uploadedAt": "2026-11-27",
+                "width": 160,
+                "height": 160,
+                "sizeKB": size_kb,
+            }],
+            "uploadedBy": "WhileBug",
+            "updatedAt": "2026-11-27",
+        })
+
+    # Append pack 3D special hero heads (185 named heads across Jiashen/Shaosong/Yuanmo; status in_progress for head-body stitching QA)
+    for h_item in wh_man.get("hero_heads", []):
+        if h_item["id"] in seen:
+            continue
+        img_path = ASSET_IMG_DIR / h_item["imgFile"]
+        size_kb = max(1, round(img_path.stat().st_size / 1024)) if img_path.exists() else 2
+        seen.add(h_item["id"])
+        assets.append({
+            "id": h_item["id"],
+            "name": h_item["name"],
+            "assetType": "hero_head",
+            "modScope": h_item["modScope"],
+            "category": h_item["category"],
+            "realism": "historical",
+            "armourClass": "特殊名将头模",
+            "weight": "light",
+            "helmet": "专属头盔/冠帽",
+            "colours": "实机贴图原色",
+            "channelMaskNote": "",
+            "hasHuanbi": False,
+            "banMongolHanStyle": False,
+            "locationType": "in_pack",
+            "packLocation": h_item["packLocation"],
+            "externalUrl": "",
+            "extractCode": "",
+            "fileFormat": "RMV2 + DDS + WSMODEL",
+            "status": "in_progress",
+            "note": h_item["note"],
+            "screenshots": [{
+                "id": f"scr_{h_item['id']}",
+                "url": f"./uploads/assets/{h_item['imgFile']}",
+                "rawUrl": "",
+                "repoPath": f"public/uploads/assets/{h_item['imgFile']}",
+                "caption": f"{h_item['name']}（pack 内已有 3D 头模，待核查头身拼接）",
+                "category": "hero_head_preview",
+                "uploadedBy": "WhileBug",
+                "uploadedAt": "2026-11-27",
+                "width": 144,
+                "height": 168,
+                "sizeKB": size_kb,
+            }],
+            "uploadedBy": "WhileBug",
+            "updatedAt": "2026-11-27",
+        })
+
+    out = {"version": "2.3", "assets": assets}
     (DATA / "model_assets.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", "utf-8")
     return seen, len(assets)
 
