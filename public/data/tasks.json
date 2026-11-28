@@ -270,6 +270,21 @@
       "skillDocHint": "TotalWarModSkill/lessons/25-双包拆分与原位热修工程规范.md",
       "createdBy": "WhileBug",
       "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "TASK-19",
+      "title": "大地图城镇数量消减：sy_map_v4 508 城 → 300 城并落地清单",
+      "modId": "all",
+      "lineTag": "大地图 / 城数消减",
+      "category": "map",
+      "status": "todo",
+      "priority": "P0",
+      "assignee": "",
+      "assignees": [],
+      "description": "现状 sy_map_v4 共 511 个地区（509 陆 + 2 海，引擎上限 511，512 会崩），其中 508 个可玩城；站点「大地图 300 城」清单已完成初筛：511 候选中 keep 302、delete 209。目标按 config 的 ideal 300 / max 350 压到 300±5：先把清单定稿（现差 2 个），再按清单从地图源删地区并重跑省界、道路、港口、关隘与寻路连通，重生成 startpos 归属和 pack；不能只从成品 pack 里删城。验收：PPD 全城可达、无孤立省/飞地、31 个港口与关隘数目对得上、AI 寻路不卡、开局表城数一致、读档正常。",
+      "skillDocHint": "knowledge/22-战役地图制作.md + 站点「大地图 300 城」清单 + map_v4_20261125/expand_to_512.py",
+      "createdBy": "WhileBug",
+      "updatedAt": "2026-11-27"
     }
   ]
 }
