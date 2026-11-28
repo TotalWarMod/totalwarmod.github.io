@@ -210,6 +210,21 @@
       "screenshots": [],
       "createdAt": "2026-11-28",
       "updatedAt": "2026-11-28"
+    },
+    {
+      "id": "BUG-015",
+      "title": "甲申选人界面：摄政王/豪格/孔有德显示异常，语音全是福临那套",
+      "modId": "jiashen",
+      "category": "选人界面与语音",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "甲申 1644 开局选择势力界面里，摄政王（多尔衮）、豪格、孔有德三人的显示有问题；语音也错——三人播的都是福临那一套语音，疑为选人界面条目或 voice 集共用/绑定错误。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-11-28",
+      "updatedAt": "2026-11-28"
     }
   ]
 }
