@@ -11,6 +11,17 @@
       "avatarUrl": "./uploads/avatars/whilebug.webp",
       "isAdmin": true,
       "joinedAt": "2026-11-27"
+    },
+    {
+      "id": "mem_jhjh",
+      "nickname": "JHJH",
+      "role": "动作",
+      "pinHash": "1234",
+      "specialty": "",
+      "contact": "",
+      "avatarUrl": "",
+      "isAdmin": false,
+      "joinedAt": "2026-11-27"
     }
   ]
 }
