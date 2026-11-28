@@ -225,6 +225,21 @@
       "screenshots": [],
       "createdAt": "2026-11-28",
       "updatedAt": "2026-11-28"
+    },
+    {
+      "id": "BUG-016",
+      "title": "绍宋赵玖派系人物技能描述乱码",
+      "modId": "shaosong",
+      "category": "技能树与UI",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "杰洛特",
+      "description": "玩家反馈：绍宋赵玖派系的人物技能「还是乱码」，技能名/描述显示为乱码。此前已出现过同类问题，需检查对应 loc 文本的编码与条目是否缺失、是否被其他包覆盖。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-11-28",
+      "updatedAt": "2026-11-28"
     }
   ]
 }
