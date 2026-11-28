@@ -75,6 +75,21 @@
       "screenshots": [],
       "createdAt": "2026-11-27",
       "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "BUG-006",
+      "title": "大地图部分河段干涸断流（河面消失）",
+      "modId": "all",
+      "category": "大地图与寻路",
+      "severity": "P1",
+      "status": "resolved",
+      "assignee": "WhileBug",
+      "reporter": "WhileBug",
+      "description": "大地图（sy_map_v4）部分河流出现干涸、河面消失或断流，影响河道视觉与水路/渡口表现。",
+      "resolution": "已修复（2026-11-27，WhileBug 确认）。",
+      "screenshots": [],
+      "createdAt": "2026-11-27",
+      "updatedAt": "2026-11-27"
     }
   ]
 }
