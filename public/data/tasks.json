@@ -97,14 +97,16 @@
       "modId": "yuanmo",
       "lineTag": "元末兵种设计与数值平衡",
       "category": "unit_design",
-      "status": "todo",
+      "status": "in_progress",
       "priority": "P0",
-      "assignee": "",
-      "assignees": [],
+      "assignee": "你猜",
+      "assignees": [
+        "你猜"
+      ],
       "description": "元末旧兵种表已清空并留好《兵种线设计规范》：需专职同学按「核心可玩势力 35–40 兵种、普通可玩势力 30–35 兵种、蒙古色目严禁汉风甲、朱元璋/陈友谅/张士诚/王保保个人小线独立、元末多样早期火铳火炮」从头规划蒙元与红巾群雄兵种线及数值梯度。",
       "skillDocHint": "元末 1360 兵种页已附完整《设计规范与接管指南》",
       "createdBy": "WhileBug",
-      "updatedAt": "2026-11-27"
+      "updatedAt": "2026-11-28"
     },
     {
       "id": "TASK-05",
