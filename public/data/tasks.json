@@ -44,7 +44,8 @@
       "description": "补充甲申（南明北伐/太子监国/李自成入川等）、绍宋（建炎南渡/北伐收复两京）、元末（龙凤北伐/鄱阳湖之战）的关键剧情触发事件与选项文案。",
       "skillDocHint": "TotalWarModSkill/knowledge/10-机制与脚本.md",
       "createdBy": "WhileBug",
-      "updatedAt": "2026-11-27"
+      "updatedAt": "2026-11-27",
+      "tags": ["optional"]
     },
     {
       "id": "TASK-18",
@@ -59,7 +60,8 @@
       "description": "核对甲申/绍宋/元末各可玩势力的开局宣战、盟约、人物称谓、技能个人线文案及时代志说明，修正错别字与史实偏差。",
       "skillDocHint": "Mod-Jiashen / Mod-Shaosong / Mod-Yuanmo",
       "createdBy": "WhileBug",
-      "updatedAt": "2026-11-27"
+      "updatedAt": "2026-11-27",
+      "tags": ["optional"]
     },
     {
       "id": "TASK-12",
@@ -299,7 +301,8 @@
       "description": "按史实考据并替换三作的势力旗号、军旗与将旗：甲申（明/清/顺/西及南明诸镇）、绍宋（宋/金/西夏/义军）、元末（蒙元与红巾群雄）。要求形制、配色、文字与年代对得上，写实不魔幻，来源可考并留出处；同时排查沿用原版三国旗号的残留。",
       "skillDocHint": "建模资产库 → 兵模/武器模分区；参考图库",
       "createdBy": "WhileBug",
-      "updatedAt": "2026-11-27"
+      "updatedAt": "2026-11-27",
+      "tags": ["optional"]
     }
   ]
 }

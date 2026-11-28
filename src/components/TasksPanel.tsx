@@ -676,6 +676,11 @@ export const TasksPanel: React.FC<Props> = ({
                                     P0 核心
                                   </span>
                                 )}
+                                {task.tags?.includes('optional') && (
+                                  <span className="rounded border border-sky-200 bg-sky-50 px-1.5 py-0.5 text-[10px] font-bold text-sky-700">
+                                    可选
+                                  </span>
+                                )}
                               </div>
                               <StatusBadge status={task.status} compact dot />
                             </div>

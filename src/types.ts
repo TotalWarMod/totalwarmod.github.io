@@ -109,6 +109,7 @@ export interface TeamTask {
   skillDocHint: string;
   createdBy: string;
   updatedAt: string;
+  tags?: string[];
 }
 
 export interface TasksData {
