@@ -7,7 +7,7 @@
       "modId": "all",
       "lineTag": "大地图 / 地形配色",
       "category": "map",
-      "status": "in_progress",
+      "status": "done",
       "priority": "P0",
       "assignee": "WhileBug",
       "assignees": ["WhileBug"],
@@ -300,6 +300,21 @@
       "skillDocHint": "建模资产库 → 兵模/武器模分区；参考图库",
       "createdBy": "WhileBug",
       "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "TASK-21",
+      "title": "华北部分地区显示不正常（地形/省界/城池贴图排查）",
+      "modId": "all",
+      "lineTag": "大地图 / 华北显示异常",
+      "category": "map",
+      "status": "todo",
+      "priority": "P0",
+      "assignee": "",
+      "assignees": [],
+      "description": "用户反馈华北部分地区显示不正常（具体地区待补）。需排查该区域地形、省界与边界配色、城池与贴图是否错位/缺失/黑块/断色，对照 map_v4_20261125 的 build_terrain / build_visuals 输出定位并修复，修好后随版本测试验证。",
+      "skillDocHint": "knowledge/22-战役地图制作.md + map_v4_20261125",
+      "createdBy": "WhileBug",
+      "updatedAt": "2026-11-28"
     }
   ]
 }
