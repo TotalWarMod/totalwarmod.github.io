@@ -285,6 +285,21 @@
       "skillDocHint": "knowledge/22-战役地图制作.md + 站点「大地图 300 城」清单 + map_v4_20261125/expand_to_512.py",
       "createdBy": "WhileBug",
       "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "TASK-20",
+      "title": "旗帜考究：三作势力旗号、军旗与将旗的历史考据与替换",
+      "modId": "all",
+      "lineTag": "旗帜考究",
+      "category": "model",
+      "status": "todo",
+      "priority": "P1",
+      "assignee": "",
+      "assignees": [],
+      "description": "按史实考据并替换三作的势力旗号、军旗与将旗：甲申（明/清/顺/西及南明诸镇）、绍宋（宋/金/西夏/义军）、元末（蒙元与红巾群雄）。要求形制、配色、文字与年代对得上，写实不魔幻，来源可考并留出处；同时排查沿用原版三国旗号的残留。",
+      "skillDocHint": "建模资产库 → 兵模/武器模分区；参考图库",
+      "createdBy": "WhileBug",
+      "updatedAt": "2026-11-27"
     }
   ]
 }
