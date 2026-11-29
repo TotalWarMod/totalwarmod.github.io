@@ -443,9 +443,22 @@
       "status": "open",
       "assignee": "",
       "reporter": "雪月樱花",
-      "description": "玩家反馈：元末 1360 陈友谅派系特有兵种数值有问题。典型例子：普通共享的刀盾兵数值反而强过 T4 专有的楼船跳荡兵，出现低阶共享兵压过高阶专属兵。报告人另附两张截图（待补）。需对照元末 T1–T5 梯度核对陈友谅线特有兵种的攻防、护甲、冲锋与维护费。",
+      "description": "玩家反馈：元末 1360 陈友谅派系特有兵种数值有问题，且不止一个单位——很多专有单位都有类似情况。典型例子：普通共享的刀盾兵数值反而强过 T4 专有的楼船跳荡兵，出现低阶共享兵压过高阶专属兵。报告人附截图（RPFM 里 yuanmo.pack 的 campaign_unit_permission 表，Diagnostics 报 1 条 Error），另一张数值图待补。需对照元末 T1–T5 梯度核对陈友谅线全部专有兵种的攻防、护甲、冲锋与维护费。",
       "resolution": "",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "id": "img_bug029_1",
+          "url": "./uploads/bugs/bug029_permission_table.png",
+          "repoPath": "public/uploads/bugs/bug029_permission_table.png",
+          "caption": "yuanmo.pack 的 campaign_unit_permission 表（RPFM，Diagnostics 报 1 条 Error）",
+          "category": "bugs",
+          "uploadedBy": "雪月樱花",
+          "uploadedAt": "2026-11-29",
+          "width": 1500,
+          "height": 850,
+          "sizeKB": 131
+        }
+      ],
       "createdAt": "2026-11-29",
       "updatedAt": "2026-11-29"
     }
