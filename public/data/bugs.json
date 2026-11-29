@@ -345,6 +345,21 @@
       "screenshots": [],
       "createdAt": "2026-11-28",
       "updatedAt": "2026-11-28"
+    },
+    {
+      "id": "BUG-024",
+      "title": "绍宋所有骑兵数据异常（主要是防御力）",
+      "modId": "shaosong",
+      "category": "数值平衡",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：绍宋所有骑兵的数据都异常，主要是防御力（近战防御/护甲）不合理。需逐档核对全部骑兵兵种，与 BUG-019（宗泽派系骑兵偏低）可能同源，建议一起处理。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-11-28",
+      "updatedAt": "2026-11-28"
     }
   ]
 }
