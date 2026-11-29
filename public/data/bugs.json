@@ -270,6 +270,21 @@
       "screenshots": [],
       "createdAt": "2026-11-28",
       "updatedAt": "2026-11-28"
+    },
+    {
+      "id": "BUG-019",
+      "title": "绍宋宗泽派系骑兵数值偏低",
+      "modId": "shaosong",
+      "category": "数值平衡",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：绍宋宗泽派系的骑兵数值偏低。需对照宋金同档骑兵（攻防、冲锋、士气、维护）确认是否低于设计梯度，并调整兵种表。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-11-28",
+      "updatedAt": "2026-11-28"
     }
   ]
 }
