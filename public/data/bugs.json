@@ -418,6 +418,21 @@
       "screenshots": [],
       "createdAt": "2026-11-29",
       "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "BUG-028",
+      "title": "绍宋与元末所有武将共用「部署列阵」技能（应替换为各自技能）",
+      "modId": "all",
+      "category": "技能树与UI",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：绍宋 1127 与元末 1360 两个 MOD 里，所有武将都带「部署列阵」技能，属于批量配置错误。后续应按将领定位与个人线换成各自合适的技能，而不是全表共用这个通用技能。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-11-29",
+      "updatedAt": "2026-11-29"
     }
   ]
 }
