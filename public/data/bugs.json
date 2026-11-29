@@ -330,6 +330,21 @@
       "screenshots": [],
       "createdAt": "2026-11-28",
       "updatedAt": "2026-11-28"
+    },
+    {
+      "id": "BUG-023",
+      "title": "元末朱元璋派系将领容易叛逃",
+      "modId": "yuanmo",
+      "category": "其他",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "杰洛特",
+      "description": "玩家反馈：元末朱元璋派系的将领容易叛逃。需检查将领忠诚/满意度（loyalty、satisfaction）相关数据与叛逃事件，判断是否开局忠诚偏低、叛逃判定过严，或缺少忠诚加成。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-11-28",
+      "updatedAt": "2026-11-28"
     }
   ]
 }
