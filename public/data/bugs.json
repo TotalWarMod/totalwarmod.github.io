@@ -340,7 +340,7 @@
       "status": "open",
       "assignee": "",
       "reporter": "杰洛特",
-      "description": "玩家反馈：元末朱元璋派系的将领容易叛逃。需检查将领忠诚/满意度（loyalty、satisfaction）相关数据与叛逃事件，判断是否开局忠诚偏低、叛逃判定过严，或缺少忠诚加成。",
+      "description": "玩家反馈：元末朱元璋派系的将领容易叛逃，开局冯胜和朱文正就叛逃。需检查将领忠诚/满意度（loyalty、satisfaction）相关数据与叛逃事件，判断是否开局忠诚偏低、叛逃判定过严，或缺少忠诚加成；重点核对冯胜、朱文正两人的开局忠诚。",
       "resolution": "",
       "screenshots": [],
       "createdAt": "2026-11-28",
