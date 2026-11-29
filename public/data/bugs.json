@@ -300,6 +300,21 @@
       "screenshots": [],
       "createdAt": "2026-11-28",
       "updatedAt": "2026-11-28"
+    },
+    {
+      "id": "BUG-021",
+      "title": "传奇将领投靠后不带来自家特色兵种（吴玠、王德）",
+      "modId": "shaosong",
+      "category": "其他",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：传奇将领投靠某势力后，其个人特色兵种没有一并解锁或带入招募池，例如吴玠、王德。需检查投靠事件的兵种解锁逻辑，以及个人小线的势力归属是否跟随将领。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-11-28",
+      "updatedAt": "2026-11-28"
     }
   ]
 }
