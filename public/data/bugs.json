@@ -433,6 +433,21 @@
       "screenshots": [],
       "createdAt": "2026-11-29",
       "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "BUG-029",
+      "title": "元末陈友谅派系特有兵种数值异常",
+      "modId": "yuanmo",
+      "category": "数值平衡",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：元末 1360 陈友谅派系特有兵种数值有问题（具体兵种与表现待补，报告人另附两张截图）。需对照元末 T1–T5 梯度核对陈友谅线特有兵种的攻防、护甲、冲锋与维护费。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-11-29",
+      "updatedAt": "2026-11-29"
     }
   ]
 }
