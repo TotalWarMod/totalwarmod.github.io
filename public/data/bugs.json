@@ -388,6 +388,21 @@
       ],
       "createdAt": "2026-11-28",
       "updatedAt": "2026-11-28"
+    },
+    {
+      "id": "BUG-026",
+      "title": "元末第八轮开局文件缺 SCRIPT_VARIABLES 记录，新局被当成读档、开局初始化被跳过",
+      "modId": "yuanmo",
+      "category": "开局与存档",
+      "severity": "P0",
+      "status": "open",
+      "assignee": "",
+      "reporter": "你猜",
+      "description": "新开一局时游戏把新局当成读档：cm:is_new_game() 一直返回 false，导致 ym_systems 的开局效果包、开局皇帝、默认外交等只在新局执行的初始化全部被跳过。根因：重编后的开局文件里 SCRIPT_VARIABLES 少了 __save_counter=1 等 3 条记录——11-27 版有，第八轮两份都没有。已在 1360 和 1351 两个版本实测复现。证据与修法见私有仓库 Issue TotalWarMod/Mod-Yuanmo#10。甲申、绍宋这次也重编过，建议一起核对同一批 SCRIPT_VARIABLES。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-11-29",
+      "updatedAt": "2026-11-29"
     }
   ]
 }
