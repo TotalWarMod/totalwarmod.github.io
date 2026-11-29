@@ -240,6 +240,36 @@
       "screenshots": [],
       "createdAt": "2026-11-28",
       "updatedAt": "2026-11-28"
+    },
+    {
+      "id": "BUG-017",
+      "title": "甲申太子派系野地无法建城",
+      "modId": "jiashen",
+      "category": "其他",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "杰洛特",
+      "description": "玩家反馈：「太子派系野地无法建城」。太子派系在野地（无主领地）无法建造新城，需检查建城条件、建筑槽与派系限制。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-11-28",
+      "updatedAt": "2026-11-28"
+    },
+    {
+      "id": "BUG-018",
+      "title": "甲申之变三回合后必定闪退",
+      "modId": "jiashen",
+      "category": "崩溃闪退",
+      "severity": "P0",
+      "status": "open",
+      "assignee": "",
+      "reporter": "杰洛特",
+      "description": "玩家反馈：「甲申之变三回合后必定闪退问题还是有」。开局约三回合后必定闪退，疑与 BUG-012（太子派系第六回合闪退）同源，需存档和崩溃日志定位。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-11-28",
+      "updatedAt": "2026-11-28"
     }
   ]
 }
