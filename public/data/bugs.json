@@ -403,6 +403,21 @@
       "screenshots": [],
       "createdAt": "2026-11-29",
       "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "BUG-027",
+      "title": "绍宋宗泽派系计谋不给点数、无法使用",
+      "modId": "shaosong",
+      "category": "其他",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈（原话「绍宋宗泽派系曹操记谋不给记谋点数，用不了」）：宗泽派系的计谋不获得计谋点数，导致无法使用。需确认是派系资源/计谋点数（intrigue）漏配初始值或产出，还是该武将的计谋配置问题。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-11-29",
+      "updatedAt": "2026-11-29"
     }
   ]
 }
