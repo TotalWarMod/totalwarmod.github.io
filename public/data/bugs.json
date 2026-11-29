@@ -285,6 +285,21 @@
       "screenshots": [],
       "createdAt": "2026-11-28",
       "updatedAt": "2026-11-28"
+    },
+    {
+      "id": "BUG-020",
+      "title": "武将单挑卡住不动",
+      "modId": "all",
+      "category": "其他",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：武将单挑（对决）开始后卡住不动，双方僵持、没有动作也没有结算。需确认是动画卡死、脚本判定还是数据问题，最好带场景（哪两员将、哪张图）和日志。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-11-28",
+      "updatedAt": "2026-11-28"
     }
   ]
 }
