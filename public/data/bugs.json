@@ -506,6 +506,21 @@
       "screenshots": [],
       "createdAt": "2026-11-29",
       "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "BUG-033",
+      "title": "关隘拦得住玩家，挡不住 AI 部队",
+      "modId": "all",
+      "category": "大地图与寻路",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：关隘能拦住玩家军队，但 AI 部队可以无视或绕过关隘通过，等于关隘对 AI 失效。需检查关隘的通行规则与 AI 寻路（可通行格、pass/围攻判定、绕行判定），确认 AI 是直接穿格还是绕开了关隘封锁。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-11-29",
+      "updatedAt": "2026-11-29"
     }
   ]
 }
