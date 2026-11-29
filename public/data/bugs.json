@@ -360,6 +360,34 @@
       "screenshots": [],
       "createdAt": "2026-11-28",
       "updatedAt": "2026-11-28"
+    },
+    {
+      "id": "BUG-025",
+      "title": "大地图海面出现三角形异常地形块（东南沿海海峡）",
+      "modId": "all",
+      "category": "大地图与寻路",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "WhileBug",
+      "description": "大地图东南沿海（福建—台湾一带海峡）海面上出现一块三角形/楔形异常地形：贴图呈粉紫色渐变、边界是直线，没有正常海岸过渡，像是高度图或地图切片边缘接缝错误。见截图 2026-11-28。",
+      "resolution": "",
+      "screenshots": [
+        {
+          "id": "img_bug025_1",
+          "url": "./uploads/bugs/bug025_map_triangle.jpg",
+          "repoPath": "public/uploads/bugs/bug025_map_triangle.jpg",
+          "caption": "东南沿海海面三角形异常地形块",
+          "category": "bugs",
+          "uploadedBy": "WhileBug",
+          "uploadedAt": "2026-11-28",
+          "width": 1290,
+          "height": 2796,
+          "sizeKB": 302
+        }
+      ],
+      "createdAt": "2026-11-28",
+      "updatedAt": "2026-11-28"
     }
   ]
 }
