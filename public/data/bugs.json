@@ -521,6 +521,21 @@
       "screenshots": [],
       "createdAt": "2026-11-29",
       "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "BUG-034",
+      "title": "元末大理段氏科技树失效、无法点击，卡住回合",
+      "modId": "yuanmo",
+      "category": "其他",
+      "severity": "P0",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：元末 1360 大理段氏的科技树失效，科技无法点击，导致回合无法推进（过不了回合）。需检查该派系的科技树数据、解锁条件与 UI 绑定，确认是缺科技行、条件不满足，还是段氏没配科技权限。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-11-29",
+      "updatedAt": "2026-11-29"
     }
   ]
 }
