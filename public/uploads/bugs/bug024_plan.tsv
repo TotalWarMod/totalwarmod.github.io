@@ -1,225 +1,189 @@
 ﻿key	兵种	阵营	兵类	档位	字段	现值	建议值	主要偏差	说明
-shaosong_jin_paoying	炮车营	金	art_siege	3	护甲	7	20	是	
-shaosong_jin_paoying	炮车营	金	art_siege	3	近防	5	10	是	
-shaosong_jin_paoying	炮车营	金	art_siege	3	士气	18	28	是	
-shaosong_bayinu	八牛弩	宋	art_siege	4	护甲	7	26	是	
-shaosong_bayinu	八牛弩	宋	art_siege	4	近防	5	12	是	
-shaosong_bayinu	八牛弩	宋	art_siege	4	士气	18	34	是	
-shaosong_paoche	配重炮车	宋	art_siege	4	护甲	7	26	是	
-shaosong_paoche	配重炮车	宋	art_siege	4	近防	5	12	是	
-shaosong_paoche	配重炮车	宋	art_siege	4	士气	18	34	是	
-shaosong_chuangzinu	床子弩	宋	art_siege	3	护甲	7	20	是	
-shaosong_chuangzinu	床子弩	宋	art_siege	3	近防	5	10	是	
-shaosong_chuangzinu	床子弩	宋	art_siege	3	士气	18	28	是	
-shaosong_poxijun	泼喜军	西夏	art_siege	3	护甲	7	20	是	
-shaosong_poxijun	泼喜军	西夏	art_siege	3	近防	5	10	是	
-shaosong_poxijun	泼喜军	西夏	art_siege	3	士气	18	28	是	
-shaosong_jin_qidan_guard	契丹亲骑	金	cav_mel	3	护甲	26	32		
-shaosong_jin_qidan_guard	契丹亲骑	金	cav_mel	3	近防	19	26		
-shaosong_jin_qidan_guard	契丹亲骑	金	cav_mel	3	士气	32	38		
-shaosong_jin_qidan_guard	契丹亲骑	金	cav_mel	3	冲锋	156	170		
-shaosong_chixin	赤心骑	宋	cav_mel	5	护甲	45	53	是	
-shaosong_chixin	赤心骑	宋	cav_mel	5	近防	28	42	是	
-shaosong_chixin	赤心骑	宋	cav_mel	5	士气	46	54	是	
-shaosong_chixin	赤心骑	宋	cav_mel	5	冲锋	200	220	是	
-shaosong_chixin	赤心骑	宋	cav_mel	5	造价	1350	1600	是	
-shaosong_chixin	赤心骑	宋	cav_mel	5	维护	294	405	是	
-shaosong_yuying_tuqi	选锋突骑	宋	cav_mel	4	护甲	32	45	是	
-shaosong_yuying_tuqi	选锋突骑	宋	cav_mel	4	近防	22	34	是	
-shaosong_yuying_tuqi	选锋突骑	宋	cav_mel	4	士气	38	46	是	
-shaosong_yuying_tuqi	选锋突骑	宋	cav_mel	4	冲锋	165	195	是	
-shaosong_yuying_tuqi	选锋突骑	宋	cav_mel	4	造价	1050	1260	是	
-shaosong_yuying_tuqi	选锋突骑	宋	cav_mel	4	维护	297	320	是	
+shaosong_xiangbing_dao	乡兵刀手	宋	inf_mel	1	护甲	20	16	是	
+shaosong_xiangbing_dao	乡兵刀手	宋	inf_mel	1	近防	32	14	是	
+shaosong_xiangbing_dao	乡兵刀手	宋	inf_mel	1	士气	24	22	是	
+shaosong_xiangbing_dao	乡兵刀手	宋	inf_mel	1	造价	420	360	是	
+shaosong_xiangbing_dao	乡兵刀手	宋	inf_mel	1	维护	110	95	是	
+shaosong_xiangbing_qiang	乡兵枪手	宋	inf_pik	1	护甲	20	16		
+shaosong_xiangbing_qiang	乡兵枪手	宋	inf_pik	1	近防	6	10		
+shaosong_xiangbing_qiang	乡兵枪手	宋	inf_pik	1	士气	20	22		
+shaosong_xiangbing_qiang	乡兵枪手	宋	inf_pik	1	造价	420	350		
+shaosong_xiangbing_qiang	乡兵枪手	宋	inf_pik	1	维护	110	90		
+shaosong_xiangbing_gong	县弓手	宋	inf_mis	1	近防	5	7		
+shaosong_xiangbing_gong	县弓手	宋	inf_mis	1	士气	19	20		
+shaosong_xiangbing_gong	县弓手	宋	inf_mis	1	造价	270	300		
+shaosong_xiangbing_gong	县弓手	宋	inf_mis	1	维护	70	80		
+shaosong_xiangbing_gong	县弓手	宋	inf_mis	1	远程兵器	3k_main_unit_bow_wooden_composite_militia	3k_main_unit_bow_wooden_composite		
+shaosong_xiangjun_daodun	厢军刀盾手	宋	inf_mel	2	护甲	26	24	是	
+shaosong_xiangjun_daodun	厢军刀盾手	宋	inf_mel	2	近防	40	24	是	
+shaosong_xiangjun_daodun	厢军刀盾手	宋	inf_mel	2	士气	32	29	是	
+shaosong_xiangjun_daodun	厢军刀盾手	宋	inf_mel	2	造价	600	540	是	
+shaosong_xiangjun_daodun	厢军刀盾手	宋	inf_mel	2	维护	160	140	是	
+shaosong_xiangjun_qiang	厢军枪手	宋	inf_spr	2	护甲	26	24	是	
+shaosong_xiangjun_qiang	厢军枪手	宋	inf_spr	2	近防	6	20	是	
+shaosong_xiangjun_qiang	厢军枪手	宋	inf_spr	2	士气	30	29	是	
+shaosong_xiangjun_qiang	厢军枪手	宋	inf_spr	2	造价	550	540	是	
+shaosong_xiangjun_qiang	厢军枪手	宋	inf_spr	2	维护	145	140	是	
+shaosong_xiangjun_nu	厢军弩手	宋	inf_mis	2	近防	6	12		
+shaosong_xiangjun_nu	厢军弩手	宋	inf_mis	2	士气	25	26		
+shaosong_xiangjun_nu	厢军弩手	宋	inf_mis	2	造价	420	480		
+shaosong_xiangjun_nu	厢军弩手	宋	inf_mis	2	维护	110	125		
+shaosong_xiangjun_youqi	厢军游骑	宋	cav_mel	2	护甲	25	24	是	
+shaosong_xiangjun_youqi	厢军游骑	宋	cav_mel	2	近防	9	18	是	
+shaosong_xiangjun_youqi	厢军游骑	宋	cav_mel	2	士气	34	30	是	
+shaosong_xiangjun_youqi	厢军游骑	宋	cav_mel	2	造价	850	760	是	
+shaosong_xiangjun_youqi	厢军游骑	宋	cav_mel	2	维护	227	195	是	
+shaosong_xijun_daodun	西军刀盾	宋	inf_mel	3	近防	38	32		
+shaosong_xijun_daodun	西军刀盾	宋	inf_mel	3	士气	34	36		
+shaosong_xijun_daodun	西军刀盾	宋	inf_mel	3	造价	600	740		
+shaosong_xijun_daodun	西军刀盾	宋	inf_mel	3	维护	179	190		
+shaosong_xijun_buren	西军步人甲	宋	inf_spr	4	近防	26	36	是	
+shaosong_xijun_buren	西军步人甲	宋	inf_spr	4	士气	38	44	是	
+shaosong_xijun_buren	西军步人甲	宋	inf_spr	4	造价	842	960	是	
+shaosong_xijun_buren	西军步人甲	宋	inf_spr	4	维护	200	245	是	
+shaosong_xijun_shenbi	西军神臂弓	宋	inf_mis	3	近防	7	16	是	
+shaosong_xijun_shenbi	西军神臂弓	宋	inf_mis	3	士气	34	33	是	
+shaosong_xijun_shenbi	西军神臂弓	宋	inf_mis	3	造价	540	680	是	
+shaosong_xijun_shenbi	西军神臂弓	宋	inf_mis	3	维护	145	175	是	
+shaosong_xijun_maqi	西军马军	宋	cav_shk	3	近防	8	18	是	
+shaosong_xijun_maqi	西军马军	宋	cav_shk	3	冲锋	215	240	是	
+shaosong_xijun_maqi	西军马军	宋	cav_shk	3	士气	32	38	是	
+shaosong_xijun_maqi	西军马军	宋	cav_shk	3	造价	800	1020	是	
+shaosong_xijun_maqi	西军马军	宋	cav_shk	3	维护	231	260	是	
+shaosong_fan_qiang	蕃部枪手	宋	inf_pik	2	护甲	20	24	是	
+shaosong_fan_qiang	蕃部枪手	宋	inf_pik	2	近防	6	16	是	
+shaosong_fan_qiang	蕃部枪手	宋	inf_pik	2	士气	24	28	是	
+shaosong_fan_qiang	蕃部枪手	宋	inf_pik	2	造价	450	520	是	
+shaosong_fan_qiang	蕃部枪手	宋	inf_pik	2	维护	120	135	是	
+shaosong_fan_gong	关西弓箭手	宋	inf_mis	2	近防	11	12		
+shaosong_fan_gong	关西弓箭手	宋	inf_mis	2	士气	23	26		
+shaosong_fan_gong	关西弓箭手	宋	inf_mis	2	造价	540	480		
+shaosong_fan_gong	关西弓箭手	宋	inf_mis	2	维护	145	125		
+shaosong_fan_qi	蕃骑	宋	cav_mel	2	护甲	25	24	是	
+shaosong_fan_qi	蕃骑	宋	cav_mel	2	近防	32	18	是	
+shaosong_fan_qi	蕃骑	宋	cav_mel	2	士气	34	30	是	
+shaosong_fan_qi	蕃骑	宋	cav_mel	2	造价	850	760	是	
+shaosong_fan_qi	蕃骑	宋	cav_mel	2	维护	227	195	是	
+shaosong_fan_gongqi	蕃部弓骑	宋	cav_mis	2	护甲	26	20	是	
+shaosong_fan_gongqi	蕃部弓骑	宋	cav_mis	2	近防	32	9	是	
+shaosong_fan_gongqi	蕃部弓骑	宋	cav_mis	2	士气	31	28	是	
+shaosong_fan_gongqi	蕃部弓骑	宋	cav_mis	2	造价	850	700	是	
+shaosong_fan_gongqi	蕃部弓骑	宋	cav_mis	2	维护	227	180	是	
+shaosong_kuibing	收编溃兵	宋	inf_mel	1	护甲	20	16	是	
+shaosong_kuibing	收编溃兵	宋	inf_mel	1	近防	30	14	是	
+shaosong_kuibing	收编溃兵	宋	inf_mel	1	士气	24	22	是	
+shaosong_kuibing	收编溃兵	宋	inf_mel	1	造价	420	360	是	
+shaosong_kuibing	收编溃兵	宋	inf_mel	1	维护	110	95	是	
+shaosong_liumin_qiang	河北流民军	宋	inf_spr	1	护甲	20	16		
+shaosong_liumin_qiang	河北流民军	宋	inf_spr	1	近防	6	12		
+shaosong_liumin_qiang	河北流民军	宋	inf_spr	1	士气	24	22		
+shaosong_liumin_qiang	河北流民军	宋	inf_spr	1	造价	420	360		
+shaosong_liumin_qiang	河北流民军	宋	inf_spr	1	维护	110	95		
+shaosong_taihang_shanmin	太行山民	宋	inf_spr	2	护甲	20	24	是	
+shaosong_taihang_shanmin	太行山民	宋	inf_spr	2	近防	28	20	是	
+shaosong_taihang_shanmin	太行山民	宋	inf_spr	2	士气	28	29	是	
+shaosong_taihang_shanmin	太行山民	宋	inf_spr	2	造价	620	540	是	
+shaosong_taihang_shanmin	太行山民	宋	inf_spr	2	维护	160	140	是	
+shaosong_taihang_lie	太行猎户	宋	inf_mis	2	护甲	7	20	是	
+shaosong_taihang_lie	太行猎户	宋	inf_mis	2	近防	20	12	是	
+shaosong_taihang_lie	太行猎户	宋	inf_mis	2	士气	30	26	是	
+shaosong_taihang_lie	太行猎户	宋	inf_mis	2	造价	560	480	是	
+shaosong_taihang_lie	太行猎户	宋	inf_mis	2	维护	149	125	是	
 shaosong_wumashan_qi	五马山骑	宋	cav_mel	2	护甲	20	24		
 shaosong_wumashan_qi	五马山骑	宋	cav_mel	2	近防	12	18		
 shaosong_wumashan_qi	五马山骑	宋	cav_mel	2	冲锋	120	140		
 shaosong_wumashan_qi	五马山骑	宋	cav_mel	2	造价	750	760		
-shaosong_xiangjun_youqi	厢军游骑	宋	cav_mel	2	近防	9	18	是	
-shaosong_xia_hujun	铁鹞护军	西夏	cav_mel	4	护甲	32	45	是	
-shaosong_xia_hujun	铁鹞护军	西夏	cav_mel	4	近防	19	34	是	
-shaosong_xia_hujun	铁鹞护军	西夏	cav_mel	4	士气	38	46	是	
-shaosong_xia_hujun	铁鹞护军	西夏	cav_mel	4	冲锋	156	195	是	
-shaosong_xia_hujun	铁鹞护军	西夏	cav_mel	4	造价	1200	1260	是	
-ssf_pishi_woluduo	斡鲁朵宫卫骑	周边	cav_mel	4	护甲	42	45		
-ssf_pishi_woluduo	斡鲁朵宫卫骑	周边	cav_mel	4	近防	32	34		
-ssf_pishi_woluduo	斡鲁朵宫卫骑	周边	cav_mel	4	士气	44	46		
-ssf_pishi_woluduo	斡鲁朵宫卫骑	周边	cav_mel	4	造价	1250	1260		
-ssf_gl_yingyang	鹰扬甲骑	周边	cav_mel	4	护甲	42	45		
-ssf_gl_yingyang	鹰扬甲骑	周边	cav_mel	4	近防	30	34		
-ssf_gl_yingyang	鹰扬甲骑	周边	cav_mel	4	士气	44	46		
-ssf_gl_yingyang	鹰扬甲骑	周边	cav_mel	4	造价	1250	1260		
-ssf_huihu_qinqi	亦都护亲骑	周边	cav_mel	3	护甲	30	32		
-ssf_huihu_qinqi	亦都护亲骑	周边	cav_mel	3	近防	24	26		
-ssf_huihu_qinqi	亦都护亲骑	周边	cav_mel	3	冲锋	156	170		
-ssf_mengwu_baatar	蒙兀拔都骑	周边	cav_mel	3	护甲	30	32		
-ssf_mengwu_baatar	蒙兀拔都骑	周边	cav_mel	3	近防	24	26		
-ssf_mengwu_baatar	蒙兀拔都骑	周边	cav_mel	3	冲锋	165	170		
-ssf_mengwu_baatar	蒙兀拔都骑	周边	cav_mel	3	造价	950	980		
-ssf_pagan_qi	蒲甘骑	周边	cav_mel	3	护甲	28	32		
-ssf_pagan_qi	蒲甘骑	周边	cav_mel	3	近防	22	26		
-ssf_pagan_qi	蒲甘骑	周边	cav_mel	3	士气	36	38		
-ssf_pagan_qi	蒲甘骑	周边	cav_mel	3	冲锋	156	170		
-ssf_pagan_qi	蒲甘骑	周边	cav_mel	3	造价	940	980		
-ssf_mumin_taoma	套马杆骑	周边	cav_mel	2	护甲	20	24		
-ssf_mumin_taoma	套马杆骑	周边	cav_mel	2	近防	17	18		
-ssf_mumin_taoma	套马杆骑	周边	cav_mel	2	造价	700	760		
-ssf_mumin_taoma	套马杆骑	周边	cav_mel	2	维护	185	195		
-ssf_pijia_daoqi	皮甲刀骑	周边	cav_mel	2	近防	14	18		
-ssf_tubo_muqi	牧民游骑	周边	cav_mel	1	造价	520	560		
-ssf_tubo_muqi	牧民游骑	周边	cav_mel	1	维护	140	145		
-shaosong_mengan_zhongjian	猛安重箭骑	金	cav_mis	4	近防	6	28	是	同类的长梢大弓射程只有 160，改用同档射程相近的 ud3_mw_yinggong
-shaosong_mengan_zhongjian	猛安重箭骑	金	cav_mis	4	士气	38	44	是	同类的长梢大弓射程只有 160，改用同档射程相近的 ud3_mw_yinggong
-shaosong_mengan_zhongjian	猛安重箭骑	金	cav_mis	4	冲锋	84	105	是	同类的长梢大弓射程只有 160，改用同档射程相近的 ud3_mw_yinggong
-shaosong_mengan_zhongjian	猛安重箭骑	金	cav_mis	4	造价	1050	1220	是	同类的长梢大弓射程只有 160，改用同档射程相近的 ud3_mw_yinggong
-shaosong_mengan_zhongjian	猛安重箭骑	金	cav_mis	4	维护	281	310	是	同类的长梢大弓射程只有 160，改用同档射程相近的 ud3_mw_yinggong
-shaosong_mengan_zhongjian	猛安重箭骑	金	cav_mis	4	远程兵器	3k_main_unit_bow_wooden_composite（25+8，射程200）	ud3_mw_yinggong（46+16，射程180）	是	同类的长梢大弓射程只有 160，改用同档射程相近的 ud3_mw_yinggong
-shaosong_xiqi	奚骑	金	cav_mis	2	近防	6	14	是	
-shaosong_xiqi	奚骑	金	cav_mis	2	士气	26	28	是	
-shaosong_xiqi	奚骑	金	cav_mis	2	冲锋	56	65	是	
-shaosong_dangxiang_gongqi	党项弓骑	宋	cav_mis	3	近防	15	20		
-shaosong_dangxiang_gongqi	党项弓骑	宋	cav_mis	3	造价	923	940		
-shaosong_dangxiang_gongqi	党项弓骑	宋	cav_mis	3	维护	203	240		
-shaosong_dangxiang_gongqi	党项弓骑	宋	cav_mis	3	远程兵器	3k_main_unit_bow_wooden_composite（25+8，射程200）	3k_main_unit_bow_long_siyah_horn（40+10，射程200）		
-shaosong_xia_zhonggongqi	嵬名重弓骑	西夏	cav_mis	4	近防	6	28	是	
-shaosong_xia_zhonggongqi	嵬名重弓骑	西夏	cav_mis	4	士气	38	44	是	
-shaosong_xia_zhonggongqi	嵬名重弓骑	西夏	cav_mis	4	冲锋	84	105	是	
-shaosong_xia_zhonggongqi	嵬名重弓骑	西夏	cav_mis	4	造价	1050	1220	是	
-shaosong_xia_zhonggongqi	嵬名重弓骑	西夏	cav_mis	4	维护	281	310	是	
-shaosong_xia_zhonggongqi	嵬名重弓骑	西夏	cav_mis	4	远程兵器	3k_main_unit_bow_wooden_composite（25+8，射程200）	3k_main_unit_bow_long_siyah_horn（40+10，射程200）	是	
-shaosong_xia_gongqi	党项弓骑	西夏	cav_mis	3	士气	32	36		
-shaosong_xia_gongqi	党项弓骑	西夏	cav_mis	3	造价	900	940		
-ssf_wa_dayoroi	大铠骑射武者	周边	cav_mis	4	近防	20	28	是	
-ssf_wa_dayoroi	大铠骑射武者	周边	cav_mis	4	冲锋	84	105	是	
-ssf_wa_dayoroi	大铠骑射武者	周边	cav_mis	4	造价	1200	1220	是	
-ssf_qidan_gongqi	契丹弓骑	周边	cav_mis	3	远程兵器	3k_main_unit_bow_wooden_composite（25+8，射程200）	3k_main_unit_bow_long_siyah_horn（40+10，射程200）		
-shaosong_wai_menggu	蒙古弓骑	周边	cav_mis	3	近防	6	20	是	
-shaosong_wai_menggu	蒙古弓骑	周边	cav_mis	3	士气	32	36	是	
-shaosong_wai_menggu	蒙古弓骑	周边	cav_mis	3	冲锋	56	85	是	
-shaosong_wai_menggu	蒙古弓骑	周边	cav_mis	3	造价	800	940	是	
-shaosong_wai_menggu	蒙古弓骑	周边	cav_mis	3	维护	211	240	是	
-shaosong_wai_menggu	蒙古弓骑	周边	cav_mis	3	远程兵器	3k_main_unit_bow_wooden_composite（25+8，射程200）	3k_main_unit_bow_long_siyah_horn（40+10，射程200）	是	
-ssf_tubo_guigong	贵族弓骑	周边	cav_mis	3	远程兵器	3k_main_unit_bow_wooden_composite（25+8，射程200）	3k_main_unit_bow_long_siyah_horn（40+10，射程200）		
-ssf_pijia_zhonggong	重弓骑	周边	cav_mis	3	近防	12	20	是	
-ssf_pijia_zhonggong	重弓骑	周边	cav_mis	3	冲锋	84	85	是	
-ssf_pijia_zhonggong	重弓骑	周边	cav_mis	3	远程兵器	3k_main_unit_bow_wooden_composite（25+8，射程200）	3k_main_unit_bow_long_siyah_horn（40+10，射程200）	是	
-ssf_huihu_gongqi	回鹘弓骑	周边	cav_mis	2	近防	10	14		
-ssf_huihu_gongqi	回鹘弓骑	周边	cav_mis	2	冲锋	56	65		
-ssf_tubo_gongqi	蕃部弓骑	周边	cav_mis	2	近防	6	14	是	
-ssf_tubo_gongqi	蕃部弓骑	周边	cav_mis	2	冲锋	56	65	是	
-ssf_mumin_chihou	部众斥候	周边	cav_mis	2	近防	6	14	是	
-ssf_mumin_chihou	部众斥候	周边	cav_mis	2	冲锋	56	65	是	
-ssf_wa_qima_langdang	骑马郎党	周边	cav_mis	2	近防	6	14	是	
-ssf_wa_qima_langdang	骑马郎党	周边	cav_mis	2	冲锋	56	65	是	
-ssf_gl_gongqi	高丽弓骑	周边	cav_mis	2	近防	10	14		
-ssf_gl_gongqi	高丽弓骑	周边	cav_mis	2	冲锋	56	65		
-ssf_mumin_gongqi	牧民弓骑	周边	cav_mis	1	士气	20	22		
-ssf_mumin_gongqi	牧民弓骑	周边	cav_mis	1	造价	450	480		
-ssf_mumin_gongqi	牧民弓骑	周边	cav_mis	1	维护	120	125		
-shaosong_tiefutu	铁浮屠	金	cav_shk	6	近防	20	38	是	
-shaosong_tiefutu	铁浮屠	金	cav_shk	6	士气	54	68	是	
-shaosong_tiefutu	铁浮屠	金	cav_shk	6	冲锋	287	380	是	
-shaosong_tiefutu	铁浮屠	金	cav_shk	6	造价	1875	2300	是	
-shaosong_tiefutu	铁浮屠	金	cav_shk	6	维护	500	580	是	
-shaosong_guaizima	拐子马	金	cav_shk	5	护甲	45	53	是	
-shaosong_guaizima	拐子马	金	cav_shk	5	近防	12	30	是	
-shaosong_guaizima	拐子马	金	cav_shk	5	士气	46	54	是	
-shaosong_guaizima	拐子马	金	cav_shk	5	冲锋	226	320	是	
-shaosong_guaizima	拐子马	金	cav_shk	5	造价	1350	1680	是	
-shaosong_guaizima	拐子马	金	cav_shk	5	维护	360	425	是	
-shaosong_nvzhen_qingqi	女真轻骑	金	cav_shk	2	近防	8	12		
-shaosong_yue_beiwei	背嵬甲骑	宋	cav_shk	6	护甲	53	62	是	
-shaosong_yue_beiwei	背嵬甲骑	宋	cav_shk	6	近防	28	38	是	
-shaosong_yue_beiwei	背嵬甲骑	宋	cav_shk	6	士气	54	68	是	
-shaosong_yue_beiwei	背嵬甲骑	宋	cav_shk	6	冲锋	260	380	是	
-shaosong_yue_beiwei	背嵬甲骑	宋	cav_shk	6	造价	1800	2300	是	
-shaosong_yue_beiwei	背嵬甲骑	宋	cav_shk	6	维护	480	580	是	
-shaosong_tongmian	铜面背嵬骑	宋	cav_shk	6	护甲	53	62	是	
-shaosong_tongmian	铜面背嵬骑	宋	cav_shk	6	近防	30	38	是	
-shaosong_tongmian	铜面背嵬骑	宋	cav_shk	6	士气	54	68	是	
-shaosong_tongmian	铜面背嵬骑	宋	cav_shk	6	冲锋	281	380	是	
-shaosong_tongmian	铜面背嵬骑	宋	cav_shk	6	造价	1700	2300	是	
-shaosong_tongmian	铜面背嵬骑	宋	cav_shk	6	维护	453	580	是	
-shaosong_qijun_zhishu	骑军直属甲骑	宋	cav_shk	6	护甲	53	62	是	
-shaosong_qijun_zhishu	骑军直属甲骑	宋	cav_shk	6	士气	54	68	是	
-shaosong_qijun_zhishu	骑军直属甲骑	宋	cav_shk	6	造价	1950	2300	是	
-shaosong_qijun_zhishu	骑军直属甲骑	宋	cav_shk	6	维护	520	580	是	
-shaosong_liuqi_qinbing	亲兵第二指挥	宋	cav_shk	5	近防	12	30	是	护甲按设计不动（名册：甲薄）
-shaosong_liuqi_qinbing	亲兵第二指挥	宋	cav_shk	5	士气	49	54	是	护甲按设计不动（名册：甲薄）
-shaosong_liuqi_qinbing	亲兵第二指挥	宋	cav_shk	5	冲锋	256	320	是	护甲按设计不动（名册：甲薄）
-shaosong_liuqi_qinbing	亲兵第二指挥	宋	cav_shk	5	造价	1350	1680	是	护甲按设计不动（名册：甲薄）
-shaosong_liuqi_qinbing	亲兵第二指挥	宋	cav_shk	5	维护	360	425	是	护甲按设计不动（名册：甲薄）
+shaosong_wumashan_qi	五马山骑	宋	cav_mel	2	维护	200	195		
+shaosong_shanluo_dao	陕洛义军	宋	inf_mel	3	护甲	26	32		
+shaosong_shanluo_dao	陕洛义军	宋	inf_mel	3	近防	30	32		
+shaosong_shanluo_dao	陕洛义军	宋	inf_mel	3	士气	34	36		
+shaosong_shanluo_dao	陕洛义军	宋	inf_mel	3	造价	650	740		
+shaosong_shanluo_dao	陕洛义军	宋	inf_mel	3	维护	175	190		
+shaosong_zhongtiao_gong	中条山弓手	宋	inf_mis	3	护甲	25	26	是	
+shaosong_zhongtiao_gong	中条山弓手	宋	inf_mis	3	近防	30	16	是	
+shaosong_zhongtiao_gong	中条山弓手	宋	inf_mis	3	士气	30	33	是	
+shaosong_zhongtiao_gong	中条山弓手	宋	inf_mis	3	造价	738	680	是	
+shaosong_zhongtiao_gong	中条山弓手	宋	inf_mis	3	维护	172	175	是	
+shaosong_tubing_qiang	土兵枪手	宋	inf_spr	1	护甲	20	16		
+shaosong_tubing_qiang	土兵枪手	宋	inf_spr	1	近防	6	12		
+shaosong_tubing_qiang	土兵枪手	宋	inf_spr	1	士气	24	22		
+shaosong_tubing_qiang	土兵枪手	宋	inf_spr	1	造价	420	360		
+shaosong_tubing_qiang	土兵枪手	宋	inf_spr	1	维护	110	95		
+shaosong_tubing_gong	土兵弓手	宋	inf_mis	1	近防	11	7		
+shaosong_tubing_gong	土兵弓手	宋	inf_mis	1	士气	23	20		
+shaosong_tubing_gong	土兵弓手	宋	inf_mis	1	造价	380	300		
+shaosong_tubing_gong	土兵弓手	宋	inf_mis	1	维护	102	80		
+shaosong_dongding_dao	峒丁刀牌	周边	inf_mel	2	护甲	23	24	是	
+shaosong_dongding_dao	峒丁刀牌	周边	inf_mel	2	近防	37	24	是	
+shaosong_dongding_dao	峒丁刀牌	周边	inf_mel	2	士气	32	29	是	
+shaosong_dongding_dao	峒丁刀牌	周边	inf_mel	2	造价	600	540	是	
+shaosong_dongding_dao	峒丁刀牌	周边	inf_mel	2	维护	160	140	是	
+shaosong_dongding_shi	峒丁投石	周边	inf_mis	1	近防	11	7		
+shaosong_dongding_shi	峒丁投石	周边	inf_mis	1	士气	24	20		
+shaosong_yuying_daodun	御营刀盾手	宋	inf_mel	4	近防	45	42		
+shaosong_yuying_daodun	御营刀盾手	宋	inf_mel	4	士气	40	44		
+shaosong_yuying_daodun	御营刀盾手	宋	inf_mel	4	造价	800	960		
+shaosong_yuying_daodun	御营刀盾手	宋	inf_mel	4	维护	200	245		
+shaosong_yuying_daodun	御营刀盾手	宋	inf_mel	4	近战兵器	3k_main_unit_1h095_sword_single_edge	3k_main_unit_1h095_sword_single_edge_elite		
+shaosong_yuying_qiang	御营长枪手	宋	inf_spr	4	近防	12	36	是	
+shaosong_yuying_qiang	御营长枪手	宋	inf_spr	4	士气	36	44	是	
+shaosong_yuying_qiang	御营长枪手	宋	inf_spr	4	造价	800	960	是	
+shaosong_yuying_qiang	御营长枪手	宋	inf_spr	4	维护	213	245	是	
+shaosong_yuying_changfu	御营长斧手	宋	inf_mel	4	近防	30	42	是	
+shaosong_yuying_changfu	御营长斧手	宋	inf_mel	4	士气	40	44	是	
+shaosong_yuying_changfu	御营长斧手	宋	inf_mel	4	造价	1000	960	是	
+shaosong_yuying_changfu	御营长斧手	宋	inf_mel	4	维护	265	245	是	
+shaosong_yuying_yinggong	重箭硬弓手	宋	inf_mis	4	近防	27	21		
+shaosong_yuying_yinggong	重箭硬弓手	宋	inf_mis	4	士气	32	41		
+shaosong_yuying_yinggong	重箭硬弓手	宋	inf_mis	4	造价	760	900		
+shaosong_yuying_yinggong	重箭硬弓手	宋	inf_mis	4	维护	201	230		
+shaosong_yuying_shenbi	神臂弓手	宋	inf_mis	4	近防	7	21	是	
+shaosong_yuying_shenbi	神臂弓手	宋	inf_mis	4	士气	42	41	是	
+shaosong_yuying_shenbi	神臂弓手	宋	inf_mis	4	造价	760	900	是	
+shaosong_yuying_shenbi	神臂弓手	宋	inf_mis	4	维护	201	230	是	
+shaosong_yuying_shenbi	神臂弓手	宋	inf_mis	4	远程兵器	3k_main_unit_crossbow	ud3_mw_shenbi	是	
+shaosong_yuying_tuqi	选锋突骑	宋	cav_mel	4	护甲	32	45	是	
+shaosong_yuying_tuqi	选锋突骑	宋	cav_mel	4	近防	22	34	是	
+shaosong_yuying_tuqi	选锋突骑	宋	cav_mel	4	冲锋	165	195	是	
+shaosong_yuying_tuqi	选锋突骑	宋	cav_mel	4	士气	38	46	是	
+shaosong_yuying_tuqi	选锋突骑	宋	cav_mel	4	造价	1050	1260	是	
+shaosong_yuying_tuqi	选锋突骑	宋	cav_mel	4	维护	297	320	是	
 shaosong_yuying_jiaqi	御营甲骑	宋	cav_shk	5	近防	12	30	是	
-shaosong_yuying_jiaqi	御营甲骑	宋	cav_shk	5	士气	46	54	是	
 shaosong_yuying_jiaqi	御营甲骑	宋	cav_shk	5	冲锋	250	320	是	
+shaosong_yuying_jiaqi	御营甲骑	宋	cav_shk	5	士气	46	54	是	
 shaosong_yuying_jiaqi	御营甲骑	宋	cav_shk	5	造价	1350	1680	是	
 shaosong_yuying_jiaqi	御营甲骑	宋	cav_shk	5	维护	297	425	是	
-shaosong_xijun_maqi	西军马军	宋	cav_shk	3	近防	8	18	是	
-shaosong_xijun_maqi	西军马军	宋	cav_shk	3	士气	32	38	是	
-shaosong_xijun_maqi	西军马军	宋	cav_shk	3	冲锋	215	240	是	
-shaosong_xijun_maqi	西军马军	宋	cav_shk	3	造价	800	1020	是	
-shaosong_xijun_maqi	西军马军	宋	cav_shk	3	维护	231	260	是	
-shaosong_tieyaozi	铁鹞子	西夏	cav_shk	6	护甲	53	62	是	
-shaosong_tieyaozi	铁鹞子	西夏	cav_shk	6	近防	20	38	是	
-shaosong_tieyaozi	铁鹞子	西夏	cav_shk	6	士气	54	68	是	
-shaosong_tieyaozi	铁鹞子	西夏	cav_shk	6	冲锋	262	380	是	
-shaosong_tieyaozi	铁鹞子	西夏	cav_shk	6	造价	1800	2300	是	
-shaosong_tieyaozi	铁鹞子	西夏	cav_shk	6	维护	480	580	是	
-shaosong_xia_zhuosheng	捉生军	西夏	cav_shk	3	近防	10	18	是	护甲按设计不动（名册：甲不重）
-shaosong_xia_zhuosheng	捉生军	西夏	cav_shk	3	士气	32	38	是	护甲按设计不动（名册：甲不重）
-ssf_tujue_ghulam	古拉姆甲骑	周边	cav_shk	4	护甲	42	45		
-ssf_tujue_ghulam	古拉姆甲骑	周边	cav_shk	4	士气	44	46		
-ssf_tujue_ghulam	古拉姆甲骑	周边	cav_shk	4	冲锋	226	280		
-ssf_tujue_ghulam	古拉姆甲骑	周边	cav_shk	4	造价	1300	1320		
-ssf_pagan_jingqi	王军精骑	周边	cav_shk	4	护甲	38	45		
-ssf_pagan_jingqi	王军精骑	周边	cav_shk	4	士气	44	46		
-ssf_pagan_jingqi	王军精骑	周边	cav_shk	4	造价	1200	1320		
-ssf_pagan_jingqi	王军精骑	周边	cav_shk	4	维护	320	335		
-ssf_pishi_jiaqi	皮室甲骑	周边	cav_shk	4	近防	18	24		
-ssf_pishi_jiaqi	皮室甲骑	周边	cav_shk	4	士气	44	46		
-ssf_pishi_jiaqi	皮室甲骑	周边	cav_shk	4	冲锋	230	280		
-ssf_pishi_jiaqi	皮室甲骑	周边	cav_shk	4	造价	1300	1320		
-ssf_pijia_naker	伴当那可儿	周边	cav_shk	3	护甲	30	32		
-ssf_tatar_daoqi	塔塔儿刀骑	周边	cav_shk	3	护甲	30	32		
-ssf_tatar_daoqi	塔塔儿刀骑	周边	cav_shk	3	近防	16	18		
-ssf_tatar_daoqi	塔塔儿刀骑	周边	cav_shk	3	士气	36	38		
-ssf_tatar_daoqi	塔塔儿刀骑	周边	cav_shk	3	造价	1000	1020		
-ssf_qidan_qiangqi	契丹枪骑	周边	cav_shk	3	护甲	30	32		
-ssf_qidan_qiangqi	契丹枪骑	周边	cav_shk	3	近防	14	18		
-ssf_qidan_qiangqi	契丹枪骑	周边	cav_shk	3	士气	36	38		
-ssf_qidan_qiangqi	契丹枪骑	周边	cav_shk	3	造价	980	1020		
-shaosong_wai_qidan	契丹轻骑	周边	cav_shk	3	士气	34	38		
-ssf_tujue_kangli	康里枪骑	周边	cav_shk	3	护甲	30	32		
-ssf_tujue_kangli	康里枪骑	周边	cav_shk	3	士气	36	38		
-ssf_tujue_kangli	康里枪骑	周边	cav_shk	3	造价	1000	1020		
-ssf_gl_shenqi	神骑军	周边	cav_shk	3	近防	16	18		
-ssf_gl_shenqi	神骑军	周边	cav_shk	3	造价	1000	1020		
-ssf_naiman_jiaqi	金山甲骑	周边	cav_shk	3	冲锋	232	240		
-shaosong_changdao_qi	长刀骑兵	周边	cav_shk	3	士气	34	38		
-ssf_huihu_qiangqi	回鹘枪骑	周边	cav_shk	2	近防	8	12		
-ssf_pijia_qiangqi	皮甲枪骑	周边	cav_shk	2	近防	8	12		
-ssf_tubo_fanqi	蕃骑	周边	cav_shk	2	护甲	22	24		
-ssf_tubo_fanqi	蕃骑	周边	cav_shk	2	近防	8	12		
-ssf_tubo_fanqi	蕃骑	周边	cav_shk	2	造价	760	780		
-ssf_tubo_maoqi	长矛骑	周边	cav_shk	2	护甲	22	24		
-ssf_tubo_maoqi	长矛骑	周边	cav_shk	2	近防	10	12		
-ssf_tubo_maoqi	长矛骑	周边	cav_shk	2	造价	720	780		
-ssf_tubo_maoqi	长矛骑	周边	cav_shk	2	维护	190	200		
-ssf_mumin_youqi	牧民游骑	周边	cav_shk	1	造价	560	580		护甲按设计不动（名册：不披甲）
-ssf_xiang_wang	披甲王象	周边	elph	4	护甲	7	32	是	
-ssf_xiang_wang	披甲王象	周边	elph	4	近防	12	14	是	
-ssf_xiang_wang	披甲王象	周边	elph	4	士气	40	44	是	
-ssf_xiang_wang	披甲王象	周边	elph	4	造价	1500	1580	是	
-ssf_xiang_zhan	战象	周边	elph	3	护甲	7	20	是	
-ssf_xiang_zhan	战象	周边	elph	3	近防	9	10	是	
-ssf_xiang_zhan	战象	周边	elph	3	士气	34	36	是	
-ssf_xiang_zhan	战象	周边	elph	3	造价	1200	1250	是	
-ssf_xiang_xun	驯象队	周边	elph	3	护甲	7	20	是	
-ssf_xiang_xun	驯象队	周边	elph	3	近防	2	10	是	
-shaosong_mouke_jiashi	谋克甲士	金	inf_mel	4	造价	900	960		
-shaosong_mouke_jiashi	谋克甲士	金	inf_mel	4	维护	240	245		
-shaosong_jin_zhongdao	女真步战刀军	金	inf_mel	3	护甲	26	32		
-shaosong_jin_zhongdao	女真步战刀军	金	inf_mel	3	造价	700	740		
-shaosong_jin_zhongdao	女真步战刀军	金	inf_mel	3	维护	185	190		
+shaosong_banzhi	御前班直	宋	inf_mel	5	近防	39	52	是	
+shaosong_banzhi	御前班直	宋	inf_mel	5	士气	56	54	是	
+shaosong_banzhi	御前班直	宋	inf_mel	5	造价	1150	1250	是	
+shaosong_banzhi	御前班直	宋	inf_mel	5	维护	305	315	是	
+shaosong_chixin	赤心骑	宋	cav_mel	5	护甲	45	53	是	
+shaosong_chixin	赤心骑	宋	cav_mel	5	近防	28	42	是	
+shaosong_chixin	赤心骑	宋	cav_mel	5	冲锋	200	220	是	
+shaosong_chixin	赤心骑	宋	cav_mel	5	士气	46	54	是	
+shaosong_chixin	赤心骑	宋	cav_mel	5	造价	1350	1600	是	
+shaosong_chixin	赤心骑	宋	cav_mel	5	维护	294	405	是	
+shaosong_tongmian	铜面背嵬骑	宋	cav_shk	6	护甲	53	62	是	
+shaosong_tongmian	铜面背嵬骑	宋	cav_shk	6	近防	30	38	是	
+shaosong_tongmian	铜面背嵬骑	宋	cav_shk	6	冲锋	281	380	是	
+shaosong_tongmian	铜面背嵬骑	宋	cav_shk	6	士气	54	68	是	
+shaosong_tongmian	铜面背嵬骑	宋	cav_shk	6	造价	1700	2300	是	
+shaosong_tongmian	铜面背嵬骑	宋	cav_shk	6	维护	453	580	是	
+shaosong_cuipian	摧偏军	宋	inf_mis	6	近防	48	30	是	
+shaosong_cuipian	摧偏军	宋	inf_mis	6	士气	50	62	是	
+shaosong_cuipian	摧偏军	宋	inf_mis	6	造价	1440	1620	是	
+shaosong_cuipian	摧偏军	宋	inf_mis	6	维护	385	410	是	
+shaosong_yue_qiangnu	长枪硬弩	宋	inf_spr	5	护甲	45	53	是	
+shaosong_yue_qiangnu	长枪硬弩	宋	inf_spr	5	近防	35	46	是	
+shaosong_yue_qiangnu	长枪硬弩	宋	inf_spr	5	士气	44	54	是	
+shaosong_yue_qiangnu	长枪硬弩	宋	inf_spr	5	造价	1350	1250	是	
+shaosong_yue_qiangnu	长枪硬弩	宋	inf_spr	5	维护	260	315	是	
+shaosong_yue_beiwei	背嵬甲骑	宋	cav_shk	6	护甲	53	62	是	
+shaosong_yue_beiwei	背嵬甲骑	宋	cav_shk	6	近防	28	38	是	
+shaosong_yue_beiwei	背嵬甲骑	宋	cav_shk	6	冲锋	260	380	是	
+shaosong_yue_beiwei	背嵬甲骑	宋	cav_shk	6	士气	54	68	是	
+shaosong_yue_beiwei	背嵬甲骑	宋	cav_shk	6	造价	1800	2300	是	
+shaosong_yue_beiwei	背嵬甲骑	宋	cav_shk	6	维护	480	580	是	
 shaosong_zhang_beiwei	背嵬长斧	宋	inf_mel	6	护甲	53	60	是	
 shaosong_zhang_beiwei	背嵬长斧	宋	inf_mel	6	近防	38	60	是	
 shaosong_zhang_beiwei	背嵬长斧	宋	inf_mel	6	士气	54	66	是	
@@ -230,349 +194,962 @@ shaosong_yecha	夜叉背嵬	宋	inf_mel	5	近防	21	52	是
 shaosong_yecha	夜叉背嵬	宋	inf_mel	5	士气	44	54	是	
 shaosong_yecha	夜叉背嵬	宋	inf_mel	5	造价	1000	1250	是	
 shaosong_yecha	夜叉背嵬	宋	inf_mel	5	维护	260	315	是	
-shaosong_banzhi	御前班直	宋	inf_mel	5	近防	39	52	是	
-shaosong_banzhi	御前班直	宋	inf_mel	5	造价	1150	1250	是	
-shaosong_banzhi	御前班直	宋	inf_mel	5	维护	305	315	是	
+shaosong_zhuduishi	驻队矢	宋	inf_mis	6	护甲	45	53	是	
+shaosong_zhuduishi	驻队矢	宋	inf_mis	6	近防	25	30	是	
+shaosong_zhuduishi	驻队矢	宋	inf_mis	6	士气	50	62	是	
+shaosong_zhuduishi	驻队矢	宋	inf_mis	6	造价	1300	1620	是	
+shaosong_zhuduishi	驻队矢	宋	inf_mis	6	维护	349	410	是	
+shaosong_qijun_zhishu	骑军直属甲骑	宋	cav_shk	6	护甲	53	62	是	
+shaosong_qijun_zhishu	骑军直属甲骑	宋	cav_shk	6	近防	48	38	是	
+shaosong_qijun_zhishu	骑军直属甲骑	宋	cav_shk	6	士气	54	68	是	
+shaosong_qijun_zhishu	骑军直属甲骑	宋	cav_shk	6	造价	1950	2300	是	
+shaosong_qijun_zhishu	骑军直属甲骑	宋	cav_shk	6	维护	520	580	是	
+shaosong_liuqi_qinbing	亲兵第二指挥	宋	cav_shk	5	近防	12	30	是	护甲按设计低于档位（名册：甲薄）
+shaosong_liuqi_qinbing	亲兵第二指挥	宋	cav_shk	5	冲锋	256	320	是	护甲按设计低于档位（名册：甲薄）
+shaosong_liuqi_qinbing	亲兵第二指挥	宋	cav_shk	5	士气	49	54	是	护甲按设计低于档位（名册：甲薄）
+shaosong_liuqi_qinbing	亲兵第二指挥	宋	cav_shk	5	造价	1350	1680	是	护甲按设计低于档位（名册：甲薄）
+shaosong_liuqi_qinbing	亲兵第二指挥	宋	cav_shk	5	维护	360	425	是	护甲按设计低于档位（名册：甲薄）
+shaosong_dangxiang_qing	党项轻骑	宋	cav_mel	3	近防	32	26		
+shaosong_dangxiang_qing	党项轻骑	宋	cav_mel	3	士气	40	38		
+shaosong_dangxiang_qing	党项轻骑	宋	cav_mel	3	造价	1100	980		
+shaosong_dangxiang_qing	党项轻骑	宋	cav_mel	3	维护	293	250		
+shaosong_dangxiang_gongqi	党项弓骑	宋	cav_mis	3	护甲	32	26		
+shaosong_dangxiang_gongqi	党项弓骑	宋	cav_mis	3	近防	15	13		
+shaosong_dangxiang_gongqi	党项弓骑	宋	cav_mis	3	士气	40	36		
+shaosong_dangxiang_gongqi	党项弓骑	宋	cav_mis	3	造价	923	940		
+shaosong_dangxiang_gongqi	党项弓骑	宋	cav_mis	3	维护	203	240		
+shaosong_dangxiang_gongqi	党项弓骑	宋	cav_mis	3	远程兵器	3k_main_unit_bow_wooden_composite	3k_main_unit_bow_long_siyah_horn		
 shaosong_bazijun	八字军	宋	inf_mel	4	护甲	32	45	是	
+shaosong_bazijun	八字军	宋	inf_mel	4	近防	45	42	是	
+shaosong_bazijun	八字军	宋	inf_mel	4	士气	45	44	是	
 shaosong_bazijun	八字军	宋	inf_mel	4	造价	800	960	是	
-shaosong_yuying_daodun	御营刀盾手	宋	inf_mel	4	士气	40	44		
-shaosong_yuying_daodun	御营刀盾手	宋	inf_mel	4	造价	800	960		
-shaosong_yuying_daodun	御营刀盾手	宋	inf_mel	4	维护	200	245		
-shaosong_yuying_daodun	御营刀盾手	宋	inf_mel	4	近战兵器	3k_main_unit_1h095_sword_single_edge（25+8）	3k_main_unit_1h095_sword_single_edge_elite（30+10）		
-shaosong_yuying_changfu	御营长斧手	宋	inf_mel	4	近防	30	42	是	
-shaosong_yuying_changfu	御营长斧手	宋	inf_mel	4	士气	40	44	是	
+shaosong_bazijun	八字军	宋	inf_mel	4	维护	270	245	是	
+shaosong_qianjun_qiang	签军枪手	金	inf_spr	1	护甲	7	16	是	
+shaosong_qianjun_qiang	签军枪手	金	inf_spr	1	近防	6	12	是	
+shaosong_qianjun_qiang	签军枪手	金	inf_spr	1	士气	18	22	是	
+shaosong_qianjun_qiang	签军枪手	金	inf_spr	1	造价	380	360	是	
+shaosong_qianjun_qiang	签军枪手	金	inf_spr	1	维护	100	95	是	
+shaosong_qianjun_gong	签军弓手	金	inf_mis	1	近防	10	7		
+shaosong_qianjun_gong	签军弓手	金	inf_mis	1	士气	13	20		
+shaosong_qianjun_gong	签军弓手	金	inf_mis	1	造价	220	300		
+shaosong_qianjun_gong	签军弓手	金	inf_mis	1	维护	60	80		
+shaosong_qianjun_gong	签军弓手	金	inf_mis	1	远程兵器	3k_main_unit_bow_wooden_composite_militia	3k_main_unit_bow_wooden_composite		
+shaosong_alixi	阿里喜	金	inf_mel	1	护甲	20	16	是	
+shaosong_alixi	阿里喜	金	inf_mel	1	近防	32	14	是	
+shaosong_alixi	阿里喜	金	inf_mel	1	士气	24	22	是	
+shaosong_alixi	阿里喜	金	inf_mel	1	造价	420	360	是	
+shaosong_alixi	阿里喜	金	inf_mel	1	维护	110	95	是	
+shaosong_haner_dao	汉儿刀盾	金	inf_mel	2	护甲	26	24	是	
+shaosong_haner_dao	汉儿刀盾	金	inf_mel	2	近防	38	24	是	
+shaosong_haner_dao	汉儿刀盾	金	inf_mel	2	士气	30	29	是	
+shaosong_haner_dao	汉儿刀盾	金	inf_mel	2	造价	563	540	是	
+shaosong_haner_dao	汉儿刀盾	金	inf_mel	2	维护	160	140	是	
+shaosong_haner_ji	汉儿戟手	金	inf_pik	2	护甲	26	24		
+shaosong_haner_ji	汉儿戟手	金	inf_pik	2	士气	26	28		
+shaosong_haner_ji	汉儿戟手	金	inf_pik	2	造价	488	520		
+shaosong_haner_ji	汉儿戟手	金	inf_pik	2	维护	150	135		
+shaosong_haner_nu	汉儿弩手	金	inf_mis	2	近防	6	12		
+shaosong_haner_nu	汉儿弩手	金	inf_mis	2	士气	25	26		
+shaosong_haner_nu	汉儿弩手	金	inf_mis	2	造价	420	480		
+shaosong_haner_nu	汉儿弩手	金	inf_mis	2	维护	110	125		
+shaosong_mouke_jiashi	谋克甲士	金	inf_mel	4	近防	45	42		
+shaosong_mouke_jiashi	谋克甲士	金	inf_mel	4	士气	46	44		
+shaosong_mouke_jiashi	谋克甲士	金	inf_mel	4	造价	900	960		
+shaosong_mouke_jiashi	谋克甲士	金	inf_mel	4	维护	240	245		
+shaosong_zhonggong	女真重弓手	金	inf_mis	4	近防	40	21	是	
+shaosong_zhonggong	女真重弓手	金	inf_mis	4	士气	42	41	是	
+shaosong_zhonggong	女真重弓手	金	inf_mis	4	造价	960	900	是	
+shaosong_zhonggong	女真重弓手	金	inf_mis	4	维护	255	230	是	
+shaosong_zhonggong	女真重弓手	金	inf_mis	4	远程兵器	3k_main_unit_bow_long_siyah_horn	ud3_mw_yinggong	是	
+shaosong_nvzhen_qingqi	女真轻骑	金	cav_shk	2	护甲	26	24		
+shaosong_nvzhen_qingqi	女真轻骑	金	cav_shk	2	近防	8	12		
+shaosong_nvzhen_qingqi	女真轻骑	金	cav_shk	2	士气	34	30		
+shaosong_nvzhen_qingqi	女真轻骑	金	cav_shk	2	造价	850	780		
+shaosong_nvzhen_qingqi	女真轻骑	金	cav_shk	2	维护	227	200		
+shaosong_nvzhen_gongqi	女真弓骑	金	cav_mis	2	护甲	26	20	是	
+shaosong_nvzhen_gongqi	女真弓骑	金	cav_mis	2	近防	18	9	是	
+shaosong_nvzhen_gongqi	女真弓骑	金	cav_mis	2	士气	34	28	是	
+shaosong_nvzhen_gongqi	女真弓骑	金	cav_mis	2	造价	850	700	是	
+shaosong_nvzhen_gongqi	女真弓骑	金	cav_mis	2	维护	185	180	是	
+shaosong_mengan_zhongjian	猛安重箭骑	金	cav_mis	4	护甲	45	32	是	
+shaosong_mengan_zhongjian	猛安重箭骑	金	cav_mis	4	近防	6	17	是	
+shaosong_mengan_zhongjian	猛安重箭骑	金	cav_mis	4	冲锋	84	105	是	
+shaosong_mengan_zhongjian	猛安重箭骑	金	cav_mis	4	士气	38	44	是	
+shaosong_mengan_zhongjian	猛安重箭骑	金	cav_mis	4	造价	1050	1220	是	
+shaosong_mengan_zhongjian	猛安重箭骑	金	cav_mis	4	维护	281	310	是	
+shaosong_mengan_zhongjian	猛安重箭骑	金	cav_mis	4	远程兵器	3k_main_unit_bow_wooden_composite	ud3_mw_yinggong	是	
+shaosong_guaizima	拐子马	金	cav_shk	5	护甲	45	53	是	
+shaosong_guaizima	拐子马	金	cav_shk	5	近防	12	30	是	
+shaosong_guaizima	拐子马	金	cav_shk	5	冲锋	226	320	是	
+shaosong_guaizima	拐子马	金	cav_shk	5	士气	46	54	是	
+shaosong_guaizima	拐子马	金	cav_shk	5	造价	1350	1680	是	
+shaosong_guaizima	拐子马	金	cav_shk	5	维护	360	425	是	
+shaosong_tiefutu	铁浮屠	金	cav_shk	6	近防	20	38	是	
+shaosong_tiefutu	铁浮屠	金	cav_shk	6	冲锋	287	380	是	
+shaosong_tiefutu	铁浮屠	金	cav_shk	6	士气	54	68	是	
+shaosong_tiefutu	铁浮屠	金	cav_shk	6	造价	1875	2300	是	
+shaosong_tiefutu	铁浮屠	金	cav_shk	6	维护	500	580	是	
+shaosong_xiqi	奚骑	金	cav_mis	2	护甲	26	20		
+shaosong_xiqi	奚骑	金	cav_mis	2	近防	6	9		
+shaosong_xiqi	奚骑	金	cav_mis	2	冲锋	56	65		
+shaosong_xiqi	奚骑	金	cav_mis	2	士气	26	28		
+shaosong_xiqi	奚骑	金	cav_mis	2	造价	720	700		
+shaosong_xiqi	奚骑	金	cav_mis	2	维护	190	180		
+shaosong_qidanqi	契丹骑	金	cav_shk	2	护甲	26	24	是	
+shaosong_qidanqi	契丹骑	金	cav_shk	2	近防	25	12	是	
+shaosong_qidanqi	契丹骑	金	cav_shk	2	士气	34	30	是	
+shaosong_qidanqi	契丹骑	金	cav_shk	2	造价	850	780	是	
+shaosong_qidanqi	契丹骑	金	cav_shk	2	维护	227	200	是	
+shaosong_qi_dao	齐军刀盾	周边	inf_mel	2	护甲	26	24	是	
+shaosong_qi_dao	齐军刀盾	周边	inf_mel	2	近防	40	24	是	
+shaosong_qi_dao	齐军刀盾	周边	inf_mel	2	士气	30	29	是	
+shaosong_qi_dao	齐军刀盾	周边	inf_mel	2	造价	600	540	是	
+shaosong_qi_dao	齐军刀盾	周边	inf_mel	2	维护	160	140	是	
+shaosong_qi_ji	齐军戟手	周边	inf_pik	2	护甲	25	24	是	
+shaosong_qi_ji	齐军戟手	周边	inf_pik	2	近防	6	16	是	
+shaosong_qi_ji	齐军戟手	周边	inf_pik	2	士气	24	28	是	
+shaosong_qi_ji	齐军戟手	周边	inf_pik	2	造价	479	520	是	
+shaosong_qi_ji	齐军戟手	周边	inf_pik	2	维护	144	135	是	
+shaosong_changdao_qi	长刀骑兵	周边	cav_shk	3	近防	32	18	是	
+shaosong_changdao_qi	长刀骑兵	周边	cav_shk	3	士气	34	38	是	
+shaosong_changdao_qi	长刀骑兵	周边	cav_shk	3	造价	1100	1020	是	
+shaosong_changdao_qi	长刀骑兵	周边	cav_shk	3	维护	293	260	是	
+shaosong_ls_yumin	梁山渔民	宋	inf_spr	1	护甲	20	16		
+shaosong_ls_yumin	梁山渔民	宋	inf_spr	1	近防	6	12		
+shaosong_ls_yumin	梁山渔民	宋	inf_spr	1	士气	20	22		
+shaosong_ls_yumin	梁山渔民	宋	inf_spr	1	造价	420	360		
+shaosong_ls_yumin	梁山渔民	宋	inf_spr	1	维护	110	95		
+shaosong_ls_haohan	水泊好汉	宋	inf_mel	1	护甲	20	16		
+shaosong_ls_haohan	水泊好汉	宋	inf_mel	1	士气	24	22		
+shaosong_ls_haohan	水泊好汉	宋	inf_mel	1	造价	420	360		
+shaosong_ls_haohan	水泊好汉	宋	inf_mel	1	维护	110	95		
+shaosong_ls_gong	渔家弓手	宋	inf_mis	1	近防	11	7		
+shaosong_ls_gong	渔家弓手	宋	inf_mis	1	造价	380	300		
+shaosong_ls_gong	渔家弓手	宋	inf_mis	1	维护	103	80		
+shaosong_zanhua	簪花亲兵	宋	inf_mel	4	近防	45	42		
+shaosong_zanhua	簪花亲兵	宋	inf_mel	4	士气	46	44		
 shaosong_zanhua	簪花亲兵	宋	inf_mel	4	造价	800	960		
 shaosong_zanhua	簪花亲兵	宋	inf_mel	4	维护	213	245		
-shaosong_shuijun_huwei	寨主亲卫	宋	inf_mel	3	护甲	26	32		
-shaosong_shuijun_huwei	寨主亲卫	宋	inf_mel	3	造价	700	740		
-shaosong_shuijun_huwei	寨主亲卫	宋	inf_mel	3	维护	185	190		
-shaosong_shuijun_xuanfeng	水寨选锋	宋	inf_mel	3	护甲	26	32	是	
-shaosong_shuijun_xuanfeng	水寨选锋	宋	inf_mel	3	近防	24	32	是	
-shaosong_shuijun_xuanfeng	水寨选锋	宋	inf_mel	3	士气	30	36	是	
-shaosong_shuijun_xuanfeng	水寨选锋	宋	inf_mel	3	造价	650	740	是	
-shaosong_shuijun_xuanfeng	水寨选锋	宋	inf_mel	3	维护	175	190	是	
-shaosong_xijun_daodun	西军刀盾	宋	inf_mel	3	士气	34	36		
-shaosong_xijun_daodun	西军刀盾	宋	inf_mel	3	造价	600	740		
-shaosong_xijun_daodun	西军刀盾	宋	inf_mel	3	维护	179	190		
-shaosong_shanluo_dao	陕洛义军	宋	inf_mel	3	护甲	26	32		
-shaosong_shanluo_dao	陕洛义军	宋	inf_mel	3	近防	30	32		
-shaosong_shanluo_dao	陕洛义军	宋	inf_mel	3	士气	34	36		
-shaosong_shanluo_dao	陕洛义军	宋	inf_mel	3	造价	650	740		
-shaosong_shanluo_dao	陕洛义军	宋	inf_mel	3	维护	175	190		
+shaosong_dt_xinzhong	天大圣信众	宋	inf_mel	1	护甲	20	16	是	
+shaosong_dt_xinzhong	天大圣信众	宋	inf_mel	1	近防	29	14	是	
+shaosong_dt_xinzhong	天大圣信众	宋	inf_mel	1	士气	24	22	是	
+shaosong_dt_xinzhong	天大圣信众	宋	inf_mel	1	造价	400	360	是	
+shaosong_dt_xinzhong	天大圣信众	宋	inf_mel	1	维护	105	95	是	
+shaosong_dt_xiangshe	乡社兵	宋	inf_spr	1	护甲	20	16		
+shaosong_dt_xiangshe	乡社兵	宋	inf_spr	1	近防	14	12		
+shaosong_dt_xiangshe	乡社兵	宋	inf_spr	1	造价	420	360		
+shaosong_dt_xiangshe	乡社兵	宋	inf_spr	1	维护	110	95		
+shaosong_dt_damao	水寨大矛手	宋	inf_spr	3	近防	34	26	是	
+shaosong_dt_damao	水寨大矛手	宋	inf_spr	3	士气	30	36	是	
+shaosong_dt_damao	水寨大矛手	宋	inf_spr	3	造价	700	740	是	
+shaosong_dt_damao	水寨大矛手	宋	inf_spr	3	维护	185	190	是	
+shaosong_dt_gong	社中弓手	宋	inf_mis	1	近防	11	7		
+shaosong_dt_gong	社中弓手	宋	inf_mis	1	士气	18	20		
+shaosong_dt_gong	社中弓手	宋	inf_mis	1	造价	360	300		
+shaosong_dt_gong	社中弓手	宋	inf_mis	1	维护	95	80		
+shaosong_miao_dao	峒刀手	周边	inf_mel	2	护甲	26	24	是	
+shaosong_miao_dao	峒刀手	周边	inf_mel	2	近防	38	24	是	
+shaosong_miao_dao	峒刀手	周边	inf_mel	2	士气	30	29	是	
+shaosong_miao_dao	峒刀手	周边	inf_mel	2	造价	520	540	是	
+shaosong_miao_dao	峒刀手	周边	inf_mel	2	维护	139	140	是	
+shaosong_miao_qiang	苗兵	周边	inf_spr	2	护甲	23	24		
+shaosong_miao_qiang	苗兵	周边	inf_spr	2	近防	16	20		
+shaosong_miao_qiang	苗兵	周边	inf_spr	2	士气	28	29		
+shaosong_miao_qiang	苗兵	周边	inf_spr	2	造价	620	540		
+shaosong_miao_qiang	苗兵	周边	inf_spr	2	维护	160	140		
+shaosong_miao_shi	苗寨投石	周边	inf_mis	1	近防	10	7		
+shaosong_miao_shi	苗寨投石	周边	inf_mis	1	士气	18	20		
+shaosong_miao_shi	苗寨投石	周边	inf_mis	1	造价	250	300		
+shaosong_miao_shi	苗寨投石	周边	inf_mis	1	维护	67	80		
+shaosong_pan_dao	叛军刀手	宋	inf_mel	1	护甲	20	16	是	
+shaosong_pan_dao	叛军刀手	宋	inf_mel	1	近防	32	14	是	
+shaosong_pan_dao	叛军刀手	宋	inf_mel	1	造价	420	360	是	
+shaosong_pan_dao	叛军刀手	宋	inf_mel	1	维护	110	95	是	
+shaosong_pan_ji	叛军戟手	宋	inf_pik	1	护甲	20	16		
+shaosong_pan_ji	叛军戟手	宋	inf_pik	1	近防	6	10		
+shaosong_pan_ji	叛军戟手	宋	inf_pik	1	士气	20	22		
+shaosong_pan_ji	叛军戟手	宋	inf_pik	1	造价	420	350		
+shaosong_pan_ji	叛军戟手	宋	inf_pik	1	维护	110	90		
+shaosong_pan_gong	叛军弓手	宋	inf_mis	1	近防	11	7		
+shaosong_pan_gong	叛军弓手	宋	inf_mis	1	士气	23	20		
+shaosong_pan_gong	叛军弓手	宋	inf_mis	1	造价	360	300		
+shaosong_pan_gong	叛军弓手	宋	inf_mis	1	维护	95	80		
+shaosong_xia_zhuangling	撞令郎	西夏	inf_pik	1	近防	6	10		护甲按设计低于档位（名册：无甲）
+shaosong_xia_zhuangling	撞令郎	西夏	inf_pik	1	造价	420	350		护甲按设计低于档位（名册：无甲）
+shaosong_xia_zhuangling	撞令郎	西夏	inf_pik	1	维护	110	90		护甲按设计低于档位（名册：无甲）
+shaosong_xia_bubazi	步跋子	西夏	inf_mel	2	护甲	25	24		
+shaosong_xia_bubazi	步跋子	西夏	inf_mel	2	近防	19	24		
+shaosong_xia_bubazi	步跋子	西夏	inf_mel	2	造价	600	540		
+shaosong_xia_bubazi	步跋子	西夏	inf_mel	2	维护	160	140		
+shaosong_xia_hangong	汉军弓手	西夏	inf_mis	2	近防	11	12		
+shaosong_xia_hangong	汉军弓手	西夏	inf_mis	2	士气	23	26		
+shaosong_xia_hangong	汉军弓手	西夏	inf_mis	2	造价	390	480		
+shaosong_xia_hangong	汉军弓手	西夏	inf_mis	2	维护	105	125		
+shaosong_xia_fanqi	蕃部骑兵	西夏	cav_mel	2	护甲	25	24	是	
+shaosong_xia_fanqi	蕃部骑兵	西夏	cav_mel	2	近防	32	18	是	
+shaosong_xia_fanqi	蕃部骑兵	西夏	cav_mel	2	士气	34	30	是	
+shaosong_xia_fanqi	蕃部骑兵	西夏	cav_mel	2	造价	850	760	是	
+shaosong_xia_fanqi	蕃部骑兵	西夏	cav_mel	2	维护	227	195	是	
+shaosong_xia_gongqi	党项弓骑	西夏	cav_mis	3	近防	32	13	是	
+shaosong_xia_gongqi	党项弓骑	西夏	cav_mis	3	士气	32	36	是	
+shaosong_xia_gongqi	党项弓骑	西夏	cav_mis	3	造价	900	940	是	
+shaosong_xia_zhuosheng	捉生军	西夏	cav_shk	3	近防	10	18	是	护甲按设计低于档位（名册：甲不重）
+shaosong_xia_zhuosheng	捉生军	西夏	cav_shk	3	士气	32	38	是	护甲按设计低于档位（名册：甲不重）
+shaosong_xia_zhuosheng	捉生军	西夏	cav_shk	3	造价	1100	1020	是	护甲按设计低于档位（名册：甲不重）
+shaosong_xia_zhuosheng	捉生军	西夏	cav_shk	3	维护	293	260	是	护甲按设计低于档位（名册：甲不重）
+shaosong_tieyaozi	铁鹞子	西夏	cav_shk	6	护甲	53	62	是	
+shaosong_tieyaozi	铁鹞子	西夏	cav_shk	6	近防	20	38	是	
+shaosong_tieyaozi	铁鹞子	西夏	cav_shk	6	冲锋	262	380	是	
+shaosong_tieyaozi	铁鹞子	西夏	cav_shk	6	士气	54	68	是	
+shaosong_tieyaozi	铁鹞子	西夏	cav_shk	6	造价	1800	2300	是	
+shaosong_tieyaozi	铁鹞子	西夏	cav_shk	6	维护	480	580	是	
+shaosong_jinpai	金牌御卫	西夏	inf_mel	5	近防	55	52		
 shaosong_jinpai	金牌御卫	西夏	inf_mel	5	造价	1200	1250		
-shaosong_jinpai	金牌御卫	西夏	inf_mel	5	近战兵器	3k_main_unit_1h095_sword_double_edge（20+15）	3k_main_unit_1h095_sword_double_edge_elite（28+21）		
+shaosong_jinpai	金牌御卫	西夏	inf_mel	5	维护	320	315		
+shaosong_jinpai	金牌御卫	西夏	inf_mel	5	近战兵器	3k_main_unit_1h095_sword_double_edge	3k_main_unit_1h095_sword_double_edge_elite		
+shaosong_wai_qidan	契丹轻骑	周边	cav_shk	3	近防	25	18		
+shaosong_wai_qidan	契丹轻骑	周边	cav_shk	3	士气	34	38		
+shaosong_wai_qidan	契丹轻骑	周边	cav_shk	3	造价	1100	1020		
+shaosong_wai_qidan	契丹轻骑	周边	cav_shk	3	维护	293	260		
+shaosong_wai_menggu	蒙古弓骑	周边	cav_mis	3	护甲	32	26		
+shaosong_wai_menggu	蒙古弓骑	周边	cav_mis	3	近防	6	13		
+shaosong_wai_menggu	蒙古弓骑	周边	cav_mis	3	冲锋	56	85		
+shaosong_wai_menggu	蒙古弓骑	周边	cav_mis	3	士气	32	36		
+shaosong_wai_menggu	蒙古弓骑	周边	cav_mis	3	造价	800	940		
+shaosong_wai_menggu	蒙古弓骑	周边	cav_mis	3	维护	211	240		
+shaosong_wai_menggu	蒙古弓骑	周边	cav_mis	3	远程兵器	3k_main_unit_bow_wooden_composite	3k_main_unit_bow_long_siyah_horn		
+shaosong_wai_riben	日本武士	周边	inf_mel	3	护甲	26	32	是	
+shaosong_wai_riben	日本武士	周边	inf_mel	3	近防	20	32	是	
+shaosong_wai_riben	日本武士	周边	inf_mel	3	士气	34	36	是	
+shaosong_wai_riben	日本武士	周边	inf_mel	3	造价	800	740	是	
+shaosong_wai_riben	日本武士	周边	inf_mel	3	维护	185	190	是	
+shaosong_wai_gaoli	高丽健儿	周边	inf_mel	2	护甲	26	24	是	
+shaosong_wai_gaoli	高丽健儿	周边	inf_mel	2	近防	40	24	是	
+shaosong_wai_gaoli	高丽健儿	周边	inf_mel	2	士气	32	29	是	
+shaosong_wai_gaoli	高丽健儿	周边	inf_mel	2	造价	600	540	是	
+shaosong_wai_gaoli	高丽健儿	周边	inf_mel	2	维护	160	140	是	
+shaosong_paoche	配重炮车	宋	art_siege	4	护甲	7	26	是	
+shaosong_paoche	配重炮车	宋	art_siege	4	近防	5	12	是	
+shaosong_paoche	配重炮车	宋	art_siege	4	士气	18	34	是	
+shaosong_paoche	配重炮车	宋	art_siege	4	造价	1200	1180	是	
+shaosong_paoche	配重炮车	宋	art_siege	4	维护	320	300	是	
+shaosong_chuangzinu	床子弩	宋	art_siege	3	护甲	7	20	是	
+shaosong_chuangzinu	床子弩	宋	art_siege	3	近防	5	10	是	
+shaosong_chuangzinu	床子弩	宋	art_siege	3	士气	18	28	是	
+shaosong_chuangzinu	床子弩	宋	art_siege	3	造价	1200	820	是	
+shaosong_chuangzinu	床子弩	宋	art_siege	3	维护	320	210	是	
+shaosong_bayinu	八牛弩	宋	art_siege	4	护甲	7	26	是	
+shaosong_bayinu	八牛弩	宋	art_siege	4	近防	5	12	是	
+shaosong_bayinu	八牛弩	宋	art_siege	4	士气	18	34	是	
+shaosong_bayinu	八牛弩	宋	art_siege	4	造价	1200	1180	是	
+shaosong_bayinu	八牛弩	宋	art_siege	4	维护	320	300	是	
+shaosong_jin_paoying	炮车营	金	art_siege	3	护甲	7	20	是	
+shaosong_jin_paoying	炮车营	金	art_siege	3	近防	5	10	是	
+shaosong_jin_paoying	炮车营	金	art_siege	3	士气	18	28	是	
+shaosong_jin_paoying	炮车营	金	art_siege	3	造价	1200	820	是	
+shaosong_jin_paoying	炮车营	金	art_siege	3	维护	320	210	是	
+shaosong_poxijun	泼喜军	西夏	art_siege	3	护甲	7	20	是	
+shaosong_poxijun	泼喜军	西夏	art_siege	3	近防	5	10	是	
+shaosong_poxijun	泼喜军	西夏	art_siege	3	士气	18	28	是	
+shaosong_poxijun	泼喜军	西夏	art_siege	3	造价	1200	820	是	
+shaosong_poxijun	泼喜军	西夏	art_siege	3	维护	320	210	是	
+shaosong_jin_dunqiang	汉儿重盾枪军	金	inf_spr	3	近防	18	26	是	
+shaosong_jin_dunqiang	汉儿重盾枪军	金	inf_spr	3	士气	38	36	是	
+shaosong_jin_dunqiang	汉儿重盾枪军	金	inf_spr	3	造价	820	740	是	
+shaosong_jin_dunqiang	汉儿重盾枪军	金	inf_spr	3	维护	210	190	是	
+shaosong_jin_jingnu	汉儿强弩军	金	inf_mis	3	近防	7	16	是	
+shaosong_jin_jingnu	汉儿强弩军	金	inf_mis	3	士气	34	33	是	
+shaosong_jin_jingnu	汉儿强弩军	金	inf_mis	3	造价	540	680	是	
+shaosong_jin_jingnu	汉儿强弩军	金	inf_mis	3	维护	145	175	是	
+shaosong_jin_zhongdao	女真步战刀军	金	inf_mel	3	护甲	26	32		
+shaosong_jin_zhongdao	女真步战刀军	金	inf_mel	3	近防	38	32		
+shaosong_jin_zhongdao	女真步战刀军	金	inf_mel	3	士气	38	36		
+shaosong_jin_zhongdao	女真步战刀军	金	inf_mel	3	造价	700	740		
+shaosong_jin_zhongdao	女真步战刀军	金	inf_mel	3	维护	185	190		
+shaosong_jin_qidan_guard	契丹亲骑	金	cav_mel	3	护甲	26	32		
+shaosong_jin_qidan_guard	契丹亲骑	金	cav_mel	3	近防	19	26		
+shaosong_jin_qidan_guard	契丹亲骑	金	cav_mel	3	冲锋	156	170		
+shaosong_jin_qidan_guard	契丹亲骑	金	cav_mel	3	士气	32	38		
+shaosong_jin_qidan_guard	契丹亲骑	金	cav_mel	3	造价	1100	980		
+shaosong_jin_qidan_guard	契丹亲骑	金	cav_mel	3	维护	293	250		
+shaosong_jin_heavy_bow	女真重箭步军	金	inf_mis	5	近防	30	26		
+shaosong_jin_heavy_bow	女真重箭步军	金	inf_mis	5	士气	49	50		
+shaosong_jin_heavy_bow	女真重箭步军	金	inf_mis	5	造价	1080	1180		
+shaosong_jin_heavy_bow	女真重箭步军	金	inf_mis	5	维护	290	300		
+shaosong_jin_guard_spear	合扎枪卫	金	inf_spr	5	护甲	45	53	是	
+shaosong_jin_guard_spear	合扎枪卫	金	inf_spr	5	近防	35	46	是	
+shaosong_jin_guard_spear	合扎枪卫	金	inf_spr	5	造价	1000	1250	是	
+shaosong_jin_guard_spear	合扎枪卫	金	inf_spr	5	维护	265	315	是	
+shaosong_xia_qiangwei	党项长枪卫	西夏	inf_pik	3	近防	6	24	是	
+shaosong_xia_qiangwei	党项长枪卫	西夏	inf_pik	3	士气	30	35	是	
+shaosong_xia_qiangwei	党项长枪卫	西夏	inf_pik	3	造价	600	720	是	
+shaosong_xia_qiangwei	党项长枪卫	西夏	inf_pik	3	维护	160	185	是	
+shaosong_xia_nujun	西夏汉儿弩军	西夏	inf_mis	2	近防	6	12		
+shaosong_xia_nujun	西夏汉儿弩军	西夏	inf_mis	2	士气	25	26		
+shaosong_xia_nujun	西夏汉儿弩军	西夏	inf_mis	2	造价	420	480		
+shaosong_xia_nujun	西夏汉儿弩军	西夏	inf_mis	2	维护	110	125		
+shaosong_xia_zhongnu	监军司强弩军	西夏	inf_mis	3	近防	7	16	是	
+shaosong_xia_zhongnu	监军司强弩军	西夏	inf_mis	3	士气	34	33	是	
+shaosong_xia_zhongnu	监军司强弩军	西夏	inf_mis	3	造价	540	680	是	
+shaosong_xia_zhongnu	监军司强弩军	西夏	inf_mis	3	维护	145	175	是	
 shaosong_xia_bubazi_guard	步跋子亲军	西夏	inf_mel	4	护甲	32	45	是	
 shaosong_xia_bubazi_guard	步跋子亲军	西夏	inf_mel	4	近防	19	42	是	
 shaosong_xia_bubazi_guard	步跋子亲军	西夏	inf_mel	4	士气	36	44	是	
 shaosong_xia_bubazi_guard	步跋子亲军	西夏	inf_mel	4	造价	800	960	是	
 shaosong_xia_bubazi_guard	步跋子亲军	西夏	inf_mel	4	维护	213	245	是	
-shaosong_xia_bubazi	步跋子	西夏	inf_mel	2	近防	19	24		
-ssf_wa_ienoko	家子郎等	周边	inf_mel	4	护甲	40	45		
-ssf_wa_ienoko	家子郎等	周边	inf_mel	4	近防	38	42		
-ssf_khmer_wangwei	王卫	周边	inf_mel	4	护甲	40	45	是	
-ssf_khmer_wangwei	王卫	周边	inf_mel	4	近防	32	42	是	
-ssf_khmer_wangwei	王卫	周边	inf_mel	4	士气	42	44	是	
-ssf_khmer_wangwei	王卫	周边	inf_mel	4	造价	900	960	是	
-ssf_khmer_wangwei	王卫	周边	inf_mel	4	维护	240	245	是	
+shaosong_xia_zhonggongqi	嵬名重弓骑	西夏	cav_mis	4	护甲	45	32	是	
+shaosong_xia_zhonggongqi	嵬名重弓骑	西夏	cav_mis	4	近防	6	17	是	
+shaosong_xia_zhonggongqi	嵬名重弓骑	西夏	cav_mis	4	冲锋	84	105	是	
+shaosong_xia_zhonggongqi	嵬名重弓骑	西夏	cav_mis	4	士气	38	44	是	
+shaosong_xia_zhonggongqi	嵬名重弓骑	西夏	cav_mis	4	造价	1050	1220	是	
+shaosong_xia_zhonggongqi	嵬名重弓骑	西夏	cav_mis	4	维护	281	310	是	
+shaosong_xia_zhonggongqi	嵬名重弓骑	西夏	cav_mis	4	远程兵器	3k_main_unit_bow_wooden_composite	3k_main_unit_bow_long_siyah_horn	是	
+shaosong_xia_hujun	铁鹞护军	西夏	cav_mel	4	护甲	32	45	是	
+shaosong_xia_hujun	铁鹞护军	西夏	cav_mel	4	近防	19	34	是	
+shaosong_xia_hujun	铁鹞护军	西夏	cav_mel	4	冲锋	156	195	是	
+shaosong_xia_hujun	铁鹞护军	西夏	cav_mel	4	士气	38	46	是	
+shaosong_xia_hujun	铁鹞护军	西夏	cav_mel	4	造价	1200	1260	是	
+shaosong_song_zhou_dunqiang	州军盾枪手	宋	inf_spr	2	护甲	20	24	是	
+shaosong_song_zhou_dunqiang	州军盾枪手	宋	inf_spr	2	近防	12	20	是	
+shaosong_song_zhou_dunqiang	州军盾枪手	宋	inf_spr	2	士气	30	29	是	
+shaosong_song_zhou_dunqiang	州军盾枪手	宋	inf_spr	2	造价	600	540	是	
+shaosong_song_zhou_dunqiang	州军盾枪手	宋	inf_spr	2	维护	160	140	是	
+shaosong_song_zhou_dunqiang	州军盾枪手	宋	inf_spr	2	近战兵器	3k_main_unit_1h175_spear_militia	3k_main_unit_1h175_spear	是	
+shaosong_song_jinggong	州军劲弓手	宋	inf_mis	2	近防	6	12		
+shaosong_song_jinggong	州军劲弓手	宋	inf_mis	2	士气	25	26		
+shaosong_song_jinggong	州军劲弓手	宋	inf_mis	2	造价	390	480		
+shaosong_song_jinggong	州军劲弓手	宋	inf_mis	2	维护	105	125		
+shaosong_shuijun_dunqiang	水寨盾枪手	宋	inf_spr	2	护甲	20	24	是	
+shaosong_shuijun_dunqiang	水寨盾枪手	宋	inf_spr	2	近防	12	20	是	
+shaosong_shuijun_dunqiang	水寨盾枪手	宋	inf_spr	2	士气	28	29	是	
+shaosong_shuijun_dunqiang	水寨盾枪手	宋	inf_spr	2	造价	600	540	是	
+shaosong_shuijun_dunqiang	水寨盾枪手	宋	inf_spr	2	维护	160	140	是	
+shaosong_shuijun_nu	水寨弩手	宋	inf_mis	2	近防	6	12		
+shaosong_shuijun_nu	水寨弩手	宋	inf_mis	2	士气	25	26		
+shaosong_shuijun_nu	水寨弩手	宋	inf_mis	2	造价	420	480		
+shaosong_shuijun_nu	水寨弩手	宋	inf_mis	2	维护	110	125		
+shaosong_shuijun_xuanfeng	水寨选锋	宋	inf_mel	3	护甲	26	32	是	
+shaosong_shuijun_xuanfeng	水寨选锋	宋	inf_mel	3	近防	24	32	是	
+shaosong_shuijun_xuanfeng	水寨选锋	宋	inf_mel	3	士气	30	36	是	
+shaosong_shuijun_xuanfeng	水寨选锋	宋	inf_mel	3	造价	650	740	是	
+shaosong_shuijun_xuanfeng	水寨选锋	宋	inf_mel	3	维护	175	190	是	
+shaosong_shuijun_huwei	寨主亲卫	宋	inf_mel	3	护甲	26	32		
+shaosong_shuijun_huwei	寨主亲卫	宋	inf_mel	3	近防	38	32		
+shaosong_shuijun_huwei	寨主亲卫	宋	inf_mel	3	士气	38	36		
+shaosong_shuijun_huwei	寨主亲卫	宋	inf_mel	3	造价	700	740		
+shaosong_shuijun_huwei	寨主亲卫	宋	inf_mel	3	维护	185	190		
+ssf_mumin_gongqi	牧民弓骑	周边	cav_mis	1	护甲	20	12	是	
+ssf_mumin_gongqi	牧民弓骑	周边	cav_mis	1	近防	12	7	是	
+ssf_mumin_gongqi	牧民弓骑	周边	cav_mis	1	士气	20	22	是	
+ssf_mumin_gongqi	牧民弓骑	周边	cav_mis	1	造价	450	480	是	
+ssf_mumin_gongqi	牧民弓骑	周边	cav_mis	1	维护	120	125	是	
+ssf_mumin_youqi	牧民游骑	周边	cav_shk	1	近防	12	10		护甲按设计低于档位（名册：不披甲）
+ssf_mumin_youqi	牧民游骑	周边	cav_shk	1	造价	560	580		护甲按设计低于档位（名册：不披甲）
+ssf_mumin_taoma	套马杆骑	周边	cav_mel	2	护甲	20	24		
+ssf_mumin_taoma	套马杆骑	周边	cav_mel	2	近防	17	18		
+ssf_mumin_taoma	套马杆骑	周边	cav_mel	2	造价	700	760		
+ssf_mumin_taoma	套马杆骑	周边	cav_mel	2	维护	185	195		
+ssf_mumin_chihou	部众斥候	周边	cav_mis	2	护甲	22	20		
+ssf_mumin_chihou	部众斥候	周边	cav_mis	2	近防	6	9		
+ssf_mumin_chihou	部众斥候	周边	cav_mis	2	冲锋	56	65		
+ssf_mumin_chihou	部众斥候	周边	cav_mis	2	维护	185	180		
+ssf_mumin_bushe	牧民步射	周边	inf_mis	1	士气	21	20		
+ssf_mumin_bushe	牧民步射	周边	inf_mis	1	造价	330	300		
+ssf_mumin_bushe	牧民步射	周边	inf_mis	1	维护	85	80		
+ssf_pijia_gongqi	皮甲骑射	周边	cav_mis	2	护甲	26	20		
+ssf_pijia_gongqi	皮甲骑射	周边	cav_mis	2	近防	15	9		
+ssf_pijia_gongqi	皮甲骑射	周边	cav_mis	2	士气	32	28		
+ssf_pijia_gongqi	皮甲骑射	周边	cav_mis	2	造价	800	700		
+ssf_pijia_gongqi	皮甲骑射	周边	cav_mis	2	维护	210	180		
+ssf_pijia_qiangqi	皮甲枪骑	周边	cav_shk	2	护甲	26	24		
+ssf_pijia_qiangqi	皮甲枪骑	周边	cav_shk	2	近防	8	12		
+ssf_pijia_qiangqi	皮甲枪骑	周边	cav_shk	2	士气	32	30		
+ssf_pijia_qiangqi	皮甲枪骑	周边	cav_shk	2	造价	820	780		
+ssf_pijia_qiangqi	皮甲枪骑	周边	cav_shk	2	维护	215	200		
+ssf_pijia_daoqi	皮甲刀骑	周边	cav_mel	2	护甲	25	24		
+ssf_pijia_daoqi	皮甲刀骑	周边	cav_mel	2	近防	14	18		
+ssf_pijia_daoqi	皮甲刀骑	周边	cav_mel	2	士气	32	30		
+ssf_pijia_daoqi	皮甲刀骑	周边	cav_mel	2	维护	200	195		
+ssf_pijia_zhonggong	重弓骑	周边	cav_mis	3	护甲	32	26		
+ssf_pijia_zhonggong	重弓骑	周边	cav_mis	3	近防	12	13		
+ssf_pijia_zhonggong	重弓骑	周边	cav_mis	3	冲锋	84	85		
+ssf_pijia_zhonggong	重弓骑	周边	cav_mis	3	造价	980	940		
+ssf_pijia_zhonggong	重弓骑	周边	cav_mis	3	维护	260	240		
+ssf_pijia_zhonggong	重弓骑	周边	cav_mis	3	远程兵器	3k_main_unit_bow_wooden_composite	3k_main_unit_bow_long_siyah_horn		
+ssf_pijia_naker	伴当那可儿	周边	cav_shk	3	护甲	30	32		
+ssf_pijia_naker	伴当那可儿	周边	cav_shk	3	造价	1050	1020		
+ssf_pijia_naker	伴当那可儿	周边	cav_shk	3	维护	280	260		
+ssf_buzhong_qiang	营帐枪手	周边	inf_spr	1	护甲	14	16		
+ssf_buzhong_qiang	营帐枪手	周边	inf_spr	1	近防	10	12		
+ssf_buzhong_qiang	营帐枪手	周边	inf_spr	1	士气	20	22		
+ssf_buzhong_qiang	营帐枪手	周边	inf_spr	1	造价	300	360		
+ssf_buzhong_qiang	营帐枪手	周边	inf_spr	1	维护	80	95		
+ssf_buzhong_daofu	部落刀斧手	周边	inf_mel	2	近防	19	24		
+ssf_buzhong_daofu	部落刀斧手	周边	inf_mel	2	士气	30	29		
+ssf_buzhong_daofu	部落刀斧手	周边	inf_mel	2	造价	560	540		
+ssf_buzhong_daofu	部落刀斧手	周边	inf_mel	2	维护	150	140		
+ssf_buzhong_xiamagong	下马弓手	周边	inf_mis	2	护甲	18	20		
+ssf_buzhong_xiamagong	下马弓手	周边	inf_mis	2	近防	11	12		
+ssf_mengwu_shenshe	乞颜神射手	周边	cav_mis	3	护甲	28	26	是	
+ssf_mengwu_shenshe	乞颜神射手	周边	cav_mis	3	近防	24	13	是	
+ssf_mengwu_shenshe	乞颜神射手	周边	cav_mis	3	造价	1000	940	是	
+ssf_mengwu_shenshe	乞颜神射手	周边	cav_mis	3	维护	265	240	是	
+ssf_mengwu_baatar	蒙兀拔都骑	周边	cav_mel	3	护甲	30	32		
+ssf_mengwu_baatar	蒙兀拔都骑	周边	cav_mel	3	近防	24	26		
+ssf_mengwu_baatar	蒙兀拔都骑	周边	cav_mel	3	冲锋	165	170		
+ssf_mengwu_baatar	蒙兀拔都骑	周边	cav_mel	3	造价	950	980		
+ssf_tatar_daoqi	塔塔儿刀骑	周边	cav_shk	3	护甲	30	32		
+ssf_tatar_daoqi	塔塔儿刀骑	周边	cav_shk	3	近防	16	18		
+ssf_tatar_daoqi	塔塔儿刀骑	周边	cav_shk	3	士气	36	38		
+ssf_tatar_daoqi	塔塔儿刀骑	周边	cav_shk	3	造价	1000	1020		
+ssf_tatar_daoqi	塔塔儿刀骑	周边	cav_shk	3	维护	265	260		
+ssf_tatar_gongqi	捕鱼儿海弓骑	周边	cav_mis	2	护甲	24	20		
+ssf_tatar_gongqi	捕鱼儿海弓骑	周边	cav_mis	2	近防	14	9		
+ssf_tatar_gongqi	捕鱼儿海弓骑	周边	cav_mis	2	士气	32	28		
+ssf_tatar_gongqi	捕鱼儿海弓骑	周边	cav_mis	2	造价	800	700		
+ssf_tatar_gongqi	捕鱼儿海弓骑	周边	cav_mis	2	维护	210	180		
+ssf_naiman_jiaqi	金山甲骑	周边	cav_shk	3	近防	26	18	是	
+ssf_naiman_jiaqi	金山甲骑	周边	cav_shk	3	冲锋	232	240	是	
+ssf_naiman_jiaqi	金山甲骑	周边	cav_shk	3	造价	1080	1020	是	
+ssf_naiman_jiaqi	金山甲骑	周边	cav_shk	3	维护	285	260	是	
+ssf_naiman_tiechang	金山铁矛卒	周边	inf_spr	2	护甲	26	24		
+ssf_naiman_tiechang	金山铁矛卒	周边	inf_spr	2	近防	16	20		
+ssf_naiman_tiechang	金山铁矛卒	周边	inf_spr	2	士气	30	29		
+ssf_naiman_tiechang	金山铁矛卒	周边	inf_spr	2	造价	560	540		
+ssf_naiman_tiechang	金山铁矛卒	周边	inf_spr	2	维护	150	140		
+ssf_qidan_lanzi	远探拦子马	周边	cav_mis	2	护甲	24	20		
+ssf_qidan_lanzi	远探拦子马	周边	cav_mis	2	近防	15	9		
+ssf_qidan_lanzi	远探拦子马	周边	cav_mis	2	士气	32	28		
+ssf_qidan_lanzi	远探拦子马	周边	cav_mis	2	造价	760	700		
+ssf_qidan_lanzi	远探拦子马	周边	cav_mis	2	维护	200	180		
+ssf_qidan_gongqi	契丹弓骑	周边	cav_mis	3	护甲	30	26		
+ssf_qidan_gongqi	契丹弓骑	周边	cav_mis	3	近防	20	13		
+ssf_qidan_gongqi	契丹弓骑	周边	cav_mis	3	士气	38	36		
+ssf_qidan_gongqi	契丹弓骑	周边	cav_mis	3	造价	1000	940		
+ssf_qidan_gongqi	契丹弓骑	周边	cav_mis	3	维护	265	240		
+ssf_qidan_gongqi	契丹弓骑	周边	cav_mis	3	远程兵器	3k_main_unit_bow_wooden_composite	3k_main_unit_bow_long_siyah_horn		
+ssf_qidan_qiangqi	契丹枪骑	周边	cav_shk	3	护甲	30	32		
+ssf_qidan_qiangqi	契丹枪骑	周边	cav_shk	3	近防	14	18		
+ssf_qidan_qiangqi	契丹枪骑	周边	cav_shk	3	士气	36	38		
+ssf_qidan_qiangqi	契丹枪骑	周边	cav_shk	3	造价	980	1020		
+ssf_pishi_jiaqi	皮室甲骑	周边	cav_shk	4	近防	18	24		
+ssf_pishi_jiaqi	皮室甲骑	周边	cav_shk	4	冲锋	230	280		
+ssf_pishi_jiaqi	皮室甲骑	周边	cav_shk	4	士气	44	46		
+ssf_pishi_jiaqi	皮室甲骑	周边	cav_shk	4	造价	1300	1320		
+ssf_pishi_jiaqi	皮室甲骑	周边	cav_shk	4	维护	345	335		
+ssf_pishi_woluduo	斡鲁朵宫卫骑	周边	cav_mel	4	护甲	42	45		
+ssf_pishi_woluduo	斡鲁朵宫卫骑	周边	cav_mel	4	近防	32	34		
+ssf_pishi_woluduo	斡鲁朵宫卫骑	周边	cav_mel	4	士气	44	46		
+ssf_pishi_woluduo	斡鲁朵宫卫骑	周边	cav_mel	4	造价	1250	1260		
+ssf_pishi_woluduo	斡鲁朵宫卫骑	周边	cav_mel	4	维护	330	320		
+ssf_liao_xiangding	戍堡乡丁	周边	inf_spr	1	护甲	18	16		
+ssf_liao_xiangding	戍堡乡丁	周边	inf_spr	1	近防	10	12		
+ssf_liao_shuzu	汉儿戍卒	周边	inf_mel	2	护甲	26	24		
+ssf_liao_shuzu	汉儿戍卒	周边	inf_mel	2	近防	26	24		
+ssf_liao_shuzu	汉儿戍卒	周边	inf_mel	2	士气	30	29		
+ssf_liao_shuzu	汉儿戍卒	周边	inf_mel	2	造价	600	540		
+ssf_liao_shuzu	汉儿戍卒	周边	inf_mel	2	维护	160	140		
+ssf_liao_nushou	渤海弩手	周边	inf_mis	2	近防	8	12		
+ssf_lvzhou_qiang	城郭枪兵	周边	inf_spr	1	护甲	18	16		
+ssf_lvzhou_qiang	城郭枪兵	周边	inf_spr	1	近防	14	12		
+ssf_lvzhou_gong	绿洲弓手	周边	inf_mis	2	护甲	18	20		
+ssf_lvzhou_gong	绿洲弓手	周边	inf_mis	2	近防	7	12		
+ssf_lvzhou_gong	绿洲弓手	周边	inf_mis	2	造价	500	480		
+ssf_lvzhou_gong	绿洲弓手	周边	inf_mis	2	维护	130	125		
+ssf_lvzhou_daodun	城郭刀盾	周边	inf_mel	2	士气	30	29		
+ssf_lvzhou_daodun	城郭刀盾	周边	inf_mel	2	造价	580	540		
+ssf_lvzhou_daodun	城郭刀盾	周边	inf_mel	2	维护	155	140		
+ssf_lvzhou_nu	绿洲弩手	周边	inf_mis	2	近防	10	12		
+ssf_lvzhou_nu	绿洲弩手	周边	inf_mis	2	士气	28	26		
+ssf_lvzhou_nu	绿洲弩手	周边	inf_mis	2	造价	540	480		
+ssf_lvzhou_nu	绿洲弩手	周边	inf_mis	2	维护	145	125		
+ssf_lvzhou_ghazi	加齐志愿兵	周边	inf_mel	2	护甲	20	24	是	
+ssf_lvzhou_ghazi	加齐志愿兵	周边	inf_mel	2	近防	16	24	是	
+ssf_lvzhou_ghazi	加齐志愿兵	周边	inf_mel	2	士气	32	29	是	
+ssf_lvzhou_ghazi	加齐志愿兵	周边	inf_mel	2	造价	520	540	是	
+ssf_huihu_gongqi	回鹘弓骑	周边	cav_mis	2	护甲	22	20		
+ssf_huihu_gongqi	回鹘弓骑	周边	cav_mis	2	近防	10	9		
+ssf_huihu_gongqi	回鹘弓骑	周边	cav_mis	2	冲锋	56	65		
+ssf_huihu_gongqi	回鹘弓骑	周边	cav_mis	2	士气	30	28		
+ssf_huihu_gongqi	回鹘弓骑	周边	cav_mis	2	造价	720	700		
+ssf_huihu_gongqi	回鹘弓骑	周边	cav_mis	2	维护	190	180		
+ssf_huihu_qiangqi	回鹘枪骑	周边	cav_shk	2	近防	8	12		
+ssf_huihu_qiangqi	回鹘枪骑	周边	cav_shk	2	士气	32	30		
+ssf_huihu_qiangqi	回鹘枪骑	周边	cav_shk	2	造价	800	780		
+ssf_huihu_qiangqi	回鹘枪骑	周边	cav_shk	2	维护	210	200		
+ssf_huihu_qinqi	亦都护亲骑	周边	cav_mel	3	护甲	30	32		
+ssf_huihu_qinqi	亦都护亲骑	周边	cav_mel	3	近防	24	26		
+ssf_huihu_qinqi	亦都护亲骑	周边	cav_mel	3	冲锋	156	170		
+ssf_huihu_qinqi	亦都护亲骑	周边	cav_mel	3	造价	1000	980		
+ssf_huihu_qinqi	亦都护亲骑	周边	cav_mel	3	维护	265	250		
+ssf_tujue_youqi	突厥游骑	周边	cav_shk	2	近防	20	12	是	
+ssf_tujue_youqi	突厥游骑	周边	cav_shk	2	士气	32	30	是	
+ssf_tujue_youqi	突厥游骑	周边	cav_shk	2	造价	820	780	是	
+ssf_tujue_youqi	突厥游骑	周边	cav_shk	2	维护	215	200	是	
+ssf_tujue_gongqi	突厥弓骑	周边	cav_mis	2	护甲	22	20	是	
+ssf_tujue_gongqi	突厥弓骑	周边	cav_mis	2	近防	24	9	是	
+ssf_tujue_gongqi	突厥弓骑	周边	cav_mis	2	士气	32	28	是	
+ssf_tujue_gongqi	突厥弓骑	周边	cav_mis	2	造价	840	700	是	
+ssf_tujue_gongqi	突厥弓骑	周边	cav_mis	2	维护	225	180	是	
+ssf_tujue_kangli	康里枪骑	周边	cav_shk	3	护甲	30	32		
+ssf_tujue_kangli	康里枪骑	周边	cav_shk	3	近防	22	18		
+ssf_tujue_kangli	康里枪骑	周边	cav_shk	3	士气	36	38		
+ssf_tujue_kangli	康里枪骑	周边	cav_shk	3	造价	1000	1020		
+ssf_tujue_kangli	康里枪骑	周边	cav_shk	3	维护	265	260		
+ssf_tujue_ghulam_gong	古拉姆弓骑	周边	cav_mis	3	护甲	30	26	是	
+ssf_tujue_ghulam_gong	古拉姆弓骑	周边	cav_mis	3	近防	30	13	是	
+ssf_tujue_ghulam_gong	古拉姆弓骑	周边	cav_mis	3	士气	38	36	是	
+ssf_tujue_ghulam_gong	古拉姆弓骑	周边	cav_mis	3	造价	1080	940	是	
+ssf_tujue_ghulam_gong	古拉姆弓骑	周边	cav_mis	3	维护	285	240	是	
+ssf_tujue_ghulam	古拉姆甲骑	周边	cav_shk	4	护甲	42	45		
+ssf_tujue_ghulam	古拉姆甲骑	周边	cav_shk	4	近防	26	24		
+ssf_tujue_ghulam	古拉姆甲骑	周边	cav_shk	4	冲锋	226	280		
+ssf_tujue_ghulam	古拉姆甲骑	周边	cav_shk	4	士气	44	46		
+ssf_tujue_ghulam	古拉姆甲骑	周边	cav_shk	4	造价	1300	1320		
+ssf_tujue_ghulam	古拉姆甲骑	周边	cav_shk	4	维护	345	335		
+ssf_tubo_mao	部族长矛	周边	inf_spr	1	造价	340	360		
+ssf_tubo_mao	部族长矛	周边	inf_spr	1	维护	90	95		
+ssf_tubo_shi	牧民投石	周边	inf_mis	1	近防	10	7		
+ssf_tubo_shi	牧民投石	周边	inf_mis	1	造价	260	300		
+ssf_tubo_shi	牧民投石	周边	inf_mis	1	维护	70	80		
+ssf_tubo_dao	部族刀手	周边	inf_mel	1	护甲	14	16		
+ssf_tubo_dao	部族刀手	周边	inf_mel	1	造价	320	360		
+ssf_tubo_dao	部族刀手	周边	inf_mel	1	维护	85	95		
+ssf_tubo_gong	部族弓手	周边	inf_mis	2	护甲	16	20		
+ssf_tubo_gong	部族弓手	周边	inf_mis	2	近防	11	12		
+ssf_tubo_gong	部族弓手	周边	inf_mis	2	造价	440	480		
+ssf_tubo_gong	部族弓手	周边	inf_mis	2	维护	115	125		
+ssf_tubo_daodun	牦牛皮盾刀手	周边	inf_mel	2	护甲	22	24		
+ssf_tubo_daodun	牦牛皮盾刀手	周边	inf_mel	2	近防	22	24		
+ssf_tubo_daodun	牦牛皮盾刀手	周边	inf_mel	2	士气	30	29		
+ssf_tubo_daodun	牦牛皮盾刀手	周边	inf_mel	2	造价	520	540		
+ssf_tubo_lie	山地猎手	周边	inf_mis	2	护甲	16	20		
+ssf_tubo_lie	山地猎手	周边	inf_mis	2	造价	520	480		
+ssf_tubo_lie	山地猎手	周边	inf_mis	2	维护	140	125		
+ssf_tubo_muqi	牧民游骑	周边	cav_mel	1	近防	20	14		
+ssf_tubo_muqi	牧民游骑	周边	cav_mel	1	造价	520	560		
+ssf_tubo_muqi	牧民游骑	周边	cav_mel	1	维护	140	145		
+ssf_tubo_fanqi	蕃骑	周边	cav_shk	2	护甲	22	24		
+ssf_tubo_fanqi	蕃骑	周边	cav_shk	2	近防	8	12		
+ssf_tubo_fanqi	蕃骑	周边	cav_shk	2	造价	760	780		
+ssf_tubo_gongqi	蕃部弓骑	周边	cav_mis	2	护甲	22	20		
+ssf_tubo_gongqi	蕃部弓骑	周边	cav_mis	2	近防	6	9		
+ssf_tubo_gongqi	蕃部弓骑	周边	cav_mis	2	冲锋	56	65		
+ssf_tubo_gongqi	蕃部弓骑	周边	cav_mis	2	维护	185	180		
+ssf_tubo_maoqi	长矛骑	周边	cav_shk	2	护甲	22	24		
+ssf_tubo_maoqi	长矛骑	周边	cav_shk	2	近防	10	12		
+ssf_tubo_maoqi	长矛骑	周边	cav_shk	2	造价	720	780		
+ssf_tubo_maoqi	长矛骑	周边	cav_shk	2	维护	190	200		
+ssf_tubo_jiashi	吐蕃甲士长矛	周边	inf_spr	3	近防	24	26		
+ssf_tubo_jiashi	吐蕃甲士长矛	周边	inf_spr	3	造价	780	740		
+ssf_tubo_jiashi	吐蕃甲士长矛	周边	inf_spr	3	维护	205	190		
+ssf_tubo_jiadun	札甲刀盾	周边	inf_mel	2	护甲	26	24		
+ssf_tubo_jiadun	札甲刀盾	周边	inf_mel	2	近防	26	24		
+ssf_tubo_jiadun	札甲刀盾	周边	inf_mel	2	士气	32	29		
+ssf_tubo_jiadun	札甲刀盾	周边	inf_mel	2	造价	600	540		
+ssf_tubo_jiadun	札甲刀盾	周边	inf_mel	2	维护	160	140		
+ssf_tubo_shoukou	山口守卒	周边	inf_spr	2	护甲	26	24		
+ssf_tubo_shoukou	山口守卒	周边	inf_spr	2	士气	32	29		
+ssf_tubo_shoukou	山口守卒	周边	inf_spr	2	造价	600	540		
+ssf_tubo_shoukou	山口守卒	周边	inf_spr	2	维护	160	140		
+ssf_tubo_guigong	贵族弓骑	周边	cav_mis	3	护甲	30	26		
+ssf_tubo_guigong	贵族弓骑	周边	cav_mis	3	近防	20	13		
+ssf_tubo_guigong	贵族弓骑	周边	cav_mis	3	士气	38	36		
+ssf_tubo_guigong	贵族弓骑	周边	cav_mis	3	造价	1000	940		
+ssf_tubo_guigong	贵族弓骑	周边	cav_mis	3	维护	265	240		
+ssf_tubo_guigong	贵族弓骑	周边	cav_mis	3	远程兵器	3k_main_unit_bow_wooden_composite	3k_main_unit_bow_long_siyah_horn		
+ssf_tubo_guijia	贵族甲骑	周边	cav_shk	3	近防	22	18		
+ssf_tubo_guijia	贵族甲骑	周边	cav_shk	3	造价	1080	1020		
+ssf_tubo_guijia	贵族甲骑	周边	cav_shk	3	维护	285	260		
+ssf_gl_zhouxian_qiang	州县军枪手	周边	inf_pik	1	护甲	18	16		
+ssf_gl_zhouxian_qiang	州县军枪手	周边	inf_pik	1	造价	360	350		
+ssf_gl_zhouxian_qiang	州县军枪手	周边	inf_pik	1	维护	95	90		
+ssf_gl_zhouxian_gong	州县弓手	周边	inf_mis	1	近防	5	7		
+ssf_gl_zhouxian_gong	州县弓手	周边	inf_mis	1	造价	280	300		
+ssf_gl_zhouxian_gong	州县弓手	周边	inf_mis	1	维护	75	80		
+ssf_gl_zhouxian_gong	州县弓手	周边	inf_mis	1	远程兵器	3k_main_unit_bow_wooden_composite_militia	3k_main_unit_bow_wooden_composite		
+ssf_gl_yipin	一品军	周边	inf_mel	1	护甲	18	16		
+ssf_gl_yipin	一品军	周边	inf_mel	1	近防	16	14		
+ssf_gl_yipin	一品军	周边	inf_mel	1	造价	380	360		
+ssf_gl_yipin	一品军	周边	inf_mel	1	维护	100	95		
+ssf_gl_shancheng	山城猎手	周边	inf_mis	2	护甲	18	20		
+ssf_gl_shancheng	山城猎手	周边	inf_mis	2	近防	18	12		
+ssf_gl_shancheng	山城猎手	周边	inf_mis	2	士气	28	26		
+ssf_gl_shancheng	山城猎手	周边	inf_mis	2	造价	520	480		
+ssf_gl_shancheng	山城猎手	周边	inf_mis	2	维护	140	125		
+ssf_gl_baosheng_qiang	保胜长枪	周边	inf_spr	2	护甲	26	24		
+ssf_gl_baosheng_qiang	保胜长枪	周边	inf_spr	2	近防	18	20		
+ssf_gl_baosheng_qiang	保胜长枪	周边	inf_spr	2	士气	30	29		
+ssf_gl_baosheng_qiang	保胜长枪	周边	inf_spr	2	造价	560	540		
+ssf_gl_baosheng_qiang	保胜长枪	周边	inf_spr	2	维护	150	140		
+ssf_gl_baosheng_dun	保胜刀盾	周边	inf_mel	2	护甲	26	24		
+ssf_gl_baosheng_dun	保胜刀盾	周边	inf_mel	2	近防	26	24		
+ssf_gl_baosheng_dun	保胜刀盾	周边	inf_mel	2	士气	30	29		
+ssf_gl_baosheng_dun	保胜刀盾	周边	inf_mel	2	造价	580	540		
+ssf_gl_baosheng_dun	保胜刀盾	周边	inf_mel	2	维护	155	140		
+ssf_gl_jingyong_gong	精勇弓手	周边	inf_mis	2	近防	16	12		
+ssf_gl_jingyong_gong	精勇弓手	周边	inf_mis	2	士气	30	26		
+ssf_gl_jingyong_gong	精勇弓手	周边	inf_mis	2	造价	540	480		
+ssf_gl_jingyong_gong	精勇弓手	周边	inf_mis	2	维护	145	125		
+ssf_gl_fanu	发弩手	周边	inf_mis	3	近防	12	16		
+ssf_gl_fanu	发弩手	周边	inf_mis	3	士气	32	33		
+ssf_gl_fanu	发弩手	周边	inf_mis	3	造价	700	680		
+ssf_gl_fanu	发弩手	周边	inf_mis	3	维护	185	175		
+ssf_gl_jingyong_jia	精勇甲士	周边	inf_mel	3	近防	30	32		
+ssf_gl_jingyong_jia	精勇甲士	周边	inf_mel	3	造价	760	740		
+ssf_gl_jingyong_jia	精勇甲士	周边	inf_mel	3	维护	200	190		
 ssf_gl_qinwei	鹰扬龙虎亲卫	周边	inf_mel	4	护甲	42	45		
 ssf_gl_qinwei	鹰扬龙虎亲卫	周边	inf_mel	4	近防	40	42		
+ssf_gl_qinwei	鹰扬龙虎亲卫	周边	inf_mel	4	造价	980	960		
+ssf_gl_qinwei	鹰扬龙虎亲卫	周边	inf_mel	4	维护	260	245		
+ssf_gl_gongqi	高丽弓骑	周边	cav_mis	2	护甲	24	20		
+ssf_gl_gongqi	高丽弓骑	周边	cav_mis	2	近防	10	9		
+ssf_gl_gongqi	高丽弓骑	周边	cav_mis	2	冲锋	56	65		
+ssf_gl_gongqi	高丽弓骑	周边	cav_mis	2	士气	30	28		
+ssf_gl_gongqi	高丽弓骑	周边	cav_mis	2	造价	740	700		
+ssf_gl_gongqi	高丽弓骑	周边	cav_mis	2	维护	195	180		
+ssf_gl_shenqi	神骑军	周边	cav_shk	3	近防	16	18		
+ssf_gl_shenqi	神骑军	周边	cav_shk	3	造价	1000	1020		
+ssf_gl_shenqi	神骑军	周边	cav_shk	3	维护	265	260		
+ssf_gl_yingyang	鹰扬甲骑	周边	cav_mel	4	护甲	42	45		
+ssf_gl_yingyang	鹰扬甲骑	周边	cav_mel	4	近防	30	34		
+ssf_gl_yingyang	鹰扬甲骑	周边	cav_mel	4	士气	44	46		
+ssf_gl_yingyang	鹰扬甲骑	周边	cav_mel	4	造价	1250	1260		
+ssf_gl_yingyang	鹰扬甲骑	周边	cav_mel	4	维护	330	320		
+ssf_gl_sengtu	随院僧徒	周边	inf_mel	2	护甲	20	24		
+ssf_gl_sengtu	随院僧徒	周边	inf_mel	2	近防	20	24		
+ssf_gl_sengtu	随院僧徒	周边	inf_mel	2	士气	32	29		
+ssf_gl_sengtu	随院僧徒	周边	inf_mel	2	造价	500	540		
+ssf_gl_sengtu	随院僧徒	周边	inf_mel	2	维护	130	140		
+ssf_gl_xiangmo	降魔军	周边	inf_mel	3	护甲	26	32	是	
+ssf_gl_xiangmo	降魔军	周边	inf_mel	3	近防	24	32	是	
+ssf_gl_xiangmo	降魔军	周边	inf_mel	3	士气	38	36	是	
+ssf_gl_xiangmo	降魔军	周边	inf_mel	3	维护	195	190	是	
+ssf_wa_suocong_qiang	所从长柄	周边	inf_spr	1	护甲	18	16		
+ssf_wa_suocong_qiang	所从长柄	周边	inf_spr	1	近防	10	12		
+ssf_wa_suocong_gong	所从步弓	周边	inf_mis	1	近防	11	7		
+ssf_wa_suocong_gong	所从步弓	周边	inf_mis	1	士气	22	20		
+ssf_wa_xiaren	下人刀手	周边	inf_mel	1	造价	340	360		
+ssf_wa_xiaren	下人刀手	周边	inf_mel	1	维护	90	95		
+ssf_wa_dunchi	楯持（搔楯）	周边	inf_pik	2	近防	20	16		
+ssf_wa_dunchi	楯持（搔楯）	周边	inf_pik	2	士气	32	28		
+ssf_wa_dunchi	楯持（搔楯）	周边	inf_pik	2	造价	560	520		
+ssf_wa_dunchi	楯持（搔楯）	周边	inf_pik	2	维护	150	135		
+ssf_wa_bushe	步射	周边	inf_mis	2	护甲	18	20		
+ssf_wa_bushe	步射	周边	inf_mis	2	近防	8	12		
+ssf_wa_bushe	步射	周边	inf_mis	2	士气	28	26		
+ssf_wa_bushe	步射	周边	inf_mis	2	造价	460	480		
+ssf_wa_bushe	步射	周边	inf_mis	2	维护	120	125		
+ssf_wa_langdang	郎党薙刀	周边	inf_mel	2	近防	20	24		
+ssf_wa_langdang	郎党薙刀	周边	inf_mel	2	士气	30	29		
+ssf_wa_langdang	郎党薙刀	周边	inf_mel	2	造价	600	540		
+ssf_wa_langdang	郎党薙刀	周边	inf_mel	2	维护	160	140		
+ssf_wa_qima_langdang	骑马郎党	周边	cav_mis	2	护甲	24	20		
+ssf_wa_qima_langdang	骑马郎党	周边	cav_mis	2	近防	6	9		
+ssf_wa_qima_langdang	骑马郎党	周边	cav_mis	2	冲锋	56	65		
+ssf_wa_qima_langdang	骑马郎党	周边	cav_mis	2	士气	30	28		
+ssf_wa_qima_langdang	骑马郎党	周边	cav_mis	2	造价	760	700		
+ssf_wa_qima_langdang	骑马郎党	周边	cav_mis	2	维护	200	180		
+ssf_wa_tubu_wuzhe	徒步武者	周边	inf_mel	3	护甲	30	32		
+ssf_wa_tubu_wuzhe	徒步武者	周边	inf_mel	3	造价	760	740		
+ssf_wa_tubu_wuzhe	徒步武者	周边	inf_mel	3	维护	200	190		
+ssf_wa_wuzhe_gong	武者弓众	周边	inf_mis	3	护甲	24	26	是	
+ssf_wa_wuzhe_gong	武者弓众	周边	inf_mis	3	近防	24	16	是	
+ssf_wa_wuzhe_gong	武者弓众	周边	inf_mis	3	士气	36	33	是	
+ssf_wa_wuzhe_gong	武者弓众	周边	inf_mis	3	造价	760	680	是	
+ssf_wa_wuzhe_gong	武者弓众	周边	inf_mis	3	维护	200	175	是	
+ssf_wa_qima_wuzhe	骑马武者	周边	cav_mis	3	护甲	30	26	是	
+ssf_wa_qima_wuzhe	骑马武者	周边	cav_mis	3	近防	26	13	是	
+ssf_wa_qima_wuzhe	骑马武者	周边	cav_mis	3	士气	38	36	是	
+ssf_wa_qima_wuzhe	骑马武者	周边	cav_mis	3	造价	1000	940	是	
+ssf_wa_qima_wuzhe	骑马武者	周边	cav_mis	3	维护	265	240	是	
 ssf_wa_beimian	北面武士	周边	inf_mel	3	护甲	30	32		
 ssf_wa_beimian	北面武士	周边	inf_mel	3	近防	30	32		
-ssf_champa_jiashi	占城甲士	周边	inf_mel	3	护甲	28	32		
-ssf_champa_jiashi	占城甲士	周边	inf_mel	3	近防	28	32		
-ssf_champa_jiashi	占城甲士	周边	inf_mel	3	士气	34	36		
-ssf_champa_jiashi	占城甲士	周边	inf_mel	3	造价	700	740		
-ssf_champa_jiashi	占城甲士	周边	inf_mel	3	维护	187	190		
-ssf_tai_shanzhai	山寨勇士	周边	inf_mel	3	护甲	28	32		
-ssf_tai_shanzhai	山寨勇士	周边	inf_mel	3	近防	26	32		
-ssf_tai_shanzhai	山寨勇士	周边	inf_mel	3	士气	34	36		
-ssf_tai_shanzhai	山寨勇士	周边	inf_mel	3	造价	680	740		
-ssf_tai_shanzhai	山寨勇士	周边	inf_mel	3	维护	180	190		
-ssf_wa_tubu_wuzhe	徒步武者	周边	inf_mel	3	护甲	30	32		
-shaosong_wai_riben	日本武士	周边	inf_mel	3	护甲	26	32	是	
-shaosong_wai_riben	日本武士	周边	inf_mel	3	近防	20	32	是	
-shaosong_wai_riben	日本武士	周边	inf_mel	3	士气	34	36	是	
-shaosong_wai_riben	日本武士	周边	inf_mel	3	维护	185	190	是	
-ssf_malay_haishang	海上勇士	周边	inf_mel	3	护甲	26	32		
-ssf_malay_haishang	海上勇士	周边	inf_mel	3	近防	28	32		
-ssf_malay_gangzhu	港主卫士	周边	inf_mel	3	护甲	30	32		
-ssf_malay_gangzhu	港主卫士	周边	inf_mel	3	近防	30	32		
+ssf_wa_beimian	北面武士	周边	inf_mel	3	造价	760	740		
+ssf_wa_beimian	北面武士	周边	inf_mel	3	维护	200	190		
+ssf_wa_dayoroi	大铠骑射武者	周边	cav_mis	4	护甲	42	32	是	
+ssf_wa_dayoroi	大铠骑射武者	周边	cav_mis	4	近防	20	17	是	
+ssf_wa_dayoroi	大铠骑射武者	周边	cav_mis	4	冲锋	84	105	是	
+ssf_wa_dayoroi	大铠骑射武者	周边	cav_mis	4	造价	1200	1220	是	
+ssf_wa_dayoroi	大铠骑射武者	周边	cav_mis	4	维护	320	310	是	
+ssf_wa_ienoko	家子郎等	周边	inf_mel	4	护甲	40	45		
+ssf_wa_ienoko	家子郎等	周边	inf_mel	4	近防	38	42		
+ssf_wa_ienoko	家子郎等	周边	inf_mel	4	维护	255	245		
+ssf_wa_shenren	神人·寄人	周边	inf_spr	1	护甲	12	16		
+ssf_wa_shenren	神人·寄人	周边	inf_spr	1	近防	11	12		
+ssf_wa_shenren	神人·寄人	周边	inf_spr	1	造价	300	360		
+ssf_wa_shenren	神人·寄人	周边	inf_spr	1	维护	80	95		
+ssf_wa_dazhong	大众	周边	inf_mel	2	护甲	20	24		
+ssf_wa_dazhong	大众	周边	inf_mel	2	近防	18	24		
+ssf_wa_dazhong	大众	周边	inf_mel	2	士气	32	29		
+ssf_wa_dazhong	大众	周边	inf_mel	2	造价	520	540		
+ssf_wa_eseng_gong	恶僧弓	周边	inf_mis	2	护甲	16	20		
+ssf_wa_eseng_gong	恶僧弓	周边	inf_mis	2	近防	10	12		
+ssf_wa_eseng_gong	恶僧弓	周边	inf_mis	2	士气	30	26		
+ssf_wa_eseng_gong	恶僧弓	周边	inf_mis	2	造价	460	480		
+ssf_wa_eseng_gong	恶僧弓	周边	inf_mis	2	维护	120	125		
+ssf_wa_eseng	恶僧	周边	inf_pik	3	护甲	26	32		
+ssf_wa_eseng	恶僧	周边	inf_pik	3	近防	26	24		
+ssf_wa_eseng	恶僧	周边	inf_pik	3	士气	38	35		
+ssf_wa_eseng	恶僧	周边	inf_pik	3	维护	190	185		
+ssf_wa_haizei	濑户内海贼众	周边	inf_mel	2	护甲	20	24		
+ssf_wa_haizei	濑户内海贼众	周边	inf_mel	2	近防	22	24		
+ssf_wa_haizei	濑户内海贼众	周边	inf_mel	2	士气	30	29		
+ssf_wa_haizei	濑户内海贼众	周边	inf_mel	2	造价	560	540		
+ssf_wa_haizei	濑户内海贼众	周边	inf_mel	2	维护	150	140		
+ssf_wa_shuijun_gong	水军弓手	周边	inf_mis	2	护甲	16	20		
+ssf_wa_shuijun_gong	水军弓手	周边	inf_mis	2	近防	11	12		
+ssf_wa_shuijun_gong	水军弓手	周边	inf_mis	2	造价	460	480		
+ssf_wa_shuijun_gong	水军弓手	周边	inf_mis	2	维护	120	125		
 ssf_wa_shuijun_jing	熟练水手	周边	inf_mel	3	护甲	26	32		
 ssf_wa_shuijun_jing	熟练水手	周边	inf_mel	3	近防	26	32		
-ssf_khmer_wangjun_dao	王军刀盾	周边	inf_mel	3	护甲	30	32		
-ssf_khmer_wangjun_dao	王军刀盾	周边	inf_mel	3	近防	30	32		
-ssf_pagan_gongwei	王宫卫队	周边	inf_mel	3	护甲	28	32		
-ssf_pagan_gongwei	王宫卫队	周边	inf_mel	3	近防	28	32		
-ssf_gl_jingyong_jia	精勇甲士	周边	inf_mel	3	近防	30	32		
+ssf_wa_shuijun_jing	熟练水手	周边	inf_mel	3	造价	760	740		
+ssf_wa_shuijun_jing	熟练水手	周边	inf_mel	3	维护	200	190		
+ssf_wa_bando_langdang	东国郎党骑	周边	cav_mel	2	维护	200	195		
+ssf_wa_bando_qishe	坂东骑射	周边	cav_mis	3	护甲	30	26	是	
+ssf_wa_bando_qishe	坂东骑射	周边	cav_mis	3	近防	24	13	是	
+ssf_wa_bando_qishe	坂东骑射	周边	cav_mis	3	士气	38	36	是	
+ssf_wa_bando_qishe	坂东骑射	周边	cav_mis	3	造价	1000	940	是	
+ssf_wa_bando_qishe	坂东骑射	周边	cav_mis	3	维护	265	240	是	
+ssf_wa_bando_jingqi	坂东精骑	周边	cav_mis	4	护甲	40	32	是	
+ssf_wa_bando_jingqi	坂东精骑	周边	cav_mis	4	近防	32	17	是	
+ssf_wa_bando_jingqi	坂东精骑	周边	cav_mis	4	士气	46	44	是	
+ssf_wa_bando_jingqi	坂东精骑	周边	cav_mis	4	造价	1250	1220	是	
+ssf_wa_bando_jingqi	坂东精骑	周边	cav_mis	4	维护	330	310	是	
+ssf_wa_fuqiu_gong	俘囚弓手	周边	inf_mis	2	护甲	18	20		
+ssf_wa_fuqiu_gong	俘囚弓手	周边	inf_mis	2	近防	16	12		
+ssf_wa_fuqiu_gong	俘囚弓手	周边	inf_mis	2	士气	30	26		
+ssf_wa_fuqiu_gong	俘囚弓手	周边	inf_mis	2	造价	520	480		
+ssf_wa_fuqiu_gong	俘囚弓手	周边	inf_mis	2	维护	140	125		
+ssf_wa_fuqiu_shan	俘囚山兵	周边	inf_mel	2	护甲	20	24		
+ssf_wa_fuqiu_shan	俘囚山兵	周边	inf_mel	2	近防	20	24		
+ssf_wa_fuqiu_shan	俘囚山兵	周边	inf_mel	2	士气	32	29		
+ssf_wa_fuqiu_shan	俘囚山兵	周边	inf_mel	2	造价	560	540		
+ssf_wa_fuqiu_shan	俘囚山兵	周边	inf_mel	2	维护	150	140		
+ssf_wa_koromogawa	衣川守兵	周边	inf_spr	3	护甲	30	32		
+ssf_wa_koromogawa	衣川守兵	周边	inf_spr	3	近防	22	26		
+ssf_wa_koromogawa	衣川守兵	周边	inf_spr	3	维护	195	190		
+ssf_buzu_daodun	部族刀盾	周边	inf_mel	1	护甲	18	16		
+ssf_buzu_toqiang	部族投枪	周边	inf_spr	1	近防	14	12		
+ssf_buzu_toqiang	部族投枪	周边	inf_spr	1	造价	400	360		
+ssf_buzu_toqiang	部族投枪	周边	inf_spr	1	维护	105	95		
+ssf_buzu_gong	部族弓手	周边	inf_mis	1	近防	10	7		
+ssf_buzu_gong	部族弓手	周边	inf_mis	1	士气	18	20		
+ssf_buzu_gong	部族弓手	周边	inf_mis	1	造价	240	300		
+ssf_buzu_gong	部族弓手	周边	inf_mis	1	维护	65	80		
+ssf_buzu_gong	部族弓手	周边	inf_mis	1	远程兵器	3k_main_unit_bow_wooden_composite_militia	3k_main_unit_bow_wooden_composite		
+ssf_buzu_chuijian	山民吹箭	周边	inf_mis	2	护甲	16	20		
+ssf_buzu_chuijian	山民吹箭	周边	inf_mis	2	造价	520	480		
+ssf_buzu_chuijian	山民吹箭	周边	inf_mis	2	维护	140	125		
+ssf_buzu_lie	部族猎手	周边	inf_mis	2	护甲	12	20	是	
+ssf_buzu_lie	部族猎手	周边	inf_mis	2	近防	14	12	是	
+ssf_buzu_lie	部族猎手	周边	inf_mis	2	造价	460	480	是	
+ssf_buzu_lie	部族猎手	周边	inf_mis	2	维护	120	125	是	
+ssf_xiang_zhan	战象	周边	elph	3	护甲	7	20	是	
+ssf_xiang_zhan	战象	周边	elph	3	近防	9	10	是	
+ssf_xiang_zhan	战象	周边	elph	3	士气	34	36	是	
+ssf_xiang_zhan	战象	周边	elph	3	造价	1200	1250	是	
+ssf_xiang_xun	驯象队	周边	elph	3	护甲	7	20	是	
+ssf_xiang_xun	驯象队	周边	elph	3	近防	2	10	是	
+ssf_xiang_xun	驯象队	周边	elph	3	士气	38	36	是	
+ssf_xiang_xun	驯象队	周边	elph	3	维护	330	320	是	
+ssf_xiang_wang	披甲王象	周边	elph	4	护甲	7	32	是	
+ssf_xiang_wang	披甲王象	周边	elph	4	近防	12	14	是	
+ssf_xiang_wang	披甲王象	周边	elph	4	士气	40	44	是	
+ssf_xiang_wang	披甲王象	周边	elph	4	造价	1500	1580	是	
+ssf_shuibing_daopai	舟师刀牌	周边	inf_mel	2	护甲	22	24		
+ssf_shuibing_daopai	舟师刀牌	周边	inf_mel	2	近防	22	24		
+ssf_shuibing_daopai	舟师刀牌	周边	inf_mel	2	士气	28	29		
+ssf_shuibing_daopai	舟师刀牌	周边	inf_mel	2	维护	145	140		
+ssf_shuibing_gong	舟师弓手	周边	inf_mis	2	护甲	12	20	是	
+ssf_shuibing_gong	舟师弓手	周边	inf_mis	2	近防	11	12	是	
+ssf_shuibing_gong	舟师弓手	周边	inf_mis	2	造价	440	480	是	
+ssf_shuibing_gong	舟师弓手	周边	inf_mis	2	维护	115	125	是	
 ssf_shuibing_yongshi	舟师勇士	周边	inf_mel	3	护甲	28	32		
 ssf_shuibing_yongshi	舟师勇士	周边	inf_mel	3	近防	26	32		
 ssf_shuibing_yongshi	舟师勇士	周边	inf_mel	3	士气	34	36		
 ssf_shuibing_yongshi	舟师勇士	周边	inf_mel	3	造价	680	740		
 ssf_shuibing_yongshi	舟师勇士	周边	inf_mel	3	维护	180	190		
-ssf_gl_xiangmo	降魔军	周边	inf_mel	3	护甲	26	32	是	
-ssf_gl_xiangmo	降魔军	周边	inf_mel	3	近防	24	32	是	
-ssf_wa_fuqiu_shan	俘囚山兵	周边	inf_mel	2	护甲	20	24		
-ssf_wa_fuqiu_shan	俘囚山兵	周边	inf_mel	2	近防	20	24		
-ssf_lvzhou_ghazi	加齐志愿兵	周边	inf_mel	2	护甲	20	24	是	
-ssf_lvzhou_ghazi	加齐志愿兵	周边	inf_mel	2	近防	16	24	是	
-ssf_lvzhou_ghazi	加齐志愿兵	周边	inf_mel	2	造价	520	540	是	
-ssf_tai_daodun	勐兵刀盾	周边	inf_mel	2	护甲	22	24		
-ssf_tai_daodun	勐兵刀盾	周边	inf_mel	2	近防	20	24		
-ssf_champa_daodun	占城刀盾	周边	inf_mel	2	护甲	22	24		
-ssf_wa_dazhong	大众	周边	inf_mel	2	护甲	20	24		
-ssf_wa_dazhong	大众	周边	inf_mel	2	近防	18	24		
-ssf_wa_dazhong	大众	周边	inf_mel	2	造价	520	540		
-shaosong_dongding_dao	峒丁刀牌	周边	inf_mel	2	护甲	23	24		
-shaosong_miao_dao	峒刀手	周边	inf_mel	2	造价	520	540		
-shaosong_miao_dao	峒刀手	周边	inf_mel	2	维护	139	140		
-ssf_wa_haizei	濑户内海贼众	周边	inf_mel	2	护甲	20	24		
-ssf_wa_haizei	濑户内海贼众	周边	inf_mel	2	近防	22	24		
-ssf_tubo_daodun	牦牛皮盾刀手	周边	inf_mel	2	护甲	22	24		
-ssf_tubo_daodun	牦牛皮盾刀手	周边	inf_mel	2	近防	22	24		
-ssf_tubo_daodun	牦牛皮盾刀手	周边	inf_mel	2	造价	520	540		
+ssf_khmer_zhengqiang	真腊征兵枪	周边	inf_spr	1	护甲	18	16		
+ssf_khmer_zhengqiang	真腊征兵枪	周边	inf_spr	1	造价	380	360		
+ssf_khmer_zhengqiang	真腊征兵枪	周边	inf_spr	1	维护	100	95		
+ssf_khmer_gong	真腊弓手	周边	inf_mis	2	护甲	14	20		
+ssf_khmer_gong	真腊弓手	周边	inf_mis	2	近防	11	12		
+ssf_khmer_gong	真腊弓手	周边	inf_mis	2	造价	440	480		
+ssf_khmer_gong	真腊弓手	周边	inf_mis	2	维护	115	125		
+ssf_khmer_biaoqiang	真腊标枪手	周边	inf_mis	2	士气	28	26		
+ssf_khmer_biaoqiang	真腊标枪手	周边	inf_mis	2	造价	500	480		
+ssf_khmer_biaoqiang	真腊标枪手	周边	inf_mis	2	维护	130	125		
+ssf_khmer_qiangdun	真腊枪盾	周边	inf_spr	2	士气	30	29		
+ssf_khmer_qiangdun	真腊枪盾	周边	inf_spr	2	造价	580	540		
+ssf_khmer_qiangdun	真腊枪盾	周边	inf_spr	2	维护	155	140		
 ssf_khmer_fudun	真腊斧盾手	周边	inf_mel	2	护甲	22	24		
 ssf_khmer_fudun	真腊斧盾手	周边	inf_mel	2	近防	18	24		
-ssf_shuibing_daopai	舟师刀牌	周边	inf_mel	2	护甲	22	24		
-ssf_shuibing_daopai	舟师刀牌	周边	inf_mel	2	近防	22	24		
-ssf_shuibing_daopai	舟师刀牌	周边	inf_mel	2	士气	28	29		
-ssf_pagan_daodun	蒲甘刀盾	周边	inf_mel	2	护甲	22	24		
-ssf_wa_langdang	郎党薙刀	周边	inf_mel	2	近防	20	24		
-ssf_buzhong_daofu	部落刀斧手	周边	inf_mel	2	近防	19	24		
-ssf_gl_sengtu	随院僧徒	周边	inf_mel	2	护甲	20	24		
-ssf_gl_sengtu	随院僧徒	周边	inf_mel	2	近防	20	24		
-ssf_gl_sengtu	随院僧徒	周边	inf_mel	2	造价	500	540		
-ssf_gl_sengtu	随院僧徒	周边	inf_mel	2	维护	130	140		
-ssf_malay_jian	马来剑士	周边	inf_mel	2	护甲	22	24		
-ssf_wa_xiaren	下人刀手	周边	inf_mel	1	造价	340	360		
-ssf_wa_xiaren	下人刀手	周边	inf_mel	1	维护	90	95		
-ssf_tubo_dao	部族刀手	周边	inf_mel	1	护甲	14	16		
-ssf_tubo_dao	部族刀手	周边	inf_mel	1	造价	320	360		
-ssf_tubo_dao	部族刀手	周边	inf_mel	1	维护	85	95		
-shaosong_jin_heavy_bow	女真重箭步军	金	inf_mis	5	近防	30	34		同档新兵种同类远程是 ud3_mw_changshao（52+18），但射程 160 比现行 250 短，未换
-shaosong_jin_heavy_bow	女真重箭步军	金	inf_mis	5	士气	49	50		同档新兵种同类远程是 ud3_mw_changshao（52+18），但射程 160 比现行 250 短，未换
-shaosong_jin_heavy_bow	女真重箭步军	金	inf_mis	5	造价	1080	1180		同档新兵种同类远程是 ud3_mw_changshao（52+18），但射程 160 比现行 250 短，未换
-shaosong_jin_heavy_bow	女真重箭步军	金	inf_mis	5	维护	290	300		同档新兵种同类远程是 ud3_mw_changshao（52+18），但射程 160 比现行 250 短，未换
-shaosong_zhonggong	女真重弓手	金	inf_mis	4	远程兵器	3k_main_unit_bow_long_siyah_horn（40+10，射程200）	ud3_mw_yinggong（46+16，射程180）		同类的长梢大弓射程只有 160，改用同档射程相近的 ud3_mw_yinggong
-shaosong_jin_jingnu	汉儿强弩军	金	inf_mis	3	近防	7	16	是	
-shaosong_jin_jingnu	汉儿强弩军	金	inf_mis	3	造价	540	680	是	
-shaosong_jin_jingnu	汉儿强弩军	金	inf_mis	3	维护	145	175	是	
-shaosong_haner_nu	汉儿弩手	金	inf_mis	2	近防	6	12		
-shaosong_haner_nu	汉儿弩手	金	inf_mis	2	士气	25	26		
-shaosong_haner_nu	汉儿弩手	金	inf_mis	2	造价	420	480		
-shaosong_haner_nu	汉儿弩手	金	inf_mis	2	维护	110	125		
-shaosong_qianjun_gong	签军弓手	金	inf_mis	1	士气	13	20		
-shaosong_qianjun_gong	签军弓手	金	inf_mis	1	造价	220	300		
-shaosong_qianjun_gong	签军弓手	金	inf_mis	1	维护	60	80		
-shaosong_qianjun_gong	签军弓手	金	inf_mis	1	远程兵器	3k_main_unit_bow_wooden_composite_militia（22+6，射程180）	3k_main_unit_bow_wooden_composite（25+8，射程200）		
-shaosong_cuipian	摧偏军	宋	inf_mis	6	士气	50	62		
-shaosong_cuipian	摧偏军	宋	inf_mis	6	造价	1440	1620		
-shaosong_cuipian	摧偏军	宋	inf_mis	6	维护	385	410		
-shaosong_zhuduishi	驻队矢	宋	inf_mis	6	护甲	45	53	是	
-shaosong_zhuduishi	驻队矢	宋	inf_mis	6	近防	25	44	是	
-shaosong_zhuduishi	驻队矢	宋	inf_mis	6	士气	50	62	是	
-shaosong_zhuduishi	驻队矢	宋	inf_mis	6	造价	1300	1620	是	
-shaosong_zhuduishi	驻队矢	宋	inf_mis	6	维护	349	410	是	
-shaosong_yuying_shenbi	神臂弓手	宋	inf_mis	4	近防	7	24	是	
-shaosong_yuying_shenbi	神臂弓手	宋	inf_mis	4	造价	760	900	是	
-shaosong_yuying_shenbi	神臂弓手	宋	inf_mis	4	维护	201	230	是	
-shaosong_yuying_shenbi	神臂弓手	宋	inf_mis	4	远程兵器	3k_main_unit_crossbow（18+42，射程220）	ud3_mw_shenbi（22+60，射程280）	是	
-shaosong_yuying_yinggong	重箭硬弓手	宋	inf_mis	4	士气	32	41		
-shaosong_yuying_yinggong	重箭硬弓手	宋	inf_mis	4	造价	760	900		
-shaosong_yuying_yinggong	重箭硬弓手	宋	inf_mis	4	维护	201	230		
-shaosong_zhongtiao_gong	中条山弓手	宋	inf_mis	3	护甲	25	26		
-shaosong_zhongtiao_gong	中条山弓手	宋	inf_mis	3	士气	30	33		
-shaosong_zhongtiao_gong	中条山弓手	宋	inf_mis	3	维护	172	175		
-shaosong_xijun_shenbi	西军神臂弓	宋	inf_mis	3	近防	7	16	是	
-shaosong_xijun_shenbi	西军神臂弓	宋	inf_mis	3	造价	540	680	是	
-shaosong_xijun_shenbi	西军神臂弓	宋	inf_mis	3	维护	145	175	是	
-shaosong_fan_gong	关西弓箭手	宋	inf_mis	2	近防	11	12		
-shaosong_fan_gong	关西弓箭手	宋	inf_mis	2	士气	23	26		
-shaosong_xiangjun_nu	厢军弩手	宋	inf_mis	2	近防	6	12		
-shaosong_xiangjun_nu	厢军弩手	宋	inf_mis	2	士气	25	26		
-shaosong_xiangjun_nu	厢军弩手	宋	inf_mis	2	造价	420	480		
-shaosong_xiangjun_nu	厢军弩手	宋	inf_mis	2	维护	110	125		
-shaosong_taihang_lie	太行猎户	宋	inf_mis	2	护甲	7	20	是	
-shaosong_song_jinggong	州军劲弓手	宋	inf_mis	2	近防	6	12		
-shaosong_song_jinggong	州军劲弓手	宋	inf_mis	2	士气	25	26		
-shaosong_song_jinggong	州军劲弓手	宋	inf_mis	2	造价	390	480		
-shaosong_song_jinggong	州军劲弓手	宋	inf_mis	2	维护	105	125		
-shaosong_shuijun_nu	水寨弩手	宋	inf_mis	2	近防	6	12		
-shaosong_shuijun_nu	水寨弩手	宋	inf_mis	2	士气	25	26		
-shaosong_shuijun_nu	水寨弩手	宋	inf_mis	2	造价	420	480		
-shaosong_shuijun_nu	水寨弩手	宋	inf_mis	2	维护	110	125		
-shaosong_xiangbing_gong	县弓手	宋	inf_mis	1	近防	5	8		
-shaosong_xiangbing_gong	县弓手	宋	inf_mis	1	士气	19	20		
-shaosong_xiangbing_gong	县弓手	宋	inf_mis	1	造价	270	300		
-shaosong_xiangbing_gong	县弓手	宋	inf_mis	1	维护	70	80		
-shaosong_xiangbing_gong	县弓手	宋	inf_mis	1	远程兵器	3k_main_unit_bow_wooden_composite_militia（22+6，射程180）	3k_main_unit_bow_wooden_composite（25+8，射程200）		
-shaosong_dt_gong	社中弓手	宋	inf_mis	1	士气	18	20		
-shaosong_xia_zhongnu	监军司强弩军	西夏	inf_mis	3	近防	7	16	是	
-shaosong_xia_zhongnu	监军司强弩军	西夏	inf_mis	3	造价	540	680	是	
-shaosong_xia_zhongnu	监军司强弩军	西夏	inf_mis	3	维护	145	175	是	
-shaosong_xia_hangong	汉军弓手	西夏	inf_mis	2	近防	11	12		
-shaosong_xia_hangong	汉军弓手	西夏	inf_mis	2	士气	23	26		
-shaosong_xia_hangong	汉军弓手	西夏	inf_mis	2	造价	390	480		
-shaosong_xia_hangong	汉军弓手	西夏	inf_mis	2	维护	105	125		
-shaosong_xia_nujun	西夏汉儿弩军	西夏	inf_mis	2	近防	6	12		
-shaosong_xia_nujun	西夏汉儿弩军	西夏	inf_mis	2	士气	25	26		
-shaosong_xia_nujun	西夏汉儿弩军	西夏	inf_mis	2	造价	420	480		
-shaosong_xia_nujun	西夏汉儿弩军	西夏	inf_mis	2	维护	110	125		
-ssf_gl_fanu	发弩手	周边	inf_mis	3	近防	12	16		
-ssf_gl_fanu	发弩手	周边	inf_mis	3	士气	32	33		
-ssf_wa_wuzhe_gong	武者弓众	周边	inf_mis	3	护甲	24	26		
+ssf_khmer_fudun	真腊斧盾手	周边	inf_mel	2	士气	30	29		
+ssf_khmer_fudun	真腊斧盾手	周边	inf_mel	2	造价	560	540		
+ssf_khmer_fudun	真腊斧盾手	周边	inf_mel	2	维护	150	140		
+ssf_khmer_wangjun_dao	王军刀盾	周边	inf_mel	3	护甲	30	32		
+ssf_khmer_wangjun_dao	王军刀盾	周边	inf_mel	3	近防	30	32		
+ssf_khmer_wangjun_dao	王军刀盾	周边	inf_mel	3	维护	195	190		
 ssf_khmer_wangjun_nu	王军弩手	周边	inf_mis	3	护甲	24	26		
-ssf_buzhong_xiamagong	下马弓手	周边	inf_mis	2	护甲	18	20		
-ssf_buzhong_xiamagong	下马弓手	周边	inf_mis	2	近防	11	12		
-ssf_wa_fuqiu_gong	俘囚弓手	周边	inf_mis	2	护甲	18	20		
-ssf_tai_liehu	勐兵猎手	周边	inf_mis	2	护甲	12	20	是	
-ssf_tai_liehu	勐兵猎手	周边	inf_mis	2	近防	10	12	是	
-ssf_tai_liehu	勐兵猎手	周边	inf_mis	2	造价	440	480	是	
-ssf_tai_liehu	勐兵猎手	周边	inf_mis	2	维护	115	125	是	
+ssf_khmer_wangjun_nu	王军弩手	周边	inf_mis	3	士气	34	33		
+ssf_khmer_wangjun_nu	王军弩手	周边	inf_mis	3	造价	700	680		
+ssf_khmer_wangjun_nu	王军弩手	周边	inf_mis	3	维护	185	175		
+ssf_khmer_wangwei	王卫	周边	inf_mel	4	护甲	40	45	是	
+ssf_khmer_wangwei	王卫	周边	inf_mel	4	近防	32	42	是	
+ssf_khmer_wangwei	王卫	周边	inf_mel	4	士气	42	44	是	
+ssf_khmer_wangwei	王卫	周边	inf_mel	4	造价	900	960	是	
+ssf_khmer_wangwei	王卫	周边	inf_mel	4	维护	240	245	是	
+ssf_champa_qiang	占城枪兵	周边	inf_pik	1	近防	12	10		
+ssf_champa_qiang	占城枪兵	周边	inf_pik	1	造价	360	350		
+ssf_champa_qiang	占城枪兵	周边	inf_pik	1	维护	95	90		
+ssf_champa_daodun	占城刀盾	周边	inf_mel	2	护甲	22	24		
+ssf_champa_daodun	占城刀盾	周边	inf_mel	2	士气	30	29		
+ssf_champa_daodun	占城刀盾	周边	inf_mel	2	维护	145	140		
 ssf_champa_gong	占城弓手	周边	inf_mis	2	护甲	14	20		
 ssf_champa_gong	占城弓手	周边	inf_mis	2	近防	11	12		
 ssf_champa_gong	占城弓手	周边	inf_mis	2	造价	440	480		
 ssf_champa_gong	占城弓手	周边	inf_mis	2	维护	115	125		
 ssf_champa_nu	占城弩手	周边	inf_mis	2	护甲	16	20		
 ssf_champa_nu	占城弩手	周边	inf_mis	2	近防	8	12		
-ssf_malay_chuijian	吹箭手	周边	inf_mis	2	护甲	18	20		
+ssf_champa_jiashi	占城甲士	周边	inf_mel	3	护甲	28	32		
+ssf_champa_jiashi	占城甲士	周边	inf_mel	3	近防	28	32		
+ssf_champa_jiashi	占城甲士	周边	inf_mel	3	士气	34	36		
+ssf_champa_jiashi	占城甲士	周边	inf_mel	3	造价	700	740		
+ssf_champa_jiashi	占城甲士	周边	inf_mel	3	维护	187	190		
+ssf_pagan_qiangdun	蒲甘枪盾	周边	inf_spr	2	护甲	22	24		
+ssf_pagan_qiangdun	蒲甘枪盾	周边	inf_spr	2	近防	22	20		
+ssf_pagan_qiangdun	蒲甘枪盾	周边	inf_spr	2	士气	30	29		
+ssf_pagan_qiangdun	蒲甘枪盾	周边	inf_spr	2	造价	560	540		
+ssf_pagan_qiangdun	蒲甘枪盾	周边	inf_spr	2	维护	150	140		
+ssf_pagan_gong	蒲甘弓手	周边	inf_mis	2	护甲	14	20		
+ssf_pagan_gong	蒲甘弓手	周边	inf_mis	2	近防	16	12		
+ssf_pagan_gong	蒲甘弓手	周边	inf_mis	2	士气	28	26		
+ssf_pagan_gong	蒲甘弓手	周边	inf_mis	2	造价	500	480		
+ssf_pagan_gong	蒲甘弓手	周边	inf_mis	2	维护	130	125		
+ssf_pagan_daodun	蒲甘刀盾	周边	inf_mel	2	护甲	22	24		
+ssf_pagan_daodun	蒲甘刀盾	周边	inf_mel	2	士气	30	29		
+ssf_pagan_daodun	蒲甘刀盾	周边	inf_mel	2	维护	145	140		
+ssf_pagan_qi	蒲甘骑	周边	cav_mel	3	护甲	28	32		
+ssf_pagan_qi	蒲甘骑	周边	cav_mel	3	近防	22	26		
+ssf_pagan_qi	蒲甘骑	周边	cav_mel	3	冲锋	156	170		
+ssf_pagan_qi	蒲甘骑	周边	cav_mel	3	士气	36	38		
+ssf_pagan_qi	蒲甘骑	周边	cav_mel	3	造价	940	980		
+ssf_pagan_gongwei	王宫卫队	周边	inf_mel	3	护甲	28	32		
+ssf_pagan_gongwei	王宫卫队	周边	inf_mel	3	近防	28	32		
+ssf_pagan_gongwei	王宫卫队	周边	inf_mel	3	维护	195	190		
+ssf_pagan_jingqi	王军精骑	周边	cav_shk	4	护甲	38	45		
+ssf_pagan_jingqi	王军精骑	周边	cav_shk	4	近防	30	24		
+ssf_pagan_jingqi	王军精骑	周边	cav_shk	4	士气	44	46		
+ssf_pagan_jingqi	王军精骑	周边	cav_shk	4	造价	1200	1320		
+ssf_pagan_jingqi	王军精骑	周边	cav_shk	4	维护	320	335		
+ssf_tai_maoqiang	勐兵长矛	周边	inf_spr	1	护甲	18	16		
+ssf_tai_maoqiang	勐兵长矛	周边	inf_spr	1	近防	10	12		
+ssf_tai_zhuqiang	竹枪伏兵	周边	inf_spr	1	护甲	12	16		
+ssf_tai_zhuqiang	竹枪伏兵	周边	inf_spr	1	士气	24	22		
+ssf_tai_zhuqiang	竹枪伏兵	周边	inf_spr	1	造价	380	360		
+ssf_tai_zhuqiang	竹枪伏兵	周边	inf_spr	1	维护	100	95		
+ssf_tai_daodun	勐兵刀盾	周边	inf_mel	2	护甲	22	24		
+ssf_tai_daodun	勐兵刀盾	周边	inf_mel	2	近防	20	24		
+ssf_tai_daodun	勐兵刀盾	周边	inf_mel	2	士气	30	29		
+ssf_tai_daodun	勐兵刀盾	周边	inf_mel	2	造价	560	540		
+ssf_tai_daodun	勐兵刀盾	周边	inf_mel	2	维护	150	140		
 ssf_tai_nu	山地弩手	周边	inf_mis	2	护甲	16	20		
 ssf_tai_nu	山地弩手	周边	inf_mis	2	近防	8	12		
-ssf_tubo_lie	山地猎手	周边	inf_mis	2	护甲	16	20		
-ssf_gl_shancheng	山城猎手	周边	inf_mis	2	护甲	18	20		
-ssf_buzu_chuijian	山民吹箭	周边	inf_mis	2	护甲	16	20		
-ssf_wa_eseng_gong	恶僧弓	周边	inf_mis	2	护甲	16	20		
-ssf_wa_eseng_gong	恶僧弓	周边	inf_mis	2	近防	10	12		
-ssf_wa_eseng_gong	恶僧弓	周边	inf_mis	2	造价	460	480		
-ssf_wa_eseng_gong	恶僧弓	周边	inf_mis	2	维护	120	125		
-ssf_malay_biaoqiang	投枪手	周边	inf_mis	2	护甲	18	20		
-ssf_wa_bushe	步射	周边	inf_mis	2	护甲	18	20		
-ssf_wa_bushe	步射	周边	inf_mis	2	近防	8	12		
-ssf_wa_bushe	步射	周边	inf_mis	2	造价	460	480		
-ssf_wa_bushe	步射	周边	inf_mis	2	维护	120	125		
+ssf_tai_liehu	勐兵猎手	周边	inf_mis	2	护甲	12	20	是	
+ssf_tai_liehu	勐兵猎手	周边	inf_mis	2	近防	10	12	是	
+ssf_tai_liehu	勐兵猎手	周边	inf_mis	2	造价	440	480	是	
+ssf_tai_liehu	勐兵猎手	周边	inf_mis	2	维护	115	125	是	
 ssf_tai_dujian	毒箭猎手	周边	inf_mis	2	护甲	14	20		
 ssf_tai_dujian	毒箭猎手	周边	inf_mis	2	近防	8	12		
-ssf_wa_shuijun_gong	水军弓手	周边	inf_mis	2	护甲	16	20		
-ssf_wa_shuijun_gong	水军弓手	周边	inf_mis	2	近防	11	12		
-ssf_wa_shuijun_gong	水军弓手	周边	inf_mis	2	造价	460	480		
-ssf_wa_shuijun_gong	水军弓手	周边	inf_mis	2	维护	120	125		
-ssf_liao_nushou	渤海弩手	周边	inf_mis	2	近防	8	12		
+ssf_tai_dujian	毒箭猎手	周边	inf_mis	2	造价	540	480		
+ssf_tai_dujian	毒箭猎手	周边	inf_mis	2	维护	145	125		
+ssf_tai_shanzhai	山寨勇士	周边	inf_mel	3	护甲	28	32		
+ssf_tai_shanzhai	山寨勇士	周边	inf_mel	3	近防	26	32		
+ssf_tai_shanzhai	山寨勇士	周边	inf_mel	3	士气	34	36		
+ssf_tai_shanzhai	山寨勇士	周边	inf_mel	3	造价	680	740		
+ssf_tai_shanzhai	山寨勇士	周边	inf_mel	3	维护	180	190		
+ssf_tai_mengwei	勐卫	周边	inf_spr	3	护甲	30	32		
+ssf_tai_mengwei	勐卫	周边	inf_spr	3	近防	24	26		
+ssf_tai_mengwei	勐卫	周边	inf_spr	3	造价	760	740		
+ssf_tai_mengwei	勐卫	周边	inf_spr	3	维护	200	190		
+ssf_malay_jian	马来剑士	周边	inf_mel	2	护甲	22	24		
+ssf_malay_jian	马来剑士	周边	inf_mel	2	士气	30	29		
+ssf_malay_jian	马来剑士	周边	inf_mel	2	造价	560	540		
+ssf_malay_jian	马来剑士	周边	inf_mel	2	维护	150	140		
+ssf_malay_chuijian	吹箭手	周边	inf_mis	2	护甲	18	20		
+ssf_malay_chuijian	吹箭手	周边	inf_mis	2	近防	18	12		
+ssf_malay_chuijian	吹箭手	周边	inf_mis	2	士气	30	26		
+ssf_malay_chuijian	吹箭手	周边	inf_mis	2	造价	540	480		
+ssf_malay_chuijian	吹箭手	周边	inf_mis	2	维护	145	125		
 ssf_malay_gong	港口弓手	周边	inf_mis	2	护甲	12	20	是	
 ssf_malay_gong	港口弓手	周边	inf_mis	2	近防	5	12	是	
 ssf_malay_gong	港口弓手	周边	inf_mis	2	造价	420	480	是	
 ssf_malay_gong	港口弓手	周边	inf_mis	2	维护	110	125	是	
-ssf_malay_gong	港口弓手	周边	inf_mis	2	远程兵器	3k_main_unit_bow_wooden_composite_militia（22+6，射程180）	3k_main_unit_bow_wooden_composite（25+8，射程200）	是	
-ssf_khmer_gong	真腊弓手	周边	inf_mis	2	护甲	14	20		
-ssf_khmer_gong	真腊弓手	周边	inf_mis	2	近防	11	12		
-ssf_khmer_gong	真腊弓手	周边	inf_mis	2	造价	440	480		
-ssf_khmer_gong	真腊弓手	周边	inf_mis	2	维护	115	125		
-ssf_lvzhou_gong	绿洲弓手	周边	inf_mis	2	护甲	18	20		
-ssf_lvzhou_gong	绿洲弓手	周边	inf_mis	2	近防	7	12		
-ssf_lvzhou_nu	绿洲弩手	周边	inf_mis	2	近防	10	12		
-ssf_shuibing_gong	舟师弓手	周边	inf_mis	2	护甲	12	20	是	
-ssf_shuibing_gong	舟师弓手	周边	inf_mis	2	近防	11	12	是	
-ssf_shuibing_gong	舟师弓手	周边	inf_mis	2	造价	440	480	是	
-ssf_shuibing_gong	舟师弓手	周边	inf_mis	2	维护	115	125	是	
-ssf_pagan_gong	蒲甘弓手	周边	inf_mis	2	护甲	14	20		
-ssf_tubo_gong	部族弓手	周边	inf_mis	2	护甲	16	20		
-ssf_tubo_gong	部族弓手	周边	inf_mis	2	近防	11	12		
-ssf_tubo_gong	部族弓手	周边	inf_mis	2	造价	440	480		
-ssf_tubo_gong	部族弓手	周边	inf_mis	2	维护	115	125		
-ssf_buzu_lie	部族猎手	周边	inf_mis	2	护甲	12	20	是	
-ssf_buzu_lie	部族猎手	周边	inf_mis	2	造价	460	480	是	
-ssf_buzu_lie	部族猎手	周边	inf_mis	2	维护	120	125	是	
-ssf_gl_zhouxian_gong	州县弓手	周边	inf_mis	1	近防	5	8		
-ssf_gl_zhouxian_gong	州县弓手	周边	inf_mis	1	造价	280	300		
-ssf_gl_zhouxian_gong	州县弓手	周边	inf_mis	1	维护	75	80		
-ssf_gl_zhouxian_gong	州县弓手	周边	inf_mis	1	远程兵器	3k_main_unit_bow_wooden_composite_militia（22+6，射程180）	3k_main_unit_bow_wooden_composite（25+8，射程200）		
-ssf_tubo_shi	牧民投石	周边	inf_mis	1	造价	260	300		
-ssf_tubo_shi	牧民投石	周边	inf_mis	1	维护	70	80		
-ssf_mumin_bushe	牧民步射	周边	inf_mis	1	近防	7	8		
-shaosong_miao_shi	苗寨投石	周边	inf_mis	1	士气	18	20		
-shaosong_miao_shi	苗寨投石	周边	inf_mis	1	造价	250	300		
-shaosong_miao_shi	苗寨投石	周边	inf_mis	1	维护	67	80		
-ssf_buzu_gong	部族弓手	周边	inf_mis	1	士气	18	20		
-ssf_buzu_gong	部族弓手	周边	inf_mis	1	造价	240	300		
-ssf_buzu_gong	部族弓手	周边	inf_mis	1	维护	65	80		
-ssf_buzu_gong	部族弓手	周边	inf_mis	1	远程兵器	3k_main_unit_bow_wooden_composite_militia（22+6，射程180）	3k_main_unit_bow_wooden_composite（25+8，射程200）		
-shaosong_haner_ji	汉儿戟手	金	inf_pik	2	士气	26	28		
-shaosong_haner_ji	汉儿戟手	金	inf_pik	2	造价	488	520		
-shaosong_fan_qiang	蕃部枪手	宋	inf_pik	2	护甲	20	24	是	
-shaosong_fan_qiang	蕃部枪手	宋	inf_pik	2	近防	6	16	是	
-shaosong_fan_qiang	蕃部枪手	宋	inf_pik	2	士气	24	28	是	
-shaosong_fan_qiang	蕃部枪手	宋	inf_pik	2	造价	450	520	是	
-shaosong_fan_qiang	蕃部枪手	宋	inf_pik	2	维护	120	135	是	
-shaosong_xiangbing_qiang	乡兵枪手	宋	inf_pik	1	近防	6	10		
-shaosong_xiangbing_qiang	乡兵枪手	宋	inf_pik	1	士气	20	22		
-shaosong_pan_ji	叛军戟手	宋	inf_pik	1	近防	6	10		
-shaosong_pan_ji	叛军戟手	宋	inf_pik	1	士气	20	22		
-shaosong_xia_qiangwei	党项长枪卫	西夏	inf_pik	3	近防	6	24	是	
-shaosong_xia_qiangwei	党项长枪卫	西夏	inf_pik	3	士气	30	35	是	
-shaosong_xia_qiangwei	党项长枪卫	西夏	inf_pik	3	造价	600	720	是	
-shaosong_xia_qiangwei	党项长枪卫	西夏	inf_pik	3	维护	160	185	是	
-shaosong_xia_zhuangling	撞令郎	西夏	inf_pik	1	近防	6	10		护甲按设计不动（名册：无甲）
-ssf_wa_eseng	恶僧	周边	inf_pik	3	护甲	26	32		
-shaosong_qi_ji	齐军戟手	周边	inf_pik	2	近防	6	16	是	
-shaosong_qi_ji	齐军戟手	周边	inf_pik	2	士气	24	28	是	
-shaosong_qi_ji	齐军戟手	周边	inf_pik	2	造价	479	520	是	
-shaosong_jin_guard_spear	合扎枪卫	金	inf_spr	5	护甲	45	53	是	
-shaosong_jin_guard_spear	合扎枪卫	金	inf_spr	5	近防	35	46	是	
-shaosong_jin_guard_spear	合扎枪卫	金	inf_spr	5	造价	1000	1250	是	
-shaosong_jin_guard_spear	合扎枪卫	金	inf_spr	5	维护	265	315	是	
-shaosong_jin_dunqiang	汉儿重盾枪军	金	inf_spr	3	近防	18	26	是	
-shaosong_qianjun_qiang	签军枪手	金	inf_spr	1	护甲	7	16	是	
-shaosong_qianjun_qiang	签军枪手	金	inf_spr	1	近防	6	12	是	
-shaosong_qianjun_qiang	签军枪手	金	inf_spr	1	士气	18	22	是	
-shaosong_yue_qiangnu	长枪硬弩	宋	inf_spr	5	护甲	45	53	是	
-shaosong_yue_qiangnu	长枪硬弩	宋	inf_spr	5	近防	35	46	是	
-shaosong_yue_qiangnu	长枪硬弩	宋	inf_spr	5	士气	44	54	是	
-shaosong_yue_qiangnu	长枪硬弩	宋	inf_spr	5	维护	260	315	是	
-shaosong_yuying_qiang	御营长枪手	宋	inf_spr	4	近防	12	36	是	
-shaosong_yuying_qiang	御营长枪手	宋	inf_spr	4	士气	36	44	是	
-shaosong_yuying_qiang	御营长枪手	宋	inf_spr	4	造价	800	960	是	
-shaosong_yuying_qiang	御营长枪手	宋	inf_spr	4	维护	213	245	是	
-shaosong_xijun_buren	西军步人甲	宋	inf_spr	4	近防	26	36	是	
-shaosong_xijun_buren	西军步人甲	宋	inf_spr	4	士气	38	44	是	
-shaosong_xijun_buren	西军步人甲	宋	inf_spr	4	造价	842	960	是	
-shaosong_xijun_buren	西军步人甲	宋	inf_spr	4	维护	200	245	是	
-shaosong_dt_damao	水寨大矛手	宋	inf_spr	3	士气	30	36		
-shaosong_dt_damao	水寨大矛手	宋	inf_spr	3	造价	700	740		
-shaosong_dt_damao	水寨大矛手	宋	inf_spr	3	维护	185	190		
-shaosong_xiangjun_qiang	厢军枪手	宋	inf_spr	2	近防	6	20	是	
-shaosong_taihang_shanmin	太行山民	宋	inf_spr	2	护甲	20	24		
-shaosong_taihang_shanmin	太行山民	宋	inf_spr	2	士气	28	29		
-shaosong_song_zhou_dunqiang	州军盾枪手	宋	inf_spr	2	护甲	20	24	是	
-shaosong_song_zhou_dunqiang	州军盾枪手	宋	inf_spr	2	近防	12	20	是	
-shaosong_song_zhou_dunqiang	州军盾枪手	宋	inf_spr	2	近战兵器	3k_main_unit_1h175_spear_militia（5+20）	3k_main_unit_1h175_spear（7+24）	是	
-shaosong_shuijun_dunqiang	水寨盾枪手	宋	inf_spr	2	护甲	20	24	是	
-shaosong_shuijun_dunqiang	水寨盾枪手	宋	inf_spr	2	近防	12	20	是	
-shaosong_shuijun_dunqiang	水寨盾枪手	宋	inf_spr	2	士气	28	29	是	
-shaosong_tubing_qiang	土兵枪手	宋	inf_spr	1	近防	6	12		
-shaosong_ls_yumin	梁山渔民	宋	inf_spr	1	近防	6	12		
-shaosong_ls_yumin	梁山渔民	宋	inf_spr	1	士气	20	22		
-shaosong_liumin_qiang	河北流民军	宋	inf_spr	1	近防	6	12		
-ssf_tai_mengwei	勐卫	周边	inf_spr	3	护甲	30	32		
-ssf_tai_mengwei	勐卫	周边	inf_spr	3	近防	24	26		
-ssf_tubo_jiashi	吐蕃甲士长矛	周边	inf_spr	3	近防	24	26		
-ssf_wa_koromogawa	衣川守兵	周边	inf_spr	3	护甲	30	32		
-ssf_wa_koromogawa	衣川守兵	周边	inf_spr	3	近防	22	26		
-ssf_gl_baosheng_qiang	保胜长枪	周边	inf_spr	2	近防	18	20		
-shaosong_miao_qiang	苗兵	周边	inf_spr	2	护甲	23	24		
-shaosong_miao_qiang	苗兵	周边	inf_spr	2	近防	16	20		
-shaosong_miao_qiang	苗兵	周边	inf_spr	2	士气	28	29		
-ssf_pagan_qiangdun	蒲甘枪盾	周边	inf_spr	2	护甲	22	24		
-ssf_naiman_tiechang	金山铁矛卒	周边	inf_spr	2	近防	16	20		
-ssf_tai_maoqiang	勐兵长矛	周边	inf_spr	1	近防	10	12		
-ssf_liao_xiangding	戍堡乡丁	周边	inf_spr	1	近防	10	12		
-ssf_wa_suocong_qiang	所从长柄	周边	inf_spr	1	近防	10	12		
-ssf_wa_shenren	神人·寄人	周边	inf_spr	1	护甲	12	16		
-ssf_wa_shenren	神人·寄人	周边	inf_spr	1	近防	11	12		
-ssf_wa_shenren	神人·寄人	周边	inf_spr	1	造价	300	360		
-ssf_wa_shenren	神人·寄人	周边	inf_spr	1	维护	80	95		
-ssf_tai_zhuqiang	竹枪伏兵	周边	inf_spr	1	护甲	12	16		
-ssf_buzhong_qiang	营帐枪手	周边	inf_spr	1	护甲	14	16		
-ssf_buzhong_qiang	营帐枪手	周边	inf_spr	1	近防	10	12		
-ssf_buzhong_qiang	营帐枪手	周边	inf_spr	1	士气	20	22		
-ssf_buzhong_qiang	营帐枪手	周边	inf_spr	1	造价	300	360		
-ssf_buzhong_qiang	营帐枪手	周边	inf_spr	1	维护	80	95		
-ssf_tubo_mao	部族长矛	周边	inf_spr	1	造价	340	360		
-ssf_tubo_mao	部族长矛	周边	inf_spr	1	维护	90	95		
+ssf_malay_gong	港口弓手	周边	inf_mis	2	远程兵器	3k_main_unit_bow_wooden_composite_militia	3k_main_unit_bow_wooden_composite	是	
+ssf_malay_biaoqiang	投枪手	周边	inf_mis	2	护甲	18	20		
+ssf_malay_biaoqiang	投枪手	周边	inf_mis	2	士气	28	26		
+ssf_malay_haishang	海上勇士	周边	inf_mel	3	护甲	26	32		
+ssf_malay_haishang	海上勇士	周边	inf_mel	3	近防	28	32		
+ssf_malay_haishang	海上勇士	周边	inf_mel	3	维护	195	190		
+ssf_malay_gangzhu	港主卫士	周边	inf_mel	3	护甲	30	32		
+ssf_malay_gangzhu	港主卫士	周边	inf_mel	3	近防	30	32		
+ssf_malay_gangzhu	港主卫士	周边	inf_mel	3	造价	760	740		
+ssf_malay_gangzhu	港主卫士	周边	inf_mel	3	维护	200	190		
+shaosong_jinjun_gongqi	禁军马军弓骑	宋	cav_mis	3	近防	20	13		
+shaosong_chuan_nu	川峡神臂弩手	周边	inf_mis	4	近防	24	21		
+shaosong_dn_zhedongnu	浙东强弩军	宋	inf_mis	4	近防	24	21		
+shaosong_yy_kedi	御营克敌弩手	宋	inf_mis	5	近防	34	26	是	
+shaosong_chixin_gongqi	赤心游射骑	宋	cav_mis	5	近防	36	21	是	
+shaosong_liumin_gong	河阴义勇弓手	宋	inf_mis	1	近防	8	7		
+shaosong_dj_shenbi	东京守城神臂弩	宋	inf_mis	4	近防	24	21		
+shaosong_xijun_gongqi	西军铁甲弓骑	宋	cav_mis	4	近防	28	17	是	
+shaosong_bazi_nu	八字军山寨强弩	宋	inf_mis	4	近防	24	21		
+shaosong_sl_shenbi	陕州神臂死士	宋	inf_mis	4	近防	24	21		
+shaosong_guaizi_qingyi	拐子马轻翼骑	金	cav_mis	5	近防	36	21	是	
+shaosong_gz_shediao	女真射雕手	金	cav_mis	5	近防	36	21	是	
+shaosong_jin_yulin_zhonggong	国主护驾重弓卫	金	inf_mis	6	近防	44	30	是	
+shaosong_xilu_zhonggong	西路军重弓步卫	金	inf_mis	5	近防	34	26	是	
+shaosong_xilu_youqi	娄室重箭游骑	金	cav_mis	5	近防	36	21	是	
+shaosong_dl_gongqi	东路军披甲弓骑	金	cav_mis	4	近防	28	17	是	
+shaosong_xia_toushi	贺兰山投石手	西夏	inf_mis	1	近防	8	7		
+shaosong_xia_jj_shenbi	监军司神臂弩	西夏	inf_mis	4	近防	24	21		
+shaosong_xia_jj_zhonggong	监军司重弓手	西夏	inf_mis	4	近防	24	21		
+shaosong_xia_jj_gongqi	监军司轻弓骑	西夏	cav_mis	3	近防	20	13		
+shaosong_xia_guazhou_gongqi	瓜州回鹘弓骑	西夏	cav_mis	3	近防	20	13		
+shaosong_xia_tuodui	河西驼队游骑	西夏	cav_mis	2	近防	14	9		
+shaosong_xia_houzi_nu	瘊子甲强弩卫	西夏	inf_mis	5	近防	34	26	是	
+shaosong_xia_qs_gongqi	擒生军重弓骑	西夏	cav_mis	4	近防	28	17	是	
+shaosong_xia_jp_nu	御帐金甲弩卫	西夏	inf_mis	5	近防	34	26	是	
+shaosong_ll_gong	绿林猎弓手	宋	inf_mis	1	近防	8	7		
+shaosong_cm_gongqi	绿林弓骑	宋	cav_mis	2	近防	14	9		
+shaosong_zh_shenbi	簪花神臂弩卫	宋	inf_mis	5	近防	34	26	是	
+shaosong_xn_shangong	西南山弓手	周边	inf_mis	1	近防	8	7		
+shaosong_dl_zhongnu	大理重弩手	周边	inf_mis	4	近防	24	21		
+shaosong_jz_zhongnu	李朝禁军重弩	周边	inf_mis	4	近防	24	21		
+ssf_mumin_biaoqiangqi	牧民标枪骑	周边	cav_mis	1	近防	10	7		
+ssf_pijia_lieqi	草原皮甲猎骑	周边	cav_mis	2	近防	14	9		
+ssf_tatar_zhonggongqi	塔塔儿重弓骑	周边	cav_mis	3	近防	20	13		
+ssf_tubo_toumao	吐蕃牦牛投矛手	周边	inf_mis	1	近防	8	7		
+ssf_tubo_chihou	高原斥候骑	周边	cav_mis	2	近防	14	9		
+ssf_gl_zhongnu	开京重弩手	周边	inf_mis	4	近防	24	21		
+ssf_gl_zhonggongqi	别武班重弓骑	周边	cav_mis	3	近防	20	13		
+ssf_wa_toushi	杂兵投石手	周边	inf_mis	1	近防	8	7		
+ssf_wa_ou_lieqi	奥州骑马猎手	周边	cav_mis	3	近防	20	13		
+shaosong_banzhi_nu	御前班直神臂卫	宋	inf_mis	5	近防	34	26	是	
+shaosong_chixin_tanma	辽东赤心探马	宋	cav_mis	4	近防	28	17	是	
+shaosong_cuipian_shenbi	摧偏神臂手	宋	inf_mis	5	近防	34	26	是	
+shaosong_yue_gongqi	岳家背嵬弓骑	宋	cav_mis	5	近防	36	21	是	
+shaosong_liuqi_nu	顺昌神臂弩	宋	inf_mis	4	近防	24	21		
+shaosong_quduan_gongqi	曲端直属弓骑	宋	cav_mis	5	近防	36	21	是	
+shaosong_gz_lieqi	白山完颜猎骑	金	cav_mis	2	近防	14	9		
+shaosong_gz_hugong	会宁虎卫弓手	金	inf_mis	4	近防	24	21		
+shaosong_gz_hg_gong	护驾硬弓手	金	inf_mis	4	近防	24	21		
+shaosong_gz_hg_tie	护驾铁弓手	金	inf_mis	5	近防	34	26	是	
+shaosong_xl_ls_qingqi	娄室前哨轻骑	金	cav_mis	2	近防	14	9		
+shaosong_xl_ls_gongqi	娄室重甲弓骑	金	cav_mis	4	近防	28	17	是	
+shaosong_xl_hz_gong	西朝廷护帅弓卫	金	inf_mis	5	近防	34	26	是	
+shaosong_dl_tft_gongqi	铁浮屠护翼弓骑	金	cav_mis	5	近防	36	21	是	
+shaosong_bazi_gongqi	八字军弓骑	宋	cav_mis	4	近防	28	17	是	
+shaosong_bazi_shenbiwei	八字军神臂亲卫	宋	inf_mis	5	近防	34	26	是	
+shaosong_sl_zhongnu	砥柱重弩营	宋	inf_mis	4	近防	24	21		
