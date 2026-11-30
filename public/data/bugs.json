@@ -626,6 +626,21 @@
       "screenshots": [],
       "createdAt": "2026-11-30",
       "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "BUG-041",
+      "title": "绍宋金东路军「铁浮屠重锤卫」单位类型错误：标 T5 却是轻甲，整体数值低于同阵营同定位单位",
+      "modId": "shaosong",
+      "category": "数值平衡",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：绍宋金东路军的「铁浮屠重锤卫」单位种类配错——目前是 T5，却按轻甲处理（甲型/类别错），导致数据整体不如同阵营同定位的单位。需核对兵种定义（类别、甲型、T 级、护甲档）与数值，确认是名册/生成器里类型写错，还是护甲档配错。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-11-30",
+      "updatedAt": "2026-11-30"
     }
   ]
 }
