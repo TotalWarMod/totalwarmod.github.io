@@ -531,11 +531,11 @@
       "status": "open",
       "assignee": "",
       "reporter": "雪月樱花",
-      "description": "玩家反馈：元末 1360 大理段氏的科技树失效，科技无法点击，导致回合无法推进（过不了回合）。已确认现象（2026-11-29）：科技树界面全白——缺科技行，段氏没有科技数据，不是解锁条件或 UI 绑定问题。需为段氏补科技树行与派系科技权限。",
+      "description": "玩家反馈：元末 1360 大理段氏的科技树失效，科技无法点击，导致回合无法推进（过不了回合）。已确认现象（2026-11-29）：科技树界面全白——缺科技行，段氏没有科技数据，不是解锁条件或 UI 绑定问题。需为段氏补科技树行与派系科技权限。核实（你猜，2026-11-30，只读查工坊第八轮 yuanmo.pack，SHA-256 前 16 位 CF61D5B8FA6A72DC）：「段氏没有科技数据」不成立——technology_node_sets 里有 syv4_ym_techset_duan，technology_nodes 有 121 个节点（与其他 17 家相同），界面文件 sy_research_yuanmo_faction_duan.twui.xml 也在。对不上的是亚文化：段氏势力是 3k_dlc06_subculture_nanman（南蛮），而它的节点集写的是 3k_main_chinese；其他元末可玩势力两边都是 3k_main_chinese，只有段氏不一致。推测这就是科技树全白的原因（引擎按亚文化挑不到节点集），未实测；已交 Gemini 核实原版南蛮科技的配法并出热修测试包，实测后再更新。",
       "resolution": "",
       "screenshots": [],
       "createdAt": "2026-11-29",
-      "updatedAt": "2026-11-29"
+      "updatedAt": "2026-11-30"
     },
     {
       "id": "BUG-035",
