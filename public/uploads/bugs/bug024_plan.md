@@ -5,7 +5,6 @@
 - 核对对象：工坊 `shaosong.pack`（3846533247，2026-11-29 版）、`v4_pipeline/shaosong_roster_v4.json`、原版 `database.pack`
 - 状态：生成器已改；附本地热修补丁；**尚未重跑完整生成器、未重出正式包**
 - 配套明细：同目录 `bug024_plan.tsv`（323 个兵种、1167 项改动，由 `hotfixes/bug024_legacy_unit_stats/make_plan_tsv.py` 从生成器离线输出生成）
-- 相关设计：`docs/superpowers/specs/2026-11-29-cavalry-missile-resist-design.md`、`docs/superpowers/specs/2026-11-29-unit-tier-rebalance-design.md`
 
 ## 一、问题出在哪
 
