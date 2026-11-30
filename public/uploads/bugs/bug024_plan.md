@@ -427,16 +427,17 @@
 2. **冲击骑仍怕久战。** 30 骑对 120 人被围着打，弓手出手次数是骑兵的四倍。重定只消除了弓手格挡过高这个放大因素，冲锋、撤出、再冲锋的用法不变。
 3. **下马步战的骑兵仍保留远程减伤。** 三国全战的下马是引擎功能（`composed_entities.can_be_dismounted`），下马后沿用同一行 `land_units`，数据表里没有下马远程减伤，数据层面改不了。
 4. **只改了数值。** AI 招募权重按档位算，不变。
+5. **兵种说明不再写死数字。** 兵种描述由名册的 `tier_why` + `note` 拼成；21 个旧版兵种的说明里写着「甲按 T2 给 26」「近防提到 25」这类数字，已随重定过时，改写为不带数字的版本（`LEGACY_NOTE_OVERRIDES`）。这 21 个兵种目前在游戏里显示的是 `!!!shaosong.loc` 里的旧版简短描述（如背嵬「张宪统领的背嵬骑。」），玩家原本就看不到这些数字，热修补丁因此不改文本。
 
 ## 六、代码改在哪
 
-- `v4_pipeline/gen_shaosong_v4.py`：`TIER_DEFAULTS`（远程近防）、`CAV_CHARGE_FLOOR` / `CAV_CHARGE_CAP`、`THIN_ARMOUR_RE` / `KEEP_ARMOUR_IDS`、`LEGACY_WEAPON_OVERRIDES`；`upgrade_existing_unit()` 里的双向重定与换兵器；`make_unit()` 与 `upgrade_existing_unit()` 写骑兵 `missile_resist`；`compute_changes()` 记录远程减伤。
+- `v4_pipeline/gen_shaosong_v4.py`：`TIER_DEFAULTS`（远程近防）、`CAV_CHARGE_FLOOR` / `CAV_CHARGE_CAP`、`THIN_ARMOUR_RE`（「战马不披甲」不算甲薄）/ `KEEP_ARMOUR_IDS`、`LEGACY_WEAPON_OVERRIDES`、`LEGACY_NOTE_OVERRIDES`；`upgrade_existing_unit()` 里的双向重定与换兵器；`make_unit()` 与 `upgrade_existing_unit()` 写骑兵 `missile_resist`；`compute_changes()` 记录远程减伤。
 - `v4_pipeline/pack_v4/cav_missile_resist.py`：远程减伤档位、神臂克敌加成的唯一定义。
 - `v4_pipeline/pack_v4/compile_units_and_vmds.py`：写 `damage_mod_missile`、改弹丸加成（只在编译绍宋时生效，元末共用编译器但不受影响）。
 
 ## 七、验证
 
-- `tests/test_cav_missile_resist.py` 11 项通过：全部兵种等于档位（含护甲例外）、远程近防新表、骑兵冲锋上下限、换兵器与弹药不变、远程减伤取值与记录、弹丸加成与缺弹丸报错。完整生成器与编译器本机跑不起来，测试离线调用生成器函数；编译器改动只做了语法检查。
+- `tests/test_cav_missile_resist.py` 14 项通过：全部兵种等于档位（含护甲例外）、远程近防新表、骑兵冲锋上下限、换兵器与弹药不变、远程减伤取值与记录、弹丸加成与缺弹丸报错、提交的明细等于生成器当前输出、兵种说明不写死属性数字、「战马不披甲」不误判为甲薄。完整生成器与编译器本机跑不起来，测试离线调用生成器函数；编译器改动只做了语法检查。
 - 热修补丁回读：明细 1154 项全部对上，没有改到明细以外的字段，弹药不变，154 个骑兵远程减伤等于档位值，四种弹丸只改了对骑兵加成。
 - **待实测**：背嵬甲骑对中条山弓手、各档弓手对同档冲击骑的近战；骑兵面板远程减伤；神臂弓对重骑每箭伤害与加成 150 是否合适；造价变化是否可接受。
 
