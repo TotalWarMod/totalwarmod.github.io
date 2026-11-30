@@ -536,6 +536,21 @@
       "screenshots": [],
       "createdAt": "2026-11-29",
       "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "BUG-035",
+      "title": "金军 AI 频繁强行军（只有个别部队正常）",
+      "modId": "shaosong",
+      "category": "其他",
+      "severity": "P2",
+      "status": "open",
+      "assignee": "",
+      "reporter": "杰洛特",
+      "description": "玩家反馈：金军 AI 特别喜欢用强行军移动，只有个别部队正常，观感上像 AI 一直处在强行军状态。需检查战役 AI 的强行军策略参数（是否被调高、是否缺疲劳/士气惩罚）以及金方势力的 AI 设置。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-11-29",
+      "updatedAt": "2026-11-29"
     }
   ]
 }
