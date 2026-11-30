@@ -305,6 +305,21 @@
       "createdBy": "WhileBug",
       "updatedAt": "2026-11-27",
       "tags": ["optional"]
+    },
+    {
+      "id": "TASK-21",
+      "title": "绍宋开局人物按属性自动加点（独立补丁包 shaosong_skill_auto_alloc）",
+      "modId": "shaosong",
+      "lineTag": "技能树与技能点",
+      "category": "mechanics",
+      "status": "in_progress",
+      "priority": "P1",
+      "assignee": "",
+      "assignees": [],
+      "description": "新开局第 1 回合，所有用绍宋大技能树、手上有未用点数、除根节点外一个技能都没学的开局人物（玩家和 AI，约 393 人），按自己的属性自动把点加到树上；之后升级的点数仍由玩家/AI 自己点。规则（已确认）：四条线打分——武备取本能与毅力较高者、统兵看权威、行军看智略、经略看专精；名将与周边君主以志业（专属线）为主线、得分第一的线为副线，通用树取得分前两名；每条线再按属性选流派，主线、副线先点到终极再补支线。实现：脚本 sy_skill_auto_alloc.lua + 62 套树的技能表，用技能面板同款命令加点，不改 shaosong.pack 原包、数据表和开局文件。已验证：离线测试与 Lua 避坑检查全过；本地实机 393/393 人加点完成（岳飞、韩世忠、赵玖、宗泽、吴玠等均按属性点好），加点后存档再读档不会重复加点。代码已于 2026-11-30 合并进 Mod-Shaosong main（PR #2：https://github.com/TotalWarMod/Mod-Shaosong/pull/2，提交 ed6b4f3）。待办：整合负责人重出正式包时把两个 Lua 放进 script/campaign/mod/；在此之前可用独立补丁包 shaosong_skill_auto_alloc.pack（尚未发布到创意工坊）。顺带发现：绍宋开局文件缺存档计数，导致每局第一个存档读回时被当成新开局、脚本的 saved values 不恢复，其他靠 set_saved_value 记状态的绍宋脚本可能受影响，正在单独排查。",
+      "skillDocHint": "Mod-Shaosong/hotfixes/skill_auto_alloc_20261130/README.md",
+      "createdBy": "",
+      "updatedAt": "2026-11-30"
     }
   ]
 }
