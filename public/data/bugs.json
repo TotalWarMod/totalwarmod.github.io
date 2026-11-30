@@ -398,7 +398,7 @@
       "status": "in_progress",
       "assignee": "你猜",
       "reporter": "你猜",
-      "description": "新开一局时游戏把新局当成读档：cm:is_new_game() 一直返回 false，导致 ym_systems 的开局效果包、开局皇帝、默认外交等只在新局执行的初始化全部被跳过。根因：重编后的开局文件里 SCRIPT_VARIABLES 少了 __save_counter=1 等 3 条记录——11-27 版有，第八轮两份都没有。已在 1360 和 1351 两个版本实测复现。该缺陷会连带导致 BUG-031 的敌方 AI 不主动开战：17 个 ym_bundle_rel_* 开局关系包没挂上，20 条负态度（元廷对宋 −60 等）全部丢失。证据与修法见私有仓库 Issue TotalWarMod/Mod-Yuanmo#10。甲申、绍宋这次也重编过，建议一起核对同一批 SCRIPT_VARIABLES。修复尝试（2026-11-30，雪月樱花）：按该记录补改后问题仍在，需补具体版本与验证方式后继续排查。版本与验证方式（你猜，2026-11-30）：工坊 yuanmo.pack 第八轮，SHA-256 前 16 位 CF61D5B8FA6A72DC。判断修好的唯一标准：新开一局（读档不算）进入第 1 回合后，游戏根目录 lua_mod_log.txt 出现「ym_systems: 17 faction bundles applied」；只挂工坊包时没有这一行。AI 是否主动进攻不是本条的验收标准，见 BUG-031。详细见 Issue Mod-Yuanmo#10 的 11-30 评论。",
+      "description": "新开一局时游戏把新局当成读档：cm:is_new_game() 一直返回 false，导致 ym_systems 的开局效果包、开局皇帝、默认外交等只在新局执行的初始化全部被跳过。根因：重编后的开局文件里 SCRIPT_VARIABLES 少了 __save_counter=1 等 3 条记录——11-27 版有，第八轮两份都没有。已在 1360 和 1351 两个版本实测复现。该缺陷会连带导致 BUG-031 的敌方 AI 不主动开战：17 个 ym_bundle_rel_* 开局关系包没挂上，20 条负态度（元廷对宋 −60 等）全部丢失。证据与修法见私有仓库 Issue TotalWarMod/Mod-Yuanmo#10。甲申、绍宋这次也重编过，建议一起核对同一批 SCRIPT_VARIABLES。修复尝试（2026-11-30，雪月樱花）：按该记录补改后问题仍在，需补具体版本与验证方式后继续排查。版本与验证方式（你猜，2026-11-30）：工坊 yuanmo.pack 第八轮，SHA-256 前 16 位 CF61D5B8FA6A72DC。判断修好的唯一标准：新开一局（读档不算）进入第 1 回合后，游戏根目录 lua_mod_log.txt 出现「ym_systems: 17 faction bundles applied」；只挂工坊包时没有这一行。AI 是否主动进攻不是本条的验收标准，见 BUG-031。详细见 Issue Mod-Yuanmo#10 的 11-30 评论。待确认（问雪月樱花）：补的是开局文件还是挂了热修包？是新开局还是读档？日志里有没有那一行？「问题仍在」是否指 AI 不打？",
       "resolution": "",
       "screenshots": [],
       "createdAt": "2026-11-29",
@@ -566,6 +566,21 @@
       "screenshots": [],
       "createdAt": "2026-11-29",
       "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "BUG-037",
+      "title": "元末传奇兵器整套复制三国原型：描述残留曹操/吕布/刘备/严白虎，还带「本能 −15」",
+      "modId": "yuanmo",
+      "category": "招募与文本",
+      "severity": "P2",
+      "status": "open",
+      "assignee": "",
+      "reporter": "你猜",
+      "description": "玩家反馈：朱元璋之剑是整套复制曹操倚天剑，带「本能 −15」效果，描述仍是「曹操首选神兵」；常遇春之戟（吕布）、刘福通之双剑（刘备）、王士诚之刃（严白虎）的描述也残留三国人名。来源：生成器 sceo.py 复制原型英雄兵器的地方，改一处可全修。待定：本能 −15 要不要保留，请作者拍板。见 Issue Mod-Yuanmo#14。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-11-30",
+      "updatedAt": "2026-11-30"
     }
   ]
 }
