@@ -581,6 +581,21 @@
       "screenshots": [],
       "createdAt": "2026-11-30",
       "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "BUG-038",
+      "title": "绍宋将领开局忠诚度过低，两回合后离开",
+      "modId": "shaosong",
+      "category": "其他",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "里昂的眼睛不太好。",
+      "description": "玩家反馈：绍宋开局将领忠诚度太低，开档约两回合后就有将领离开派系。需检查将领忠诚/满意度（loyalty、satisfaction）的初始化值、派系忠诚加成与相关特性，确认是否开局 loyalty 配得过低；与 BUG-023（元末朱元璋将领叛逃）表现类似，可对照排查是否同一类基础数据问题。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-11-30",
+      "updatedAt": "2026-11-30"
     }
   ]
 }
