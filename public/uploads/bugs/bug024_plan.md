@@ -1,10 +1,11 @@
-# BUG-024 绍宋旧版兵种数值方案（防御 + 攻击 + 士气造价，全兵类）
+# BUG-024 解决方案：旧版沿用兵种按档位补齐数值（防御 + 攻击 + 士气造价，全兵类）
 
 - 对应 Bug：BUG-024「绍宋所有骑兵数据异常（主要是防御力）」，含并入的 BUG-019；同根因顺带覆盖步兵、器械、战象（可关联 BUG-005）
 - 核对对象：工坊 `shaosong.pack`（3846533247，2026-11-29 版）、`Mod-Shaosong/v4_pipeline/shaosong_roster_v4.json`、原版 `database.pack`
-- 状态：**方案稿，尚未改动任何代码或包**
+- 状态：**生成器已改（方案一），附本地热修补丁（方案二）；尚未重跑完整生成器、未重出正式包、未进游戏实测**
 - 整理：2026-11-29（第二版：加入攻击、士气造价、T6 护甲、全兵类）
-- 配套明细：同目录 `bug024_plan.tsv`（每行一个兵种一个字段，便于直接落地）
+- 配套明细：同目录 `bug024_plan.tsv`（每行一个兵种一个字段，共 577 行，便于直接落地与核对）
+- 修复 PR：https://github.com/TotalWarMod/Mod-Shaosong/pull/1（文中的代码与脚本路径都在 Mod-Shaosong 仓库）
 
 ## 一、问题出在哪
 
@@ -27,7 +28,7 @@
 
 1. **冲锋 `charge_bonus`**：生成器给新建骑兵定了按档位的下限（冲击骑 T5 320、T6 380 等），旧版骑兵没走这一步。这是攻击上和防御同一个根因的问题，**按下限补齐**：30 个。
 2. **近战兵器伤害 `melee_weapons`**：原版本身就不按档位分，同一把长枪从 T3 到 T6 都是 9+36，v4 新建兵种也一样，所以没有档位基准可对，**不整体拉档**。只做「同款兵器升级」：同档同类的新建兵种用的是同一兵器的精锐款（如 `_militia`→标准款、标准款→`_elite`），旧版就跟着换：3 个。弓弩手的佩刀不动。
-3. **远程弹丸**：v4 新建远程兵种大量用了自建弹丸（硬弓、神臂弓等），旧版仍用原版普通弓弩，差距明显（T4 弓骑旧版 33 对新建 62）。**换成同档同类新建兵种在用的远程兵器**：14 个。规则：只换同类（弓换弓、弩换弩），射程缩短超过 20 的不换；神臂弓、克敌弓是宋军专属，不给别家。
+3. **远程弹丸**：v4 新建远程兵种大量用了自建弹丸（硬弓、神臂弓等），旧版仍用原版普通弓弩，差距明显（T4 弓骑旧版 33 对新建 62）。**换成同档同类新建兵种在用的远程兵器**：14 个。规则：只换同类（弓换弓、弩换弩），射程缩短超过 20 的不换；神臂弓、克敌弓是宋军专属，不给别家；弹药数不动。
 
 ## 三、调整原则
 
@@ -332,7 +333,101 @@
 3. **只修旧版兵种。** v4 新建兵种本来就在基准上，不受影响。
 4. **兵器名都是数据表 key**，括号里是「伤害+破甲」。新兵器全部是包里已有的行，不需要新建兵器。
 
-## 七、落地方式（定案后）
+## 七、生成器改法（已在本 PR 实现）
 
-- 根治：在 `gen_shaosong_v4.py` 的 `upgrade_existing_unit()` 里对护甲、近防、士气、造价、维护加「不低于本档 `TIER_DEFAULTS`」的下限，骑兵冲锋加「不低于本档冲锋下限」，保留第三节的护甲例外规则；兵器替换按第五节清单写成显式覆盖表。然后重新生成名册和包。
-- 生成器依赖整合机器上的基线包，需由整合负责人重跑；其他人可先按配套 TSV 用 rpfm 生成覆盖 `land_units`、`main_units` 的热修表，打进本地 `shaosong.pack` 进游戏验证手感。
+改动全部在 `v4_pipeline/gen_shaosong_v4.py` 的 `upgrade_existing_unit()` 里，新建兵种的 `make_unit()` 不动。思路是让旧版兵种在照抄旧数值之后，再按本档基准补一次下限。
+
+**已做的离线校验**：完整生成器依赖整合机器上的基线和旧数据，本机跑不起来；改为把现行名册里的 255 个旧版兵种喂给 `upgrade_existing_unit()`。改前输出与名册 0 差异（证明这种喂法能复现现状），改后输出与本方案 TSV 的 577 项逐项一致、0 处不符，弹药数不变。
+
+### 7.1 新增常量（放在 `TIER_DEFAULTS` 之后）
+
+文件头现在没有 `import re`，需要补上。
+
+```python
+# BUG-024：旧版沿用兵种按档位补齐。冲锋下限与 make_unit() 里新建骑兵的下限一致。
+CAV_CHARGE_FLOOR = {
+    "cav_shk": {1: 150, 2: 200, 3: 240, 4: 280, 5: 320, 6: 380},
+    "cav_mel": {1: 100, 2: 140, 3: 170, 4: 195, 5: 220, 6: 250},
+    "cav_mis": {1: 50, 2: 65, 3: 85, 4: 105, 5: 120, 6: 135},
+}
+# 名册写明甲薄、无甲的，护甲不补（其余项照补）
+THIN_ARMOUR_RE = re.compile(r"甲薄|不披甲|无甲|甲不重|轻甲|布衣|赤膊|不着甲|没甲")
+KEEP_ARMOUR_IDS = {"shaosong_liuqi_qinbing"}  # 名册：比御营甲骑甲薄（45）但带骑牌
+
+# 兵器替换：同档同类新建兵种在用的兵器（见第五节「兵器」列）
+LEGACY_WEAPON_OVERRIDES: dict[str, dict] = {
+    "shaosong_xiangbing_gong": {"missile": ("弓", "3k_main_unit_bow_wooden_composite")},  # 县弓手
+    "shaosong_yuying_daodun": {"melee_key": "3k_main_unit_1h095_sword_single_edge_elite"},  # 御营刀盾手
+    "shaosong_yuying_shenbi": {"missile": ("神臂弓", "new:神臂弓")},  # 神臂弓手
+    "shaosong_dangxiang_gongqi": {"missile": ("弓", "3k_main_unit_bow_long_siyah_horn")},  # 党项弓骑
+    "shaosong_qianjun_gong": {"missile": ("弓", "3k_main_unit_bow_wooden_composite")},  # 签军弓手
+    "shaosong_zhonggong": {"missile": ("重箭硬弓", "new:重箭硬弓")},  # 女真重弓手
+    "shaosong_mengan_zhongjian": {"missile": ("重箭硬弓", "new:重箭硬弓")},  # 猛安重箭骑
+    "shaosong_jinpai": {"melee_key": "3k_main_unit_1h095_sword_double_edge_elite"},  # 金牌御卫
+    "shaosong_wai_menggu": {"missile": ("弓", "3k_main_unit_bow_long_siyah_horn")},  # 蒙古弓骑
+    "shaosong_xia_zhonggongqi": {"missile": ("弓", "3k_main_unit_bow_long_siyah_horn")},  # 嵬名重弓骑
+    "shaosong_song_zhou_dunqiang": {"melee_key": "3k_main_unit_1h175_spear"},  # 州军盾枪手
+    "ssf_pijia_zhonggong": {"missile": ("弓", "3k_main_unit_bow_long_siyah_horn")},  # 重弓骑
+    "ssf_qidan_gongqi": {"missile": ("弓", "3k_main_unit_bow_long_siyah_horn")},  # 契丹弓骑
+    "ssf_tubo_guigong": {"missile": ("弓", "3k_main_unit_bow_long_siyah_horn")},  # 贵族弓骑
+    "ssf_gl_zhouxian_gong": {"missile": ("弓", "3k_main_unit_bow_wooden_composite")},  # 州县弓手
+    "ssf_buzu_gong": {"missile": ("弓", "3k_main_unit_bow_wooden_composite")},  # 部族弓手
+    "ssf_malay_gong": {"missile": ("弓", "3k_main_unit_bow_wooden_composite")},  # 港口弓手
+}
+```
+
+### 7.2 在 `upgrade_existing_unit()` 里补下限
+
+插在「Clean stats」取整之后、`compute_changes()` 之前：
+
+```python
+    # --- BUG-024: floor legacy stats to the tier band (raise only, never lower) ---
+    b_arm, b_md, b_mor, b_cost, b_upk, _ = TIER_DEFAULTS[cls][tier]
+    flavour = " ".join([u.get("note") or "", u.get("tier_why") or "", *(u.get("tags") or [])])
+    thin_armour = uid in KEEP_ARMOUR_IDS or bool(THIN_ARMOUR_RE.search(flavour))
+    if not thin_armour:
+        st["armour"] = max(st["armour"], b_arm)
+    st["melee_defence"] = max(st["melee_defence"], b_md)
+    st["morale"] = max(st["morale"], b_mor)
+    st["cost"] = max(st["cost"], b_cost)
+    st["upkeep"] = max(st["upkeep"], b_upk)
+    if cls in CAV_CHARGE_FLOOR:
+        st["charge_bonus"] = max(st["charge_bonus"], CAV_CHARGE_FLOOR[cls][tier])
+```
+
+兵器替换插在 `mw` / `rw` 拷贝之后：
+
+```python
+    ov = LEGACY_WEAPON_OVERRIDES.get(uid)
+    if ov:
+        if "melee_key" in ov:
+            mw["vanilla_key"] = ov["melee_key"]
+        if "missile" in ov and rw is not None:
+            rw["type"], rw["vanilla_key"] = ov["missile"]
+```
+
+`new:重箭硬弓`、`new:神臂弓` 会由 `pack_v4/compile_units_and_vmds.py` 的 `MISSILE_WEAPON_MAP` 映射到包里已有的 `ud3_mw_yinggong`、`ud3_mw_shenbi`，不需要新建兵器行。
+
+### 7.3 T6 护甲
+
+T6 冲击骑基准护甲本来就是 62，7.2 的下限会把铜面背嵬骑、背嵬甲骑、铁鹞子、骑军直属甲骑从 53 补到 62，不需要单独处理。
+
+## 八、验证步骤
+
+1. 改完重跑 `gen_shaosong_v4.py`，用名册对本方案 TSV 逐项核对：TSV 里每一行的「建议值」都应等于新名册的值，且新名册里没有任何旧版兵种低于本档基准（护甲例外名单除外）。
+2. v4 新建兵种的数值应与改前完全一致（只动旧版兵种）。
+3. 重出包后跑 `pack_v4/verify_v4.py` 与 `audit_historical_pitfalls.py`，确认 `melee_attack == 0`、护甲外键有效等引擎约束仍然成立。
+4. 进游戏自定义战斗实测：拐子马对东路军冲锋长枪骑、铁浮屠对合扎猛安铁骑、猛安重箭骑对同档弓骑，确认招牌兵不再弱于同档新建兵种；再开金方战役跑几个回合看造价变化是否可接受。
+5. 生成器依赖整合机器上的基线包，第 1～3 步需由整合负责人执行。
+
+## 九、本地热修补丁（过渡用）
+
+在正式重出包之前，可以用 `hotfixes/bug024_legacy_unit_stats/build_hotfix.py` 先打一个独立补丁包进游戏试手感：
+
+- 从工坊 `shaosong.pack` 导出 `land_units`、`main_units`，按本方案 TSV 改字段，打成 `!shaosong_bug024_hotfix.pack`。
+- 不改剧情主包。包名以 `!` 开头、表文件名以 `!!!!` 开头，加载优先于剧情主包，只覆盖 196 行 `land_units`、107 行 `main_units`；不需要新增护甲类型。
+- 构建脚本会把补丁包回读核对：577 项全部等于方案值，没有改到方案以外的字段。
+- 拷到游戏 `data` 目录，在启动器里勾选，排在剧情主包之前加载。
+- **正式包按第七节重出以后必须删掉这个补丁**，否则它会继续覆盖新包的数值。
+
+用法见脚本开头的说明。
