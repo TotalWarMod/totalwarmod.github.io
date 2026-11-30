@@ -531,11 +531,11 @@
       "status": "in_progress",
       "assignee": "你猜",
       "reporter": "雪月樱花",
-      "description": "玩家反馈：元末 1360 大理段氏的科技树失效，科技无法点击，导致回合无法推进（过不了回合）。现象：科技树界面全白、无从点击。核实（你猜，2026-11-30，只读查工坊第八轮 yuanmo.pack，SHA-256 前 16 位 CF61D5B8FA6A72DC）：段氏并不缺科技数据——technology_node_sets 里有 syv4_ym_techset_duan，technology_nodes 有 121 个节点（与其他 17 家相同），界面文件 sy_research_yuanmo_faction_duan.twui.xml 也在。对不上的是亚文化：段氏势力是 3k_dlc06_subculture_nanman（南蛮），而它的科技节点集写的是 3k_main_chinese；其他 17 家两边都是 3k_main_chinese，只有段氏不一致。推测这是科技树全白的根因（引擎按亚文化挑不到节点集），未实测。修法方向：只改段氏科技节点集那一行的亚文化，不动段氏势力本身（动势力会牵动兵种、建筑、外观）。已交 Gemini 核实原版南蛮势力科技的配法并出热修测试包，实测后再更新。",
-      "resolution": "",
+      "description": "玩家反馈：元末 1360 大理段氏的科技树失效，科技无法点击，导致回合无法推进（过不了回合）。现象：科技树界面全白、无从点击。核实（你猜，2026-11-30，只读查工坊第八轮 yuanmo.pack，SHA-256 前 16 位 CF61D5B8FA6A72DC）：段氏并不缺科技数据——technology_node_sets 里有 syv4_ym_techset_duan，technology_nodes 有 121 个节点（与其他 17 家相同），界面文件 sy_research_yuanmo_faction_duan.twui.xml 也在。对不上的是亚文化：段氏势力是 3k_dlc06_subculture_nanman（南蛮），而它的科技节点集写的是 3k_main_chinese；其他 17 家两边都是 3k_main_chinese，只有段氏不一致。推测这是科技树全白的根因（引擎按亚文化挑不到节点集），未实测。修法方向：只改段氏科技节点集那一行的亚文化，不动段氏势力本身（动势力会牵动兵种、建筑、外观）。已交 Gemini 核实原版南蛮势力科技的配法并出热修测试包，实测后再更新。实测（你猜，2026-12-01，1360 段氏新开局）：亚文化改为南蛮后，改革面板「军国经略·科技」正常显示根节点和 5 条分支，能点「研发」，连续结束 3 回合不卡、0 崩溃、0 报错，第 4 回合研究速率 110%→115%（根节点效果生效）；根因确认。生成器修复已提 PR Mod-Yuanmo#18：compile_trees.py 派系节点集改用势力自己的亚文化（原来写死汉），只影响段氏一家。另一个坑：补丁包若用和父包同名的表片段（!!!syv4_ym_trees）覆盖，游戏进主菜单前就崩，原表不改也崩；要用排在前面的新片段名只放改动行。",
+      "resolution": "已定位并实测：段氏科技节点集亚文化写死为汉、与势力的南蛮不匹配。修复见 PR Mod-Yuanmo#18（compile_trees.py 用势力自己的亚文化），待作者合并出包。",
       "screenshots": [],
       "createdAt": "2026-11-29",
-      "updatedAt": "2026-11-30"
+      "updatedAt": "2026-12-01"
     },
     {
       "id": "BUG-035",
