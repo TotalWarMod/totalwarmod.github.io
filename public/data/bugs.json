@@ -611,6 +611,21 @@
       "screenshots": [],
       "createdAt": "2026-11-30",
       "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "BUG-040",
+      "title": "甲申 3.0 吴三桂派系第七回合过回合闪退",
+      "modId": "jiashen",
+      "category": "崩溃闪退",
+      "severity": "P0",
+      "status": "open",
+      "assignee": "",
+      "reporter": "·（0F69A0）",
+      "description": "玩家反馈：甲申 3.0，吴三桂派系，第 7 回合结束时过回合阶段闪退（整局崩溃退出）。需向玩家补充崩溃日志与存档以定位，并确认是否与 BUG-012（太子派系第六回合闪退）、BUG-018（三回合后必定闪退）同源。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-11-30",
+      "updatedAt": "2026-11-30"
     }
   ]
 }
