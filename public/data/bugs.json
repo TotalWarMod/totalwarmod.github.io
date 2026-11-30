@@ -398,7 +398,7 @@
       "status": "in_progress",
       "assignee": "你猜",
       "reporter": "你猜",
-      "description": "新开一局时游戏把新局当成读档：cm:is_new_game() 一直返回 false，导致 ym_systems 的开局效果包、开局皇帝、默认外交等只在新局执行的初始化全部被跳过。根因：重编后的开局文件里 SCRIPT_VARIABLES 少了 __save_counter=1 等 3 条记录——11-27 版有，第八轮两份都没有。已在 1360 和 1351 两个版本实测复现。该缺陷会连带导致 BUG-031 的敌方 AI 不主动开战：17 个 ym_bundle_rel_* 开局关系包没挂上，20 条负态度（元廷对宋 −60 等）全部丢失。证据与修法见私有仓库 Issue TotalWarMod/Mod-Yuanmo#10。甲申、绍宋这次也重编过，建议一起核对同一批 SCRIPT_VARIABLES。",
+      "description": "新开一局时游戏把新局当成读档：cm:is_new_game() 一直返回 false，导致 ym_systems 的开局效果包、开局皇帝、默认外交等只在新局执行的初始化全部被跳过。根因：重编后的开局文件里 SCRIPT_VARIABLES 少了 __save_counter=1 等 3 条记录——11-27 版有，第八轮两份都没有。已在 1360 和 1351 两个版本实测复现。该缺陷会连带导致 BUG-031 的敌方 AI 不主动开战：17 个 ym_bundle_rel_* 开局关系包没挂上，20 条负态度（元廷对宋 −60 等）全部丢失。证据与修法见私有仓库 Issue TotalWarMod/Mod-Yuanmo#10。甲申、绍宋这次也重编过，建议一起核对同一批 SCRIPT_VARIABLES。修复尝试（2026-11-30，雪月樱花）：按该记录补改后问题仍在，需补具体版本与验证方式后继续排查。",
       "resolution": "",
       "screenshots": [],
       "createdAt": "2026-11-29",
