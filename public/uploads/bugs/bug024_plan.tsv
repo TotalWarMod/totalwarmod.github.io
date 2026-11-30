@@ -41,6 +41,7 @@ shaosong_xijun_buren	西军步人甲	宋	inf_spr	4	近防	26	36	是
 shaosong_xijun_buren	西军步人甲	宋	inf_spr	4	士气	38	44	是	
 shaosong_xijun_buren	西军步人甲	宋	inf_spr	4	造价	842	960	是	
 shaosong_xijun_buren	西军步人甲	宋	inf_spr	4	维护	200	245	是	
+shaosong_xijun_buren	西军步人甲	宋	inf_spr	4	近战兵器	3k_main_unit_1h175_spear	3k_ytr_unit_1h175_spear_elite	是	
 shaosong_xijun_shenbi	西军神臂弓	宋	inf_mis	3	近防	7	16	是	
 shaosong_xijun_shenbi	西军神臂弓	宋	inf_mis	3	士气	34	33	是	
 shaosong_xijun_shenbi	西军神臂弓	宋	inf_mis	3	造价	540	680	是	
@@ -148,6 +149,7 @@ shaosong_yuying_tuqi	选锋突骑	宋	cav_mel	4	冲锋	165	195	是
 shaosong_yuying_tuqi	选锋突骑	宋	cav_mel	4	士气	38	46	是	
 shaosong_yuying_tuqi	选锋突骑	宋	cav_mel	4	造价	1050	1260	是	
 shaosong_yuying_tuqi	选锋突骑	宋	cav_mel	4	维护	297	320	是	
+shaosong_yuying_tuqi	选锋突骑	宋	cav_mel	4	近战兵器	3k_main_unit_1h095_sword_single_edge	3k_main_unit_1h095_sword_single_edge_elite	是	
 shaosong_yuying_jiaqi	御营甲骑	宋	cav_shk	5	近防	12	36	是	
 shaosong_yuying_jiaqi	御营甲骑	宋	cav_shk	5	冲锋	250	320	是	
 shaosong_yuying_jiaqi	御营甲骑	宋	cav_shk	5	士气	46	54	是	
@@ -163,6 +165,7 @@ shaosong_chixin	赤心骑	宋	cav_mel	5	冲锋	200	220	是
 shaosong_chixin	赤心骑	宋	cav_mel	5	士气	46	54	是	
 shaosong_chixin	赤心骑	宋	cav_mel	5	造价	1350	1600	是	
 shaosong_chixin	赤心骑	宋	cav_mel	5	维护	294	405	是	
+shaosong_chixin	赤心骑	宋	cav_mel	5	近战兵器	3k_main_unit_1h095_sword_single_edge	3k_main_unit_1h095_sword_single_edge_elite	是	
 shaosong_tongmian	铜面背嵬骑	宋	cav_shk	6	护甲	53	62	是	
 shaosong_tongmian	铜面背嵬骑	宋	cav_shk	6	近防	30	48	是	
 shaosong_tongmian	铜面背嵬骑	宋	cav_shk	6	冲锋	281	380	是	
@@ -178,6 +181,7 @@ shaosong_yue_qiangnu	长枪硬弩	宋	inf_spr	5	近防	35	46	是
 shaosong_yue_qiangnu	长枪硬弩	宋	inf_spr	5	士气	44	54	是	
 shaosong_yue_qiangnu	长枪硬弩	宋	inf_spr	5	造价	1350	1250	是	
 shaosong_yue_qiangnu	长枪硬弩	宋	inf_spr	5	维护	260	315	是	
+shaosong_yue_qiangnu	长枪硬弩	宋	inf_spr	5	近战兵器	3k_main_unit_1h175_spear	3k_ytr_unit_1h175_spear_elite	是	
 shaosong_yue_beiwei	背嵬甲骑	宋	cav_shk	6	护甲	53	62	是	
 shaosong_yue_beiwei	背嵬甲骑	宋	cav_shk	6	近防	28	48	是	
 shaosong_yue_beiwei	背嵬甲骑	宋	cav_shk	6	冲锋	260	380	是	
@@ -209,6 +213,7 @@ shaosong_liuqi_qinbing	亲兵第二指挥	宋	cav_shk	5	冲锋	256	320	是	护�
 shaosong_liuqi_qinbing	亲兵第二指挥	宋	cav_shk	5	士气	49	54	是	护甲按设计低于档位（名册：甲薄）
 shaosong_liuqi_qinbing	亲兵第二指挥	宋	cav_shk	5	造价	1350	1680	是	护甲按设计低于档位（名册：甲薄）
 shaosong_liuqi_qinbing	亲兵第二指挥	宋	cav_shk	5	维护	360	425	是	护甲按设计低于档位（名册：甲薄）
+shaosong_liuqi_qinbing	亲兵第二指挥	宋	cav_shk	5	近战兵器	3k_main_unit_1h175_spear	3k_ytr_unit_1h175_spear_elite	是	护甲按设计低于档位（名册：甲薄）
 shaosong_dangxiang_qing	党项轻骑	宋	cav_mel	3	近防	32	26		
 shaosong_dangxiang_qing	党项轻骑	宋	cav_mel	3	士气	40	38		
 shaosong_dangxiang_qing	党项轻骑	宋	cav_mel	3	造价	1100	980		
@@ -284,6 +289,7 @@ shaosong_guaizima	拐子马	金	cav_shk	5	冲锋	226	320	是
 shaosong_guaizima	拐子马	金	cav_shk	5	士气	46	54	是	
 shaosong_guaizima	拐子马	金	cav_shk	5	造价	1350	1680	是	
 shaosong_guaizima	拐子马	金	cav_shk	5	维护	360	425	是	
+shaosong_guaizima	拐子马	金	cav_shk	5	近战兵器	3k_main_unit_2h250_polearm_ji	3k_main_unit_2h250_polearm_ji_elite	是	
 shaosong_tiefutu	铁浮屠	金	cav_shk	6	近防	20	48	是	
 shaosong_tiefutu	铁浮屠	金	cav_shk	6	冲锋	287	380	是	
 shaosong_tiefutu	铁浮屠	金	cav_shk	6	士气	54	68	是	
@@ -481,6 +487,7 @@ shaosong_jin_guard_spear	合扎枪卫	金	inf_spr	5	护甲	45	53	是
 shaosong_jin_guard_spear	合扎枪卫	金	inf_spr	5	近防	35	46	是	
 shaosong_jin_guard_spear	合扎枪卫	金	inf_spr	5	造价	1000	1250	是	
 shaosong_jin_guard_spear	合扎枪卫	金	inf_spr	5	维护	265	315	是	
+shaosong_jin_guard_spear	合扎枪卫	金	inf_spr	5	近战兵器	3k_main_unit_1h175_spear	3k_ytr_unit_1h175_spear_elite	是	
 shaosong_xia_qiangwei	党项长枪卫	西夏	inf_pik	3	近防	6	24	是	
 shaosong_xia_qiangwei	党项长枪卫	西夏	inf_pik	3	士气	30	35	是	
 shaosong_xia_qiangwei	党项长枪卫	西夏	inf_pik	3	造价	600	720	是	
@@ -510,6 +517,7 @@ shaosong_xia_hujun	铁鹞护军	西夏	cav_mel	4	近防	19	34	是
 shaosong_xia_hujun	铁鹞护军	西夏	cav_mel	4	冲锋	156	195	是	
 shaosong_xia_hujun	铁鹞护军	西夏	cav_mel	4	士气	38	46	是	
 shaosong_xia_hujun	铁鹞护军	西夏	cav_mel	4	造价	1200	1260	是	
+shaosong_xia_hujun	铁鹞护军	西夏	cav_mel	4	近战兵器	3k_main_unit_1h095_sword_double_edge	3k_main_unit_1h095_sword_double_edge_elite	是	
 shaosong_song_zhou_dunqiang	州军盾枪手	宋	inf_spr	2	护甲	20	24	是	
 shaosong_song_zhou_dunqiang	州军盾枪手	宋	inf_spr	2	近防	12	20	是	
 shaosong_song_zhou_dunqiang	州军盾枪手	宋	inf_spr	2	士气	30	29	是	
@@ -643,6 +651,7 @@ ssf_pishi_woluduo	斡鲁朵宫卫骑	周边	cav_mel	4	近防	32	34
 ssf_pishi_woluduo	斡鲁朵宫卫骑	周边	cav_mel	4	士气	44	46		
 ssf_pishi_woluduo	斡鲁朵宫卫骑	周边	cav_mel	4	造价	1250	1260		
 ssf_pishi_woluduo	斡鲁朵宫卫骑	周边	cav_mel	4	维护	330	320		
+ssf_pishi_woluduo	斡鲁朵宫卫骑	周边	cav_mel	4	近战兵器	3k_main_unit_1h095_sword_single_edge	3k_main_unit_1h095_sword_single_edge_elite		
 ssf_liao_xiangding	戍堡乡丁	周边	inf_spr	1	护甲	18	16		
 ssf_liao_xiangding	戍堡乡丁	周边	inf_spr	1	近防	10	12		
 ssf_liao_shuzu	汉儿戍卒	周边	inf_mel	2	护甲	26	24		
@@ -708,6 +717,7 @@ ssf_tujue_ghulam	古拉姆甲骑	周边	cav_shk	4	冲锋	226	280
 ssf_tujue_ghulam	古拉姆甲骑	周边	cav_shk	4	士气	44	46		
 ssf_tujue_ghulam	古拉姆甲骑	周边	cav_shk	4	造价	1300	1320		
 ssf_tujue_ghulam	古拉姆甲骑	周边	cav_shk	4	维护	345	335		
+ssf_tujue_ghulam	古拉姆甲骑	周边	cav_shk	4	近战兵器	3k_main_unit_2h250_polearm_ji	3k_main_unit_2h250_polearm_ji_elite		
 ssf_tubo_mao	部族长矛	周边	inf_spr	1	造价	340	360		
 ssf_tubo_mao	部族长矛	周边	inf_spr	1	维护	90	95		
 ssf_tubo_shi	牧民投石	周边	inf_mis	1	近防	10	7		
@@ -803,6 +813,7 @@ ssf_gl_qinwei	鹰扬龙虎亲卫	周边	inf_mel	4	护甲	42	45
 ssf_gl_qinwei	鹰扬龙虎亲卫	周边	inf_mel	4	近防	40	42		
 ssf_gl_qinwei	鹰扬龙虎亲卫	周边	inf_mel	4	造价	980	960		
 ssf_gl_qinwei	鹰扬龙虎亲卫	周边	inf_mel	4	维护	260	245		
+ssf_gl_qinwei	鹰扬龙虎亲卫	周边	inf_mel	4	近战兵器	3k_main_unit_1h095_sword_single_edge	3k_main_unit_1h095_sword_single_edge_elite		
 ssf_gl_gongqi	高丽弓骑	周边	cav_mis	2	护甲	24	20		
 ssf_gl_gongqi	高丽弓骑	周边	cav_mis	2	近防	10	9		
 ssf_gl_gongqi	高丽弓骑	周边	cav_mis	2	冲锋	56	65		
@@ -817,6 +828,7 @@ ssf_gl_yingyang	鹰扬甲骑	周边	cav_mel	4	近防	30	34
 ssf_gl_yingyang	鹰扬甲骑	周边	cav_mel	4	士气	44	46		
 ssf_gl_yingyang	鹰扬甲骑	周边	cav_mel	4	造价	1250	1260		
 ssf_gl_yingyang	鹰扬甲骑	周边	cav_mel	4	维护	330	320		
+ssf_gl_yingyang	鹰扬甲骑	周边	cav_mel	4	近战兵器	3k_main_unit_1h095_sword_single_edge	3k_main_unit_1h095_sword_single_edge_elite		
 ssf_gl_sengtu	随院僧徒	周边	inf_mel	2	护甲	20	24		
 ssf_gl_sengtu	随院僧徒	周边	inf_mel	2	近防	20	24		
 ssf_gl_sengtu	随院僧徒	周边	inf_mel	2	士气	32	29		
@@ -876,6 +888,7 @@ ssf_wa_dayoroi	大铠骑射武者	周边	cav_mis	4	维护	320	310	是
 ssf_wa_ienoko	家子郎等	周边	inf_mel	4	护甲	40	45		
 ssf_wa_ienoko	家子郎等	周边	inf_mel	4	近防	38	42		
 ssf_wa_ienoko	家子郎等	周边	inf_mel	4	维护	255	245		
+ssf_wa_ienoko	家子郎等	周边	inf_mel	4	近战兵器	3k_main_unit_1h095_sword_single_edge	3k_main_unit_1h095_sword_single_edge_elite		
 ssf_wa_shenren	神人·寄人	周边	inf_spr	1	护甲	12	16		
 ssf_wa_shenren	神人·寄人	周边	inf_spr	1	近防	11	12		
 ssf_wa_shenren	神人·寄人	周边	inf_spr	1	造价	300	360		
@@ -1001,6 +1014,7 @@ ssf_khmer_wangwei	王卫	周边	inf_mel	4	近防	32	42	是
 ssf_khmer_wangwei	王卫	周边	inf_mel	4	士气	42	44	是	
 ssf_khmer_wangwei	王卫	周边	inf_mel	4	造价	900	960	是	
 ssf_khmer_wangwei	王卫	周边	inf_mel	4	维护	240	245	是	
+ssf_khmer_wangwei	王卫	周边	inf_mel	4	近战兵器	3k_ytr_unit_dw095_sword_single_edge	3k_ytr_unit_dw095_sword_single_edge_elite	是	
 ssf_champa_qiang	占城枪兵	周边	inf_pik	1	近防	12	10		
 ssf_champa_qiang	占城枪兵	周边	inf_pik	1	造价	360	350		
 ssf_champa_qiang	占城枪兵	周边	inf_pik	1	维护	95	90		
@@ -1044,6 +1058,7 @@ ssf_pagan_jingqi	王军精骑	周边	cav_shk	4	近防	30	24
 ssf_pagan_jingqi	王军精骑	周边	cav_shk	4	士气	44	46		
 ssf_pagan_jingqi	王军精骑	周边	cav_shk	4	造价	1200	1320		
 ssf_pagan_jingqi	王军精骑	周边	cav_shk	4	维护	320	335		
+ssf_pagan_jingqi	王军精骑	周边	cav_shk	4	近战兵器	3k_main_unit_2h250_polearm_ji	3k_main_unit_2h250_polearm_ji_elite		
 ssf_tai_maoqiang	勐兵长矛	周边	inf_spr	1	护甲	18	16		
 ssf_tai_maoqiang	勐兵长矛	周边	inf_spr	1	近防	10	12		
 ssf_tai_zhuqiang	竹枪伏兵	周边	inf_spr	1	护甲	12	16		
@@ -1098,17 +1113,24 @@ ssf_malay_gangzhu	港主卫士	周边	inf_mel	3	近防	30	32
 ssf_malay_gangzhu	港主卫士	周边	inf_mel	3	造价	760	740		
 ssf_malay_gangzhu	港主卫士	周边	inf_mel	3	维护	200	190		
 shaosong_jinjun_gongqi	禁军马军弓骑	宋	cav_mis	3	近防	20	13		
+shaosong_chuan_jiashi	川峡步人甲士	周边	inf_spr	4	近战兵器	3k_main_unit_1h175_spear	3k_ytr_unit_1h175_spear_elite		
 shaosong_chuan_nu	川峡神臂弩手	周边	inf_mis	4	近防	24	21		
+shaosong_dn_buren	江宁步人甲卫	宋	inf_spr	4	近战兵器	3k_main_unit_1h175_spear	3k_ytr_unit_1h175_spear_elite		
 shaosong_dn_zhedongnu	浙东强弩军	宋	inf_mis	4	近防	24	21		
+shaosong_yy_zhongqiang	御营步人甲重枪	宋	inf_spr	5	近战兵器	3k_main_unit_1h175_spear	3k_ytr_unit_1h175_spear_elite		
 shaosong_yy_kedi	御营克敌弩手	宋	inf_mis	5	近防	34	26	是	
 shaosong_chixin_gongqi	赤心游射骑	宋	cav_mis	5	近防	36	21	是	
 shaosong_liumin_gong	河阴义勇弓手	宋	inf_mis	1	近防	8	7		
+shaosong_dj_tiejia	留守司铁甲枪手	宋	inf_spr	4	近战兵器	3k_main_unit_1h175_spear	3k_ytr_unit_1h175_spear_elite		
 shaosong_dj_shenbi	东京守城神臂弩	宋	inf_mis	4	近防	24	21		
 shaosong_xijun_gongqi	西军铁甲弓骑	宋	cav_mis	4	近防	28	17	是	
 shaosong_bazi_nu	八字军山寨强弩	宋	inf_mis	4	近防	24	21		
 shaosong_sl_shenbi	陕州神臂死士	宋	inf_mis	4	近防	24	21		
+shaosong_bohai_zhongjia	渤海重甲步卒	金	inf_mel	4	近战兵器	3k_main_unit_1h095_axe	3k_main_unit_1h095_axe_elite		
 shaosong_guaizi_qingyi	拐子马轻翼骑	金	cav_mis	5	近防	36	21	是	
+shaosong_gz_huining	会宁府步甲卫	金	inf_spr	4	近战兵器	3k_main_unit_1h175_spear	3k_ytr_unit_1h175_spear_elite		
 shaosong_gz_shediao	女真射雕手	金	cav_mis	5	近防	36	21	是	
+shaosong_gz_zongshiqi	上京宗室轻骑	金	cav_shk	4	近战兵器	3k_main_unit_1h175_spear	3k_ytr_unit_1h175_spear_elite		
 shaosong_jin_hezha_tieqi	合扎猛安铁骑	金	cav_shk	6	近防	38	48	是	
 shaosong_jin_yulin_zhonggong	国主护驾重弓卫	金	inf_mis	6	近防	44	30	是	
 shaosong_xilu_zhonggong	西路军重弓步卫	金	inf_mis	5	近防	34	26	是	
@@ -1117,22 +1139,30 @@ shaosong_xilu_youqi	娄室重箭游骑	金	cav_mis	5	近防	36	21	是
 shaosong_xilu_tieqi	西朝廷合扎铁骑	金	cav_shk	6	近防	38	48	是	
 shaosong_dl_chongfengqi	东路军冲锋长枪骑	金	cav_shk	5	近防	30	36		
 shaosong_dl_guaizijing	兀术拐子精骑	金	cav_shk	5	近防	30	36		
+shaosong_dl_guaizijing	兀术拐子精骑	金	cav_shk	5	近战兵器	3k_main_unit_2h250_polearm_ji	3k_main_unit_2h250_polearm_ji_elite		
 shaosong_dl_gongqi	东路军披甲弓骑	金	cav_mis	4	近防	28	17	是	
+shaosong_dl_duhe	燕京渡河死士	金	inf_mel	5	近战兵器	3k_main_unit_1h095_axe	3k_main_unit_1h095_axe_elite		
 shaosong_xia_toushi	贺兰山投石手	西夏	inf_mis	1	近防	8	7		
 shaosong_xia_jj_shenbi	监军司神臂弩	西夏	inf_mis	4	近防	24	21		
 shaosong_xia_jj_zhonggong	监军司重弓手	西夏	inf_mis	4	近防	24	21		
 shaosong_xia_jj_gongqi	监军司轻弓骑	西夏	cav_mis	3	近防	20	13		
 shaosong_xia_guazhou_gongqi	瓜州回鹘弓骑	西夏	cav_mis	3	近防	20	13		
 shaosong_xia_tuodui	河西驼队游骑	西夏	cav_mis	2	近防	14	9		
+shaosong_xia_houzi_qiang	瘊子甲长枪卫	西夏	inf_spr	5	近战兵器	3k_main_unit_1h175_spear	3k_ytr_unit_1h175_spear_elite		
 shaosong_xia_houzi_nu	瘊子甲强弩卫	西夏	inf_mis	5	近防	34	26	是	
 shaosong_xia_wm_qiangqi	嵬名宗室枪骑	西夏	cav_shk	5	近防	30	36		
 shaosong_xia_qs_gongqi	擒生军重弓骑	西夏	cav_mis	4	近防	28	17	是	
 shaosong_xia_jp_nu	御帐金甲弩卫	西夏	inf_mis	5	近防	34	26	是	
 shaosong_ll_gong	绿林猎弓手	宋	inf_mis	1	近防	8	7		
 shaosong_cm_gongqi	绿林弓骑	宋	cav_mis	2	近防	14	9		
+shaosong_cm_jingqi	绿林精锐突骑	宋	cav_shk	4	近战兵器	3k_main_unit_2h250_polearm_ji	3k_main_unit_2h250_polearm_ji_elite		
 shaosong_zh_shenbi	簪花神臂弩卫	宋	inf_mis	5	近防	34	26	是	
+shaosong_dt_dengchuan	车船铁甲登船卒	宋	inf_mel	4	近战兵器	3k_main_unit_1h095_axe	3k_main_unit_1h095_axe_elite		
+shaosong_dt_huangzuo	黄佐破阵大矛手	宋	inf_pik	4	近战兵器	3k_main_unit_2h250_polearm_ji	3k_main_unit_2h250_polearm_ji_elite		
 shaosong_dt_tieqi	楚王铁骑卫队	宋	cav_shk	5	近防	30	36		
+shaosong_dt_tieqi	楚王铁骑卫队	宋	cav_shk	5	近战兵器	3k_main_unit_1h175_spear	3k_ytr_unit_1h175_spear_elite		
 shaosong_xn_shangong	西南山弓手	周边	inf_mis	1	近防	8	7		
+shaosong_dl_tiejiaqiang	大理铁甲枪卫	周边	inf_spr	4	近战兵器	3k_main_unit_1h175_spear	3k_ytr_unit_1h175_spear_elite		
 shaosong_dl_zhongnu	大理重弩手	周边	inf_mis	4	近防	24	21		
 shaosong_jz_zhongnu	李朝禁军重弩	周边	inf_mis	4	近防	24	21		
 ssf_mumin_biaoqiangqi	牧民标枪骑	周边	cav_mis	1	近防	10	7		
@@ -1144,25 +1174,46 @@ ssf_gl_zhongnu	开京重弩手	周边	inf_mis	4	近防	24	21
 ssf_gl_zhonggongqi	别武班重弓骑	周边	cav_mis	3	近防	20	13		
 ssf_wa_toushi	杂兵投石手	周边	inf_mis	1	近防	8	7		
 ssf_wa_ou_lieqi	奥州骑马猎手	周边	cav_mis	3	近防	20	13		
+shaosong_banzhi_qiang	御前班直长枪卫	宋	inf_spr	4	近战兵器	3k_main_unit_1h175_spear	3k_ytr_unit_1h175_spear_elite		
 shaosong_banzhi_nu	御前班直神臂卫	宋	inf_mis	5	近防	34	26	是	
 shaosong_chixin_tanma	辽东赤心探马	宋	cav_mis	4	近防	28	17	是	
+shaosong_hanjia_qingqi	韩家背嵬轻骑	宋	cav_mel	5	近战兵器	3k_main_unit_1h095_sword_single_edge	3k_main_unit_1h095_sword_single_edge_elite		
+shaosong_hanjia_bu	韩家背嵬步卒	宋	inf_mel	5	近战兵器	3k_main_unit_1h095_sword_single_edge	3k_main_unit_1h095_sword_single_edge_elite		
 shaosong_cuipian_shenbi	摧偏神臂手	宋	inf_mis	5	近防	34	26	是	
+shaosong_zhang_qiang	张家步军枪卫	宋	inf_spr	4	近战兵器	3k_main_unit_1h175_spear	3k_ytr_unit_1h175_spear_elite		
+shaosong_zhang_daodun	张家背嵬刀盾	宋	inf_mel	5	近战兵器	3k_main_unit_1h095_sword_single_edge	3k_main_unit_1h095_sword_single_edge_elite		
+shaosong_dj_daodun	留守司铁甲刀盾	宋	inf_mel	4	近战兵器	3k_main_unit_1h095_sword_single_edge	3k_main_unit_1h095_sword_single_edge_elite		
+shaosong_yue_tabai	岳家踏白枪手	宋	inf_spr	4	近战兵器	3k_main_unit_1h175_spear	3k_ytr_unit_1h175_spear_elite		
+shaosong_yue_youyi	岳家游奕轻骑	宋	cav_mel	5	近战兵器	3k_main_unit_1h095_sword_single_edge	3k_main_unit_1h095_sword_single_edge_elite		
 shaosong_yue_gongqi	岳家背嵬弓骑	宋	cav_mis	5	近防	36	21	是	
 shaosong_yue_qiangqi	岳家背嵬枪骑	宋	cav_shk	5	近防	30	36		
+shaosong_xijun_diezhen	尧山叠阵重盾	宋	inf_spr	5	近战兵器	3k_main_unit_1h175_spear	3k_ytr_unit_1h175_spear_elite		
+shaosong_liuqi_bu	顺昌步甲卫	宋	inf_mel	4	近战兵器	3k_main_unit_1h095_sword_single_edge	3k_main_unit_1h095_sword_single_edge_elite		
 shaosong_liuqi_nu	顺昌神臂弩	宋	inf_mis	4	近防	24	21		
 shaosong_quduan_gongqi	曲端直属弓骑	宋	cav_mis	5	近防	36	21	是	
 shaosong_gz_lieqi	白山完颜猎骑	金	cav_mis	2	近防	14	9		
 shaosong_gz_hugong	会宁虎卫弓手	金	inf_mis	4	近防	24	21		
+shaosong_gz_hz_maqi	上京合扎马军	金	cav_mel	4	近战兵器	3k_main_unit_1h095_sword_single_edge	3k_main_unit_1h095_sword_single_edge_elite		
 shaosong_gz_hz_qingqi	合扎先锋轻骑	金	cav_shk	5	近防	30	36		
+shaosong_gz_hz_bu	合扎铁甲步卫	金	inf_mel	5	近战兵器	3k_main_unit_1h095_sword_single_edge	3k_main_unit_1h095_sword_single_edge_elite		
 shaosong_gz_hg_gong	护驾硬弓手	金	inf_mis	4	近防	24	21		
 shaosong_gz_hg_tie	护驾铁弓手	金	inf_mis	5	近防	34	26	是	
+shaosong_gz_hg_dun	护驾重盾卫	金	inf_spr	5	近战兵器	3k_main_unit_1h175_spear	3k_ytr_unit_1h175_spear_elite		
 shaosong_xl_ls_qingqi	娄室前哨轻骑	金	cav_mis	2	近防	14	9		
 shaosong_xl_ls_gongqi	娄室重甲弓骑	金	cav_mis	4	近防	28	17	是	
+shaosong_xl_hz_qiang	西朝廷亲卫枪阵	金	inf_spr	5	近战兵器	3k_main_unit_1h175_spear	3k_ytr_unit_1h175_spear_elite		
 shaosong_xl_hz_gong	西朝廷护帅弓卫	金	inf_mis	5	近防	34	26	是	
 shaosong_xl_hz_fudui	西朝廷铁骑副队	金	cav_shk	5	近防	30	36		
+shaosong_dl_yan_fudun	兀术破栅斧盾	金	inf_mel	4	近战兵器	3k_main_unit_1h095_axe	3k_main_unit_1h095_axe_elite		
+shaosong_dl_tft_xiama	铁浮屠下马重步	金	inf_mel	5	近战兵器	3k_main_unit_1h095_sword_single_edge	3k_main_unit_1h095_sword_single_edge_elite		
 shaosong_dl_tft_gongqi	铁浮屠护翼弓骑	金	cav_mis	5	近防	36	21	是	
 shaosong_dl_tft_yubei	铁浮屠预备铁骑	金	cav_shk	5	近防	30	36		
+shaosong_dn_maqi	制置司亲卫马军	宋	cav_mel	5	近战兵器	3k_main_unit_1h095_sword_single_edge	3k_main_unit_1h095_sword_single_edge_elite		
+shaosong_dn_mz_qiang	建康重盾枪卫	宋	inf_spr	4	近战兵器	3k_main_unit_1h175_spear	3k_ytr_unit_1h175_spear_elite		
+shaosong_bazi_dunqiang	八字军盾枪卫	宋	inf_spr	4	近战兵器	3k_main_unit_1h175_spear	3k_ytr_unit_1h175_spear_elite		
 shaosong_bazi_gongqi	八字军弓骑	宋	cav_mis	4	近防	28	17	是	
+shaosong_bazi_zhongdao	八字军重甲刀盾	宋	inf_mel	5	近战兵器	3k_main_unit_1h095_sword_single_edge	3k_main_unit_1h095_sword_single_edge_elite		
 shaosong_bazi_shenbiwei	八字军神臂亲卫	宋	inf_mis	5	近防	34	26	是	
 shaosong_sl_zhongnu	砥柱重弩营	宋	inf_mis	4	近防	24	21		
+shaosong_sl_tiebi	砥柱铁壁枪卫	宋	inf_spr	5	近战兵器	3k_main_unit_1h175_spear	3k_ytr_unit_1h175_spear_elite		
 shaosong_sl_jiaqi	陕州死战甲骑	宋	cav_shk	5	近防	30	36		
