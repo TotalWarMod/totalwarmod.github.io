@@ -596,6 +596,21 @@
       "screenshots": [],
       "createdAt": "2026-11-30",
       "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "BUG-039",
+      "title": "元末朱元璋限量精锐骑兵数值偏低，伤害不如不限量骑兵",
+      "modId": "yuanmo",
+      "category": "数值平衡",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "杰洛特",
+      "description": "玩家反馈：元末朱元璋派系的特殊限量骑兵数值偏低，伤害还不如不限量的普通骑兵。需核对限量（cap > 0）骑兵的攻防、冲锋与武器伤害是否低于同档不限量兵种——限量兵本该更强，现在反过来，属于梯队与限量强度的设计问题。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-11-30",
+      "updatedAt": "2026-11-30"
     }
   ]
 }
