@@ -317,21 +317,6 @@
       "updatedAt": "2026-11-28"
     },
     {
-      "id": "BUG-022",
-      "title": "正式版有将领互相厌恶，测试版没有（待确认是否正常）",
-      "modId": "all",
-      "category": "其他",
-      "severity": "P2",
-      "status": "open",
-      "assignee": "",
-      "reporter": "雪月樱花",
-      "description": "玩家反馈：正式版里存在将领互相厌恶（关系特性），测试版里没有。需确认是版本差异（特性表或关系生成被改动）还是正常现象；确认后再决定是否回补该机制。",
-      "resolution": "",
-      "screenshots": [],
-      "createdAt": "2026-11-28",
-      "updatedAt": "2026-11-28"
-    },
-    {
       "id": "BUG-023",
       "title": "元末朱元璋派系将领容易叛逃（已提修复 PR #17）",
       "modId": "yuanmo",
