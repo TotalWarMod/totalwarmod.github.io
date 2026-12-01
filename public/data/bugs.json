@@ -746,6 +746,21 @@
       "screenshots": [],
       "createdAt": "2026-12-01",
       "updatedAt": "2026-12-01"
+    },
+    {
+      "id": "BUG-050",
+      "title": "绍宋：将领点「阵型」技能后曲部不生效，只有将领本人生效",
+      "modId": "shaosong",
+      "category": "技能树与数值",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：绍宋里将领点了「阵型」类技能后，曲部（麾下部队）不生效——部队数值没有任何变化，只有将领本人有阵型；将领技能栏里能看到已点的阵型。需检查阵型技能的生效范围（是否只挂在将领身上、没下发到其部队）以及部队属性加成的绑定方式。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-01",
+      "updatedAt": "2026-12-01"
     }
   ]
 }
