@@ -791,6 +791,21 @@
       "screenshots": [],
       "createdAt": "2026-12-01",
       "updatedAt": "2026-12-01"
+    },
+    {
+      "id": "BUG-053",
+      "title": "元末朱元璋机制：积粮卡在 10 上限不动，导致无法正常称帝",
+      "modId": "yuanmo",
+      "category": "其他",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：元末 1360 朱元璋派系的「积粮」资源卡在 10 上限不再增长，导致无法正常完成称帝流程。需检查积粮的产出与上限逻辑（是上限被设成 10、还是产出/结算卡住），以及称帝条件的判定是否依赖积粮达标。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-01",
+      "updatedAt": "2026-12-01"
     }
   ]
 }
