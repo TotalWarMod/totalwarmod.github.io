@@ -866,6 +866,21 @@
       "screenshots": [],
       "createdAt": "2026-12-01",
       "updatedAt": "2026-12-01"
+    },
+    {
+      "id": "BUG-058",
+      "title": "绍宋 13 回合后过回合时间暴涨（从不到半分钟到约 3 分钟）",
+      "modId": "shaosong",
+      "category": "其他",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：绍宋开局过回合不到半分钟，13 回合以后每次过回合要三分钟左右，速度大幅下降。需排查 AI 势力数量增长、每回合累积的脚本计算、外交/事件列表膨胀、存档体积增长或内存占用等因素；建议提供 13 回合前后的日志与存档做对比。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-01",
+      "updatedAt": "2026-12-01"
     }
   ]
 }
