@@ -806,6 +806,21 @@
       "screenshots": [],
       "createdAt": "2026-12-01",
       "updatedAt": "2026-12-01"
+    },
+    {
+      "id": "BUG-054",
+      "title": "绍宋 T3「兀术狼牙棒」数值与价格过强，和 T5「铁浮屠重锤」差距过小",
+      "modId": "shaosong",
+      "category": "数值平衡",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：绍宋 T3 的「兀术狼牙棒」数据和价格都过强，与 T5 的「铁浮屠重锤」差距有限，建议削弱。需对照同档兵种与 T5 基准，核对攻防、武器伤害、造价与维护；与 BUG-041（铁浮屠重锤卫 T5 却按轻甲、数值偏低）一并看，两条叠加后 T3 与 T5 的梯度几乎消失。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-01",
+      "updatedAt": "2026-12-01"
     }
   ]
 }
