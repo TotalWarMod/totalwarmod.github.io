@@ -836,6 +836,21 @@
       "screenshots": [],
       "createdAt": "2026-12-01",
       "updatedAt": "2026-12-01"
+    },
+    {
+      "id": "BUG-056",
+      "title": "绍宋西夏 AI 强度不足：开局早期就被其他 AI 灭掉（测试组与外群都反馈）",
+      "modId": "shaosong",
+      "category": "其他",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：绍宋的西夏势力 AI 强度不足，测试组与外群都反馈它在开局早期就被其他 AI 解决掉。需检查西夏的 AI 人设与难度档、开局军队与外交处境（是否四面受敌、兵力过弱），并对照金/宋的 AI 强度。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-01",
+      "updatedAt": "2026-12-01"
     }
   ]
 }
