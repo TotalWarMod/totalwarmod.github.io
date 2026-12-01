@@ -896,6 +896,21 @@
       "screenshots": [],
       "createdAt": "2026-12-01",
       "updatedAt": "2026-12-01"
+    },
+    {
+      "id": "BUG-060",
+      "title": "绍宋 AI 整体强度不足（外群与测试组均反馈，需要加强）",
+      "modId": "shaosong",
+      "category": "其他",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：绍宋 AI 整体强度不足——外群反馈，项目组测试也发现同样问题，需要加强 AI。需检查 AI 难度参数、战役 AI 行为（是否主动进攻、是否发展经济与招兵）；BUG-056（西夏 AI 早期被灭）可视为本条的局部案例，BUG-059（宋十回合收完附庸）是相反的异常，两条一起看才能判断 AI 参数是否整体失衡。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-01",
+      "updatedAt": "2026-12-01"
     }
   ]
 }
