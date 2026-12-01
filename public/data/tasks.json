@@ -225,7 +225,7 @@
       "priority": "P0",
       "assignee": "",
       "assignees": [],
-      "description": "跟进玩家测试反馈（朝廷、天命、国策、双轨事件、永远保留太子线等），使用 Agent 定位 lua_mod_log.txt 并原位热修。",
+      "description": "跟进玩家测试反馈（朝廷、天命、国策、双轨事件、永远保留太子线等），使用 Agent 定位 lua_mod_log.txt 并原位热修。12-01 发出第二轮元末群测包，请群友反馈：A 通用四件套：热修 v1、去魔幻甲 v1、分封复省 v9、段氏科技修复；B 1351 1.1 候选 RC3：40 条史事全配画，结局短片重新接上。重点收集：攻城第 4 张卡的效果、附庸迷雾对不对、史事画有没有问题、结局短片能不能播放。",
       "skillDocHint": "TotalWarModSkill/lessons/26-Lua脚本避坑与存档安全.md",
       "createdBy": "WhileBug",
       "updatedAt": "2026-11-27"
