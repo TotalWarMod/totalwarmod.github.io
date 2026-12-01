@@ -821,6 +821,21 @@
       "screenshots": [],
       "createdAt": "2026-12-01",
       "updatedAt": "2026-12-01"
+    },
+    {
+      "id": "BUG-055",
+      "title": "绍宋金将「斡本」地图模型膝盖缺失",
+      "modId": "shaosong",
+      "category": "其他",
+      "severity": "P2",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：绍宋金国将领「斡本」的地图模型（战役地图上的人物模型）膝盖部分缺失，属于模型缺件/破面。需检查他的外观定义（chosen body / 衣甲槽）与身体模型文件，补齐腿部部件或换用完整身体。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-01",
+      "updatedAt": "2026-12-01"
     }
   ]
 }
