@@ -731,6 +731,21 @@
       "screenshots": [],
       "createdAt": "2026-12-01",
       "updatedAt": "2026-12-01"
+    },
+    {
+      "id": "BUG-049",
+      "title": "绍宋热补丁更新后技能 UI 错误：技能树最上面两个被遮挡、无法使用",
+      "modId": "shaosong",
+      "category": "技能树与UI",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：绍宋今天（2026-12-01）热补丁更新后出现技能 UI 错误——技能树最上面两个技能被遮挡、点不到。疑与热补丁改动了技能面板或技能树布局有关，需对照补丁前后版本确认是哪项改动引入（可能与绍宋开局自动加点补丁 shaosong_skill_auto_alloc / TASK-21 相关，未证实）。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-01",
+      "updatedAt": "2026-12-01"
     }
   ]
 }
