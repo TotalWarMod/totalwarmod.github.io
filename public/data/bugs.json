@@ -731,6 +731,21 @@
       "screenshots": [],
       "createdAt": "2026-12-01",
       "updatedAt": "2026-12-01"
+    },
+    {
+      "id": "BUG-048",
+      "title": "元末朱元璋派系技能显示异常（具体现象待补）",
+      "modId": "yuanmo",
+      "category": "技能树与UI",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：元末 1360 朱元璋派系的技能显示有问题。具体现象待补——是技能名/说明文本乱码、图标错误、还是节点排布超出面板（类 BUG-007）尚未确认。需补充截图或受影响技能名后再定位。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-01",
+      "updatedAt": "2026-12-01"
     }
   ]
 }
