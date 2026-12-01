@@ -915,17 +915,17 @@
     {
       "id": "BUG-061",
       "title": "大地图多个城市模型未加载（辽州、泽州、卫州、真定府、朔州、蔚州、平阳府等）",
-      "modId": "all",
+      "modId": "shaosong",
       "category": "大地图与寻路",
       "severity": "P1",
       "status": "open",
       "assignee": "",
       "reporter": "柒柒",
-      "description": "玩家反馈：大地图上很多城市模型没有加载，包括但不限于——泽潞的辽州、泽州，相州的卫州，真定的真定府，雁门的朔州（原文「塑州」），云中的蔚州，河中的平阳府。需检查这些城池的 settlement 模型与地图数据（城块、地区键、模型路径）的对应关系，确认是模型缺失、路径写错，还是新地图数据未登记。",
+      "description": "玩家反馈：大地图上很多城市模型没有加载，包括但不限于——泽潞的辽州、泽州，相州的卫州，真定的真定府，雁门的朔州（原文「塑州」），云中的蔚州，河中的平阳府。需检查这些城池的 settlement 模型与地图数据（城块、地区键、模型路径）的对应关系，确认是模型缺失、路径写错，还是新地图数据未登记。【12-02 离线分析（你猜）】报告里的「省+城」只在绍宋里全部对得上，判断是绍宋的问题，modId 由 all 改为 shaosong：泽潞=3k_main_province_shangdang（辽州 3k_main_shangdang_resource_1、泽州 3k_dlc06_shangdang_resource_2），相州·卫州 3k_main_weijun_resource_1，真定·真定府 3k_main_zhongshan_resource_1，雁门·朔州 3k_main_yanmen_resource_1，云中·蔚州 3k_main_daijun_resource_1，河中·平阳府 3k_dlc06_hedong_resource_2。元末没有卫州、蔚州、平阳府这些城名；元末工坊包里这 7 格的城块、布局（settlement_land_layout_b）、旋转都齐。共同点：7 个全是资源点，6 个开局归金（西路军 5、东路军 1），卫州归两河义军。推测（未验证）：金的亚文化下资源点建筑没有大地图模型。请绍宋这边核对金国势力的亚文化和资源点建筑链；也请报告人说明这几城当时归谁，附截图。",
       "resolution": "",
       "screenshots": [],
       "createdAt": "2026-12-01",
-      "updatedAt": "2026-12-01"
+      "updatedAt": "2026-12-02"
     }
   ]
 }
