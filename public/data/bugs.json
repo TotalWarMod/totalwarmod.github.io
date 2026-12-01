@@ -881,6 +881,21 @@
       "screenshots": [],
       "createdAt": "2026-12-01",
       "updatedAt": "2026-12-01"
+    },
+    {
+      "id": "BUG-059",
+      "title": "AI 外交异常：十回合内宋就把周边小势力全收为附庸",
+      "modId": "shaosong",
+      "category": "其他",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：AI 之间的好感/外交判定疑似有问题——开局十回合内，宋就把附近小势力全部收为附庸，扩张速度明显异常。原因未定：可能是「行在」派系（南宋行在朝廷）的特例，也可能所有敌方 AI 都有此问题。需检查 AI 收附庸的好感门槛与 AI 外交行为参数；可能与 BUG-057（好感度数值异常）同源。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-01",
+      "updatedAt": "2026-12-01"
     }
   ]
 }
