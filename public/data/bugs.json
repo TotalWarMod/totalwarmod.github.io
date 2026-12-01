@@ -701,6 +701,21 @@
       "screenshots": [],
       "createdAt": "2026-12-01",
       "updatedAt": "2026-12-01"
+    },
+    {
+      "id": "BUG-046",
+      "title": "元末朱元璋派系点击「督抚」闪退（外群反馈，待测试）",
+      "modId": "yuanmo",
+      "category": "崩溃闪退",
+      "severity": "P0",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "外群玩家反馈：元末 1360 朱元璋派系点击「督抚」（总督/巡抚相关界面或功能）时闪退。目前只有这一条反馈，尚待项目组测试复现；复现时需要玩家补充版本、点击位置与崩溃日志。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-01",
+      "updatedAt": "2026-12-01"
     }
   ]
 }
