@@ -851,6 +851,21 @@
       "screenshots": [],
       "createdAt": "2026-12-01",
       "updatedAt": "2026-12-01"
+    },
+    {
+      "id": "BUG-057",
+      "title": "好感度异常：释放敌将后敌对势力好感暴涨，导致敌人全绿、友军全黄",
+      "modId": "all",
+      "category": "其他",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：好感度数值异常——释放敌将时对敌对势力的好感加成过大，导致敌对势力好感全绿、自家友军反而全黄。需检查释放将领事件的好感变动数值、外交关系上下限与符号方向，确认加成是否被放大或写反。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-01",
+      "updatedAt": "2026-12-01"
     }
   ]
 }
