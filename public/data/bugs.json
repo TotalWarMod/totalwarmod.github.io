@@ -776,6 +776,21 @@
       "screenshots": [],
       "createdAt": "2026-12-01",
       "updatedAt": "2026-12-01"
+    },
+    {
+      "id": "BUG-052",
+      "title": "绍宋厢军「范阳笠」从下方看是透明的",
+      "modId": "shaosong",
+      "category": "其他",
+      "severity": "P2",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：绍宋厢军佩戴的「范阳笠」从下方（仰视）看是透明的，只有从上方可见。典型单面模型问题——笠帽面片只做了外侧，需改成双面材质、补内衬或翻转/加厚面片。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-01",
+      "updatedAt": "2026-12-01"
     }
   ]
 }
