@@ -941,6 +941,21 @@
       "screenshots": [],
       "createdAt": "2026-12-02",
       "updatedAt": "2026-12-02"
+    },
+    {
+      "id": "BUG-064",
+      "title": "绍宋金军「久战乏力」事件第 30 回合就触发，需要延后",
+      "modId": "shaosong",
+      "category": "其他",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：金军的「久战乏力」事件在第 30 回合就触发，时机太早，需要延迟到更晚。需检查该事件的触发时间线与条件（回合数、势力状态），把触发点往后调。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
     }
   ]
 }
