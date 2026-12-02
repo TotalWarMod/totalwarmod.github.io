@@ -926,6 +926,21 @@
       "screenshots": [],
       "createdAt": "2026-12-02",
       "updatedAt": "2026-12-02"
+    },
+    {
+      "id": "BUG-063",
+      "title": "绍宋「签军枪手」破甲数据异常（近战破甲 41）",
+      "modId": "shaosong",
+      "category": "数值平衡",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：绍宋的「签军枪手」破甲数据异常——目前近战破甲 41，明显偏高，与同档枪手/其他兵种不匹配。需核对该兵种的武器破甲值与档位基准，确认是填错、还是被批量赋了错误数值。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
     }
   ]
 }
