@@ -723,7 +723,7 @@
       "modId": "shaosong",
       "category": "技能树与UI",
       "severity": "P1",
-      "status": "open",
+      "status": "resolved",
       "assignee": "",
       "reporter": "雪月樱花",
       "description": "玩家反馈：绍宋热补丁更新后出现技能 UI 错误——技能树最上面两个技能被遮挡、点不到。定位（雪月樱花 2026-12-01）：自动加点补丁更新时没有这个问题，是 AI 进攻性那次更新之后才出现的。需对照 AI 进攻性更新涉及的文件，确认是否一并改动了技能面板/技能树布局（可能与 BUG-031 的修复包同批）。",
