@@ -956,6 +956,21 @@
       "screenshots": [],
       "createdAt": "2026-12-02",
       "updatedAt": "2026-12-02"
+    },
+    {
+      "id": "BUG-065",
+      "title": "绍宋「天下局势」选好后保存退出会重新选择（进下回合后再退则不重选）",
+      "modId": "shaosong",
+      "category": "开局与存档",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：绍宋选好「天下局势」后，保存退出再读档会重新要求选择；如果先进入下一回合再退出，则不会重选。需检查该选择的记录时机（saved value 是否只在过回合后才写入）与开局流程的状态保存逻辑。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
     }
   ]
 }
