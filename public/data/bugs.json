@@ -1001,6 +1001,21 @@
       "screenshots": [],
       "createdAt": "2026-12-02",
       "updatedAt": "2026-12-02"
+    },
+    {
+      "id": "BUG-068",
+      "title": "绍宋檀州无法建造建筑",
+      "modId": "shaosong",
+      "category": "其他",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：绍宋的檀州不能建造建筑——建筑槽位点不了/无法建造。需检查檀州的建筑槽配置、地区键与建筑链，确认是槽位未定义、建筑前置条件缺失，还是该地区缺建造权限（可对照 BUG-011 甲申莱州第二槽位无法建造）。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
     }
   ]
 }
