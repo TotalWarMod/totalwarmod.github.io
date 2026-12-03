@@ -1091,6 +1091,21 @@
       "screenshots": [],
       "createdAt": "2026-12-02",
       "updatedAt": "2026-12-02"
+    },
+    {
+      "id": "BUG-074",
+      "title": "绍宋骑兵将领无法冲撞散开的步兵阵型（具体表现待补）",
+      "modId": "shaosong",
+      "category": "其他",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：绍宋的骑兵将领无法冲撞散开的步兵阵型（散兵/疏散阵），具体表现今晚补充。需检查骑兵冲锋对散阵的判定（是否被判定为无目标、未发生接触），以及将领本人冲撞与部队冲锋的差异；可与 BUG-062/BUG-054 的冲锋类问题一起看。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
     }
   ]
 }
