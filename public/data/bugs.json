@@ -1031,6 +1031,21 @@
       "screenshots": [],
       "createdAt": "2026-12-02",
       "updatedAt": "2026-12-02"
+    },
+    {
+      "id": "BUG-070",
+      "title": "甲申车营迅雷铳手没有弹丸和开火效果",
+      "modId": "jiashen",
+      "category": "动作与动画",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "Koch",
+      "description": "玩家反馈：甲申 1644 的车营迅雷铳手没有弹丸和开火效果——开火时看不到弹丸、也没有枪口特效。需检查该兵种的投射物定义（missile projectile）与开火特效挂接：可能是 projectile 未配、引用了不存在的弹丸，或特效/动作没绑上。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
     }
   ]
 }
