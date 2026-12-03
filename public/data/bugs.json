@@ -1076,6 +1076,21 @@
       "screenshots": [],
       "createdAt": "2026-12-02",
       "updatedAt": "2026-12-02"
+    },
+    {
+      "id": "BUG-073",
+      "title": "绍宋所有将领都能点出「夜战」，削弱水将后期价值",
+      "modId": "shaosong",
+      "category": "技能树与数值",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "外群反馈：绍宋里所有将领都能点出「夜战」技能，对战役影响偏大——夜战本应是水将（谋略/情报类）后期的核心价值，现在人人可点，降低了水将的含金量。需检查夜战在技能树里的开放范围（是否所有五行、所有将领都能点），并考虑限定给特定属性或特定将领线。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
     }
   ]
 }
