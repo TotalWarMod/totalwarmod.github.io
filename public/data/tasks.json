@@ -335,6 +335,21 @@
       "skillDocHint": "建模资产库 → 特殊名将头模 / 通用将领；Mod-Yuanmo#21",
       "createdBy": "你猜",
       "updatedAt": "2026-12-01"
+    },
+    {
+      "id": "TASK-23",
+      "title": "赵玖专属技能「龙纛冲阵」",
+      "modId": "shaosong",
+      "lineTag": "绍宋技能树 / 主角专属",
+      "category": "mechanics",
+      "status": "todo",
+      "priority": "P1",
+      "assignee": "",
+      "assignees": [],
+      "description": "为绍宋主角赵玖新增专属技能「龙纛冲阵」：以龙纛（帅旗）率军冲阵为核心效果。待定：具体数值（冲锋/士气/近战加成）、生效范围（本队/全军）、是否做成技能树节点或战场主动技能，以及特效/旗帜表现。先作为待办登记，等设计定稿再实现。",
+      "skillDocHint": "绍宋技能树与 sy_skill_* 定义；可参考 TASK-21 的自动加点补丁实现方式",
+      "createdBy": "WhileBug",
+      "updatedAt": "2026-12-02"
     }
   ]
 }
