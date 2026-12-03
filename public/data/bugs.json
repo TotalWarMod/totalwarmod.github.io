@@ -1061,6 +1061,21 @@
       "screenshots": [],
       "createdAt": "2026-12-02",
       "updatedAt": "2026-12-02"
+    },
+    {
+      "id": "BUG-072",
+      "title": "甲申「郑家黑人火枪队」模型不是黑人",
+      "modId": "jiashen",
+      "category": "其他",
+      "severity": "P2",
+      "status": "open",
+      "assignee": "",
+      "reporter": "Koch",
+      "description": "玩家反馈：甲申 1644 的「郑家黑人火枪队」兵种模型不是黑人——外观与兵种名不符。需检查该兵种的皮肤/头模贴图（是否误用了通用东亚肤色）与模型配置，换成对应的黑人外观。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
     }
   ]
 }
