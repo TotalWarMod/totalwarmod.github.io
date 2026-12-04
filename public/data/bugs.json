@@ -1241,6 +1241,21 @@
       "screenshots": [],
       "createdAt": "2026-12-04",
       "updatedAt": "2026-12-04"
+    },
+    {
+      "id": "BUG-083",
+      "title": "绍宋韩世忠是火将，技能树却全是水将技能",
+      "modId": "shaosong",
+      "category": "技能树与数值",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "杰洛特",
+      "description": "玩家反馈：绍宋的韩世忠定位是火将（火属性），但点开技能树发现全是水将（水属性）技能——五行属性与技能树绑错了。需检查该人物的五行属性与技能树 key 的绑定关系，确认是技能树挂错还是五行属性写错。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-04",
+      "updatedAt": "2026-12-04"
     }
   ]
 }
