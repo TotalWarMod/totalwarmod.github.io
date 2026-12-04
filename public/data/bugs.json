@@ -1196,6 +1196,21 @@
       "screenshots": [],
       "createdAt": "2026-12-03",
       "updatedAt": "2026-12-03"
+    },
+    {
+      "id": "BUG-080",
+      "title": "绍宋赵玖开局「厢军弓手」误用厢军弩手兵牌，定位也错成轻装弩步兵",
+      "modId": "shaosong",
+      "category": "其他",
+      "severity": "P2",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：绍宋赵玖开局的「厢军弓手」用的是「厢军弩手」的兵牌，且兵种定位写成轻装弩步兵——兵牌和定位都对错了兵种。需检查该兵种的兵牌图引用与定位/分类字段，改回弓手（轻装弓步兵）对应的兵牌与定位。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-03",
+      "updatedAt": "2026-12-03"
     }
   ]
 }
