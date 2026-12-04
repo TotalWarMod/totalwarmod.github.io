@@ -1226,6 +1226,21 @@
       "screenshots": [],
       "createdAt": "2026-12-04",
       "updatedAt": "2026-12-04"
+    },
+    {
+      "id": "BUG-082",
+      "title": "绍宋「铁浮屠重锤卫」名不副实：名字叫重锤卫，实际拿斧头，且设计表里查不到",
+      "modId": "shaosong",
+      "category": "其他",
+      "severity": "P2",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：游戏里的「铁浮屠重锤卫」名字是重锤卫，实际武器却拿斧头。另经核对：该兵种在 shaosong 设计表 units.tsv 里查不到，表里只有「铁浮屠」（T5 王牌骑兵，底版 ep_unit_fire_heavy_cataphracts，双手长枪 2h250_spear）。需确认这个兵种是生成时额外加的、还是旧名残留，并统一名字与武器（重锤卫该配锤，或改名）。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-04",
+      "updatedAt": "2026-12-04"
     }
   ]
 }
