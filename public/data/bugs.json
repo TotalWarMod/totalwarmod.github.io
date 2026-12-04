@@ -1166,6 +1166,21 @@
       "screenshots": [],
       "createdAt": "2026-12-03",
       "updatedAt": "2026-12-03"
+    },
+    {
+      "id": "BUG-078",
+      "title": "绍宋李彦仙 T5「铁壁枪卫」数据不如「步人家重枪」",
+      "modId": "shaosong",
+      "category": "数值平衡",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：绍宋李彦仙派系的 T5 专属单位「铁壁枪卫」数据不如「步人家重枪」（普通枪兵），限量/专属兵反而更弱。需对照两者的攻防、护甲、冲锋与造价/维护，把铁壁枪卫拉到 T5 该有的强度；同类倒挂见 BUG-062（金限量重箭）、BUG-054（兀术狼牙棒）、BUG-039（元末限量骑兵）。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-03",
+      "updatedAt": "2026-12-03"
     }
   ]
 }
