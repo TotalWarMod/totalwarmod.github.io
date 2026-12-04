@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>唐宋元明清 · 骑砍2甲胄装备包 v4 审阅图鉴</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="seal" aria-hidden="true">甲胄</span>
+        <div>
+          <h1>唐宋元明清 · 装备包 v4 实模审阅图鉴</h1>
+          <div class="brand-sub" id="buildMeta">加载数据中…</div>
+        </div>
+      </div>
+
+      <div class="dyn-switch" role="group" aria-label="朝代筛选" id="dynSwitch">
+        <button type="button" data-dyn="ALL" aria-pressed="true">全部</button>
+        <button type="button" data-dyn="唐" aria-pressed="false">唐</button>
+        <button type="button" data-dyn="宋" aria-pressed="false">宋</button>
+        <button type="button" data-dyn="元" aria-pressed="false">元</button>
+        <button type="button" data-dyn="明" aria-pressed="false">明</button>
+        <button type="button" data-dyn="清" aria-pressed="false">清</button>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" class="pill-btn" id="btnGoReviews" title="查看我的审阅记录">
+          <span class="dot"></span>
+          <span>已审阅 <strong id="reviewCount" class="num">0</strong></span>
+        </button>
+        <button type="button" class="btn ghost sm" id="btnExportJson">导出JSON</button>
+        <button type="button" class="btn ghost sm" id="btnImportJson">导入JSON</button>
+        <button type="button" class="btn primary sm" id="btnCopySummary">复制审阅清单</button>
+        <button type="button" class="btn icon sm" id="btnTheme" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+      </div>
+    </div>
+
+    <nav class="tabbar" role="tablist" id="tabbar">
+      <button type="button" role="tab" data-tab="sets" aria-selected="true">
+        🛡️ 整套穿搭 <span class="tab-badge num" id="badgeSets">0</span>
+      </button>
+      <button type="button" role="tab" data-tab="modules" aria-selected="false">
+        📦 按模组浏览 <span class="tab-badge num" id="badgeMods">0</span>
+      </button>
+      <button type="button" role="tab" data-tab="items" aria-selected="false">
+        ⚔️ 全部单件散件 <span class="tab-badge num" id="badgeItems">0</span>
+      </button>
+      <button type="button" role="tab" data-tab="reviews" aria-selected="false">
+        📋 我的审阅 <span class="tab-badge num" id="badgeReviews">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="shell" id="appView" aria-live="polite"></main>
+
+  <!-- Lightbox Modal -->
+  <dialog id="lightboxDlg" class="dlg-modal" aria-labelledby="dlgTitle">
+    <div class="dlg-box">
+      <div class="dlg-head">
+        <div>
+          <h2 id="dlgTitle"></h2>
+          <div class="dlg-sub" id="dlgSub"></div>
+        </div>
+        <div class="dlg-head-acts">
+          <button type="button" class="btn ghost sm" id="dlgCopyId">复制 ID</button>
+          <button type="button" class="btn ghost sm" id="dlgPrev" title="上一个 (←)">← 上一个</button>
+          <button type="button" class="btn ghost sm" id="dlgNext" title="下一个 (→)">下一个 →</button>
+          <button type="button" class="btn ghost sm" id="dlgClose">关闭 (Esc)</button>
+        </div>
+      </div>
+      <div class="dlg-body" id="dlgBody"></div>
+    </div>
+  </dialog>
+
+  <input type="file" id="importFileInput" accept=".json" hidden>
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
