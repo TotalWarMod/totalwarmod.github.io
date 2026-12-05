@@ -1331,6 +1331,21 @@
       "screenshots": [],
       "createdAt": "2026-12-05",
       "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "BUG-089",
+      "title": "【加急】绍宋/元末：已点国策退出游戏再进会重置，可以反复刷",
+      "modId": "all",
+      "category": "开局与存档",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈（绍宋 1127 / 元末 1360 都出现）：已经点选的国策，退出游戏后再进入会被重置，于是可以反复刷国策收益。需检查国策选择的记录方式——saved value 是否只在特定时机写入、是否被开局/读档初始化覆盖；与 BUG-065（天下局势选完不保存）可能同属一类「存档写入时机」问题，建议一起排查。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-05",
+      "updatedAt": "2026-12-05"
     }
   ]
 }
