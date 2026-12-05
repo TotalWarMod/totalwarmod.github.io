@@ -1286,6 +1286,21 @@
       "screenshots": [],
       "createdAt": "2026-12-04",
       "updatedAt": "2026-12-04"
+    },
+    {
+      "id": "BUG-086",
+      "title": "绍宋西辽地图范围过大，部队补给半路就耗光",
+      "modId": "shaosong",
+      "category": "大地图与寻路",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "WhileBug",
+      "description": "外群玩家反馈：西辽的地图范围太大，部队走到半路补给就耗光了。需检查西辽的领地分布跨度与补给机制（补给上限、行军距离、补给点），可考虑缩小地盘、提高补给上限或补补给点/道路。与 BUG-067（西夏地盘过大、行动力不足）同类，建议一起处理。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-04",
+      "updatedAt": "2026-12-04"
     }
   ]
 }
