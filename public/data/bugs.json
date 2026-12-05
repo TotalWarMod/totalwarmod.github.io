@@ -1316,6 +1316,21 @@
       "screenshots": [],
       "createdAt": "2026-12-04",
       "updatedAt": "2026-12-04"
+    },
+    {
+      "id": "BUG-088",
+      "title": "绍宋 20 回合金宋和谈后无法改写局势，只能继续按史实和谈",
+      "modId": "shaosong",
+      "category": "其他",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：绍宋第 20 回合触发金宋和谈后，局势无法改变——只能按史实继续和谈，玩家失去了操作空间。需检查该和谈事件的后续分支与条件，确认是否和谈后锁死了外交/战争选项（缺少「撕毁和谈」「继续北伐」之类的分支），以及是否必须等固定回合才解除。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-05",
+      "updatedAt": "2026-12-05"
     }
   ]
 }
