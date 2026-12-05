@@ -1256,6 +1256,21 @@
       "screenshots": [],
       "createdAt": "2026-12-04",
       "updatedAt": "2026-12-04"
+    },
+    {
+      "id": "BUG-084",
+      "title": "元末关隘无法建造建筑",
+      "modId": "yuanmo",
+      "category": "其他",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：元末 1360 的关隘无法建造建筑——关隘城的建筑槽位点不了/无法建造。需检查关隘地区的建筑槽配置与建造权限；与 BUG-047（关隘触发/驻军问题）、BUG-068（绍宋檀州不能建）可能同属一类地图/地区数据问题，建议一起排查。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-04",
+      "updatedAt": "2026-12-04"
     }
   ]
 }
