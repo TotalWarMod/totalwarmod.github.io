@@ -58,6 +58,7 @@ EXTRA_V4_DROP_IDS = {
     "QL_gfzbbao__set_4",           # 国风明朝银漆鱼鳞甲
     "QL_gfzbbao__set_5",           # 国风明朝黑漆鱼鳞甲
     "Feng_Tangxuanjiajun__set_0",  # 重复唐-缺胯袍
+    "Feng_Lianghonyuplus__set_1",  # 梁红玉原版（保留增强版）
 }
 
 
@@ -133,8 +134,39 @@ def fg_distance(a, b) -> float:
     return min(mae, t_mae * 1.05)
 
 
+def body_only_signature(p: Path):
+    """Bottom-anchored body-only crop (boots up to collar, completely excluding helmet/plume)."""
+    im = Image.open(p).convert("RGB").resize((160, 215), Image.Resampling.BILINEAR)
+    arr = np.asarray(im, dtype=np.float32) / 255.0
+    bg = arr[2, 2]
+    mask = np.abs(arr - bg).sum(axis=2) > 0.08
+    ys, xs = np.where(mask)
+    if len(ys) < 30:
+        return np.zeros((48, 48, 3), np.float32), np.zeros((48, 48), bool)
+    y1 = int(ys.max())
+    x0, x1 = int(xs.min()), int(xs.max())
+    w = max(20, x1 - x0)
+    y_top = max(0, int(y1 - w * 0.92))
+    crop = arr[y_top:y1 + 1, x0:x1 + 1]
+    crop_im = Image.fromarray((crop * 255).astype(np.uint8)).resize((48, 48), Image.Resampling.BILINEAR)
+    c_arr = np.asarray(crop_im, dtype=np.float32) / 255.0
+    c_mask = np.abs(c_arr - bg).sum(axis=2) > 0.08
+    return c_arr, c_mask
+
+
+def body_only_distance(a, b) -> float:
+    arr1, m1 = a
+    arr2, m2 = b
+    union = m1 | m2
+    inter = m1 & m2
+    iou = float(inter.sum()) / max(1, int(union.sum()))
+    if iou < 0.80:
+        return 1.0
+    return float(np.abs(arr1[union] - arr2[union]).mean())
+
+
 def deduplicate_wh3(wh3_items: list[dict]) -> tuple[list[dict], dict[str, list[str]]]:
-    """Merge visual + metadata duplicate clusters in Warhammer 3 armours, returning (kept, rep_id -> aliases)."""
+    """Merge visual (full + body-only helmet-invariant) & metadata duplicate clusters in Warhammer 3 armours."""
     ex_list = json.loads((WORKSPACE / "design/jiashen_roster_v2_20261120/armour/existing.json").read_text("utf-8"))
     ex_by_id = {x["id"].lower(): x for x in ex_list}
     wl_items = {
@@ -143,31 +175,37 @@ def deduplicate_wh3(wh3_items: list[dict]) -> tuple[list[dict], dict[str, list[s
     }
 
     sigs = {}
+    bsigs = {}
     for x in wh3_items:
         p = EXISTING_IMG_DIR / f"{x['safe_id']}_front.webp"
         sigs[x["id"]] = fg_signature(p)
+        bsigs[x["id"]] = body_only_signature(p)
 
     ids = [x["id"] for x in wh3_items]
     by_id = {x["id"]: x for x in wh3_items}
     adj = defaultdict(set)
 
-    # 1. Visual foreground similarity
+    # 1. Visual foreground similarity (full + helmet-excluded body-only!)
     for i in range(len(ids)):
         for j in range(i + 1, len(ids)):
-            if fg_distance(sigs[ids[i]], sigs[ids[j]]) < 0.075:
+            if fg_distance(sigs[ids[i]], sigs[ids[j]]) < 0.075 or body_only_distance(bsigs[ids[i]], bsigs[ids[j]]) < 0.085:
                 adj[ids[i]].add(ids[j])
                 adj[ids[j]].add(ids[i])
 
-    # 2. Structural metadata (duplicate_of / visual_body_id)
+    # 2. Structural metadata (duplicate_of / visual_body_id / style_family)
+    fams = defaultdict(list)
     for x in wh3_items:
         iid = x["id"].lower()
         ex = ex_by_id.get(iid)
-        if ex and ex.get("duplicate_of"):
-            rep = ex["duplicate_of"].lower()
-            for x2 in wh3_items:
-                if x2["id"].lower() == rep:
-                    adj[x["id"]].add(x2["id"])
-                    adj[x2["id"]].add(x["id"])
+        if ex:
+            if ex.get("duplicate_of"):
+                rep = ex["duplicate_of"].lower()
+                for x2 in wh3_items:
+                    if x2["id"].lower() == rep:
+                        adj[x["id"]].add(x2["id"])
+                        adj[x2["id"]].add(x["id"])
+            if ex.get("style_family"):
+                fams[ex["style_family"]].append(x["id"])
         w = wl_items.get(iid)
         if w and w.get("visual_body_id"):
             vb = w["visual_body_id"].lower()
@@ -176,6 +214,11 @@ def deduplicate_wh3(wh3_items: list[dict]) -> tuple[list[dict], dict[str, list[s
                 if w2 and w2.get("visual_body_id", "").lower() == vb and x2["id"] != x["id"]:
                     adj[x["id"]].add(x2["id"])
                     adj[x2["id"]].add(x["id"])
+    for mems in fams.values():
+        if len(mems) > 1:
+            for m in mems[1:]:
+                adj[mems[0]].add(m)
+                adj[m].add(mems[0])
 
     # Connected components -> pick best representative per cluster
     def rep_score(it: dict):

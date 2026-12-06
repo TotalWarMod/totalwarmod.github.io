@@ -9,12 +9,12 @@
   const REPLACE_KEY = 'twm_sy_replacements_v1';    // { "yuanmo:Z3": { armourId, note } }
 
   const TIER_META = {
-    1: { label: 'T1 · 乡兵民壮 / 基层炮灰', cls: 't1' },
-    2: { label: 'T2 · 城守常规 / 基础营兵', cls: 't2' },
-    3: { label: 'T3 · 骨干正兵 / 制式主力', cls: 't3' },
-    4: { label: 'T4 · 精锐主力 / 战阵核心', cls: 't4' },
-    5: { label: 'T5 · 王牌亲军 / 镇军精骑', cls: 't5' },
-    6: { label: 'T6 · 顶阶绝艺 / 限量王牌', cls: 't6' },
+    1: { label: 'T1 · 乡兵民壮 / 基层炮灰', short: '乡兵民壮', cls: 't1' },
+    2: { label: 'T2 · 城守常规 / 基础营兵', short: '城守常规', cls: 't2' },
+    3: { label: 'T3 · 骨干正兵 / 制式主力', short: '骨干正兵', cls: 't3' },
+    4: { label: 'T4 · 精锐主力 / 战阵核心', short: '精锐主力', cls: 't4' },
+    5: { label: 'T5 · 王牌亲军 / 镇军精骑', short: '王牌亲军', cls: 't5' },
+    6: { label: 'T6 · 顶阶绝艺 / 限量王牌', short: '顶阶绝艺', cls: 't6' },
   };
 
   const ATTR_ZH = {
@@ -86,9 +86,9 @@
     compact: false,
     limit: 60,
     flipped: new Set(),
-    // Curation (Model Filter) sub-filters
-    curStatus: 'ALL',         // 'ALL' | 'untagged' | 'ym' | 'ss' | 'both' | 'discard'
-    curTier: 'ALL',           // 'ALL' | 1..6
+    // Curation (Model Filter) sub-filters — unified for 元末+绍宋
+    curStatus: 'unassigned',  // 'unassigned' | 'ALL' | 'assigned' | 'discard'
+    dragPayload: null,        // { aid, fromTier: number|null|'discard' }
     // Roster sub-page state (per mod)
     rosterCamp: { yuanmo: 'ALL', shaosong: 'ALL' },
     rosterFaction: { yuanmo: 'ALL', shaosong: 'ALL' },
@@ -180,23 +180,38 @@
   }
 
   function getCur(armourId) {
-    return state.curation[armourId] || { ym: false, ss: false, discard: false, tiers: [], roles: [] };
+    const raw = state.curation[armourId];
+    if (!raw) return { selected: false, discard: false, tiers: [] };
+    const tiers = Array.isArray(raw.tiers) ? raw.tiers.map(Number).filter((t) => t >= 1 && t <= 6) : [];
+    const selected = Boolean(raw.selected || raw.ym || raw.ss || (!raw.discard && tiers.length > 0));
+    return { selected: !raw.discard && selected, discard: Boolean(raw.discard), tiers };
   }
 
   function setCur(armourId, patch) {
     const prev = getCur(armourId);
     const next = {
-      ym: prev.ym,
-      ss: prev.ss,
+      selected: prev.selected,
       discard: prev.discard,
-      tiers: [...(prev.tiers || [])],
-      roles: [...(prev.roles || [])],
+      tiers: [...prev.tiers],
       ...patch,
     };
-    if (!next.ym && !next.ss && !next.discard && !next.tiers.length && !next.roles.length) {
+    if (next.discard) {
+      next.selected = false;
+      next.tiers = [];
+    } else if (next.tiers.length > 0) {
+      next.selected = true;
+    }
+    if (!next.selected && !next.discard && !next.tiers.length) {
       delete state.curation[armourId];
     } else {
-      state.curation[armourId] = next;
+      // Keep ym & ss mirrored to selected for backward-compatible JSON exports
+      state.curation[armourId] = {
+        selected: next.selected,
+        ym: next.selected,
+        ss: next.selected,
+        discard: next.discard,
+        tiers: [...new Set(next.tiers)].sort((a, b) => a - b),
+      };
     }
     saveCuration();
   }
@@ -207,25 +222,22 @@
   }
 
   function countCurationStats() {
-    let ym = 0, ss = 0, both = 0, dis = 0, tagged = 0;
-    const ymT = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
-    const ssT = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+    let selected = 0, dis = 0, unassigned = 0;
+    const byTier = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
     for (const s of DATA.sets) {
-      const c = state.curation[s.id];
-      if (!c) continue;
-      if (c.ym || c.ss || c.discard || (c.tiers && c.tiers.length)) tagged++;
-      if (c.ym) {
-        ym++;
-        (c.tiers || []).forEach((t) => { ymT[t] = (ymT[t] || 0) + 1; });
+      const c = getCur(s.id);
+      if (c.discard) {
+        dis++;
+      } else if (c.selected && c.tiers.length > 0) {
+        selected++;
+        c.tiers.forEach((t) => { byTier[t] = (byTier[t] || 0) + 1; });
+      } else if (c.selected) {
+        selected++;
+      } else {
+        unassigned++;
       }
-      if (c.ss) {
-        ss++;
-        (c.tiers || []).forEach((t) => { ssT[t] = (ssT[t] || 0) + 1; });
-      }
-      if (c.ym && c.ss) both++;
-      if (c.discard) dis++;
     }
-    return { ym, ss, both, dis, tagged, untagged: DATA.sets.length - tagged, ymT, ssT };
+    return { selected, dis, unassigned, byTier };
   }
 
   function updateBadges() {
@@ -236,14 +248,14 @@
     const ssLines = ROSTERS.shaosong ? ROSTERS.shaosong.lines.length : 0;
 
     $('#buildMeta').textContent =
-      `精选去重 ${m.total_sets || DATA.sets.length} 套铠甲（已移除HRT/v09/九州/清军/多余明甲与 ${m.wh3_dupes_removed || 0} 套战锤重复模）· 元末 ${ymLines} 线 / 绍宋 ${ssLines} 线 · 更新 ${m.built_at || ''}`;
+      `精选去重 ${m.total_sets || DATA.sets.length} 套铠甲（已合并 ${m.wh3_dupes_removed || 0} 套换盔/重复战锤模，头盔默认随甲原配 · 元末/绍宋共用入选池）· 元末 ${ymLines} 线 / 绍宋 ${ssLines} 线`;
     $('#badgeSets').textContent = DATA.sets.length;
-    $('#badgeFilter').textContent = `${cs.ym + cs.ss - cs.both}/${DATA.sets.length}`;
+    $('#badgeFilter').textContent = `${cs.selected}/${DATA.sets.length}`;
     $('#badgeYuanmo').textContent = ymLines;
     $('#badgeShaosong').textContent = ssLines;
     $('#badgeParts').textContent = DATA.parts.length;
     $('#badgePacks').textContent = DATA.packs.length + 3;
-    $('#curatedCount').textContent = cs.tagged;
+    $('#curatedCount').textContent = cs.selected;
     $('#replaceCount').textContent = repCnt;
   }
 
@@ -258,13 +270,9 @@
       }
       if (forFilterPage) {
         const c = getCur(s.id);
-        const hasAny = c.ym || c.ss || c.discard || c.tiers.length > 0;
-        if (state.curStatus === 'untagged' && hasAny) return false;
-        if (state.curStatus === 'ym' && !c.ym) return false;
-        if (state.curStatus === 'ss' && !c.ss) return false;
-        if (state.curStatus === 'both' && !(c.ym && c.ss)) return false;
+        if (state.curStatus === 'unassigned' && (c.selected || c.discard)) return false;
+        if (state.curStatus === 'assigned' && !c.selected) return false;
         if (state.curStatus === 'discard' && !c.discard) return false;
-        if (state.curTier !== 'ALL' && !c.tiers.includes(Number(state.curTier))) return false;
       }
       if (q) {
         const hay = `${s.name} ${s.id} ${s.mod_name} ${s.pack} ${s.vmd} ${s.category} ${s.note}`.toLowerCase();
@@ -310,37 +318,17 @@
 
     let cardCls = 'card';
     if (c.discard) cardCls += ' is-discarded';
-    else if (c.ym && c.ss) cardCls += ' is-curated-both';
-    else if (c.ym) cardCls += ' is-curated-ym';
-    else if (c.ss) cardCls += ' is-curated-ss';
+    else if (c.selected) cardCls += ' is-curated-both';
 
-    // Mini status badges if curated (even on Gallery tab!)
     const curBadges = [];
-    if (c.ym) curBadges.push('<span class="badge dyn-明">元末</span>');
-    if (c.ss) curBadges.push('<span class="badge dyn-宋">绍宋</span>');
-    if (c.tiers.length) curBadges.push(`<span class="badge slot">${c.tiers.map((t) => 'T' + t).join('/')}</span>`);
-
-    const curPanelHtml = showCurationControls ? `
-      <div class="curate-panel">
-        <div class="curate-row">
-          <button type="button" class="curate-btn mod-ym ${c.ym ? 'on' : ''}" data-cur-mod="ym" data-aid="${esc(s.id)}">${c.ym ? '✓ 元末' : '+ 元末'}</button>
-          <button type="button" class="curate-btn mod-ss ${c.ss ? 'on' : ''}" data-cur-mod="ss" data-aid="${esc(s.id)}">${c.ss ? '✓ 绍宋' : '+ 绍宋'}</button>
-          <button type="button" class="curate-btn mod-dis ${c.discard ? 'on' : ''}" data-cur-mod="discard" data-aid="${esc(s.id)}">${c.discard ? '✕ 已淘汰' : '淘汰'}</button>
-        </div>
-        <div class="curate-row">
-          ${[1, 2, 3, 4, 5, 6].map((t) => `<button type="button" class="curate-btn tier-btn ${c.tiers.includes(t) ? 'on' : ''}" data-cur-tier="${t}" data-aid="${esc(s.id)}">T${t}</button>`).join('')}
-        </div>
-        <div class="curate-row">
-          ${['步', '骑', '射', '亲卫'].map((r) => `<button type="button" class="curate-btn role-btn ${c.roles.includes(r) ? 'on' : ''}" data-cur-role="${r}" data-aid="${esc(s.id)}">${r}</button>`).join('')}
-        </div>
-      </div>
-    ` : '';
+    if (c.selected && c.tiers.length) curBadges.push(`<span class="badge dyn-宋">✓ ${c.tiers.map((t) => 'T' + t).join('/')}</span>`);
+    else if (c.discard) curBadges.push(`<span class="badge slot">已淘汰</span>`);
 
     return `
       <article class="${cardCls}" data-uid="${esc(s.uid)}">
         <div class="card-media" data-open-set="${idx}">
           <img src="${esc(imgSrc)}" alt="${esc(s.name)}" loading="lazy" decoding="async">
-          <div class="badges-tl">${dynBadges}${sourceBadgeHtml(s)}${!showCurationControls ? curBadges.join('') : ''}</div>
+          <div class="badges-tl">${dynBadges}${sourceBadgeHtml(s)}${curBadges.join('')}</div>
           <div class="media-acts">
             ${s.back_img ? `<button type="button" class="mini-icon-btn ${isBack ? 'active' : ''}" data-flip="${esc(s.uid)}" title="切换正/背面视角">${isBack ? '背' : '正/背'}</button>` : ''}
           </div>
@@ -353,7 +341,6 @@
             <button type="button" class="copy-mini" data-copy="${esc(copyPayload)}" data-copy-lbl="${copyLabel}">${copyLabel}</button>
           </div>
         </div>
-        ${curPanelHtml}
       </article>
     `;
   }
@@ -419,64 +406,154 @@
 
   function renderFilterTab() {
     const cs = countCurationStats();
-    const list = getFilteredSets(true);
-    state.lightboxList = list.map((s) => ({ kind: 'set', item: s }));
-    const shown = list.slice(0, state.limit);
+    const leftList = getFilteredSets(true);
+    // Lightbox indexes ALL DATA.sets so clicking any card in left pool OR right lanes zooms seamlessly!
+    state.lightboxList = DATA.sets.map((s) => ({ kind: 'set', item: s }));
+    const lbIndexById = new Map(DATA.sets.map((s, i) => [s.id, i]));
 
-    const fmtTiers = (tm) => [1, 2, 3, 4, 5, 6].map((t) => `T${t}:${tm[t] || 0}`).join(' ');
+    // Preserve scroll positions across drag-and-drop re-renders
+    const prevLeftScroll = $('#poolScroll') ? $('#poolScroll').scrollTop : 0;
+    const prevRightScroll = $('#lanesScroll') ? $('#lanesScroll').scrollTop : 0;
+
+    const srcOpts = [
+      ['ALL', '全部来源'],
+      ['extra_v4', '🆕 新增装备包'],
+      ['wh3', '⚔️ 战锤3去重'],
+      ['sy_purchase', '🛒 宋元正版'],
+      ['dyzz_keep', '🛡️ 精选明甲'],
+      ['frontier_jp', '🌏 边疆·日本'],
+    ];
+
+    const leftCardsHtml = leftList.length === 0
+      ? `<div class="empty" style="padding:36px 12px;">当前筛选下暂无待分配模型（可切到「全部」查看全部 ${DATA.sets.length} 套）。</div>`
+      : `<div class="pool-grid">
+          ${leftList.map((s) => {
+            const c = getCur(s.id);
+            const isBack = state.flipped.has(s.uid) && s.back_img;
+            const imgSrc = isBack ? s.back_img : s.front_img;
+            const lbIdx = lbIndexById.get(s.id) ?? 0;
+            const cls = `drag-card ${c.discard ? 'is-discarded' : (c.selected ? 'is-assigned' : '')}`;
+            return `
+              <article class="${cls}" draggable="true" data-drag-aid="${esc(s.id)}" data-drag-from="pool">
+                <div class="drag-card-media" data-open-set="${lbIdx}" title="拖到右侧 T1–T6 隧道，或点击放大查看正反图">
+                  <img src="${esc(imgSrc)}" alt="${esc(s.name)}" loading="lazy" decoding="async">
+                  <div class="badges-tl">
+                    ${c.tiers.length ? `<span class="badge dyn-宋">${c.tiers.map((t) => 'T' + t).join('/')}</span>` : sourceBadgeHtml(s)}
+                  </div>
+                  <div class="media-acts">
+                    ${s.back_img ? `<button type="button" class="mini-icon-btn ${isBack ? 'active' : ''}" data-flip="${esc(s.uid)}" title="翻面">${isBack ? '背' : '正/背'}</button>` : ''}
+                  </div>
+                </div>
+                <div class="drag-card-body">
+                  <div class="drag-card-title" title="${esc(s.name)} · ${esc(s.mod_name)}">${esc(s.name)}</div>
+                  <div class="drag-card-quick">
+                    ${[1, 2, 3, 4, 5, 6].map((t) => `<button type="button" class="qt-btn ${c.tiers.includes(t) ? 'on' : ''}" data-cur-tier="${t}" data-aid="${esc(s.id)}">T${t}</button>`).join('')}
+                    <button type="button" class="qt-btn dis ${c.discard ? 'on' : ''}" data-cur-mod="discard" data-aid="${esc(s.id)}" title="淘汰">✕</button>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>`;
+
+    const lanesHtml = [1, 2, 3, 4, 5, 6].map((t) => {
+      const tm = TIER_META[t];
+      const inLane = DATA.sets.filter((s) => {
+        const c = getCur(s.id);
+        return c.selected && !c.discard && c.tiers.includes(t);
+      });
+      return `
+        <section class="tier-lane" data-drop-tier="${t}">
+          <div class="lane-label ${tm.cls}">
+            <div class="lane-tier-big">T${t}</div>
+            <div class="lane-tier-sub">${esc(tm.short)}</div>
+            <div class="lane-tier-cnt num">${inLane.length} 套</div>
+          </div>
+          <div class="lane-body">
+            ${inLane.length === 0
+              ? `<div class="lane-empty">将左侧铠甲卡片拖放到此 T${t} 隧道（元末 & 绍宋通用）</div>`
+              : inLane.map((s) => `
+                  <div class="lane-card" draggable="true" data-drag-aid="${esc(s.id)}" data-drag-from="${t}" data-open-set="${lbIndexById.get(s.id) ?? 0}" title="${esc(s.name)}（可拖动换阶，点击查看大图）">
+                    <img src="${esc(s.front_img)}" alt="${esc(s.name)}" loading="lazy">
+                    <div class="lane-card-name">${esc(s.name)}</div>
+                    <button type="button" class="lane-card-rm" data-rm-from-tier="${t}" data-aid="${esc(s.id)}" title="移出 T${t}">×</button>
+                  </div>
+                `).join('')}
+          </div>
+        </section>
+      `;
+    }).join('');
+
+    const discardedList = DATA.sets.filter((s) => getCur(s.id).discard);
+    const discardLaneHtml = `
+      <section class="tier-lane discard-lane" data-drop-tier="discard">
+        <div class="lane-label tdis">
+          <div class="lane-tier-big" style="font-size:15px;">🗑️ 淘汰</div>
+          <div class="lane-tier-cnt num">${discardedList.length} 套</div>
+        </div>
+        <div class="lane-body">
+          ${discardedList.length === 0
+            ? `<div class="lane-empty" style="min-height:60px;">不采用的模型拖到这里淘汰（随时可点 × 恢复）</div>`
+            : discardedList.map((s) => `
+                <div class="lane-card" style="width:68px;opacity:0.7;" draggable="true" data-drag-aid="${esc(s.id)}" data-drag-from="discard" data-open-set="${lbIndexById.get(s.id) ?? 0}" title="${esc(s.name)}">
+                  <img src="${esc(s.front_img)}" alt="${esc(s.name)}" loading="lazy">
+                  <div class="lane-card-name">${esc(s.name)}</div>
+                  <button type="button" class="lane-card-rm" data-rm-from-tier="discard" data-aid="${esc(s.id)}" title="恢复待选">×</button>
+                </div>
+              `).join('')}
+        </div>
+      </section>
+    `;
 
     $('#appView').innerHTML = `
-      <div class="curation-banner">
-        <div class="curation-stats">
-          <span class="cstat-pill ym"><strong>⚔️ 元末入选 ${cs.ym}</strong> <span style="opacity:0.8;font-size:11px;">(${fmtTiers(cs.ymT)})</span></span>
-          <span class="cstat-pill ss"><strong>🏹 绍宋入选 ${cs.ss}</strong> <span style="opacity:0.8;font-size:11px;">(${fmtTiers(cs.ssT)})</span></span>
-          <span class="cstat-pill dis">淘汰 ${cs.dis} · 待筛 ${cs.untagged}</span>
+      <div class="board-wrap">
+        <div class="board-pane" id="poolDropZone" data-drop-tier="pool">
+          <div class="pane-head">
+            <div class="pane-head-row">
+              <strong style="font-size:13.5px;">🛡️ 模型候选池（按住拖到右侧 T1–T6）</strong>
+              <div class="chip-group">
+                <button type="button" class="chip ${state.curStatus === 'unassigned' ? 'active' : ''}" data-cur-status="unassigned" style="padding:3px 9px;font-size:11.5px;">未分配 (${cs.unassigned})</button>
+                <button type="button" class="chip ${state.curStatus === 'ALL' ? 'active' : ''}" data-cur-status="ALL" style="padding:3px 9px;font-size:11.5px;">全部 (${DATA.sets.length})</button>
+                <button type="button" class="chip ${state.curStatus === 'assigned' ? 'active' : ''}" data-cur-status="assigned" style="padding:3px 9px;font-size:11.5px;">已入阶 (${cs.selected})</button>
+              </div>
+            </div>
+            <div class="pane-head-row">
+              <select class="select" id="boardSourceSelect" style="padding:4px 8px;font-size:12px;">
+                ${srcOpts.map(([k, l]) => `<option value="${k}" ${state.source === k ? 'selected' : ''}>${l}</option>`).join('')}
+              </select>
+              <input type="search" class="input" id="searchInput" style="flex:1;min-width:120px;padding:4px 9px;font-size:12px;" placeholder="搜索铠甲名 / 模组…" value="${esc(state.search)}">
+            </div>
+          </div>
+          <div class="pane-scroll" id="poolScroll">${leftCardsHtml}</div>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn primary sm" id="btnExportAll">导出打标+换模 JSON</button>
-          <button type="button" class="btn sm" id="btnCopyCurationMd">复制打标摘要</button>
-          <button type="button" class="btn sm" id="btnImportJson">导入 JSON</button>
-          <button type="button" class="btn ghost sm" data-switch-tab="yuanmo">去元末换模 →</button>
-          <button type="button" class="btn ghost sm" data-switch-tab="shaosong">去绍宋换模 →</button>
-        </div>
-      </div>
 
-      <div class="toolbar" style="margin-bottom:10px;">
-        <div class="toolbar-left">
-          <div class="chip-group">
-            ${[
-              ['ALL', `全部 (${DATA.sets.length})`],
-              ['untagged', `未打标 (${cs.untagged})`],
-              ['ym', `已选元末 (${cs.ym})`],
-              ['ss', `已选绍宋 (${cs.ss})`],
-              ['both', `两作通用 (${cs.both})`],
-              ['discard', `已淘汰 (${cs.dis})`],
-            ].map(([k, lbl]) => `<button type="button" class="chip ${state.curStatus === k ? 'active' : ''}" data-cur-status="${k}">${lbl}</button>`).join('')}
+        <div class="board-pane">
+          <div class="pane-head">
+            <div class="pane-head-row">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <strong style="font-size:13.5px;">🎯 T1–T6 入选阶位隧道（元末 & 绍宋共用）</strong>
+                <span class="cstat-pill" style="padding:2px 9px;font-size:11.5px;border-color:#22c55e;color:#4ade80;">已入选 ${cs.selected} 套</span>
+                <span style="font-size:11px;color:var(--muted);">提示：隧道间可直接互拖改阶，按住 Shift 拖动可跨多阶复用</span>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn primary sm" id="btnExportAll">导出 JSON</button>
+                <button type="button" class="btn sm" id="btnCopyCurationMd">复制摘要</button>
+                <button type="button" class="btn sm" id="btnImportJson">导入</button>
+                <button type="button" class="btn ghost sm" data-switch-tab="yuanmo">元末换模 →</button>
+                <button type="button" class="btn ghost sm" data-switch-tab="shaosong">绍宋换模 →</button>
+              </div>
+            </div>
+          </div>
+          <div class="lanes-scroll" id="lanesScroll">
+            ${lanesHtml}
+            ${discardLaneHtml}
           </div>
         </div>
-        <div class="toolbar-right">
-          <div class="chip-group">
-            <button type="button" class="chip ${state.curTier === 'ALL' ? 'active' : ''}" data-cur-tier-filter="ALL">全部阶位</button>
-            ${[1, 2, 3, 4, 5, 6].map((t) => `<button type="button" class="chip ${String(state.curTier) === String(t) ? 'active' : ''}" data-cur-tier-filter="${t}">T${t}</button>`).join('')}
-          </div>
-        </div>
       </div>
-
-      ${renderSourceToolbar(true)}
-
-      <div class="result-meta">
-        <span>点击卡片下方按钮即可快速勾选 <strong>元末 / 绍宋 / 淘汰</strong> 并打标 <strong>T1–T6</strong>（自动保存在本地浏览器，实时联动到「元末兵种线」与「绍宋兵种线」的换模面板）</span>
-        <span>当前显示 <strong class="num">${shown.length}</strong> / <strong class="num">${list.length}</strong> 套</span>
-      </div>
-
-      ${shown.length === 0
-        ? `<div class="empty">当前筛选条件下暂无铠甲。</div>`
-        : `<div class="grid ${state.compact ? 'compact' : ''}">${shown.map((s, i) => renderArmourCard(s, i, true)).join('')}</div>`}
-
-      ${shown.length < list.length
-        ? `<div class="load-more-wrap"><button type="button" class="btn primary" id="btnLoadMore">加载更多（剩余 ${list.length - shown.length} 套）</button></div>`
-        : ''}
     `;
+
+    if ($('#poolScroll')) $('#poolScroll').scrollTop = prevLeftScroll;
+    if ($('#lanesScroll')) $('#lanesScroll').scrollTop = prevRightScroll;
   }
 
   /* ==================== Roster Sub-Pages (元末 / 绍宋) ==================== */
@@ -757,24 +834,21 @@
       `;
     }
 
-    // Linked Model Replacement Picker
-    const modFlag = m.modKey === 'yuanmo' ? 'ym' : 'ss';
+    // Linked Model Replacement Picker (unified pool for 元末 & 绍宋)
     const lineTiers = new Set(ln.tiers || []);
     const pq = (m.pickerSearch || '').trim().toLowerCase();
 
     const matchedPool = DATA.sets.filter((s) => {
       const c = getCur(s.id);
-      if (!c[modFlag] || c.discard) return false;
-      if (m.pickerTier !== 'ALL') return c.tiers.includes(Number(m.pickerTier));
+      if (!c.selected || c.discard) return false;
       return c.tiers.length === 0 || c.tiers.some((t) => lineTiers.has(t));
     });
     const modPool = DATA.sets.filter((s) => {
       const c = getCur(s.id);
-      return c[modFlag] && !c.discard;
+      return c.selected && !c.discard;
     });
     const allPool = DATA.sets.filter((s) => !getCur(s.id).discard);
 
-    // Auto-fallback to modPool or allPool if user hasn't tagged matching items yet (while keeping tabs clear)
     let activeMode = m.pickerMode;
     let candidates = activeMode === 'matched' ? matchedPool : (activeMode === 'mod' ? modPool : allPool);
     if (pq) {
@@ -824,8 +898,8 @@
             </div>
 
             <div class="chip-group" style="margin-bottom:8px;">
-              <button type="button" class="chip ${activeMode === 'matched' ? 'active' : ''}" data-picker-mode="matched">🎯 本Mod+本阶位 (${matchedPool.length})</button>
-              <button type="button" class="chip ${activeMode === 'mod' ? 'active' : ''}" data-picker-mode="mod">📌 ${m.modKey === 'yuanmo' ? '元末' : '绍宋'}已选 (${modPool.length})</button>
+              <button type="button" class="chip ${activeMode === 'matched' ? 'active' : ''}" data-picker-mode="matched">🎯 本阶位隧道 (${matchedPool.length})</button>
+              <button type="button" class="chip ${activeMode === 'mod' ? 'active' : ''}" data-picker-mode="mod">📌 全部已入选 (${modPool.length})</button>
               <button type="button" class="chip ${activeMode === 'all' ? 'active' : ''}" data-picker-mode="all">🛡️ 全部精选 (${allPool.length})</button>
             </div>
 
@@ -836,7 +910,7 @@
             ${candidates.length === 0 ? `
               <div class="empty" style="padding:20px;font-size:12.5px;">
                 ${activeMode !== 'all'
-                  ? `你还没有在「🎯 模型筛选打标」里给 ${m.modKey === 'yuanmo' ? '元末' : '绍宋'} ${ln.tiers_label} 勾选候选铠甲。<br><br><button type="button" class="btn primary sm" data-picker-mode="all">先从全部 ${allPool.length} 套精选中直接挑选</button>`
+                  ? `你还没有在「🎯 模型筛选打标」里把铠甲拖进 ${ln.tiers_label} 隧道。<br><br><button type="button" class="btn primary sm" data-picker-mode="all">先从全部 ${allPool.length} 套精选中直接挑选</button>`
                   : '没有匹配的候选铠甲。'}
               </div>
             ` : `
@@ -942,7 +1016,7 @@
     }).join('');
 
     const pools = [
-      { src: 'wh3', title: '⚔️ 战锤 3 授权甲胄（已视觉+结构去重）', sub: '已从 111 套去重合并为 70 套独立甲型，涵盖明美/火药/震旦/兵戈', badge: 'src-wh3', lbl: '战锤3' },
+      { src: 'wh3', title: '⚔️ 战锤 3 授权甲胄（已按身甲去重）', sub: `已剔除 ${DATA.meta.wh3_dupes_removed || 72} 套换盔/重复项，保留独立身甲 + 默认原配头盔`, badge: 'src-wh3', lbl: '战锤3' },
       { src: 'sy_purchase', title: '🛒 购买·宋元金辽夏正版甲胄', sub: '宋步人甲/乌锤甲/背嵬甲/辽铁林军/金铁浮图/西夏瘊子甲/元铁网重甲', badge: 'src-purchase', lbl: '宋元正版' },
       { src: 'frontier_jp', title: '🌏 中2边疆异域 + 绍宋日本源平', sub: '朝鲜/日本/蒙古/吐蕃/安南/西域/源平武士大铠', badge: 'src-existing', lbl: '边疆/日本' },
     ];
@@ -992,13 +1066,11 @@
       <div class="line-section" style="margin-bottom:12px;">
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">
           <div class="curate-row">
-            <strong style="font-size:12px;margin-right:4px;">筛选打标：</strong>
-            <button type="button" class="curate-btn mod-ym ${c.ym ? 'on' : ''}" data-cur-mod="ym" data-aid="${esc(it.id)}">${c.ym ? '✓ 入选元末' : '+ 元末'}</button>
-            <button type="button" class="curate-btn mod-ss ${c.ss ? 'on' : ''}" data-cur-mod="ss" data-aid="${esc(it.id)}">${c.ss ? '✓ 入选绍宋' : '+ 绍宋'}</button>
-            <button type="button" class="curate-btn mod-dis ${c.discard ? 'on' : ''}" data-cur-mod="discard" data-aid="${esc(it.id)}">${c.discard ? '✕ 已淘汰' : '淘汰'}</button>
+            <strong style="font-size:12px;margin-right:4px;">快捷归入阶位（元末/绍宋共用）：</strong>
+            ${[1, 2, 3, 4, 5, 6].map((t) => `<button type="button" class="curate-btn tier-btn ${c.tiers.includes(t) ? 'on' : ''}" data-cur-tier="${t}" data-aid="${esc(it.id)}">T${t}</button>`).join('')}
           </div>
           <div class="curate-row">
-            ${[1, 2, 3, 4, 5, 6].map((t) => `<button type="button" class="curate-btn tier-btn ${c.tiers.includes(t) ? 'on' : ''}" data-cur-tier="${t}" data-aid="${esc(it.id)}">T${t}</button>`).join('')}
+            <button type="button" class="curate-btn mod-dis ${c.discard ? 'on' : ''}" data-cur-mod="discard" data-aid="${esc(it.id)}">${c.discard ? '✕ 已淘汰（点此恢复）' : '淘汰此甲'}</button>
           </div>
         </div>
       </div>
@@ -1033,29 +1105,18 @@
   }
 
   function copyCurationMarkdown() {
-    const lines = ['# 元末 / 绍宋 铠甲筛选打标汇总'];
-    for (const [modFlag, title] of [['ym', '## 元末 1360 入选甲胄'], ['ss', '## 绍宋 1127 入选甲胄']]) {
-      lines.push('', title);
-      for (let t = 1; t <= 6; t++) {
-        const hit = DATA.sets.filter((s) => {
-          const c = getCur(s.id);
-          return c[modFlag] && !c.discard && c.tiers.includes(t);
-        });
-        if (hit.length) {
-          lines.push(`### T${t} (${hit.length}套)`);
-          hit.forEach((s) => lines.push(`- ${s.name} (\`${s.id}\` | ${s.pack})`));
-        }
-      }
-      const untiered = DATA.sets.filter((s) => {
+    const lines = ['# 元末 / 绍宋 通用入选铠甲阶位表（T1–T6）'];
+    for (let t = 1; t <= 6; t++) {
+      const hit = DATA.sets.filter((s) => {
         const c = getCur(s.id);
-        return c[modFlag] && !c.discard && !c.tiers.length;
+        return c.selected && !c.discard && c.tiers.includes(t);
       });
-      if (untiered.length) {
-        lines.push(`### 未分阶位 (${untiered.length}套)`);
-        untiered.forEach((s) => lines.push(`- ${s.name} (\`${s.id}\` | ${s.pack})`));
+      if (hit.length) {
+        lines.push('', `## T${t} · ${TIER_META[t].short} (${hit.length}套)`);
+        hit.forEach((s) => lines.push(`- ${s.name} (\`${s.id}\` | ${s.pack})`));
       }
     }
-    copyText(lines.join('\n'), '打标汇总');
+    copyText(lines.join('\n'), 'T1-T6入选摘要');
   }
 
   function copyReplacementsMarkdown(modKey) {
@@ -1088,6 +1149,7 @@
     // Show dynasty switch only on armour tabs
     const showDyn = ['sets', 'filter', 'parts'].includes(state.tab);
     $('#dynSwitch').style.visibility = showDyn ? 'visible' : 'hidden';
+    $('#appView').classList.toggle('is-board', state.tab === 'filter');
 
     if (state.tab === 'sets') renderSetsTab();
     else if (state.tab === 'filter') renderFilterTab();
@@ -1106,17 +1168,28 @@
   }
 
   function handleCurationClick(e) {
+    const rmBtn = e.target.closest('[data-rm-from-tier]');
+    if (rmBtn) {
+      e.stopPropagation();
+      const aid = rmBtn.dataset.aid;
+      const from = rmBtn.dataset.rmFromTier;
+      const c = getCur(aid);
+      if (from === 'discard') {
+        setCur(aid, { discard: false });
+      } else {
+        const t = Number(from);
+        const nextTiers = c.tiers.filter((x) => x !== t);
+        setCur(aid, { tiers: nextTiers, selected: nextTiers.length > 0 });
+      }
+      render();
+      return true;
+    }
     const modBtn = e.target.closest('[data-cur-mod]');
     if (modBtn) {
       e.stopPropagation();
       const aid = modBtn.dataset.aid;
-      const which = modBtn.dataset.curMod;
       const c = getCur(aid);
-      if (which === 'discard') {
-        setCur(aid, { discard: !c.discard, ym: false, ss: false });
-      } else {
-        setCur(aid, { [which]: !c[which], discard: false });
-      }
+      setCur(aid, { discard: !c.discard });
       render();
       if ($('#lightboxDlg').open) renderLightbox();
       return true;
@@ -1128,20 +1201,9 @@
       const t = Number(tierBtn.dataset.curTier);
       const c = getCur(aid);
       const tiers = c.tiers.includes(t) ? c.tiers.filter((x) => x !== t) : [...c.tiers, t].sort((a, b) => a - b);
-      setCur(aid, { tiers, discard: false });
+      setCur(aid, { tiers, selected: tiers.length > 0, discard: false });
       render();
       if ($('#lightboxDlg').open) renderLightbox();
-      return true;
-    }
-    const roleBtn = e.target.closest('[data-cur-role]');
-    if (roleBtn) {
-      e.stopPropagation();
-      const aid = roleBtn.dataset.aid;
-      const r = roleBtn.dataset.curRole;
-      const c = getCur(aid);
-      const roles = c.roles.includes(r) ? c.roles.filter((x) => x !== r) : [...c.roles, r];
-      setCur(aid, { roles });
-      render();
       return true;
     }
     return false;
@@ -1264,6 +1326,7 @@
 
   $('#appView').addEventListener('change', (e) => {
     if (e.target.id === 'packSelect') { state.packFilter = e.target.value; state.limit = 60; render(); }
+    else if (e.target.id === 'boardSourceSelect') { state.source = e.target.value; render(); }
     else if (e.target.id === 'rosterFactionSelect') {
       state.rosterFaction[e.target.dataset.rmod] = e.target.value;
       render();
@@ -1271,6 +1334,91 @@
       state.rosterScope[e.target.dataset.rmod] = e.target.value;
       render();
     }
+  });
+
+  // HTML5 Drag & Drop for the Split-Screen T1-T6 Tier Board
+  $('#appView').addEventListener('dragstart', (e) => {
+    const el = e.target.closest('[data-drag-aid]');
+    if (!el) return;
+    const aid = el.dataset.dragAid;
+    const from = el.dataset.dragFrom || 'pool';
+    state.dragPayload = { aid, from };
+    el.classList.add('dragging');
+    try {
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', JSON.stringify(state.dragPayload));
+    } catch {}
+  });
+
+  $('#appView').addEventListener('dragend', (e) => {
+    const el = e.target.closest('[data-drag-aid]');
+    if (el) el.classList.remove('dragging');
+    document.querySelectorAll('.drag-over').forEach((n) => n.classList.remove('drag-over'));
+    state.dragPayload = null;
+  });
+
+  $('#appView').addEventListener('dragover', (e) => {
+    const lane = e.target.closest('[data-drop-tier]');
+    if (!lane) return;
+    e.preventDefault();
+    try { e.dataTransfer.dropEffect = 'move'; } catch {}
+    if (!lane.classList.contains('drag-over')) {
+      document.querySelectorAll('.drag-over').forEach((n) => n.classList.remove('drag-over'));
+      lane.classList.add('drag-over');
+    }
+  });
+
+  $('#appView').addEventListener('dragleave', (e) => {
+    const lane = e.target.closest('[data-drop-tier]');
+    if (lane && !lane.contains(e.relatedTarget)) {
+      lane.classList.remove('drag-over');
+    }
+  });
+
+  $('#appView').addEventListener('drop', (e) => {
+    const lane = e.target.closest('[data-drop-tier]');
+    if (!lane) return;
+    e.preventDefault();
+    lane.classList.remove('drag-over');
+
+    let payload = state.dragPayload;
+    if (!payload) {
+      try { payload = JSON.parse(e.dataTransfer.getData('text/plain') || 'null'); } catch {}
+    }
+    if (!payload || !payload.aid) return;
+
+    const { aid, from } = payload;
+    const target = lane.dataset.dropTier;
+    const c = getCur(aid);
+    const armour = armourById.get(aid);
+    const nm = armour ? armour.name : aid;
+
+    if (target === 'discard') {
+      setCur(aid, { discard: true });
+      showToast(`已移入淘汰区：${nm}`);
+    } else if (target === 'pool') {
+      // Dragged back to left pool -> remove from source lane
+      if (from === 'discard') {
+        setCur(aid, { discard: false });
+        showToast(`已恢复到候选池：${nm}`);
+      } else if (/^[1-6]$/.test(String(from))) {
+        const nextTiers = c.tiers.filter((x) => x !== Number(from));
+        setCur(aid, { tiers: nextTiers, selected: nextTiers.length > 0 });
+        showToast(`已移出 T${from}：${nm}`);
+      }
+    } else if (/^[1-6]$/.test(String(target))) {
+      const toT = Number(target);
+      let nextTiers = [...c.tiers];
+      // If dragging between Tier lanes without Shift, move cleanly out of old tier into new tier
+      if (/^[1-6]$/.test(String(from)) && Number(from) !== toT && !e.shiftKey) {
+        nextTiers = nextTiers.filter((x) => x !== Number(from));
+      }
+      if (!nextTiers.includes(toT)) nextTiers.push(toT);
+      setCur(aid, { selected: true, discard: false, tiers: nextTiers });
+      showToast(`已放入 T${toT} 隧道：${nm}`);
+    }
+    state.dragPayload = null;
+    render();
   });
 
   $('#appView').addEventListener('input', (e) => {
