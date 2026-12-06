@@ -29,6 +29,7 @@ PUBLIC = SITE_ROOT / "public"
 EXTRA_PACK_DIR = Path(r"C:\Users\WhileBug\Desktop\没提取的装备包\三国模型资产包_PACK")
 SCRATCH = Path(r"C:\Users\WhileBug\.gemini\antigravity\brain\d3e6d735-4445-48ec-b4dd-029fe45e4909\scratch")
 ROSTER_V4_DIR = WORKSPACE / "design/song_yuan_v4_20261124"
+ROSTER_V5_DIR = WORKSPACE / "design/v5_roster_rebuild"
 
 MANIFEST_PATH = SCRATCH / "master_manifest_v2.json"
 LINE_MAP_PATH = SCRATCH / "roster_line_mapping.json"
@@ -567,58 +568,24 @@ def build_armour_catalog() -> tuple[dict, dict[str, dict]]:
     return payload
 
 
-def build_rosters_data():
-    """Build public/armours/rosters_data.js for Yuanmo (44 factions / 105 lines / 465 units) & Shaosong (48 factions / 114 lines / 567 units)."""
-    line_map = json.loads(LINE_MAP_PATH.read_text("utf-8"))
-
-    # Fallback image for the 6 vanilla Nanman/Yellow Turban lines if not rendered
-    FALLBACK_IMG = {
-        "vanilla_3k_dlc06_unit_metal_wuling_fighters": "../uploads/assets/vanilla_3k_dlc06_unit_metal_wuling_fighters.webp",
-        "vanilla_unit_metal_yellow_turban_warriors": "./img/existing/m2tw_tusi_miao_front.webp",
-        "vanilla_3k_dlc06_unit_metal_nanman_warriors": "./img/existing/m2tw_tusi_miao_front.webp",
-        "vanilla_3k_dlc06_unit_wood_shields_of_the_south": "./img/existing/m2tw_tusi_miao_front.webp",
-        "vanilla_3k_dlc06_unit_metal_nanzhong_champions": "./img/existing/m2tw_tusi_zang_front.webp",
-    }
-
-    def resolve_line_imgs(mod_key: str, line_id: str, aid: str) -> tuple[str, str, str]:
-        lm = line_map.get(f"{mod_key}:{line_id}")
-        if lm:
-            iid = lm["img_id"]
-            vmd = lm.get("vmd") or (lm["ws_list"][0] if lm.get("ws_list") else "")
-            # Check img/existing first, then img/rosters
-            if (EXISTING_IMG_DIR / f"{iid}_front.webp").is_file():
-                f_rel = f"./img/existing/{iid}_front.webp"
-                b_rel = f"./img/existing/{iid}_back.webp" if (EXISTING_IMG_DIR / f"{iid}_back.webp").is_file() else ""
-                return f_rel, b_rel, vmd
-            if (ROSTER_IMG_DIR / f"{iid}_front.webp").is_file():
-                f_rel = f"./img/rosters/{iid}_front.webp"
-                b_rel = f"./img/rosters/{iid}_back.webp" if (ROSTER_IMG_DIR / f"{iid}_back.webp").is_file() else ""
-                return f_rel, b_rel, vmd
-        # Fallback
-        fb = FALLBACK_IMG.get((aid or "").lower(), "")
-        if fb:
-            return fb, "", ""
-        # Last resort: check uploads/assets
-        safe = (aid or "").lower().replace(":", "_")
-        if (PUBLIC / "uploads/assets" / f"{safe}.webp").is_file():
-            return f"../uploads/assets/{safe}.webp", "", ""
-        return "./img/existing/sy_s01_front.webp", "./img/existing/sy_s01_back.webp", ""
-
+def build_rosters_data(armour_payload: dict):
+    """Build public/armours/rosters_data.js from the redesigned V5 rosters (T1-T5, strictly user-curated armours)."""
+    armour_by_id = {s["id"]: s for s in armour_payload.get("sets", [])}
     rosters_out = {}
     missing_r_imgs = []
 
     for mod_key, fn, label in [
-        ("yuanmo", "yuanmo_roster_v4.json", "元末 1360"),
-        ("shaosong", "shaosong_roster_v4.json", "绍宋 1127"),
+        ("yuanmo", "yuanmo_roster_v5.json", "元末 1360（V5 精简重制版）"),
+        ("shaosong", "shaosong_roster_v5.json", "绍宋 1127（V5 精简重制版）"),
     ]:
-        raw = json.loads((ROSTER_V4_DIR / fn).read_text("utf-8"))
+        raw = json.loads((ROSTER_V5_DIR / fn).read_text("utf-8"))
         factions = [
             {
                 "id": f["id"],
                 "name": f["name"],
                 "camp": f.get("camp", "其他"),
                 "role": f.get("role", "regular"),
-                "tier_cap": f.get("tier_cap", 5),
+                "tier_cap": int(f.get("tier_cap", 5)),
                 "playstyle": f.get("playstyle", ""),
                 "strong": f.get("strong", ""),
                 "weak": f.get("weak", ""),
@@ -626,65 +593,16 @@ def build_rosters_data():
             for f in raw.get("factions", [])
         ]
 
-        units_by_line = defaultdict(list)
-        all_units = []
-        for u in raw.get("units", []):
-            st = u.get("stats") or {}
-            mw = u.get("melee_weapon") or {}
-            rw = u.get("missile_weapon") or {}
-            rec = u.get("recruit") or {}
-            u_clean = {
-                "id": u["id"],
-                "name": u["name"],
-                "line": u.get("line", ""),
-                "tier": int(u.get("tier", 1) or 1),
-                "tier_why": u.get("tier_why", ""),
-                "category": u.get("category", ""),
-                "men": u.get("men") or st.get("men") or 160,
-                "armour_id": u.get("armour_id", ""),
-                "factions": u.get("factions", []),
-                "stats": {
-                    "armour": st.get("armour", 0),
-                    "melee_defence": st.get("melee_defence", 0),
-                    "morale": st.get("morale", 0),
-                    "charge_bonus": st.get("charge_bonus", 0),
-                    "hp_per_man": st.get("hp_per_man", 0),
-                    "ammo": st.get("ammo", 0),
-                    "cost": st.get("cost", 0),
-                    "upkeep": st.get("upkeep", 0),
-                    "training": st.get("training_level", ""),
-                },
-                "melee_weapon": mw.get("type", "") if isinstance(mw, dict) else str(mw),
-                "missile_weapon": (
-                    f"{rw.get('type', '')}（{rw.get('range_note', '')}）".strip("（）")
-                    if isinstance(rw, dict) and rw.get("type")
-                    else ""
-                ),
-                "secondary": u.get("secondary", ""),
-                "attributes": u.get("attributes") or [],
-                "abilities": u.get("abilities") or [],
-                "tags": u.get("tags") or [],
-                "front_back": u.get("front_back", ""),
-                "pairs_with": u.get("pairs_with", ""),
-                "strong_vs": u.get("strong_vs", ""),
-                "weak_vs": u.get("weak_vs", ""),
-                "recruit": rec.get("how", "") if isinstance(rec, dict) else str(rec),
-                "campaign_cap": u.get("campaign_cap"),
-                "note": u.get("note", ""),
-                "donor": (u.get("donor") or {}).get("name", ""),
-            }
-            units_by_line[u_clean["line"]].append(u_clean)
-            all_units.append(u_clean)
-
         lines_clean = []
+        total_units = 0
         for ln in raw.get("lines", []):
             lid = ln["id"]
-            l_units = sorted(units_by_line.get(lid, []), key=lambda x: (x["tier"], x["id"]))
-            tiers_present = sorted(set(u["tier"] for u in l_units))
-            if not tiers_present:
-                # Parse from ln["tiers"] string like "T1～T2"
-                tiers_present = [int(t) for t in re.findall(r"T(\d)", ln.get("tiers", ""))] or [1]
-            front_img, back_img, vmd_path = resolve_line_imgs(mod_key, lid, ln.get("armour_id", ""))
+            aid = ln.get("armour_id", "")
+            arm = armour_by_id.get(aid)
+            assert arm is not None, f"V5 line {mod_key}:{lid} armour_id '{aid}' not found in armour_catalog!"
+            front_img = arm["front_img"]
+            back_img = arm.get("back_img", "")
+            vmd_path = arm.get("vmd", "")
             for rel in (front_img, back_img):
                 if not rel:
                     continue
@@ -692,22 +610,26 @@ def build_rosters_data():
                 if not fp.is_file():
                     missing_r_imgs.append((mod_key, lid, rel))
 
-            ident = ln.get("identity") or {}
+            l_units = ln.get("units", [])
+            total_units += len(l_units)
             lines_clean.append({
                 "id": lid,
                 "name": ln["name"],
                 "scope": ln.get("scope", "playable"),
-                "is_shared": bool(ln.get("is_shared_common", False)),
+                "group_type": ln.get("group_type", "generic" if ln.get("is_shared") else "faction"),
+                "major_line": ln.get("major_line", ""),
+                "is_shared": bool(ln.get("is_shared", False)),
                 "camp": ln.get("camp", "通用"),
-                "armour_id": ln.get("armour_id", ""),
-                "tiers": tiers_present,
-                "tiers_label": ln.get("tiers", "T" + "/T".join(map(str, tiers_present))),
+                "armour_id": aid,
+                "armour_name": arm["name"],
+                "tiers": ln.get("tiers", sorted(set(u["tier"] for u in l_units))),
+                "tiers_label": ln.get("tiers_label", ""),
                 "role": ln.get("role", ""),
                 "factions": ln.get("factions", []),
                 "note": ln.get("note", ""),
-                "theme": ident.get("signature_theme", ""),
-                "niche": ident.get("tactical_niche", ""),
-                "combo": ident.get("unique_mechanic_combo", ""),
+                "theme": ln.get("theme", ""),
+                "niche": ln.get("niche", ln.get("role", "")),
+                "combo": ln.get("combo", ""),
                 "front_img": front_img,
                 "back_img": back_img,
                 "vmd": vmd_path,
@@ -716,12 +638,14 @@ def build_rosters_data():
 
         rosters_out[mod_key] = {
             "id": mod_key,
-            "name": label,
+            "name": raw.get("name", label),
+            "version": raw.get("version", "v5.0"),
             "factions": factions,
             "lines": lines_clean,
-            "total_units": len(all_units),
+            "total_units": total_units,
+            "general_armours": raw.get("general_armours", []),
         }
-        print(f"[Roster] {label}: {len(factions)} factions, {len(lines_clean)} lines, {len(all_units)} units")
+        print(f"[Roster V5] {label}: {len(factions)} factions, {len(lines_clean)} lines, {total_units} units")
 
     assert not missing_r_imgs, f"Missing roster images ({len(missing_r_imgs)}): {missing_r_imgs[:5]}"
 
@@ -734,8 +658,8 @@ def build_rosters_data():
 
 
 def main() -> None:
-    build_armour_catalog()
-    build_rosters_data()
+    payload = build_armour_catalog()
+    build_rosters_data(payload)
 
 
 if __name__ == "__main__":

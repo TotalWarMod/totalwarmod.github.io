@@ -13,10 +13,9 @@
     2: { label: 'T2 · 城守常规 / 基础营兵', short: '城守常规', cls: 't2' },
     3: { label: 'T3 · 骨干正兵 / 制式主力', short: '骨干正兵', cls: 't3' },
     4: { label: 'T4 · 精锐主力 / 战阵核心', short: '精锐主力', cls: 't4' },
-    5: { label: 'T5 · 王牌亲军 / 镇军精骑', short: '王牌亲军', cls: 't5' },
-    6: { label: 'T6 · 顶阶绝艺 / 限量王牌', short: '顶阶绝艺', cls: 't6' },
+    5: { label: 'T5 · 最高顶阶 / 王牌亲军（取消 T6）', short: '顶阶王牌', cls: 't5' },
   };
-  const LANE_KEYS = ['1', '2', '3', '4', '5', '6', 'GEN'];
+  const LANE_KEYS = ['1', '2', '3', '4', '5', 'GEN'];
 
   const ATTR_ZH = {
     hide_forest: '林地隐藏',
@@ -452,7 +451,7 @@
                 <div class="drag-card-body">
                   <div class="drag-card-title" title="${esc(s.name)} · ${esc(s.mod_name)}">${esc(s.name)}</div>
                   <div class="drag-card-quick">
-                    ${[1, 2, 3, 4, 5, 6].map((t) => `<button type="button" class="qt-btn ${c.tiers.includes(t) ? 'on' : ''}" data-cur-tier="${t}" data-aid="${esc(s.id)}">T${t}</button>`).join('')}
+                    ${[1, 2, 3, 4, 5].map((t) => `<button type="button" class="qt-btn ${c.tiers.includes(t) ? 'on' : ''}" data-cur-tier="${t}" data-aid="${esc(s.id)}">T${t}</button>`).join('')}
                     <button type="button" class="qt-btn gen ${c.general ? 'on' : ''}" data-cur-gen="1" data-aid="${esc(s.id)}" title="归入将军甲">将</button>
                     <button type="button" class="qt-btn dis ${c.discard ? 'on' : ''}" data-cur-mod="discard" data-aid="${esc(s.id)}" title="淘汰">✕</button>
                   </div>
@@ -462,7 +461,7 @@
           }).join('')}
         </div>`;
 
-    const lanesHtml = [1, 2, 3, 4, 5, 6].map((t) => {
+    const lanesHtml = [1, 2, 3, 4, 5].map((t) => {
       const tm = TIER_META[t];
       const inLane = DATA.sets.filter((s) => {
         const c = getCur(s.id);
@@ -538,7 +537,7 @@
         <div class="board-pane" id="poolDropZone" data-drop-tier="pool">
           <div class="pane-head">
             <div class="pane-head-row">
-              <strong style="font-size:13.5px;">🛡️ 模型候选池（按住拖到右侧 T1–T6）</strong>
+              <strong style="font-size:13.5px;">🛡️ 模型候选池（按住拖到右侧 T1–T5 / 将军甲）</strong>
               <div class="chip-group">
                 <button type="button" class="chip ${state.curStatus === 'unassigned' ? 'active' : ''}" data-cur-status="unassigned" style="padding:3px 9px;font-size:11.5px;">未分配 (${cs.unassigned})</button>
                 <button type="button" class="chip ${state.curStatus === 'ALL' ? 'active' : ''}" data-cur-status="ALL" style="padding:3px 9px;font-size:11.5px;">全部 (${DATA.sets.length})</button>
@@ -559,7 +558,7 @@
           <div class="pane-head">
             <div class="pane-head-row">
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                <strong style="font-size:13.5px;">🎯 T1–T6 入选阶位隧道（元末 & 绍宋共用）</strong>
+                <strong style="font-size:13.5px;">🎯 T1–T5 入选阶位隧道（元末 & 绍宋共用 · 已取消 T6）</strong>
                 <span class="cstat-pill" style="padding:2px 9px;font-size:11.5px;border-color:#22c55e;color:#4ade80;">已入选 ${cs.selected} 套</span>
                 <span style="font-size:11px;color:var(--muted);">提示：隧道间可直接互拖改阶，按住 Shift 拖动可跨多阶复用</span>
               </div>
@@ -596,6 +595,7 @@
     const displayImg = repArmour ? repArmour.front_img : ln.front_img;
     const tierUnits = tierFilter ? ln.units.filter((u) => u.tier === tierFilter) : ln.units;
     const shownUnits = tierUnits.length ? tierUnits : ln.units;
+    const isGeneric = ln.group_type === 'generic' || ln.is_shared;
 
     return `
       <article class="line-card ${repArmour ? 'has-replacement' : ''}" data-open-line="${esc(ln.id)}" data-line-mod="${esc(modKey)}" data-line-tier="${tierFilter || ''}">
@@ -603,7 +603,7 @@
           <img src="${esc(displayImg)}" alt="${esc(ln.name)}" loading="lazy" decoding="async">
           <div class="badges-tl">
             <span class="badge slot">${esc(ln.camp)}</span>
-            ${ln.is_shared ? `<span class="badge src-existing">共享</span>` : `<span class="badge src-extra">专属</span>`}
+            ${isGeneric ? `<span class="badge src-existing">通用线</span>` : `<span class="badge src-extra">特色线</span>`}
             ${!tierFilter ? `<span class="badge dyn-元">${esc(ln.tiers_label)}</span>` : ''}
           </div>
           ${repArmour ? `
@@ -612,14 +612,16 @@
           ` : ''}
         </div>
         <div class="line-card-body">
+          ${ln.major_line ? `<div style="font-size:10.5px;color:var(--accent);font-weight:700;margin-bottom:2px;letter-spacing:.2px;">${isGeneric ? '🌐 ' : '⭐ '}${esc(ln.major_line)}</div>` : ''}
           <h3 class="line-card-title">
             <span>${esc(ln.name)}</span>
-            <span class="line-card-code">${esc(ln.id)}</span>
+            <span class="line-card-code">${shownUnits.length}兵种</span>
           </h3>
           <div class="line-card-role">${esc(ln.role || ln.theme || ln.note)}</div>
+          ${ln.armour_name ? `<div style="font-size:10.5px;color:var(--muted);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${esc(ln.armour_name)}">🛡️ ${esc(ln.armour_name)}</div>` : ''}
           <div class="line-units-chips">
-            ${shownUnits.slice(0, 4).map((u) => `<span class="unit-chip">T${u.tier} ${esc(u.name)}</span>`).join('')}
-            ${shownUnits.length > 4 ? `<span class="unit-chip">+${shownUnits.length - 4}</span>` : ''}
+            ${shownUnits.slice(0, 5).map((u) => `<span class="unit-chip">T${u.tier} ${esc(u.name)}</span>`).join('')}
+            ${shownUnits.length > 5 ? `<span class="unit-chip">+${shownUnits.length - 5}</span>` : ''}
           </div>
         </div>
       </article>
@@ -640,11 +642,23 @@
     const viewMode = state.rosterView[modKey];
     const q = (state.rosterSearch[modKey] || '').trim().toLowerCase();
 
+    const hasFrontierLines = roster.lines.some((ln) => ln.scope === 'frontier');
     const activeFactions = showFrontier ? roster.factions : roster.factions.filter((f) => f.role !== 'frontier');
     const activeLines = showFrontier ? roster.lines : roster.lines.filter((ln) => ln.scope !== 'frontier');
     const camps = ['ALL', ...Array.from(new Set(activeFactions.map((f) => f.camp)))];
     const visibleFactions = camp === 'ALL' ? activeFactions : activeFactions.filter((f) => f.camp === camp);
     const selectedFaction = facId !== 'ALL' ? activeFactions.find((f) => f.id === facId) : null;
+
+    // Precompute playable unit count per faction
+    const facUnitCount = new Map();
+    const facLineCount = new Map();
+    for (const ln of activeLines) {
+      const cnt = (ln.units || []).length;
+      for (const fid of (ln.factions || [])) {
+        facUnitCount.set(fid, (facUnitCount.get(fid) || 0) + cnt);
+        facLineCount.set(fid, (facLineCount.get(fid) || 0) + 1);
+      }
+    }
 
     // Filter lines
     const filteredLines = activeLines.filter((ln) => {
@@ -655,27 +669,31 @@
         const matchCamp = ln.camp === camp || (Array.isArray(ln.factions) && ln.factions.some((fid) => campFacIds.has(fid)));
         if (!matchCamp) return false;
       }
-      if (scope === 'exclusive' && ln.is_shared) return false;
+      const isGeneric = ln.group_type === 'generic' || ln.is_shared;
+      if (scope === 'generic' && !isGeneric) return false;
+      if (scope === 'exclusive' && isGeneric) return false;
       const hasRep = Boolean(state.replacements[getRepKey(modKey, ln.id)]);
       if (scope === 'replaced' && !hasRep) return false;
       if (scope === 'pending' && hasRep) return false;
       if (q) {
         const uHay = ln.units.map((u) => `${u.name} ${u.id} ${(u.tags || []).join(' ')}`).join(' ');
-        const hay = `${ln.name} ${ln.id} ${ln.camp} ${ln.role} ${ln.armour_id} ${uHay}`.toLowerCase();
+        const hay = `${ln.name} ${ln.id} ${ln.major_line || ''} ${ln.armour_name || ''} ${ln.camp} ${ln.role} ${ln.armour_id} ${uHay}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
 
+    const filteredUnitTotal = filteredLines.reduce((acc, ln) => acc + (ln.units || []).length, 0);
     const modRepCount = activeLines.filter((ln) => state.replacements[getRepKey(modKey, ln.id)]).length;
+    const roleTag = (r) => r === 'core' ? '⭐核心' : (r === 'main' ? '主力' : '地方');
 
     const facBanner = selectedFaction ? `
       <div class="faction-banner">
         <h3>
           <span>${esc(selectedFaction.name)}</span>
           <span class="badge dyn-明">${esc(selectedFaction.camp)}</span>
-          <span class="badge slot">顶阶 T${selectedFaction.tier_cap}</span>
-          <span class="badge src-existing">可用兵种线 ${filteredLines.length} 条</span>
+          <span class="badge slot">${roleTag(selectedFaction.role)} · 顶阶 T${selectedFaction.tier_cap}</span>
+          <span class="badge src-existing">可用兵种线 ${filteredLines.length} 条 · 可玩兵种 ${filteredUnitTotal} 个</span>
         </h3>
         ${selectedFaction.playstyle ? `<p>${esc(selectedFaction.playstyle)}</p>` : ''}
         <div class="faction-sw">
@@ -689,9 +707,9 @@
     if (filteredLines.length === 0) {
       boardHtml = `<div class="empty">当前筛选条件下没有匹配的兵种线。</div>`;
     } else if (viewMode === 'tiers') {
-      // Spread across T1..T6 horizontal bands!
+      // Spread across T1..T5 horizontal bands (T6 removed in V5!)
       const bands = [];
-      for (let t = 1; t <= 6; t++) {
+      for (let t = 1; t <= 5; t++) {
         const linesInT = filteredLines.filter((ln) => ln.tiers.includes(t) || ln.units.some((u) => u.tier === t));
         if (!linesInT.length) continue;
         const unitCntInT = linesInT.reduce((acc, ln) => acc + ln.units.filter((u) => u.tier === t).length, 0);
@@ -716,18 +734,22 @@
       boardHtml = `<div class="tier-grid" style="padding:0;">${filteredLines.map((ln) => renderRosterLineCard(modKey, ln, null)).join('')}</div>`;
     }
 
+    const genLineCnt = activeLines.filter((ln) => ln.group_type === 'generic' || ln.is_shared).length;
+    const facLineCnt = activeLines.length - genLineCnt;
+
     $('#appView').innerHTML = `
       <div class="curation-banner">
         <div class="curation-stats">
-          <strong style="font-size:15px;">${modKey === 'yuanmo' ? '⚔️ 元末 1360 势力兵种线' : '🏹 绍宋 1127 势力兵种线'}</strong>
-          <span class="cstat-pill">当前 ${activeFactions.length} 势力 · ${activeLines.length} 条兵种线${!showFrontier ? '（已隐藏周边外藩）' : '（含外藩）'}</span>
-          <span class="cstat-pill" style="border-color:#22c55e;color:#4ade80;">已指定换模 ${modRepCount} / ${activeLines.length} 线</span>
+          <strong style="font-size:15px;">${modKey === 'yuanmo' ? '⚔️ 元末 1360（V5 精简重制版）' : '🏹 绍宋 1127（V5 精简重制版）'}</strong>
+          <span class="cstat-pill">${activeFactions.length} 势力 · ${activeLines.length} 线（通用 ${genLineCnt} / 特色 ${facLineCnt}）· ${roster.total_units} 独立兵种</span>
+          <span class="cstat-pill" style="border-color:#22c55e;color:#4ade80;">T1–T5 体系（已取消 T6）· 100% 采用自选甲</span>
+          ${modRepCount > 0 ? `<span class="cstat-pill" style="border-color:#f59e0b;color:#fbbf24;">已微调换模 ${modRepCount} 线</span>` : ''}
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn sm ${showFrontier ? 'primary' : ''}" data-toggle-frontier="${esc(modKey)}">${showFrontier ? '隐藏周边外藩' : '显示周边外藩'}</button>
-          <button type="button" class="btn primary sm" data-export-rep-md="${esc(modKey)}">复制本Mod换模工单 (MD)</button>
+          ${hasFrontierLines ? `<button type="button" class="btn sm ${showFrontier ? 'primary' : ''}" data-toggle-frontier="${esc(modKey)}">${showFrontier ? '隐藏周边外藩' : '显示周边外藩'}</button>` : ''}
+          <button type="button" class="btn primary sm" data-export-rep-md="${esc(modKey)}">复制换模工单 (MD)</button>
           <button type="button" class="btn sm" id="btnExportAll">导出完整 JSON</button>
-          <button type="button" class="btn ghost sm" data-switch-tab="filter">← 去筛选打标新甲</button>
+          <button type="button" class="btn ghost sm" data-switch-tab="filter">← 去甲胄筛选池</button>
         </div>
       </div>
 
@@ -740,17 +762,17 @@
         <div class="toolbar-right">
           <select class="select" id="rosterFactionSelect" data-rmod="${esc(modKey)}" aria-label="按势力筛选">
             <option value="ALL">全部势力 (${visibleFactions.length})</option>
-            ${visibleFactions.map((f) => `<option value="${esc(f.id)}" ${facId === f.id ? 'selected' : ''}>${esc(f.name)} [${esc(f.camp)} · T${f.tier_cap}]</option>`).join('')}
+            ${visibleFactions.map((f) => `<option value="${esc(f.id)}" ${facId === f.id ? 'selected' : ''}>${esc(f.name)} [${esc(f.camp)} · ${roleTag(f.role)} · ${facUnitCount.get(f.id) || 0}兵种]</option>`).join('')}
           </select>
           <select class="select" id="rosterScopeSelect" data-rmod="${esc(modKey)}" aria-label="按线类型筛选">
             <option value="ALL" ${scope === 'ALL' ? 'selected' : ''}>全部兵种线</option>
-            <option value="exclusive" ${scope === 'exclusive' ? 'selected' : ''}>仅看势力专属线</option>
-            <option value="replaced" ${scope === 'replaced' ? 'selected' : ''}>仅看已指定换模</option>
-            <option value="pending" ${scope === 'pending' ? 'selected' : ''}>仅看待换模</option>
+            <option value="generic" ${scope === 'generic' ? 'selected' : ''}>仅看通用大线 (${genLineCnt})</option>
+            <option value="exclusive" ${scope === 'exclusive' ? 'selected' : ''}>仅看势力特色线 (${facLineCnt})</option>
+            <option value="replaced" ${scope === 'replaced' ? 'selected' : ''}>仅看已换模微调</option>
           </select>
-          <input type="search" class="input search" id="rosterSearchInput" data-rmod="${esc(modKey)}" placeholder="搜索兵种线 / 兵种名 / Tag…" value="${esc(state.rosterSearch[modKey])}">
+          <input type="search" class="input search" id="rosterSearchInput" data-rmod="${esc(modKey)}" placeholder="搜索大线 / 兵种 / 甲胄 / Tag…" value="${esc(state.rosterSearch[modKey])}">
           <div class="chip-group">
-            <button type="button" class="chip ${viewMode === 'tiers' ? 'active' : ''}" data-roster-view="tiers" data-rmod="${esc(modKey)}">T1–T6 摊开</button>
+            <button type="button" class="chip ${viewMode === 'tiers' ? 'active' : ''}" data-roster-view="tiers" data-rmod="${esc(modKey)}">T1–T5 摊开</button>
             <button type="button" class="chip ${viewMode === 'lines' ? 'active' : ''}" data-roster-view="lines" data-rmod="${esc(modKey)}">按线总览</button>
           </div>
         </div>
@@ -759,8 +781,8 @@
       ${facBanner}
 
       <div class="result-meta">
-        <span>点击任意兵种线卡片可展开查看 <strong>全部兵种数值、武器、属性、技能、Tag</strong>，并与「模型筛选打标」联动一键更换建模！</span>
-        <span>当前匹配 <strong class="num">${filteredLines.length}</strong> 条兵种线</span>
+        <span>点击任意兵种线卡片可查看 <strong>全部兵种数值、原版参考底版、武器、属性、技能、Tag</strong>，并可随时一键更换建模！</span>
+        <span>当前匹配 <strong class="num">${filteredLines.length}</strong> 条兵种线 · <strong class="num">${filteredUnitTotal}</strong> 个兵种</span>
       </div>
 
       ${boardHtml}
