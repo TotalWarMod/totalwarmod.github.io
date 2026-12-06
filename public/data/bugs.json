@@ -1361,6 +1361,21 @@
       "screenshots": [],
       "createdAt": "2026-12-06",
       "updatedAt": "2026-12-06"
+    },
+    {
+      "id": "BUG-091",
+      "title": "甲申清军炮营：红衣大炮/神威将军炮/子母炮与护铳手胸甲近看消失",
+      "modId": "jiashen",
+      "category": "其他",
+      "severity": "P2",
+      "status": "open",
+      "assignee": "",
+      "reporter": "Koch",
+      "description": "玩家反馈：甲申 1644 清军的红衣大炮、神威将军炮、子母炮，以及炮营护铳手的士兵胸甲模型，镜头靠近后会消失。典型 LOD/视距剔除配错——近处 LOD 缺件或材质/裁剪面设置问题。需检查这些模型的 LOD 层级，以及胸甲部件在近距 LOD 下的可见性。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-06",
+      "updatedAt": "2026-12-06"
     }
   ]
 }
