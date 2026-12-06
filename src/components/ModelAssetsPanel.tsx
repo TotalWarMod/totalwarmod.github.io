@@ -516,7 +516,7 @@ export const ModelAssetsPanel: React.FC<Props> = ({
               华夏全量铠甲图鉴（含新获取 6 个唐宋元明清装备 Pack）
             </div>
             <div className="text-[12px] text-slate-600">
-              整合 98 套新增原生 Pack 整套甲胄 + 532 件散件 + 66 套既有兵模，支持正反双面 3D 实模预览、按朝代/Pack 筛选与一键复制 VMD 路径。
+              整合 98 套新增原生 Pack 整套甲胄 + 532 件散件 + 287 套既有库/战锤3授权/购买正版/10模型包全实模高清（640×860）正反双面图鉴，支持按朝代/来源/Pack 筛选与一键复制路径。
             </div>
           </div>
         </div>

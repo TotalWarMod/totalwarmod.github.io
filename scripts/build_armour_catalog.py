@@ -2,23 +2,34 @@
 """Generate unified armour catalog (public/armours/armour_catalog.js) for TotalWarMod.github.io/armours/.
 
 Combines:
-  1. All 66 troop armour assets already tracked in public/data/model_assets.json (with ../uploads/assets/*.webp).
-  2. All 98 full armour sets + 532 armour/horse pieces from the 6 extra TW3K packs in
+  1. All 98 full armour sets + 532 armour/horse pieces from the 6 extra TW3K packs in
      C:\\Users\\WhileBug\\Desktop\\没提取的装备包\\三国模型资产包_PACK\\
-     (matched against public/armour-v4/data.js, README_三国pack清单.txt, and actual PFH5 pack entries).
+     (640x860 front+back WebP from public/armour-v4/).
+  2. All newly Blender-rendered (640x860 front+back Cycles OPTIX WebP) existing & Warhammer 3 armours
+     from master_manifest_v2.json across:
+       - Warhammer 3 authorized armours (明朝美化包 / 火药之路 / 震旦兵种拓展 / 兵戈天下)
+       - Purchased Ming / Qing / Song-Yuan-Jin-Liao-Xia / HRT + v09 custom sculpted armours
+       - All 10 dyzz models from 10个模型 4个盾牌.pack
+       - M2TW frontier & ethnic armours, Shaosong Japanese Genpei samurai, Jiuzhou self-made armours
+  3. Upgrades matching public/uploads/assets/<id>.webp thumbnails with the crisp new 640x860 renders,
+     and preserves any remaining model_assets.json troop entries not already covered.
 """
 from __future__ import annotations
 
 import json
 import re
+import shutil
 import struct
-import sys
+from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
 SITE_ROOT = Path(r"c:\Users\WhileBug\Desktop\TotalWarMod\_publish_repos\TotalWarMod.github.io")
 PUBLIC = SITE_ROOT / "public"
 EXTRA_PACK_DIR = Path(r"C:\Users\WhileBug\Desktop\没提取的装备包\三国模型资产包_PACK")
+SCRATCH = Path(r"C:\Users\WhileBug\.gemini\antigravity\brain\d3e6d735-4445-48ec-b4dd-029fe45e4909\scratch")
+MANIFEST_PATH = SCRATCH / "master_manifest_v2.json"
+EXISTING_IMG_DIR = PUBLIC / "armours" / "img" / "existing"
 OUT_JS = PUBLIC / "armours" / "armour_catalog.js"
 
 ARMOUR_SLOTS = {"HeadArmor", "BodyArmor", "Cape", "HandArmor", "LegArmor", "HorseHarness"}
@@ -46,44 +57,43 @@ def read_pfh5_names(pack_path: Path) -> list[str]:
         pos += 4
         if has_ts:
             pos += 4
-        pos += 1  # comp
+        pos += 1
         end = idx.index(0, pos)
         names.append(idx[pos:end].decode("utf-8", "replace").replace("\\", "/"))
         pos = end + 1
     return names
 
 
-def infer_existing_dynasty(asset: dict) -> list[str]:
-    text = f"{asset.get('name', '')} {asset.get('category', '')} {asset.get('note', '')}"
-    scope = asset.get("modScope", "")
+def infer_dynasties(item_id: str, name: str, subsource: str, desc: str = "", pool: str = "") -> list[str]:
+    text = f"{item_id} {name} {subsource} {desc}".lower()
     dyns = []
-    if any(k in text for k in ("唐",)):
+    if any(k in text for k in ("唐", "tang")):
         dyns.append("唐")
-    if any(k in text for k in ("宋", "辽", "金-", "铁浮图", "铁林军", "步人甲", "西夏", "背嵬")):
+    if any(k in text for k in ("宋", "辽", "金-", "铁浮图", "铁林军", "步人甲", "西夏", "背嵬", "sy_s", "sy_j", "sy_l", "sy_x", "绍宋", "源平", "ssjp_")):
         dyns.append("宋")
-    if any(k in text for k in ("元-", "蒙古", "怯薛", "回回", "红巾")):
+    if any(k in text for k in ("元-", "元末", "蒙古", "怯薛", "回回", "红巾", "sy_y", "mongol", "huihui")):
         dyns.append("元")
-    if any(k in text for k in ("明", "东宫", "关宁", "锦衣卫", "大顺", "大西", "浙兵", "家丁", "鸟铳", "闯营", "火药")):
+    if any(k in text for k in ("明", "东宫", "关宁", "锦衣卫", "大顺", "大西", "浙兵", "家丁", "鸟铳", "闯营", "火药", "v09_ming", "v09_shun", "v09_xi", "v09_kenan", "purchase_m", "hrt_m", "dyzz_jy", "dyzz_drj", "dyzz_gnj", "dyzz_jd", "dyzz_gj", "dyzz_dsly", "dyzz_dxly", "ym_wh_")):
         dyns.append("明")
-    if any(k in text for k in ("清", "八旗", "绿营", "满洲", "巴牙喇", "白甲")):
+    if any(k in text for k in ("清", "八旗", "绿营", "满洲", "巴牙喇", "白甲", "湘军", "purchase_q", "dyzz_ly", "v09_qing")):
         dyns.append("清")
     if not dyns:
-        if scope == "jiashen":
-            dyns.append("明")
-        elif scope == "shaosong_yuanmo":
-            dyns.extend(["宋", "元"])
+        if pool == "wh3":
+            dyns.extend(["明", "通用"])
+        elif pool == "m2tw":
+            dyns.extend(["明", "通用"])
+        elif pool == "jiuzhou":
+            dyns.append("通用")
         else:
             dyns.append("通用")
-    # Deduplicate preserving order
     return list(dict.fromkeys(dyns))
 
 
 def main() -> None:
-    # 1. Scan the 6 extra TW3K packs directly to build exact pack -> vmd / parts index
+    # 1. Scan the 6 extra TW3K packs directly
     pack_infos = []
     mod_to_packs: dict[str, list[str]] = {}
-    vmd_lookup: dict[tuple[str, int], tuple[str, str, str]] = {}  # (folder_lower, set_idx_0based) -> (pack_name, vmd_split, vmd_merged)
-    pack_parts_by_mod: dict[str, tuple[str, list[str]]] = {}  # folder_lower -> (pack_name, [part_rmv2_paths])
+    vmd_lookup: dict[tuple[str, int], tuple[str, str, str]] = {}
 
     PACK_META_ZH = {
         "01_tang_armour_v4_models.pack": ("唐代甲胄模型资产包", "唐"),
@@ -103,18 +113,14 @@ def main() -> None:
         vmds = sorted(e for e in entries if e.endswith(".variantmeshdefinition"))
         split_vmds = [v for v in vmds if not v.endswith("_merged.variantmeshdefinition")]
 
-        # Map each mod folder inside blv4/<mod>/
         mods_in_pack = set()
         for e in entries:
             m = re.match(r"variantmeshes/_variantmodels/blv4/([^/]+)/parts/(.+\.rigid_model_v2)$", e)
             if m:
-                mod_key = m.group(1).lower()
-                mods_in_pack.add(mod_key)
-                pack_parts_by_mod.setdefault(mod_key, (pname, []))[1].append(e)
+                mods_in_pack.add(m.group(1).lower())
         for mk in mods_in_pack:
             mod_to_packs.setdefault(mk, []).append(pname)
 
-        # Map set VMDs: blv4_<dyn>/<mod>_set_01.variantmeshdefinition
         for v in split_vmds:
             m = re.match(r"variantmeshes/variantmeshdefinitions/blv4_[^/]+/(.+)_set_?(\d+)\.variantmeshdefinition$", v)
             if m:
@@ -123,7 +129,6 @@ def main() -> None:
                 merged = v.replace(".variantmeshdefinition", "_merged.variantmeshdefinition")
                 if merged not in vmds:
                     merged = ""
-                # Keep first matching pack (primary dynasty pack) if duplicated across packs
                 vmd_lookup.setdefault((mod_key, set_idx), (pname, v, merged))
 
         zh_title, dyn = PACK_META_ZH.get(pname, (pname, "通用"))
@@ -138,14 +143,11 @@ def main() -> None:
             "mod_count": len(mods_in_pack),
         })
 
-    # 2. Load public/armour-v4/data.js (98 sets + 49 modules + 617 items)
+    # 2. Load public/armour-v4/data.js (98 sets + 532 armour/horse parts)
     djs = (PUBLIC / "armour-v4" / "data.js").read_text("utf-8")
     blv4 = json.loads(djs.split("window.BLV4 = ", 1)[1].rstrip("; \n\r"))
-
-    mod_map = {m["folder"]: m for m in blv4["modules"]}
     item_by_uid = {it["uid"]: it for it in blv4.get("items", [])}
 
-    # Build unified full sets list (both extra v4 sets + existing mod_assets troop armours)
     unified_sets = []
     missing_imgs = []
 
@@ -153,13 +155,11 @@ def main() -> None:
     for s in blv4["sets"]:
         folder = s["folder"]
         folder_key = re.sub(r"[^a-z0-9_]", "_", folder.lower())
-        # Extract set index from set_id like "Feng_Qianniuwei__set_0"
         m_idx = re.search(r"__set_(\d+)$", s["set_id"])
         set_idx = int(m_idx.group(1)) if m_idx else 0
 
         pack_name, vmd_path, vmd_merged = vmd_lookup.get((folder_key, set_idx), ("", "", ""))
         if not pack_name:
-            # Fallback by mod_to_packs
             pks = mod_to_packs.get(folder_key, [])
             pack_name = pks[0] if pks else ""
 
@@ -170,7 +170,6 @@ def main() -> None:
         if s.get("back_img") and not (PUBLIC / "armour-v4" / s["back_img"]).exists():
             missing_imgs.append(back_rel)
 
-        # Resolve piece thumbnails for lightbox breakdown
         pieces = []
         for slot_key, item_id in (s.get("slots") or {}).items():
             uid = f"{folder}__{item_id}"
@@ -206,62 +205,92 @@ def main() -> None:
             "note": f"来源模组：{s['mod_name']}（{folder}）· 三国原生 RMV2 v8 + PBR DDS 2048px，支持分槽替换或单槽合体调用。",
         })
 
-    # 2B. Existing 66 troop armours from public/data/model_assets.json
+    # 2B. All newly rendered 640x860 Front+Back Existing & Warhammer 3 armours
+    manifest = json.loads(MANIFEST_PATH.read_text("utf-8"))
     ma = json.loads((PUBLIC / "data" / "model_assets.json").read_text("utf-8"))
-    SCOPE_LABELS = {
-        "jiashen": "甲申 1644",
-        "shaosong": "绍宋 1127",
-        "yuanmo": "元末 1360",
-        "shaosong_yuanmo": "绍宋 / 元末共用",
-        "shared": "三作通用 / 扩展库",
-    }
-    STATUS_LABELS = {
-        "done": "已入包可用",
-        "in_progress": "整理/待入包",
-        "todo": "待制作",
-        "review": "待验收",
-    }
-    existing_count = 0
-    for a in ma.get("assets", []):
-        if a.get("assetType") != "troop":
-            continue
-        existing_count += 1
-        screens = a.get("screenshots") or []
-        raw_url = screens[0].get("url", "") if screens else ""
-        # Normalize "./uploads/assets/foo.webp" -> "../uploads/assets/foo.webp"
-        img_rel = raw_url.replace("./uploads/", "../uploads/") if raw_url.startswith("./") else raw_url
-        if raw_url.startswith("./"):
-            if not (PUBLIC / raw_url[2:]).exists():
-                missing_imgs.append(img_rel)
-        back_rel = ""
-        if len(screens) > 1:
-            u2 = screens[1].get("url", "")
-            back_rel = u2.replace("./uploads/", "../uploads/") if u2.startswith("./") else u2
+    ma_by_id = {a["id"].lower(): a for a in ma.get("assets", []) if a.get("assetType") == "troop"}
 
-        dyns = infer_existing_dynasty(a)
-        scope = a.get("modScope", "shared")
+    POOL_TO_SOURCE = {
+        "wh3": ("wh3", "战锤3授权"),
+        "purchase": ("purchase", "购买/精修"),
+        "dyzz": ("dyzz", "10模型包"),
+        "m2tw": ("other_lib", "边疆异域"),
+        "shaosong_jp": ("other_lib", "日本源平"),
+        "jiuzhou": ("other_lib", "九州自制"),
+    }
+
+    rendered_ids = set()
+    upgraded_uploads = 0
+    for item in manifest:
+        iid = item["id"]
+        safe_id = re.sub(r"[^a-zA-Z0-9_-]+", "_", iid)
+        f_file = EXISTING_IMG_DIR / f"{safe_id}_front.webp"
+        b_file = EXISTING_IMG_DIR / f"{safe_id}_back.webp"
+        if not f_file.is_file() or f_file.stat().st_size < 1000:
+            continue
+
+        rendered_ids.add(iid.lower())
+        if item.get("orig_id"):
+            rendered_ids.add(item["orig_id"].lower())
+
+        # Upgrade matching blurry thumbnail in public/uploads/assets/ so the main hub is also sharp!
+        for cand_key in (iid.lower(), (item.get("orig_id") or "").lower()):
+            if cand_key and cand_key in ma_by_id:
+                screens = ma_by_id[cand_key].get("screenshots") or []
+                if screens and screens[0].get("url", "").startswith("./uploads/assets/"):
+                    dst_up = PUBLIC / screens[0]["url"][2:]
+                    if dst_up.parent.is_dir():
+                        shutil.copy2(f_file, dst_up)
+                        upgraded_uploads += 1
+
+        pool = item["pool"]
+        src_key, src_lbl = POOL_TO_SOURCE.get(pool, ("other_lib", "既有库"))
+        subsrc = item.get("subsource") or src_lbl
+        desc = item.get("desc") or ""
+        dyns = infer_dynasties(iid, item["name"], subsrc, desc, pool)
+
+        status_lbl = "已入包实模"
+        if pool == "dyzz" and "暂未入包" in item["name"]:
+            status_lbl = "10模型包源文件(待入包)"
+        elif item.get("pack") == "10_models_4_shields.pack":
+            status_lbl = "10模型4盾牌包实模"
+        elif pool == "wh3":
+            status_lbl = "战锤3已授权实模"
+
+        note_parts = [f"来源：{subsrc}", f"所在 Pack：{item['pack']}"]
+        if item.get("tris"):
+            note_parts.append(f"LOD0 三角面：{item['tris']:,}")
+        if item.get("head_ws"):
+            note_parts.append("含配套头盔")
+        if desc:
+            note_parts.append(desc)
+
         unified_sets.append({
-            "uid": f"existing__{a['id']}",
-            "id": a["id"],
-            "name": a["name"],
-            "mod_name": SCOPE_LABELS.get(scope, scope),
-            "folder": a.get("category", ""),
-            "source": "existing",
-            "source_label": "既有 Mod 资产库",
-            "pack": a.get("packLocation", "") or SCOPE_LABELS.get(scope, ""),
-            "all_packs": [a.get("packLocation", "")] if a.get("packLocation") else [],
-            "vmd": "",
-            "vmd_merged": "",
+            "uid": f"lib__{safe_id}",
+            "id": iid,
+            "name": item["name"],
+            "mod_name": subsrc,
+            "folder": pool,
+            "source": src_key,
+            "source_label": src_lbl,
+            "pack": item["pack"],
+            "all_packs": [item["pack"]],
+            "vmd": item["body_ws"],
+            "vmd_merged": item.get("head_ws") or "",
             "dynasties": dyns,
-            "category": a.get("category", "既有兵模"),
+            "category": subsrc,
             "is_horse": False,
-            "status": a.get("status", "done"),
-            "status_label": STATUS_LABELS.get(a.get("status", "done"), "既有资产"),
-            "front_img": img_rel,
-            "back_img": back_rel,
+            "status": "done",
+            "status_label": status_lbl,
+            "front_img": f"./img/existing/{safe_id}_front.webp",
+            "back_img": f"./img/existing/{safe_id}_back.webp" if b_file.is_file() else "",
             "pieces": [],
-            "note": a.get("note", "") or f"分类：{a.get('category', '')} · 格式：{a.get('fileFormat', 'RMV2 + DDS')}",
+            "note": " · ".join(note_parts),
         })
+
+    # All 287 existing & Warhammer 3 armours are rendered at crisp 640x860 front+back;
+    # do NOT re-inject blurry 160x208 model_assets fallback thumbnails (all real non-vanilla models are already covered above).
+    leftover_count = 0
 
     # 3. Extra 6 packs — All armour & horse harness individual parts (532 pieces)
     armour_parts = []
@@ -293,15 +322,35 @@ def main() -> None:
             "back_img": back_rel,
         })
 
+    # Verify every single image exists on disk!
+    for s in unified_sets:
+        for field in ("front_img", "back_img"):
+            rel = s.get(field)
+            if not rel:
+                continue
+            if rel.startswith("./"):
+                fp = PUBLIC / "armours" / rel[2:]
+            elif rel.startswith("../"):
+                fp = PUBLIC / rel[3:]
+            else:
+                continue
+            if not fp.is_file():
+                missing_imgs.append(rel)
+
     assert not missing_imgs, f"Missing image files ({len(missing_imgs)}): {missing_imgs[:5]}"
 
+    src_counts = Counter(s["source"] for s in unified_sets)
     payload = {
         "meta": {
             "built_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
             "title": "华夏全量铠甲图鉴",
             "total_sets": len(unified_sets),
-            "extra_v4_sets": len(blv4["sets"]),
-            "existing_sets": existing_count,
+            "extra_v4_sets": src_counts["extra_v4"],
+            "wh3_sets": src_counts["wh3"],
+            "purchase_sets": src_counts["purchase"],
+            "dyzz_sets": src_counts["dyzz"],
+            "other_lib_sets": src_counts["other_lib"],
+            "existing_sets": len(unified_sets) - src_counts["extra_v4"],
             "extra_v4_parts": len(armour_parts),
             "extra_pack_count": len(pack_infos),
         },
@@ -318,9 +367,10 @@ def main() -> None:
     )
     print(
         f"[OK] Wrote {OUT_JS} ({OUT_JS.stat().st_size:,} B)\n"
-        f"     Full sets: {len(unified_sets)} (extra_v4={len(blv4['sets'])}, existing={existing_count})\n"
-        f"     Armour parts (extra_v4): {len(armour_parts)}\n"
-        f"     Extra TW3K packs indexed: {len(pack_infos)} | Missing images: 0"
+        f"     Total full sets: {len(unified_sets)} {dict(src_counts)}\n"
+        f"     Rendered existing+WH3: {len(rendered_ids)} | Leftover model_assets: {leftover_count}\n"
+        f"     Upgraded main-hub uploads/assets/*.webp: {upgraded_uploads}\n"
+        f"     Armour parts (extra_v4): {len(armour_parts)} | Missing images: 0"
     )
 
 

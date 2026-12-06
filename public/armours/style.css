@@ -311,6 +311,24 @@ html, body {
   border-color: var(--jade);
   color: var(--jade);
 }
+.chip.wh3.active {
+  background: rgb(224 88 88 / 0.16);
+  border-color: #e86b6b;
+  color: #f59b9b;
+}
+.chip.purchase.active {
+  background: rgb(168 122 240 / 0.16);
+  border-color: #a87af0;
+  color: #cfb3ff;
+}
+.chip.dyzz.active {
+  background: rgb(245 158 11 / 0.18);
+  border-color: #f59e0b;
+  color: #fcd34d;
+}
+[data-theme="light"] .chip.wh3.active { color: #b91c1c; border-color: #dc2626; }
+[data-theme="light"] .chip.purchase.active { color: #6d28d9; border-color: #7c3aed; }
+[data-theme="light"] .chip.dyzz.active { color: #b45309; border-color: #d97706; }
 
 .input, .select {
   background: var(--surface-2);
@@ -401,6 +419,9 @@ html, body {
   backdrop-filter: blur(6px);
 }
 .badge.src-extra { background: rgb(216 169 76 / 0.22); color: #f6d58e; border: 1px solid rgb(216 169 76 / 0.45); }
+.badge.src-wh3 { background: rgb(220 72 72 / 0.25); color: #fca5a5; border: 1px solid rgb(220 72 72 / 0.5); }
+.badge.src-purchase { background: rgb(148 96 235 / 0.25); color: #d8b4fe; border: 1px solid rgb(148 96 235 / 0.5); }
+.badge.src-dyzz { background: rgb(245 158 11 / 0.25); color: #fde68a; border: 1px solid rgb(245 158 11 / 0.5); }
 .badge.src-existing { background: rgb(76 194 172 / 0.22); color: #90ebda; border: 1px solid rgb(76 194 172 / 0.45); }
 .badge.dyn-唐 { background: rgb(222 124 71 / 0.85); color: #fff; }
 .badge.dyn-宋 { background: rgb(42 152 132 / 0.88); color: #fff; }

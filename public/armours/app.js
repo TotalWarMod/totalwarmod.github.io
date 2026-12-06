@@ -137,10 +137,10 @@
   function updateBadges() {
     const m = DATA.meta || {};
     $('#buildMeta').textContent =
-      `共 ${m.total_sets || DATA.sets.length} 整套铠甲（新增 6 包 ${m.extra_v4_sets || 0} 套 + 既有库 ${m.existing_sets || 0} 套）· ${m.extra_v4_parts || DATA.parts.length} 甲胄散件 · 更新 ${m.built_at || ''}`;
+      `共 ${m.total_sets || DATA.sets.length} 整套铠甲（新增6包 ${m.extra_v4_sets || 0} + 战锤3授权 ${m.wh3_sets || 0} + 购买/精修 ${m.purchase_sets || 0} + 10模型包 ${m.dyzz_sets || 0} + 边疆/日本/九州 ${m.other_lib_sets || 0}）· ${m.extra_v4_parts || DATA.parts.length} 散件 · 更新 ${m.built_at || ''}`;
     $('#badgeSets').textContent = DATA.sets.length;
     $('#badgeParts').textContent = DATA.parts.length;
-    $('#badgePacks').textContent = DATA.packs.length + 1;
+    $('#badgePacks').textContent = DATA.packs.length + 4;
     $('#badgeShortlist').textContent = state.shortlist.size;
     $('#starCount').textContent = state.shortlist.size;
   }
@@ -153,12 +153,17 @@
       .slice(0, 2)
       .map((d) => `<span class="badge dyn-${esc(d)}">${esc(d)}</span>`)
       .join('');
-    const srcBadge =
-      s.source === 'extra_v4'
-        ? `<span class="badge src-extra">新增包</span>`
-        : `<span class="badge src-existing">既有库</span>`;
+    const srcMap = {
+      extra_v4: ['src-extra', '新增包'],
+      wh3: ['src-wh3', '战锤3'],
+      purchase: ['src-purchase', '购买/精修'],
+      dyzz: ['src-dyzz', '10模型包'],
+      other_lib: ['src-existing', s.source_label || '既有库'],
+    };
+    const [srcCls, srcTxt] = srcMap[s.source] || ['src-existing', s.source_label || '既有库'];
+    const srcBadge = `<span class="badge ${srcCls}">${esc(srcTxt)}</span>`;
     const copyPayload = s.vmd || s.id;
-    const copyLabel = s.vmd ? '复制VMD' : '复制ID';
+    const copyLabel = s.vmd ? (s.vmd.endsWith('.wsmodel') ? '复制WS' : '复制VMD') : '复制ID';
 
     return `
       <article class="card" data-uid="${esc(s.uid)}">
@@ -219,8 +224,14 @@
     state.lightboxList = list.map((s) => ({ kind: 'set', item: s }));
     const shown = list.slice(0, state.limit);
 
-    const extraCnt = DATA.sets.filter((s) => s.source === 'extra_v4' && matchDynasty(s.dynasties)).length;
-    const existCnt = DATA.sets.filter((s) => s.source === 'existing' && matchDynasty(s.dynasties)).length;
+    const cntBySrc = { extra_v4: 0, wh3: 0, purchase: 0, dyzz: 0, other_lib: 0 };
+    let totalDyn = 0;
+    for (const s of DATA.sets) {
+      if (!matchDynasty(s.dynasties)) continue;
+      totalDyn++;
+      if (cntBySrc[s.source] !== undefined) cntBySrc[s.source]++;
+      else cntBySrc.other_lib++;
+    }
 
     const packOptions = DATA.packs
       .map((pk) => `<option value="${esc(pk.pack)}" ${state.packFilter === pk.pack ? 'selected' : ''}>${esc(pk.pack)}（${esc(pk.title)}）</option>`)
@@ -230,9 +241,12 @@
       <div class="toolbar">
         <div class="toolbar-left">
           <div class="chip-group">
-            <button type="button" class="chip ${state.source === 'ALL' ? 'active' : ''}" data-source="ALL">全部来源 (${extraCnt + existCnt})</button>
-            <button type="button" class="chip ${state.source === 'extra_v4' ? 'active' : ''}" data-source="extra_v4">🆕 新增 6 个三国装备包 (${extraCnt})</button>
-            <button type="button" class="chip jade ${state.source === 'existing' ? 'active' : ''}" data-source="existing">📦 既有 Mod 资产库 (${existCnt})</button>
+            <button type="button" class="chip ${state.source === 'ALL' ? 'active' : ''}" data-source="ALL">全部来源 (${totalDyn})</button>
+            <button type="button" class="chip ${state.source === 'extra_v4' ? 'active' : ''}" data-source="extra_v4">🆕 新增6装备包 (${cntBySrc.extra_v4})</button>
+            <button type="button" class="chip wh3 ${state.source === 'wh3' ? 'active' : ''}" data-source="wh3">⚔️ 战锤3授权 (${cntBySrc.wh3})</button>
+            <button type="button" class="chip purchase ${state.source === 'purchase' ? 'active' : ''}" data-source="purchase">🛒 购买/精修 (${cntBySrc.purchase})</button>
+            <button type="button" class="chip dyzz ${state.source === 'dyzz' ? 'active' : ''}" data-source="dyzz">🛡️ 10模型包 (${cntBySrc.dyzz})</button>
+            <button type="button" class="chip jade ${state.source === 'other_lib' ? 'active' : ''}" data-source="other_lib">🌏 边疆·日本·九州 (${cntBySrc.other_lib})</button>
           </div>
         </div>
         <div class="toolbar-right">
@@ -355,40 +369,93 @@
       `;
     }).join('');
 
-    const existingList = DATA.sets.filter((s) => s.source === 'existing');
-    const existingThumbs = existingList.slice(0, 4);
+    const libPools = [
+      {
+        src: 'wh3',
+        title: '战锤 3 授权甲胄库',
+        sub: '明朝美化包 / 火药之路 / 震旦兵种拓展 / 兵戈天下（全实模 640×860 重渲）',
+        badgeCls: 'src-wh3',
+        badgeTxt: '战锤3',
+        desc1: '正反实模',
+        desc2: '震旦/兵戈',
+        cnt2: DATA.sets.filter((s) => s.source === 'wh3' && (s.category.includes('震旦') || s.category.includes('兵戈'))).length,
+        desc3: '明美/火药',
+        cnt3: DATA.sets.filter((s) => s.source === 'wh3' && (s.category.includes('明朝') || s.category.includes('火药'))).length,
+      },
+      {
+        src: 'purchase',
+        title: '购买正版与 v09 自制精修库',
+        sub: '购买·明 / 清 / 宋元金辽夏 / HRT精品 + v09 自制精修甲胄',
+        badgeCls: 'src-purchase',
+        badgeTxt: '购买/精修',
+        desc1: '正反实模',
+        desc2: '购买正版',
+        cnt2: DATA.sets.filter((s) => s.source === 'purchase' && !s.category.includes('v09')).length,
+        desc3: 'v09精修',
+        cnt3: DATA.sets.filter((s) => s.source === 'purchase' && s.category.includes('v09')).length,
+      },
+      {
+        src: 'dyzz',
+        title: '10 模型 4 盾牌包（大猷精模）',
+        sub: '10个模型 4个盾牌.pack（5套已入包 + 锦衣卫/绿营/大顺/大西5套源文件）',
+        badgeCls: 'src-dyzz',
+        badgeTxt: '10模型包',
+        desc1: '正反实模',
+        desc2: '已入包',
+        cnt2: 5,
+        desc3: '待入包源',
+        cnt3: 5,
+      },
+      {
+        src: 'other_lib',
+        title: '边疆异域 / 日本源平 / 九州自制',
+        sub: '中2边疆异域(m2tw) + 绍宋日本源平武士 + 九州自制甲胄',
+        badgeCls: 'src-existing',
+        badgeTxt: '多元扩展',
+        desc1: '正反实模',
+        desc2: '边疆/日本',
+        cnt2: DATA.sets.filter((s) => s.source === 'other_lib' && !s.category.includes('九州')).length,
+        desc3: '九州自制',
+        cnt3: DATA.sets.filter((s) => s.source === 'other_lib' && s.category.includes('九州')).length,
+      },
+    ];
+
+    const libCardsHtml = libPools.map((lp) => {
+      const items = DATA.sets.filter((s) => s.source === lp.src);
+      const thumbs = items.slice(0, 4);
+      return `
+        <article class="pack-card">
+          <div class="pack-card-head">
+            <div>
+              <h3>${esc(lp.title)}</h3>
+              <div class="pack-filename">${esc(lp.sub)}</div>
+            </div>
+            <span class="badge ${lp.badgeCls}">${esc(lp.badgeTxt)}</span>
+          </div>
+          <div class="pack-stats">
+            <div class="stat-box"><strong class="num">${items.length}</strong><span>总套数</span></div>
+            <div class="stat-box"><strong class="num">${items.filter((x) => x.back_img).length}</strong><span>${esc(lp.desc1)}</span></div>
+            <div class="stat-box"><strong class="num">${lp.cnt2}</strong><span>${esc(lp.desc2)}</span></div>
+            <div class="stat-box"><strong class="num">${lp.cnt3}</strong><span>${esc(lp.desc3)}</span></div>
+          </div>
+          <div class="pack-thumbs">
+            ${thumbs.map((t) => `<img src="${esc(t.front_img)}" alt="${esc(t.name)}" loading="lazy">`).join('')}
+          </div>
+          <div style="display:flex;gap:8px;margin-top:auto;">
+            <button type="button" class="btn primary sm" style="flex:1;" data-jump-source="${esc(lp.src)}">浏览全部 ${items.length} 套 →</button>
+          </div>
+        </article>
+      `;
+    }).join('');
 
     const html = `
       <h2 class="section-h">🆕 新增 6 个三国原生甲胄 Pack（三国模型资产包_PACK）</h2>
       <p class="section-desc">全部已转三国原生 RMV2 v8（4 档 LOD + 121 骨 male01 骨架对齐）+ 2048px PBR DDS（含通道重排与完整 Mipmap），RPFM / AssetEditor 打开即用。</p>
       <div class="packs-grid">${packCards}</div>
 
-      <h2 class="section-h">📦 已有三大 Mod / 扩展库既有兵模铠甲</h2>
-      <p class="section-desc">收录自甲申 1644、绍宋 1127、元末 1360 与山河明月/藩镇起义/震旦拓展既有模型资产库。</p>
-      <div class="packs-grid">
-        <article class="pack-card">
-          <div class="pack-card-head">
-            <div>
-              <h3>既有 Mod 兵模铠甲合集</h3>
-              <div class="pack-filename">model_assets.json（甲申 / 绍宋 / 元末 / 通用）</div>
-            </div>
-            <span class="badge src-existing">既有库</span>
-          </div>
-          <div class="pack-stats">
-            <div class="stat-box"><strong class="num">${existingList.length}</strong><span>兵模铠甲</span></div>
-            <div class="stat-box"><strong class="num">${existingList.filter((x) => x.mod_name.includes('甲申')).length}</strong><span>甲申 1644</span></div>
-            <div class="stat-box"><strong class="num">${existingList.filter((x) => x.mod_name.includes('绍宋')).length}</strong><span>绍宋/元末</span></div>
-            <div class="stat-box"><strong class="num">${existingList.filter((x) => x.mod_name.includes('通用')).length}</strong><span>三作通用</span></div>
-          </div>
-          <div class="pack-thumbs">
-            ${existingThumbs.map((t) => `<img src="${esc(t.front_img)}" alt="${esc(t.name)}" loading="lazy">`).join('')}
-          </div>
-          <div style="display:flex;gap:8px;margin-top:auto;">
-            <button type="button" class="btn primary sm" style="flex:1;" id="btnJumpExisting">浏览全部 ${existingList.length} 套既有铠甲 →</button>
-            <a class="btn sm" href="../?tab=assets" style="text-decoration:none;">去资产库编辑</a>
-          </div>
-        </article>
-      </div>
+      <h2 class="section-h">⚔️ 既有库与战锤 3 授权全量甲胄（640×860 Cycles 高清重渲）</h2>
+      <p class="section-desc">全部直接从本地 .pack 实模 RMV2 + PBR DDS 重新以 Blender Cycles OPTIX 渲染正面与背面，彻底替换旧版低清缩略图。</p>
+      <div class="packs-grid">${libCardsHtml}</div>
     `;
     $('#appView').innerHTML = html;
   }
@@ -483,18 +550,20 @@
       </div>
     `);
     if (isSet && it.vmd) {
+      const isWs = it.vmd.endsWith('.wsmodel');
       metaBlocks.push(`
         <div class="meta-item">
-          <div class="meta-k">三国分槽 VMD 路径（推荐，可单部位混搭）</div>
-          <div class="meta-v"><code>${esc(it.vmd)}</code><button type="button" class="copy-mini" data-copy="${esc(it.vmd)}" data-copy-lbl="分槽VMD">复制</button></div>
+          <div class="meta-k">${isWs ? '实模本体 WSMODEL 路径（Pack 内路径）' : '三国分槽 VMD 路径（推荐，可单部位混搭）'}</div>
+          <div class="meta-v"><code>${esc(it.vmd)}</code><button type="button" class="copy-mini" data-copy="${esc(it.vmd)}" data-copy-lbl="${isWs ? 'WSMODEL路径' : '分槽VMD'}">复制</button></div>
         </div>
       `);
     }
     if (isSet && it.vmd_merged) {
+      const isWsHead = it.vmd_merged.endsWith('.wsmodel');
       metaBlocks.push(`
         <div class="meta-item">
-          <div class="meta-k">三国合体 VMD 路径（单槽整套直接调用）</div>
-          <div class="meta-v"><code>${esc(it.vmd_merged)}</code><button type="button" class="copy-mini" data-copy="${esc(it.vmd_merged)}" data-copy-lbl="合体VMD">复制</button></div>
+          <div class="meta-k">${isWsHead ? '配套头盔 WSMODEL 路径' : '三国合体 VMD 路径（单槽整套直接调用）'}</div>
+          <div class="meta-v"><code>${esc(it.vmd_merged)}</code><button type="button" class="copy-mini" data-copy="${esc(it.vmd_merged)}" data-copy-lbl="${isWsHead ? '头盔WSMODEL' : '合体VMD'}">复制</button></div>
         </div>
       `);
     }
@@ -634,9 +703,10 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
-    if (e.target.id === 'btnJumpExisting') {
+    const jumpSrc = e.target.closest('[data-jump-source]');
+    if (jumpSrc) {
       state.packFilter = 'ALL';
-      state.source = 'existing';
+      state.source = jumpSrc.dataset.jumpSource;
       state.dynasty = 'ALL';
       state.tab = 'sets';
       state.limit = 48;

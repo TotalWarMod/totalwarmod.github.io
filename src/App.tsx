@@ -441,7 +441,7 @@ export function App() {
               全量铠甲图鉴
             </span>
             <span className="rounded-md bg-amber-200/80 px-1.5 py-0.5 font-mono text-[10.5px] tabular-nums text-amber-900">
-              164套
+              385套
             </span>
           </a>
         </div>
