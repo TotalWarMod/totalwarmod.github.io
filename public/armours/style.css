@@ -1325,7 +1325,9 @@ html, body {
 .lane-label.t4 { background: linear-gradient(160deg, #7c3aed, #6d28d9); }
 .lane-label.t5 { background: linear-gradient(160deg, #d97706, #b45309); }
 .lane-label.t6 { background: linear-gradient(160deg, #dc2626, #991b1b); }
+.lane-label.tgen { background: linear-gradient(160deg, #ca8a04, #854d0e); color: #fef9c3; }
 .lane-label.tdis { background: linear-gradient(160deg, #3f3f46, #27272a); color: #d4d4d8; }
+.qt-btn.gen.on { background: #ca8a04; border-color: #eab308; color: #fff; }
 
 .lane-tier-big { font-size: 20px; font-weight: 900; letter-spacing: 0.5px; line-height: 1; }
 .lane-tier-sub { font-size: 10.5px; opacity: 0.9; line-height: 1.25; }

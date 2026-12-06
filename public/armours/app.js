@@ -16,6 +16,7 @@
     5: { label: 'T5 · 王牌亲军 / 镇军精骑', short: '王牌亲军', cls: 't5' },
     6: { label: 'T6 · 顶阶绝艺 / 限量王牌', short: '顶阶绝艺', cls: 't6' },
   };
+  const LANE_KEYS = ['1', '2', '3', '4', '5', '6', 'GEN'];
 
   const ATTR_ZH = {
     hide_forest: '林地隐藏',
@@ -181,10 +182,11 @@
 
   function getCur(armourId) {
     const raw = state.curation[armourId];
-    if (!raw) return { selected: false, discard: false, tiers: [] };
+    if (!raw) return { selected: false, discard: false, general: false, tiers: [] };
     const tiers = Array.isArray(raw.tiers) ? raw.tiers.map(Number).filter((t) => t >= 1 && t <= 6) : [];
-    const selected = Boolean(raw.selected || raw.ym || raw.ss || (!raw.discard && tiers.length > 0));
-    return { selected: !raw.discard && selected, discard: Boolean(raw.discard), tiers };
+    const general = Boolean(raw.general);
+    const selected = Boolean(raw.selected || raw.ym || raw.ss || (!raw.discard && (tiers.length > 0 || general)));
+    return { selected: !raw.discard && selected, discard: Boolean(raw.discard), general: !raw.discard && general, tiers };
   }
 
   function setCur(armourId, patch) {
@@ -192,23 +194,25 @@
     const next = {
       selected: prev.selected,
       discard: prev.discard,
+      general: prev.general,
       tiers: [...prev.tiers],
       ...patch,
     };
     if (next.discard) {
       next.selected = false;
+      next.general = false;
       next.tiers = [];
-    } else if (next.tiers.length > 0) {
+    } else if (next.tiers.length > 0 || next.general) {
       next.selected = true;
     }
-    if (!next.selected && !next.discard && !next.tiers.length) {
+    if (!next.selected && !next.discard && !next.tiers.length && !next.general) {
       delete state.curation[armourId];
     } else {
-      // Keep ym & ss mirrored to selected for backward-compatible JSON exports
       state.curation[armourId] = {
         selected: next.selected,
         ym: next.selected,
         ss: next.selected,
+        general: next.general,
         discard: next.discard,
         tiers: [...new Set(next.tiers)].sort((a, b) => a - b),
       };
@@ -321,8 +325,10 @@
     else if (c.selected) cardCls += ' is-curated-both';
 
     const curBadges = [];
-    if (c.selected && c.tiers.length) curBadges.push(`<span class="badge dyn-宋">✓ ${c.tiers.map((t) => 'T' + t).join('/')}</span>`);
-    else if (c.discard) curBadges.push(`<span class="badge slot">已淘汰</span>`);
+    if (c.selected && (c.tiers.length || c.general)) {
+      const lbls = [...c.tiers.map((t) => 'T' + t), ...(c.general ? ['将'] : [])];
+      curBadges.push(`<span class="badge dyn-宋">✓ ${lbls.join('/')}</span>`);
+    } else if (c.discard) curBadges.push(`<span class="badge slot">已淘汰</span>`);
 
     return `
       <article class="${cardCls}" data-uid="${esc(s.uid)}">
@@ -438,7 +444,7 @@
                 <div class="drag-card-media" data-open-set="${lbIdx}" title="拖到右侧 T1–T6 隧道，或点击放大查看正反图">
                   <img src="${esc(imgSrc)}" alt="${esc(s.name)}" loading="lazy" decoding="async">
                   <div class="badges-tl">
-                    ${c.tiers.length ? `<span class="badge dyn-宋">${c.tiers.map((t) => 'T' + t).join('/')}</span>` : sourceBadgeHtml(s)}
+                    ${(c.tiers.length || c.general) ? `<span class="badge dyn-宋">${[...c.tiers.map((t) => 'T' + t), ...(c.general ? ['将'] : [])].join('/')}</span>` : sourceBadgeHtml(s)}
                   </div>
                   <div class="media-acts">
                     ${s.back_img ? `<button type="button" class="mini-icon-btn ${isBack ? 'active' : ''}" data-flip="${esc(s.uid)}" title="翻面">${isBack ? '背' : '正/背'}</button>` : ''}
@@ -448,6 +454,7 @@
                   <div class="drag-card-title" title="${esc(s.name)} · ${esc(s.mod_name)}">${esc(s.name)}</div>
                   <div class="drag-card-quick">
                     ${[1, 2, 3, 4, 5, 6].map((t) => `<button type="button" class="qt-btn ${c.tiers.includes(t) ? 'on' : ''}" data-cur-tier="${t}" data-aid="${esc(s.id)}">T${t}</button>`).join('')}
+                    <button type="button" class="qt-btn gen ${c.general ? 'on' : ''}" data-cur-gen="1" data-aid="${esc(s.id)}" title="归入将军甲">将</button>
                     <button type="button" class="qt-btn dis ${c.discard ? 'on' : ''}" data-cur-mod="discard" data-aid="${esc(s.id)}" title="淘汰">✕</button>
                   </div>
                 </div>
@@ -483,6 +490,28 @@
         </section>
       `;
     }).join('');
+
+    const genList = DATA.sets.filter((s) => getCur(s.id).general);
+    const generalLaneHtml = `
+      <section class="tier-lane" data-drop-tier="GEN">
+        <div class="lane-label tgen">
+          <div class="lane-tier-big" style="font-size:17px;">👑 将军</div>
+          <div class="lane-tier-sub">将军甲</div>
+          <div class="lane-tier-cnt num">${genList.length} 套</div>
+        </div>
+        <div class="lane-body">
+          ${genList.length === 0
+            ? `<div class="lane-empty">将适合武将 / 将领穿戴的铠甲拖放到此「将军甲」通道</div>`
+            : genList.map((s) => `
+                <div class="lane-card" draggable="true" data-drag-aid="${esc(s.id)}" data-drag-from="GEN" data-open-set="${lbIndexById.get(s.id) ?? 0}" title="${esc(s.name)}（可拖动换阶，点击查看大图）">
+                  <img src="${esc(s.front_img)}" alt="${esc(s.name)}" loading="lazy">
+                  <div class="lane-card-name">${esc(s.name)}</div>
+                  <button type="button" class="lane-card-rm" data-rm-from-tier="GEN" data-aid="${esc(s.id)}" title="移出将军甲">×</button>
+                </div>
+              `).join('')}
+        </div>
+      </section>
+    `;
 
     const discardedList = DATA.sets.filter((s) => getCur(s.id).discard);
     const discardLaneHtml = `
@@ -546,6 +575,7 @@
           </div>
           <div class="lanes-scroll" id="lanesScroll">
             ${lanesHtml}
+            ${generalLaneHtml}
             ${discardLaneHtml}
           </div>
         </div>
@@ -1068,6 +1098,7 @@
           <div class="curate-row">
             <strong style="font-size:12px;margin-right:4px;">快捷归入阶位（元末/绍宋共用）：</strong>
             ${[1, 2, 3, 4, 5, 6].map((t) => `<button type="button" class="curate-btn tier-btn ${c.tiers.includes(t) ? 'on' : ''}" data-cur-tier="${t}" data-aid="${esc(it.id)}">T${t}</button>`).join('')}
+            <button type="button" class="curate-btn qt-btn gen ${c.general ? 'on' : ''}" style="padding:3px 8px;font-size:11px;" data-cur-gen="1" data-aid="${esc(it.id)}">👑 将军甲</button>
           </div>
           <div class="curate-row">
             <button type="button" class="curate-btn mod-dis ${c.discard ? 'on' : ''}" data-cur-mod="discard" data-aid="${esc(it.id)}">${c.discard ? '✕ 已淘汰（点此恢复）' : '淘汰此甲'}</button>
@@ -1116,7 +1147,12 @@
         hit.forEach((s) => lines.push(`- ${s.name} (\`${s.id}\` | ${s.pack})`));
       }
     }
-    copyText(lines.join('\n'), 'T1-T6入选摘要');
+    const genHit = DATA.sets.filter((s) => getCur(s.id).general);
+    if (genHit.length) {
+      lines.push('', `## 👑 将军甲 (${genHit.length}套)`);
+      genHit.forEach((s) => lines.push(`- ${s.name} (\`${s.id}\` | ${s.pack})`));
+    }
+    copyText(lines.join('\n'), 'T1-T6及将军甲入选摘要');
   }
 
   function copyReplacementsMarkdown(modKey) {
@@ -1176,12 +1212,25 @@
       const c = getCur(aid);
       if (from === 'discard') {
         setCur(aid, { discard: false });
+      } else if (from === 'GEN') {
+        setCur(aid, { general: false, selected: c.tiers.length > 0 });
       } else {
         const t = Number(from);
         const nextTiers = c.tiers.filter((x) => x !== t);
-        setCur(aid, { tiers: nextTiers, selected: nextTiers.length > 0 });
+        setCur(aid, { tiers: nextTiers, selected: nextTiers.length > 0 || c.general });
       }
       render();
+      return true;
+    }
+    const genBtn = e.target.closest('[data-cur-gen]');
+    if (genBtn) {
+      e.stopPropagation();
+      const aid = genBtn.dataset.aid;
+      const c = getCur(aid);
+      const nextGen = !c.general;
+      setCur(aid, { general: nextGen, selected: nextGen || c.tiers.length > 0, discard: false });
+      render();
+      if ($('#lightboxDlg').open) renderLightbox();
       return true;
     }
     const modBtn = e.target.closest('[data-cur-mod]');
@@ -1401,20 +1450,32 @@
       if (from === 'discard') {
         setCur(aid, { discard: false });
         showToast(`已恢复到候选池：${nm}`);
+      } else if (from === 'GEN') {
+        setCur(aid, { general: false, selected: c.tiers.length > 0 });
+        showToast(`已移出将军甲：${nm}`);
       } else if (/^[1-6]$/.test(String(from))) {
         const nextTiers = c.tiers.filter((x) => x !== Number(from));
-        setCur(aid, { tiers: nextTiers, selected: nextTiers.length > 0 });
+        setCur(aid, { tiers: nextTiers, selected: nextTiers.length > 0 || c.general });
         showToast(`已移出 T${from}：${nm}`);
       }
+    } else if (target === 'GEN') {
+      let nextTiers = [...c.tiers];
+      if (/^[1-6]$/.test(String(from)) && !e.shiftKey) {
+        nextTiers = nextTiers.filter((x) => x !== Number(from));
+      }
+      setCur(aid, { selected: true, discard: false, general: true, tiers: nextTiers });
+      showToast(`已放入 👑 将军甲：${nm}`);
     } else if (/^[1-6]$/.test(String(target))) {
       const toT = Number(target);
       let nextTiers = [...c.tiers];
-      // If dragging between Tier lanes without Shift, move cleanly out of old tier into new tier
+      let nextGen = c.general;
       if (/^[1-6]$/.test(String(from)) && Number(from) !== toT && !e.shiftKey) {
         nextTiers = nextTiers.filter((x) => x !== Number(from));
+      } else if (from === 'GEN' && !e.shiftKey) {
+        nextGen = false;
       }
       if (!nextTiers.includes(toT)) nextTiers.push(toT);
-      setCur(aid, { selected: true, discard: false, tiers: nextTiers });
+      setCur(aid, { selected: true, discard: false, general: nextGen, tiers: nextTiers });
       showToast(`已放入 T${toT} 隧道：${nm}`);
     }
     state.dragPayload = null;
