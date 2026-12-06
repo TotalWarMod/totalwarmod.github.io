@@ -94,6 +94,7 @@
     rosterCamp: { yuanmo: 'ALL', shaosong: 'ALL' },
     rosterFaction: { yuanmo: 'ALL', shaosong: 'ALL' },
     rosterScope: { yuanmo: 'ALL', shaosong: 'ALL' }, // 'ALL' | 'exclusive' | 'replaced' | 'pending'
+    rosterShowFrontier: { yuanmo: false, shaosong: false }, // hide frontier lines by default!
     rosterView: { yuanmo: 'tiers', shaosong: 'tiers' }, // 'tiers' | 'lines'
     rosterSearch: { yuanmo: '', shaosong: '' },
     // Persistent user data
@@ -248,17 +249,17 @@
     const m = DATA.meta || {};
     const cs = countCurationStats();
     const repCnt = Object.keys(state.replacements).length;
-    const ymLines = ROSTERS.yuanmo ? ROSTERS.yuanmo.lines.length : 0;
-    const ssLines = ROSTERS.shaosong ? ROSTERS.shaosong.lines.length : 0;
+    const ymLines = ROSTERS.yuanmo ? ROSTERS.yuanmo.lines.filter((l) => l.scope !== 'frontier').length : 0;
+    const ssLines = ROSTERS.shaosong ? ROSTERS.shaosong.lines.filter((l) => l.scope !== 'frontier').length : 0;
 
     $('#buildMeta').textContent =
-      `精选去重 ${m.total_sets || DATA.sets.length} 套铠甲（已合并 ${m.wh3_dupes_removed || 0} 套换盔/重复战锤模，头盔默认随甲原配 · 元末/绍宋共用入选池）· 元末 ${ymLines} 线 / 绍宋 ${ssLines} 线`;
+      `精选去重 ${m.total_sets || DATA.sets.length} 套主力铠甲（已移除边疆异域与换盔重复模，头盔默认随甲原配 · 元末/绍宋共用入选池）· 元末 ${ymLines} 主线 / 绍宋 ${ssLines} 主线`;
     $('#badgeSets').textContent = DATA.sets.length;
     $('#badgeFilter').textContent = `${cs.selected}/${DATA.sets.length}`;
     $('#badgeYuanmo').textContent = ymLines;
     $('#badgeShaosong').textContent = ssLines;
     $('#badgeParts').textContent = DATA.parts.length;
-    $('#badgePacks').textContent = DATA.packs.length + 3;
+    $('#badgePacks').textContent = DATA.packs.length + 2;
     $('#curatedCount').textContent = cs.selected;
     $('#replaceCount').textContent = repCnt;
   }
@@ -372,7 +373,6 @@
             <button type="button" class="chip wh3 ${state.source === 'wh3' ? 'active' : ''}" data-source="wh3">⚔️ 战锤3去重 (${cntBySrc.wh3})</button>
             <button type="button" class="chip purchase ${state.source === 'sy_purchase' ? 'active' : ''}" data-source="sy_purchase">🛒 宋元正版 (${cntBySrc.sy_purchase})</button>
             <button type="button" class="chip dyzz ${state.source === 'dyzz_keep' ? 'active' : ''}" data-source="dyzz_keep">🛡️ 精选明甲 (${cntBySrc.dyzz_keep})</button>
-            <button type="button" class="chip jade ${state.source === 'frontier_jp' ? 'active' : ''}" data-source="frontier_jp">🌏 边疆·日本 (${cntBySrc.frontier_jp})</button>
           </div>
         </div>
         <div class="toolbar-right">
@@ -427,7 +427,6 @@
       ['wh3', '⚔️ 战锤3去重'],
       ['sy_purchase', '🛒 宋元正版'],
       ['dyzz_keep', '🛡️ 精选明甲'],
-      ['frontier_jp', '🌏 边疆·日本'],
     ];
 
     const leftCardsHtml = leftList.length === 0
@@ -637,15 +636,18 @@
     const camp = state.rosterCamp[modKey];
     const facId = state.rosterFaction[modKey];
     const scope = state.rosterScope[modKey];
+    const showFrontier = state.rosterShowFrontier[modKey];
     const viewMode = state.rosterView[modKey];
     const q = (state.rosterSearch[modKey] || '').trim().toLowerCase();
 
-    const camps = ['ALL', ...Array.from(new Set(roster.factions.map((f) => f.camp)))];
-    const visibleFactions = camp === 'ALL' ? roster.factions : roster.factions.filter((f) => f.camp === camp);
-    const selectedFaction = facId !== 'ALL' ? roster.factions.find((f) => f.id === facId) : null;
+    const activeFactions = showFrontier ? roster.factions : roster.factions.filter((f) => f.role !== 'frontier');
+    const activeLines = showFrontier ? roster.lines : roster.lines.filter((ln) => ln.scope !== 'frontier');
+    const camps = ['ALL', ...Array.from(new Set(activeFactions.map((f) => f.camp)))];
+    const visibleFactions = camp === 'ALL' ? activeFactions : activeFactions.filter((f) => f.camp === camp);
+    const selectedFaction = facId !== 'ALL' ? activeFactions.find((f) => f.id === facId) : null;
 
     // Filter lines
-    const filteredLines = roster.lines.filter((ln) => {
+    const filteredLines = activeLines.filter((ln) => {
       if (facId !== 'ALL') {
         if (!Array.isArray(ln.factions) || !ln.factions.includes(facId)) return false;
       } else if (camp !== 'ALL') {
@@ -665,7 +667,7 @@
       return true;
     });
 
-    const modRepCount = roster.lines.filter((ln) => state.replacements[getRepKey(modKey, ln.id)]).length;
+    const modRepCount = activeLines.filter((ln) => state.replacements[getRepKey(modKey, ln.id)]).length;
 
     const facBanner = selectedFaction ? `
       <div class="faction-banner">
@@ -718,10 +720,11 @@
       <div class="curation-banner">
         <div class="curation-stats">
           <strong style="font-size:15px;">${modKey === 'yuanmo' ? '⚔️ 元末 1360 势力兵种线' : '🏹 绍宋 1127 势力兵种线'}</strong>
-          <span class="cstat-pill">共 ${roster.factions.length} 势力 · ${roster.lines.length} 条兵种线 · ${roster.total_units} 兵种</span>
-          <span class="cstat-pill" style="border-color:#22c55e;color:#4ade80;">已指定换模 ${modRepCount} / ${roster.lines.length} 线</span>
+          <span class="cstat-pill">当前 ${activeFactions.length} 势力 · ${activeLines.length} 条兵种线${!showFrontier ? '（已隐藏周边外藩）' : '（含外藩）'}</span>
+          <span class="cstat-pill" style="border-color:#22c55e;color:#4ade80;">已指定换模 ${modRepCount} / ${activeLines.length} 线</span>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn sm ${showFrontier ? 'primary' : ''}" data-toggle-frontier="${esc(modKey)}">${showFrontier ? '隐藏周边外藩' : '显示周边外藩'}</button>
           <button type="button" class="btn primary sm" data-export-rep-md="${esc(modKey)}">复制本Mod换模工单 (MD)</button>
           <button type="button" class="btn sm" id="btnExportAll">导出完整 JSON</button>
           <button type="button" class="btn ghost sm" data-switch-tab="filter">← 去筛选打标新甲</button>
@@ -1048,7 +1051,6 @@
     const pools = [
       { src: 'wh3', title: '⚔️ 战锤 3 授权甲胄（已按身甲去重）', sub: `已剔除 ${DATA.meta.wh3_dupes_removed || 72} 套换盔/重复项，保留独立身甲 + 默认原配头盔`, badge: 'src-wh3', lbl: '战锤3' },
       { src: 'sy_purchase', title: '🛒 购买·宋元金辽夏正版甲胄', sub: '宋步人甲/乌锤甲/背嵬甲/辽铁林军/金铁浮图/西夏瘊子甲/元铁网重甲', badge: 'src-purchase', lbl: '宋元正版' },
-      { src: 'frontier_jp', title: '🌏 中2边疆异域 + 绍宋日本源平', sub: '朝鲜/日本/蒙古/吐蕃/安南/西域/源平武士大铠', badge: 'src-existing', lbl: '边疆/日本' },
     ];
     const poolCards = pools.map((pl) => {
       const items = DATA.sets.filter((s) => s.source === pl.src);
@@ -1335,6 +1337,16 @@
     const rView = e.target.closest('[data-roster-view]');
     if (rView) {
       state.rosterView[rView.dataset.rmod] = rView.dataset.rosterView;
+      render();
+      return;
+    }
+
+    const togFr = e.target.closest('[data-toggle-frontier]');
+    if (togFr) {
+      const m = togFr.dataset.toggleFrontier;
+      state.rosterShowFrontier[m] = !state.rosterShowFrontier[m];
+      state.rosterCamp[m] = 'ALL';
+      state.rosterFaction[m] = 'ALL';
       render();
       return;
     }

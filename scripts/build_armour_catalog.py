@@ -427,8 +427,8 @@ def build_armour_catalog() -> tuple[dict, dict[str, dict]]:
         # - Discard ALL 10模型包 EXCEPT 明式白银全身札甲 (dyzz_gj)
         if pool == "dyzz" and iid not in DYZZ_KEEP_IDS:
             continue
-        # - Discard duplicate frontier_oasis_cavalry (identical to frontier_oasis)
-        if iid == "frontier_oasis_cavalry":
+        # - Temporarily discard ALL 边疆异域 (m2tw) & 日本源平 (shaosong_jp) per user request
+        if pool in ("m2tw", "shaosong_jp"):
             continue
 
         if pool == "wh3":
