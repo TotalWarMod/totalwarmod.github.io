@@ -876,15 +876,15 @@ html, body {
 .tier-pill.t6 { background: #dc2626; }
 
 .tier-grid {
-  padding: 14px;
+  padding: 10px;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(146px, 1fr));
+  gap: 9px;
 }
 .line-card {
   background: var(--surface-2);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 8px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -938,50 +938,51 @@ html, body {
   box-shadow: 0 4px 10px rgb(0 0 0 / 0.5);
 }
 .line-card-body {
-  padding: 10px 11px 11px;
+  padding: 6px 8px 7px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 3px;
   flex: 1;
 }
 .line-card-title {
   margin: 0;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--ink);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
+  gap: 4px;
 }
 .line-card-code {
-  font-size: 10.5px;
+  font-size: 9.5px;
   font-family: ui-monospace, monospace;
   color: var(--muted);
   background: var(--surface);
-  padding: 1px 5px;
-  border-radius: 4px;
+  padding: 1px 4px;
+  border-radius: 3px;
+  flex-shrink: 0;
 }
 .line-card-role {
-  font-size: 11.5px;
+  font-size: 10.5px;
   color: var(--muted);
-  line-height: 1.38;
+  line-height: 1.3;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 1;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 .line-units-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 3px;
   margin-top: auto;
-  padding-top: 4px;
+  padding-top: 3px;
 }
 .unit-chip {
-  font-size: 11px;
-  padding: 2px 6px;
-  border-radius: 5px;
+  font-size: 10px;
+  padding: 1px 4px;
+  border-radius: 4px;
   background: var(--surface);
   border: 1px solid var(--line);
   color: var(--ink);
@@ -1203,8 +1204,8 @@ html, body {
 }
 .pool-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(142px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+  gap: 7px;
 }
 .drag-card {
   background: var(--surface-2);
@@ -1276,18 +1277,18 @@ html, body {
 .lanes-scroll {
   flex: 1;
   overflow-y: auto;
-  padding: 10px 12px 14px;
+  padding: 8px 10px 12px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 7px;
   min-height: 0;
 }
 .tier-lane {
   display: grid;
-  grid-template-columns: 108px 1fr;
-  min-height: 122px;
+  grid-template-columns: 82px 1fr;
+  min-height: 92px;
   border: 1.5px solid var(--line);
-  border-radius: 10px;
+  border-radius: 9px;
   background: var(--surface-2);
   overflow: hidden;
   transition: border-color 0.14s, background 0.14s, box-shadow 0.14s;
@@ -1336,32 +1337,32 @@ html, body {
   background: rgb(0 0 0 / 0.28);
 }
 .lane-body {
-  padding: 8px 10px;
+  padding: 6px 8px;
   display: flex;
   flex-wrap: wrap;
   align-content: flex-start;
-  gap: 8px;
+  gap: 6px;
   min-height: 100%;
 }
 .lane-empty {
   width: 100%;
   height: 100%;
-  min-height: 92px;
+  min-height: 76px;
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11.5px;
   border: 1px dashed color-mix(in srgb, var(--line) 80%, transparent);
-  border-radius: 7px;
+  border-radius: 6px;
   pointer-events: none;
 }
 .lane-card {
   position: relative;
-  width: 86px;
+  width: 66px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: 6px;
   overflow: hidden;
   cursor: grab;
   user-select: none;
