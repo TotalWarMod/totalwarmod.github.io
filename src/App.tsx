@@ -14,6 +14,7 @@ import {
   Map as MapIcon,
   Menu,
   RefreshCw,
+  Shield,
   Swords,
   TrendingUp,
   UserCheck,
@@ -426,6 +427,25 @@ export function App() {
           </div>
         </div>
       ))}
+      <div>
+        <div className="mb-1.5 px-2.5 text-[10.5px] font-semibold tracking-wider text-slate-400">
+          独立实模图鉴
+        </div>
+        <div className="space-y-0.5">
+          <a
+            href="./armours/"
+            className="flex w-full items-center justify-between gap-2 rounded-lg border border-amber-200/80 bg-amber-50/70 px-2.5 py-2 text-[13px] font-semibold text-amber-900 transition hover:bg-amber-100/80"
+          >
+            <span className="flex items-center gap-2.5">
+              <Shield className="h-4 w-4 text-amber-600" />
+              全量铠甲图鉴
+            </span>
+            <span className="rounded-md bg-amber-200/80 px-1.5 py-0.5 font-mono text-[10.5px] tabular-nums text-amber-900">
+              164套
+            </span>
+          </a>
+        </div>
+      </div>
     </nav>
   );
 

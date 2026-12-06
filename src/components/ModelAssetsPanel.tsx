@@ -506,6 +506,29 @@ export const ModelAssetsPanel: React.FC<Props> = ({
         })}
       </div>
 
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200/90 bg-gradient-to-r from-amber-50/90 via-orange-50/60 to-white px-4 py-3 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+        <div className="flex items-center gap-3 min-w-0">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-700">
+            <Shield className="h-4 w-4" />
+          </span>
+          <div className="min-w-0">
+            <div className="text-[13.5px] font-bold text-slate-900">
+              华夏全量铠甲图鉴（含新获取 6 个唐宋元明清装备 Pack）
+            </div>
+            <div className="text-[12px] text-slate-600">
+              整合 98 套新增原生 Pack 整套甲胄 + 532 件散件 + 66 套既有兵模，支持正反双面 3D 实模预览、按朝代/Pack 筛选与一键复制 VMD 路径。
+            </div>
+          </div>
+        </div>
+        <a
+          href="./armours/"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-amber-600 px-3.5 py-2 text-[12.5px] font-semibold text-white shadow-2xs transition hover:bg-amber-700"
+        >
+          打开全量铠甲图鉴
+          <ExternalLink className="h-3.5 w-3.5" />
+        </a>
+      </div>
+
       <ProgressBarCard
         compact
         title={
