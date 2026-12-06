@@ -2,33 +2,128 @@
   'use strict';
 
   const DATA = window.ARMOUR_CATALOG || { meta: {}, packs: [], sets: [], parts: [] };
-  const STORAGE_KEY = 'twm_armours_shortlist_v1';
+  const ROSTERS = window.ROSTERS_DATA || { yuanmo: null, shaosong: null };
+
   const THEME_KEY = 'twm_armours_theme_v1';
+  const CURATION_KEY = 'twm_sy_curation_v1';       // { [armourId]: { ym: bool, ss: bool, discard: bool, tiers: [1..6], roles: [] } }
+  const REPLACE_KEY = 'twm_sy_replacements_v1';    // { "yuanmo:Z3": { armourId, note } }
+
+  const TIER_META = {
+    1: { label: 'T1 · 乡兵民壮 / 基层炮灰', cls: 't1' },
+    2: { label: 'T2 · 城守常规 / 基础营兵', cls: 't2' },
+    3: { label: 'T3 · 骨干正兵 / 制式主力', cls: 't3' },
+    4: { label: 'T4 · 精锐主力 / 战阵核心', cls: 't4' },
+    5: { label: 'T5 · 王牌亲军 / 镇军精骑', cls: 't5' },
+    6: { label: 'T6 · 顶阶绝艺 / 限量王牌', cls: 't6' },
+  };
+
+  const ATTR_ZH = {
+    hide_forest: '林地隐藏',
+    hide_scrub: '灌木隐藏',
+    guerrilla_deploy: '先锋部署',
+    charge_negation_vs_large: '抵消大型冲锋',
+    charge_negation_vs_all: '抵消全冲锋',
+    charge_reflect_vs_large: '反制大型冲锋',
+    charge_reflect_vs_all: '反制全冲锋',
+    scare: '惊骇敌人',
+    causes_fear: '引发恐惧',
+    causes_terror: '引发惊恐',
+    immune_to_psychology: '免疫心理',
+    encourage: '鼓舞友军',
+    fatigue_immune: '免疫疲劳',
+    strider: '地形适应',
+    snipe: '隐匿射击',
+    fire_whilst_moving: '移动射击',
+    unbreakable: '死战不退',
+    disciplined: '军纪严明',
+    resistant_to_fatigue: '耐疲劳',
+    vanguard: '先锋部署',
+    stalk: '潜行',
+    expert_charge_defence: '精锐防冲锋',
+  };
+
+  const ABIL_ZH = {
+    fm_shield_wall: '盾墙阵',
+    fm_spear_wall: '矛墙阵',
+    fm_pike_wall: '长枪阵',
+    fm_circle: '圆阵',
+    fm_turtle: '龟甲阵',
+    fm_hollow_square: '空心方阵',
+    fm_loose: '散阵',
+    fm_wedge: '楔形阵',
+    fm_diamond: '菱形阵',
+    fm_cantabrian: '游骑圆环阵',
+    ab_caltrops: '铁蒺藜',
+    ab_hamstring: '断筋斩马',
+    ab_flaming_shot: '火箭',
+    ab_poison_arrows: '毒箭',
+    ab_smoke: '烟幕',
+    ab_precision_shot: '精准齐射',
+    ab_rapid_fire: '速射',
+    ab_fire_arrow: '火箭齐射',
+    ab_second_wind: '重振体能',
+    ab_inspire: '奋勇鼓舞',
+    ab_frenzy: '狂热冲锋',
+  };
+
+  const TRAINING_ZH = {
+    rabble: '民壮乌合',
+    poorly_trained: '新募初练',
+    trained: '正规训练',
+    highly_trained: '精锐久练',
+    elite: '百战王牌',
+  };
+
+  const armourById = new Map(DATA.sets.map((s) => [s.id, s]));
 
   const state = {
-    tab: 'sets',          // 'sets' | 'parts' | 'packs' | 'shortlist'
-    dynasty: 'ALL',       // 'ALL' | '唐' | '宋' | '元' | '明' | '清' | '通用'
-    source: 'ALL',        // 'ALL' | 'extra_v4' | 'existing'
+    tab: 'sets',              // 'sets' | 'filter' | 'yuanmo' | 'shaosong' | 'parts' | 'packs'
+    dynasty: 'ALL',
+    source: 'ALL',
     packFilter: 'ALL',
     slotFilter: 'ALL',
     search: '',
     compact: false,
-    limit: 48,
-    flipped: new Set(),   // uids showing back view
-    shortlist: new Set(), // bookmarked uids
+    limit: 60,
+    flipped: new Set(),
+    // Curation (Model Filter) sub-filters
+    curStatus: 'ALL',         // 'ALL' | 'untagged' | 'ym' | 'ss' | 'both' | 'discard'
+    curTier: 'ALL',           // 'ALL' | 1..6
+    // Roster sub-page state (per mod)
+    rosterCamp: { yuanmo: 'ALL', shaosong: 'ALL' },
+    rosterFaction: { yuanmo: 'ALL', shaosong: 'ALL' },
+    rosterScope: { yuanmo: 'ALL', shaosong: 'ALL' }, // 'ALL' | 'exclusive' | 'replaced' | 'pending'
+    rosterView: { yuanmo: 'tiers', shaosong: 'tiers' }, // 'tiers' | 'lines'
+    rosterSearch: { yuanmo: '', shaosong: '' },
+    // Persistent user data
+    curation: {},
+    replacements: {},
+    // Lightbox & Line Modal state
     lightboxList: [],
     lightboxIdx: -1,
+    activeLineModal: null,    // { modKey, lineId, unitIdx, pickerMode: 'matched' | 'mod' | 'all', pickerSearch: '', pickerTier: 'ALL' }
   };
 
-  // Restore saved theme & shortlist
+  // Load persisted settings
   try {
     const savedTheme = localStorage.getItem(THEME_KEY);
     if (savedTheme === 'light' || savedTheme === 'dark') {
       document.documentElement.setAttribute('data-theme', savedTheme);
     }
-    const savedStars = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-    if (Array.isArray(savedStars)) savedStars.forEach((u) => state.shortlist.add(u));
+    const savedCur = JSON.parse(localStorage.getItem(CURATION_KEY) || '{}');
+    if (savedCur && typeof savedCur === 'object') state.curation = savedCur;
+    const savedRep = JSON.parse(localStorage.getItem(REPLACE_KEY) || '{}');
+    if (savedRep && typeof savedRep === 'object') state.replacements = savedRep;
   } catch {}
+
+  // Support direct hash navigation (#sets, #filter, #yuanmo, #shaosong, #parts, #packs)
+  function syncTabFromHash() {
+    const h = (location.hash || '').replace(/^#/, '').toLowerCase();
+    if (['sets', 'filter', 'yuanmo', 'shaosong', 'parts', 'packs'].includes(h)) {
+      state.tab = h;
+    }
+  }
+  syncTabFromHash();
 
   const $ = (sel) => document.querySelector(sel);
   const esc = (s) =>
@@ -62,26 +157,48 @@
     }
   }
 
-  function saveShortlist() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.shortlist]));
-    } catch {}
+  function downloadJson(filename, obj) {
+    const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function saveCuration() {
+    try { localStorage.setItem(CURATION_KEY, JSON.stringify(state.curation)); } catch {}
     updateBadges();
   }
 
-  function toggleStar(uid) {
-    if (state.shortlist.has(uid)) {
-      state.shortlist.delete(uid);
-      showToast('已移出待用清单');
+  function saveReplacements() {
+    try { localStorage.setItem(REPLACE_KEY, JSON.stringify(state.replacements)); } catch {}
+    updateBadges();
+  }
+
+  function getCur(armourId) {
+    return state.curation[armourId] || { ym: false, ss: false, discard: false, tiers: [], roles: [] };
+  }
+
+  function setCur(armourId, patch) {
+    const prev = getCur(armourId);
+    const next = {
+      ym: prev.ym,
+      ss: prev.ss,
+      discard: prev.discard,
+      tiers: [...(prev.tiers || [])],
+      roles: [...(prev.roles || [])],
+      ...patch,
+    };
+    if (!next.ym && !next.ss && !next.discard && !next.tiers.length && !next.roles.length) {
+      delete state.curation[armourId];
     } else {
-      state.shortlist.add(uid);
-      showToast('已加入待用清单');
+      state.curation[armourId] = next;
     }
-    saveShortlist();
-    render();
-    if ($('#lightboxDlg').open && state.lightboxIdx >= 0) {
-      renderLightbox();
-    }
+    saveCuration();
   }
 
   function matchDynasty(dynList) {
@@ -89,17 +206,65 @@
     return Array.isArray(dynList) && dynList.includes(state.dynasty);
   }
 
-  function getFilteredSets() {
+  function countCurationStats() {
+    let ym = 0, ss = 0, both = 0, dis = 0, tagged = 0;
+    const ymT = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+    const ssT = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+    for (const s of DATA.sets) {
+      const c = state.curation[s.id];
+      if (!c) continue;
+      if (c.ym || c.ss || c.discard || (c.tiers && c.tiers.length)) tagged++;
+      if (c.ym) {
+        ym++;
+        (c.tiers || []).forEach((t) => { ymT[t] = (ymT[t] || 0) + 1; });
+      }
+      if (c.ss) {
+        ss++;
+        (c.tiers || []).forEach((t) => { ssT[t] = (ssT[t] || 0) + 1; });
+      }
+      if (c.ym && c.ss) both++;
+      if (c.discard) dis++;
+    }
+    return { ym, ss, both, dis, tagged, untagged: DATA.sets.length - tagged, ymT, ssT };
+  }
+
+  function updateBadges() {
+    const m = DATA.meta || {};
+    const cs = countCurationStats();
+    const repCnt = Object.keys(state.replacements).length;
+    const ymLines = ROSTERS.yuanmo ? ROSTERS.yuanmo.lines.length : 0;
+    const ssLines = ROSTERS.shaosong ? ROSTERS.shaosong.lines.length : 0;
+
+    $('#buildMeta').textContent =
+      `精选去重 ${m.total_sets || DATA.sets.length} 套铠甲（已移除HRT/v09/九州/清军/多余明甲与 ${m.wh3_dupes_removed || 0} 套战锤重复模）· 元末 ${ymLines} 线 / 绍宋 ${ssLines} 线 · 更新 ${m.built_at || ''}`;
+    $('#badgeSets').textContent = DATA.sets.length;
+    $('#badgeFilter').textContent = `${cs.ym + cs.ss - cs.both}/${DATA.sets.length}`;
+    $('#badgeYuanmo').textContent = ymLines;
+    $('#badgeShaosong').textContent = ssLines;
+    $('#badgeParts').textContent = DATA.parts.length;
+    $('#badgePacks').textContent = DATA.packs.length + 3;
+    $('#curatedCount').textContent = cs.tagged;
+    $('#replaceCount').textContent = repCnt;
+  }
+
+  function getFilteredSets(forFilterPage = false) {
     const q = state.search.trim().toLowerCase();
     return DATA.sets.filter((s) => {
       if (!matchDynasty(s.dynasties)) return false;
       if (state.source !== 'ALL' && s.source !== state.source) return false;
       if (state.packFilter !== 'ALL') {
-        const matchPack =
-          s.pack === state.packFilter ||
-          (Array.isArray(s.all_packs) && s.all_packs.includes(state.packFilter)) ||
-          s.category === state.packFilter;
-        if (!matchPack) return false;
+        const mp = s.pack === state.packFilter || (Array.isArray(s.all_packs) && s.all_packs.includes(state.packFilter));
+        if (!mp) return false;
+      }
+      if (forFilterPage) {
+        const c = getCur(s.id);
+        const hasAny = c.ym || c.ss || c.discard || c.tiers.length > 0;
+        if (state.curStatus === 'untagged' && hasAny) return false;
+        if (state.curStatus === 'ym' && !c.ym) return false;
+        if (state.curStatus === 'ss' && !c.ss) return false;
+        if (state.curStatus === 'both' && !(c.ym && c.ss)) return false;
+        if (state.curStatus === 'discard' && !c.discard) return false;
+        if (state.curTier !== 'ALL' && !c.tiers.includes(Number(state.curTier))) return false;
       }
       if (q) {
         const hay = `${s.name} ${s.id} ${s.mod_name} ${s.pack} ${s.vmd} ${s.category} ${s.note}`.toLowerCase();
@@ -123,56 +288,61 @@
     });
   }
 
-  function getShortlistEntries() {
-    const setMap = new Map(DATA.sets.map((s) => [s.uid, { kind: 'set', item: s }]));
-    const partMap = new Map(DATA.parts.map((p) => [`part__${p.uid}`, { kind: 'part', item: p }]));
-    const out = [];
-    for (const uid of state.shortlist) {
-      if (setMap.has(uid)) out.push(setMap.get(uid));
-      else if (partMap.has(uid)) out.push(partMap.get(uid));
-    }
-    return out;
-  }
-
-  function updateBadges() {
-    const m = DATA.meta || {};
-    $('#buildMeta').textContent =
-      `共 ${m.total_sets || DATA.sets.length} 整套铠甲（新增6包 ${m.extra_v4_sets || 0} + 战锤3授权 ${m.wh3_sets || 0} + 购买/精修 ${m.purchase_sets || 0} + 10模型包 ${m.dyzz_sets || 0} + 边疆/日本/九州 ${m.other_lib_sets || 0}）· ${m.extra_v4_parts || DATA.parts.length} 散件 · 更新 ${m.built_at || ''}`;
-    $('#badgeSets').textContent = DATA.sets.length;
-    $('#badgeParts').textContent = DATA.parts.length;
-    $('#badgePacks').textContent = DATA.packs.length + 4;
-    $('#badgeShortlist').textContent = state.shortlist.size;
-    $('#starCount').textContent = state.shortlist.size;
-  }
-
-  function renderSetCard(s, idx) {
-    const isBack = state.flipped.has(s.uid) && s.back_img;
-    const imgSrc = isBack ? s.back_img : s.front_img;
-    const starred = state.shortlist.has(s.uid);
-    const dynBadges = (s.dynasties || [])
-      .slice(0, 2)
-      .map((d) => `<span class="badge dyn-${esc(d)}">${esc(d)}</span>`)
-      .join('');
+  function sourceBadgeHtml(s) {
     const srcMap = {
       extra_v4: ['src-extra', '新增包'],
       wh3: ['src-wh3', '战锤3'],
-      purchase: ['src-purchase', '购买/精修'],
-      dyzz: ['src-dyzz', '10模型包'],
-      other_lib: ['src-existing', s.source_label || '既有库'],
+      sy_purchase: ['src-purchase', '宋元正版'],
+      dyzz_keep: ['src-dyzz', '精选明甲'],
+      frontier_jp: ['src-existing', s.source_label || '边疆/日本'],
     };
-    const [srcCls, srcTxt] = srcMap[s.source] || ['src-existing', s.source_label || '既有库'];
-    const srcBadge = `<span class="badge ${srcCls}">${esc(srcTxt)}</span>`;
+    const [cls, txt] = srcMap[s.source] || ['src-existing', s.source_label || '既有库'];
+    return `<span class="badge ${cls}">${esc(txt)}</span>`;
+  }
+
+  function renderArmourCard(s, idx, showCurationControls) {
+    const isBack = state.flipped.has(s.uid) && s.back_img;
+    const imgSrc = isBack ? s.back_img : s.front_img;
+    const c = getCur(s.id);
+    const dynBadges = (s.dynasties || []).slice(0, 2).map((d) => `<span class="badge dyn-${esc(d)}">${esc(d)}</span>`).join('');
     const copyPayload = s.vmd || s.id;
     const copyLabel = s.vmd ? (s.vmd.endsWith('.wsmodel') ? '复制WS' : '复制VMD') : '复制ID';
 
+    let cardCls = 'card';
+    if (c.discard) cardCls += ' is-discarded';
+    else if (c.ym && c.ss) cardCls += ' is-curated-both';
+    else if (c.ym) cardCls += ' is-curated-ym';
+    else if (c.ss) cardCls += ' is-curated-ss';
+
+    // Mini status badges if curated (even on Gallery tab!)
+    const curBadges = [];
+    if (c.ym) curBadges.push('<span class="badge dyn-明">元末</span>');
+    if (c.ss) curBadges.push('<span class="badge dyn-宋">绍宋</span>');
+    if (c.tiers.length) curBadges.push(`<span class="badge slot">${c.tiers.map((t) => 'T' + t).join('/')}</span>`);
+
+    const curPanelHtml = showCurationControls ? `
+      <div class="curate-panel">
+        <div class="curate-row">
+          <button type="button" class="curate-btn mod-ym ${c.ym ? 'on' : ''}" data-cur-mod="ym" data-aid="${esc(s.id)}">${c.ym ? '✓ 元末' : '+ 元末'}</button>
+          <button type="button" class="curate-btn mod-ss ${c.ss ? 'on' : ''}" data-cur-mod="ss" data-aid="${esc(s.id)}">${c.ss ? '✓ 绍宋' : '+ 绍宋'}</button>
+          <button type="button" class="curate-btn mod-dis ${c.discard ? 'on' : ''}" data-cur-mod="discard" data-aid="${esc(s.id)}">${c.discard ? '✕ 已淘汰' : '淘汰'}</button>
+        </div>
+        <div class="curate-row">
+          ${[1, 2, 3, 4, 5, 6].map((t) => `<button type="button" class="curate-btn tier-btn ${c.tiers.includes(t) ? 'on' : ''}" data-cur-tier="${t}" data-aid="${esc(s.id)}">T${t}</button>`).join('')}
+        </div>
+        <div class="curate-row">
+          ${['步', '骑', '射', '亲卫'].map((r) => `<button type="button" class="curate-btn role-btn ${c.roles.includes(r) ? 'on' : ''}" data-cur-role="${r}" data-aid="${esc(s.id)}">${r}</button>`).join('')}
+        </div>
+      </div>
+    ` : '';
+
     return `
-      <article class="card" data-uid="${esc(s.uid)}">
+      <article class="${cardCls}" data-uid="${esc(s.uid)}">
         <div class="card-media" data-open-set="${idx}">
           <img src="${esc(imgSrc)}" alt="${esc(s.name)}" loading="lazy" decoding="async">
-          <div class="badges-tl">${dynBadges}${srcBadge}</div>
+          <div class="badges-tl">${dynBadges}${sourceBadgeHtml(s)}${!showCurationControls ? curBadges.join('') : ''}</div>
           <div class="media-acts">
             ${s.back_img ? `<button type="button" class="mini-icon-btn ${isBack ? 'active' : ''}" data-flip="${esc(s.uid)}" title="切换正/背面视角">${isBack ? '背' : '正/背'}</button>` : ''}
-            <button type="button" class="mini-icon-btn ${starred ? 'active' : ''}" data-star="${esc(s.uid)}" title="加入/移出待用清单">${starred ? '★' : '☆'}</button>
           </div>
         </div>
         <div class="card-body">
@@ -183,35 +353,537 @@
             <button type="button" class="copy-mini" data-copy="${esc(copyPayload)}" data-copy-lbl="${copyLabel}">${copyLabel}</button>
           </div>
         </div>
+        ${curPanelHtml}
       </article>
     `;
   }
 
+  function renderSourceToolbar(forFilterPage) {
+    const cntBySrc = { extra_v4: 0, wh3: 0, sy_purchase: 0, dyzz_keep: 0, frontier_jp: 0 };
+    let totalDyn = 0;
+    for (const s of DATA.sets) {
+      if (!matchDynasty(s.dynasties)) continue;
+      totalDyn++;
+      if (cntBySrc[s.source] !== undefined) cntBySrc[s.source]++;
+    }
+    const packOptions = DATA.packs
+      .map((pk) => `<option value="${esc(pk.pack)}" ${state.packFilter === pk.pack ? 'selected' : ''}>${esc(pk.pack)}（${esc(pk.title)}）</option>`)
+      .join('');
+
+    return `
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <div class="chip-group">
+            <button type="button" class="chip ${state.source === 'ALL' ? 'active' : ''}" data-source="ALL">全部来源 (${totalDyn})</button>
+            <button type="button" class="chip ${state.source === 'extra_v4' ? 'active' : ''}" data-source="extra_v4">🆕 新增装备包 (${cntBySrc.extra_v4})</button>
+            <button type="button" class="chip wh3 ${state.source === 'wh3' ? 'active' : ''}" data-source="wh3">⚔️ 战锤3去重 (${cntBySrc.wh3})</button>
+            <button type="button" class="chip purchase ${state.source === 'sy_purchase' ? 'active' : ''}" data-source="sy_purchase">🛒 宋元正版 (${cntBySrc.sy_purchase})</button>
+            <button type="button" class="chip dyzz ${state.source === 'dyzz_keep' ? 'active' : ''}" data-source="dyzz_keep">🛡️ 精选明甲 (${cntBySrc.dyzz_keep})</button>
+            <button type="button" class="chip jade ${state.source === 'frontier_jp' ? 'active' : ''}" data-source="frontier_jp">🌏 边疆·日本 (${cntBySrc.frontier_jp})</button>
+          </div>
+        </div>
+        <div class="toolbar-right">
+          ${!forFilterPage ? `
+            <select class="select" id="packSelect" aria-label="按资产包筛选">
+              <option value="ALL">全部资产包</option>
+              ${packOptions}
+            </select>` : ''}
+          <input type="search" class="input search" id="searchInput" placeholder="搜索铠甲名 / 模组 / ID…" value="${esc(state.search)}">
+          <button type="button" class="btn sm" id="btnDensity">${state.compact ? '标准网格' : '紧凑网格'}</button>
+          ${(state.source !== 'ALL' || state.packFilter !== 'ALL' || state.search || state.dynasty !== 'ALL' || (forFilterPage && (state.curStatus !== 'ALL' || state.curTier !== 'ALL')))
+            ? `<button type="button" class="btn ghost sm" id="btnResetFilters">重置筛选</button>` : ''}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderSetsTab() {
+    const list = getFilteredSets(false);
+    state.lightboxList = list.map((s) => ({ kind: 'set', item: s }));
+    const shown = list.slice(0, state.limit);
+
+    $('#appView').innerHTML = `
+      ${renderSourceToolbar(false)}
+      <div class="result-meta">
+        <span>当前展示 <strong class="num">${shown.length}</strong> / <strong class="num">${list.length}</strong> 套精选铠甲（已移除 HRT 精品 / v09 / 九州 / 清军 / 多余明甲与 10 模型包，保留「明·水兵 / 戚家军 / 明·边军 / 明式白银全身札甲」，并合并重复内衬与战锤重复模）</span>
+        <button type="button" class="btn primary sm" data-switch-tab="filter">去模型筛选打标 (T1–T6) →</button>
+      </div>
+      ${shown.length === 0
+        ? `<div class="empty">没有匹配的铠甲条目，请切换朝代或清空搜索词。</div>`
+        : `<div class="grid ${state.compact ? 'compact' : ''}">${shown.map((s, i) => renderArmourCard(s, i, false)).join('')}</div>`}
+      ${shown.length < list.length
+        ? `<div class="load-more-wrap"><button type="button" class="btn primary" id="btnLoadMore">加载更多（剩余 ${list.length - shown.length} 套）</button></div>`
+        : ''}
+    `;
+  }
+
+  function renderFilterTab() {
+    const cs = countCurationStats();
+    const list = getFilteredSets(true);
+    state.lightboxList = list.map((s) => ({ kind: 'set', item: s }));
+    const shown = list.slice(0, state.limit);
+
+    const fmtTiers = (tm) => [1, 2, 3, 4, 5, 6].map((t) => `T${t}:${tm[t] || 0}`).join(' ');
+
+    $('#appView').innerHTML = `
+      <div class="curation-banner">
+        <div class="curation-stats">
+          <span class="cstat-pill ym"><strong>⚔️ 元末入选 ${cs.ym}</strong> <span style="opacity:0.8;font-size:11px;">(${fmtTiers(cs.ymT)})</span></span>
+          <span class="cstat-pill ss"><strong>🏹 绍宋入选 ${cs.ss}</strong> <span style="opacity:0.8;font-size:11px;">(${fmtTiers(cs.ssT)})</span></span>
+          <span class="cstat-pill dis">淘汰 ${cs.dis} · 待筛 ${cs.untagged}</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn primary sm" id="btnExportAll">导出打标+换模 JSON</button>
+          <button type="button" class="btn sm" id="btnCopyCurationMd">复制打标摘要</button>
+          <button type="button" class="btn sm" id="btnImportJson">导入 JSON</button>
+          <button type="button" class="btn ghost sm" data-switch-tab="yuanmo">去元末换模 →</button>
+          <button type="button" class="btn ghost sm" data-switch-tab="shaosong">去绍宋换模 →</button>
+        </div>
+      </div>
+
+      <div class="toolbar" style="margin-bottom:10px;">
+        <div class="toolbar-left">
+          <div class="chip-group">
+            ${[
+              ['ALL', `全部 (${DATA.sets.length})`],
+              ['untagged', `未打标 (${cs.untagged})`],
+              ['ym', `已选元末 (${cs.ym})`],
+              ['ss', `已选绍宋 (${cs.ss})`],
+              ['both', `两作通用 (${cs.both})`],
+              ['discard', `已淘汰 (${cs.dis})`],
+            ].map(([k, lbl]) => `<button type="button" class="chip ${state.curStatus === k ? 'active' : ''}" data-cur-status="${k}">${lbl}</button>`).join('')}
+          </div>
+        </div>
+        <div class="toolbar-right">
+          <div class="chip-group">
+            <button type="button" class="chip ${state.curTier === 'ALL' ? 'active' : ''}" data-cur-tier-filter="ALL">全部阶位</button>
+            ${[1, 2, 3, 4, 5, 6].map((t) => `<button type="button" class="chip ${String(state.curTier) === String(t) ? 'active' : ''}" data-cur-tier-filter="${t}">T${t}</button>`).join('')}
+          </div>
+        </div>
+      </div>
+
+      ${renderSourceToolbar(true)}
+
+      <div class="result-meta">
+        <span>点击卡片下方按钮即可快速勾选 <strong>元末 / 绍宋 / 淘汰</strong> 并打标 <strong>T1–T6</strong>（自动保存在本地浏览器，实时联动到「元末兵种线」与「绍宋兵种线」的换模面板）</span>
+        <span>当前显示 <strong class="num">${shown.length}</strong> / <strong class="num">${list.length}</strong> 套</span>
+      </div>
+
+      ${shown.length === 0
+        ? `<div class="empty">当前筛选条件下暂无铠甲。</div>`
+        : `<div class="grid ${state.compact ? 'compact' : ''}">${shown.map((s, i) => renderArmourCard(s, i, true)).join('')}</div>`}
+
+      ${shown.length < list.length
+        ? `<div class="load-more-wrap"><button type="button" class="btn primary" id="btnLoadMore">加载更多（剩余 ${list.length - shown.length} 套）</button></div>`
+        : ''}
+    `;
+  }
+
+  /* ==================== Roster Sub-Pages (元末 / 绍宋) ==================== */
+  function getRepKey(modKey, lineId) {
+    return `${modKey}:${lineId}`;
+  }
+
+  function renderRosterLineCard(modKey, ln, tierFilter) {
+    const rep = state.replacements[getRepKey(modKey, ln.id)];
+    const repArmour = rep ? armourById.get(rep.armourId) : null;
+    const displayImg = repArmour ? repArmour.front_img : ln.front_img;
+    const tierUnits = tierFilter ? ln.units.filter((u) => u.tier === tierFilter) : ln.units;
+    const shownUnits = tierUnits.length ? tierUnits : ln.units;
+
+    return `
+      <article class="line-card ${repArmour ? 'has-replacement' : ''}" data-open-line="${esc(ln.id)}" data-line-mod="${esc(modKey)}" data-line-tier="${tierFilter || ''}">
+        <div class="line-card-media">
+          <img src="${esc(displayImg)}" alt="${esc(ln.name)}" loading="lazy" decoding="async">
+          <div class="badges-tl">
+            <span class="badge slot">${esc(ln.camp)}</span>
+            ${ln.is_shared ? `<span class="badge src-existing">共享</span>` : `<span class="badge src-extra">专属</span>`}
+            ${!tierFilter ? `<span class="badge dyn-元">${esc(ln.tiers_label)}</span>` : ''}
+          </div>
+          ${repArmour ? `
+            <img class="orig-inset" src="${esc(ln.front_img)}" alt="原模型" title="原建模">
+            <div class="rep-ribbon">✓ 已换 → ${esc(repArmour.name)}</div>
+          ` : ''}
+        </div>
+        <div class="line-card-body">
+          <h3 class="line-card-title">
+            <span>${esc(ln.name)}</span>
+            <span class="line-card-code">${esc(ln.id)}</span>
+          </h3>
+          <div class="line-card-role">${esc(ln.role || ln.theme || ln.note)}</div>
+          <div class="line-units-chips">
+            ${shownUnits.slice(0, 4).map((u) => `<span class="unit-chip">T${u.tier} ${esc(u.name)}</span>`).join('')}
+            ${shownUnits.length > 4 ? `<span class="unit-chip">+${shownUnits.length - 4}</span>` : ''}
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderRosterTab(modKey) {
+    const roster = ROSTERS[modKey];
+    if (!roster) {
+      $('#appView').innerHTML = `<div class="empty">未加载 ${esc(modKey)} 兵种线数据。</div>`;
+      return;
+    }
+
+    const camp = state.rosterCamp[modKey];
+    const facId = state.rosterFaction[modKey];
+    const scope = state.rosterScope[modKey];
+    const viewMode = state.rosterView[modKey];
+    const q = (state.rosterSearch[modKey] || '').trim().toLowerCase();
+
+    const camps = ['ALL', ...Array.from(new Set(roster.factions.map((f) => f.camp)))];
+    const visibleFactions = camp === 'ALL' ? roster.factions : roster.factions.filter((f) => f.camp === camp);
+    const selectedFaction = facId !== 'ALL' ? roster.factions.find((f) => f.id === facId) : null;
+
+    // Filter lines
+    const filteredLines = roster.lines.filter((ln) => {
+      if (facId !== 'ALL') {
+        if (!Array.isArray(ln.factions) || !ln.factions.includes(facId)) return false;
+      } else if (camp !== 'ALL') {
+        const campFacIds = new Set(visibleFactions.map((f) => f.id));
+        const matchCamp = ln.camp === camp || (Array.isArray(ln.factions) && ln.factions.some((fid) => campFacIds.has(fid)));
+        if (!matchCamp) return false;
+      }
+      if (scope === 'exclusive' && ln.is_shared) return false;
+      const hasRep = Boolean(state.replacements[getRepKey(modKey, ln.id)]);
+      if (scope === 'replaced' && !hasRep) return false;
+      if (scope === 'pending' && hasRep) return false;
+      if (q) {
+        const uHay = ln.units.map((u) => `${u.name} ${u.id} ${(u.tags || []).join(' ')}`).join(' ');
+        const hay = `${ln.name} ${ln.id} ${ln.camp} ${ln.role} ${ln.armour_id} ${uHay}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const modRepCount = roster.lines.filter((ln) => state.replacements[getRepKey(modKey, ln.id)]).length;
+
+    const facBanner = selectedFaction ? `
+      <div class="faction-banner">
+        <h3>
+          <span>${esc(selectedFaction.name)}</span>
+          <span class="badge dyn-明">${esc(selectedFaction.camp)}</span>
+          <span class="badge slot">顶阶 T${selectedFaction.tier_cap}</span>
+          <span class="badge src-existing">可用兵种线 ${filteredLines.length} 条</span>
+        </h3>
+        ${selectedFaction.playstyle ? `<p>${esc(selectedFaction.playstyle)}</p>` : ''}
+        <div class="faction-sw">
+          ${selectedFaction.strong ? `<span class="sw-strong">▲ 优势：${esc(selectedFaction.strong)}</span>` : ''}
+          ${selectedFaction.weak ? `<span class="sw-weak">▼ 短板：${esc(selectedFaction.weak)}</span>` : ''}
+        </div>
+      </div>
+    ` : '';
+
+    let boardHtml = '';
+    if (filteredLines.length === 0) {
+      boardHtml = `<div class="empty">当前筛选条件下没有匹配的兵种线。</div>`;
+    } else if (viewMode === 'tiers') {
+      // Spread across T1..T6 horizontal bands!
+      const bands = [];
+      for (let t = 1; t <= 6; t++) {
+        const linesInT = filteredLines.filter((ln) => ln.tiers.includes(t) || ln.units.some((u) => u.tier === t));
+        if (!linesInT.length) continue;
+        const unitCntInT = linesInT.reduce((acc, ln) => acc + ln.units.filter((u) => u.tier === t).length, 0);
+        const tm = TIER_META[t];
+        bands.push(`
+          <section class="tier-band">
+            <div class="tier-band-head">
+              <div class="tier-band-title">
+                <span class="tier-pill ${tm.cls}">T${t}</span>
+                <span>${esc(tm.label)}</span>
+              </div>
+              <span style="font-size:12px;color:var(--muted);">${linesInT.length} 条兵种线 · ${unitCntInT} 个兵种</span>
+            </div>
+            <div class="tier-grid">
+              ${linesInT.map((ln) => renderRosterLineCard(modKey, ln, t)).join('')}
+            </div>
+          </section>
+        `);
+      }
+      boardHtml = bands.join('');
+    } else {
+      boardHtml = `<div class="tier-grid" style="padding:0;">${filteredLines.map((ln) => renderRosterLineCard(modKey, ln, null)).join('')}</div>`;
+    }
+
+    $('#appView').innerHTML = `
+      <div class="curation-banner">
+        <div class="curation-stats">
+          <strong style="font-size:15px;">${modKey === 'yuanmo' ? '⚔️ 元末 1360 势力兵种线' : '🏹 绍宋 1127 势力兵种线'}</strong>
+          <span class="cstat-pill">共 ${roster.factions.length} 势力 · ${roster.lines.length} 条兵种线 · ${roster.total_units} 兵种</span>
+          <span class="cstat-pill" style="border-color:#22c55e;color:#4ade80;">已指定换模 ${modRepCount} / ${roster.lines.length} 线</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn primary sm" data-export-rep-md="${esc(modKey)}">复制本Mod换模工单 (MD)</button>
+          <button type="button" class="btn sm" id="btnExportAll">导出完整 JSON</button>
+          <button type="button" class="btn ghost sm" data-switch-tab="filter">← 去筛选打标新甲</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <div class="chip-group">
+            ${camps.map((c) => `<button type="button" class="chip ${camp === c ? 'active' : ''}" data-roster-camp="${esc(c)}" data-rmod="${esc(modKey)}">${c === 'ALL' ? '全部阵营' : esc(c)}</button>`).join('')}
+          </div>
+        </div>
+        <div class="toolbar-right">
+          <select class="select" id="rosterFactionSelect" data-rmod="${esc(modKey)}" aria-label="按势力筛选">
+            <option value="ALL">全部势力 (${visibleFactions.length})</option>
+            ${visibleFactions.map((f) => `<option value="${esc(f.id)}" ${facId === f.id ? 'selected' : ''}>${esc(f.name)} [${esc(f.camp)} · T${f.tier_cap}]</option>`).join('')}
+          </select>
+          <select class="select" id="rosterScopeSelect" data-rmod="${esc(modKey)}" aria-label="按线类型筛选">
+            <option value="ALL" ${scope === 'ALL' ? 'selected' : ''}>全部兵种线</option>
+            <option value="exclusive" ${scope === 'exclusive' ? 'selected' : ''}>仅看势力专属线</option>
+            <option value="replaced" ${scope === 'replaced' ? 'selected' : ''}>仅看已指定换模</option>
+            <option value="pending" ${scope === 'pending' ? 'selected' : ''}>仅看待换模</option>
+          </select>
+          <input type="search" class="input search" id="rosterSearchInput" data-rmod="${esc(modKey)}" placeholder="搜索兵种线 / 兵种名 / Tag…" value="${esc(state.rosterSearch[modKey])}">
+          <div class="chip-group">
+            <button type="button" class="chip ${viewMode === 'tiers' ? 'active' : ''}" data-roster-view="tiers" data-rmod="${esc(modKey)}">T1–T6 摊开</button>
+            <button type="button" class="chip ${viewMode === 'lines' ? 'active' : ''}" data-roster-view="lines" data-rmod="${esc(modKey)}">按线总览</button>
+          </div>
+        </div>
+      </div>
+
+      ${facBanner}
+
+      <div class="result-meta">
+        <span>点击任意兵种线卡片可展开查看 <strong>全部兵种数值、武器、属性、技能、Tag</strong>，并与「模型筛选打标」联动一键更换建模！</span>
+        <span>当前匹配 <strong class="num">${filteredLines.length}</strong> 条兵种线</span>
+      </div>
+
+      ${boardHtml}
+    `;
+  }
+
+  /* ==================== Line Detail & Live Replacement Modal ==================== */
+  function openLineModal(modKey, lineId, preferredTier) {
+    const roster = ROSTERS[modKey];
+    if (!roster) return;
+    const ln = roster.lines.find((x) => x.id === lineId);
+    if (!ln) return;
+    let unitIdx = 0;
+    if (preferredTier) {
+      const found = ln.units.findIndex((u) => u.tier === Number(preferredTier));
+      if (found >= 0) unitIdx = found;
+    }
+    state.activeLineModal = {
+      modKey,
+      lineId,
+      unitIdx,
+      pickerMode: 'matched',
+      pickerSearch: '',
+      pickerTier: preferredTier ? String(preferredTier) : 'ALL',
+    };
+    renderLineModal();
+    const dlg = $('#lineDlg');
+    if (!dlg.open) dlg.showModal();
+  }
+
+  function renderLineModal() {
+    const m = state.activeLineModal;
+    if (!m) return;
+    const roster = ROSTERS[m.modKey];
+    const ln = roster.lines.find((x) => x.id === m.lineId);
+    if (!ln) return;
+    const u = ln.units[m.unitIdx] || ln.units[0] || null;
+    const repKey = getRepKey(m.modKey, ln.id);
+    const rep = state.replacements[repKey];
+    const repArmour = rep ? armourById.get(rep.armourId) : null;
+
+    const facNames = (ln.factions || []).map((fid) => {
+      const f = roster.factions.find((x) => x.id === fid);
+      return f ? f.name : fid;
+    });
+
+    $('#lineDlgTitle').textContent = `${ln.name} (${ln.id})`;
+    $('#lineDlgSub').textContent = `${roster.name} · ${ln.camp} · 阶位 ${ln.tiers_label} · 共 ${ln.units.length} 个兵种 · 适用势力：${facNames.slice(0, 6).join('、')}${facNames.length > 6 ? ` 等 ${facNames.length} 家` : ''}`;
+
+    // Unit detail section
+    let unitDetailHtml = '<div class="empty">该线暂无兵种条目</div>';
+    if (u) {
+      const st = u.stats || {};
+      const attrChips = (u.attributes || []).map((a) => `<span class="u-tag attr" title="${esc(a)}">${esc(ATTR_ZH[a] || a)}</span>`).join('');
+      const abilChips = (u.abilities || []).map((a) => `<span class="u-tag abil" title="${esc(a)}">${esc(ABIL_ZH[a] || a)}</span>`).join('');
+      const tagChips = (u.tags || []).map((t) => `<span class="u-tag"># ${esc(t)}</span>`).join('');
+
+      unitDetailHtml = `
+        <div class="unit-tabs">
+          ${ln.units.map((uu, i) => `
+            <button type="button" class="unit-tab-btn ${i === m.unitIdx ? 'active' : ''}" data-pick-unit="${i}">
+              <span class="tier-pill t${uu.tier}" style="font-size:10px;padding:1px 5px;">T${uu.tier}</span>
+              ${esc(uu.name)}
+            </button>
+          `).join('')}
+        </div>
+
+        <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">
+          <strong>${esc(u.name)}</strong>（<code>${esc(u.id)}</code>）· ${esc(u.category)} ${u.tier_why ? `· ${esc(u.tier_why)}` : ''}
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-cell"><div class="sk">编制人数</div><div class="sv">${u.men || 160}</div></div>
+          <div class="stat-cell"><div class="sk">护甲</div><div class="sv">${st.armour ?? '-'}</div></div>
+          <div class="stat-cell"><div class="sk">近战防御</div><div class="sv">${st.melee_defence ?? '-'}</div></div>
+          <div class="stat-cell"><div class="sk">士气</div><div class="sv">${st.morale ?? '-'}</div></div>
+          <div class="stat-cell"><div class="sk">冲锋加成</div><div class="sv">${st.charge_bonus ?? '-'}</div></div>
+          ${st.hp_per_man ? `<div class="stat-cell"><div class="sk">单人血量</div><div class="sv">${st.hp_per_man}</div></div>` : ''}
+          ${st.ammo ? `<div class="stat-cell"><div class="sk">弹药</div><div class="sv">${st.ammo}</div></div>` : ''}
+          <div class="stat-cell"><div class="sk">招募费用</div><div class="sv">${st.cost ?? '-'}</div></div>
+          <div class="stat-cell"><div class="sk">每回合维护</div><div class="sv">${st.upkeep ?? '-'}</div></div>
+          <div class="stat-cell"><div class="sk">训练度</div><div class="sv" style="font-size:12.5px;">${esc(TRAINING_ZH[st.training] || st.training || '-')}</div></div>
+          ${u.campaign_cap ? `<div class="stat-cell"><div class="sk">全图限募</div><div class="sv">${u.campaign_cap} 队</div></div>` : ''}
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;margin-bottom:10px;">
+          <div class="stat-cell"><div class="sk">近战武器 / 副装</div><div style="margin-top:2px;">${esc(u.melee_weapon || '—')}${u.secondary ? ` + ${esc(u.secondary)}` : ''}</div></div>
+          <div class="stat-cell"><div class="sk">远程武器</div><div style="margin-top:2px;">${esc(u.missile_weapon || '无')}</div></div>
+          <div class="stat-cell"><div class="sk">招募途径</div><div style="margin-top:2px;">${esc(u.recruit || '常规招募')}</div></div>
+          <div class="stat-cell"><div class="sk">原版参考底版</div><div style="margin-top:2px;">${esc(u.donor || '—')}</div></div>
+        </div>
+
+        ${tagChips ? `<div style="font-size:11px;color:var(--muted);margin-top:6px;">战术 Tag</div><div class="tag-row">${tagChips}</div>` : ''}
+        ${attrChips ? `<div style="font-size:11px;color:var(--muted);margin-top:6px;">被动属性 (Attributes)</div><div class="tag-row">${attrChips}</div>` : ''}
+        ${abilChips ? `<div style="font-size:11px;color:var(--muted);margin-top:6px;">阵型与主动技能 (Abilities)</div><div class="tag-row">${abilChips}</div>` : ''}
+
+        <div style="margin-top:10px;font-size:12px;color:var(--muted);line-height:1.55;">
+          ${u.front_back ? `<div><strong>站位：</strong>${esc(u.front_back)}</div>` : ''}
+          ${u.strong_vs ? `<div><strong style="color:#4ade80;">克制：</strong>${esc(u.strong_vs)}</div>` : ''}
+          ${u.weak_vs ? `<div><strong style="color:#f87171;">被克：</strong>${esc(u.weak_vs)}</div>` : ''}
+          ${u.pairs_with ? `<div><strong>搭配：</strong>${esc(u.pairs_with)}</div>` : ''}
+          ${u.note ? `<div><strong>备注：</strong>${esc(u.note)}</div>` : ''}
+        </div>
+      `;
+    }
+
+    // Linked Model Replacement Picker
+    const modFlag = m.modKey === 'yuanmo' ? 'ym' : 'ss';
+    const lineTiers = new Set(ln.tiers || []);
+    const pq = (m.pickerSearch || '').trim().toLowerCase();
+
+    const matchedPool = DATA.sets.filter((s) => {
+      const c = getCur(s.id);
+      if (!c[modFlag] || c.discard) return false;
+      if (m.pickerTier !== 'ALL') return c.tiers.includes(Number(m.pickerTier));
+      return c.tiers.length === 0 || c.tiers.some((t) => lineTiers.has(t));
+    });
+    const modPool = DATA.sets.filter((s) => {
+      const c = getCur(s.id);
+      return c[modFlag] && !c.discard;
+    });
+    const allPool = DATA.sets.filter((s) => !getCur(s.id).discard);
+
+    // Auto-fallback to modPool or allPool if user hasn't tagged matching items yet (while keeping tabs clear)
+    let activeMode = m.pickerMode;
+    let candidates = activeMode === 'matched' ? matchedPool : (activeMode === 'mod' ? modPool : allPool);
+    if (pq) {
+      candidates = candidates.filter((s) => `${s.name} ${s.id} ${s.mod_name} ${s.category}`.toLowerCase().includes(pq));
+    }
+
+    $('#lineDlgBody').innerHTML = `
+      <div class="line-detail-grid">
+        <div>
+          <div class="line-section">
+            <h4>
+              <span>📋 兵种线定位与特色</span>
+              <code style="font-size:11px;color:var(--muted);">原甲: ${esc(ln.armour_id || '—')}</code>
+            </h4>
+            ${ln.theme ? `<div style="font-weight:700;color:var(--accent);margin-bottom:4px;font-size:13.5px;">${esc(ln.theme)}</div>` : ''}
+            <div style="font-size:12.5px;color:var(--muted);line-height:1.55;">
+              ${esc(ln.niche || ln.role || ln.note)}
+              ${ln.combo ? `<div style="margin-top:6px;"><strong>机制组合：</strong>${esc(ln.combo)}</div>` : ''}
+              ${ln.vmd ? `<div style="margin-top:6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span>实模 VMD：</span><code style="font-size:11px;">${esc(ln.vmd)}</code><button type="button" class="copy-mini" data-copy="${esc(ln.vmd)}" data-copy-lbl="VMD路径">复制</button></div>` : ''}
+            </div>
+          </div>
+
+          <div class="line-section">
+            <h4><span>⚔️ 兵种列表与具体数值（点击切换查看）</span></h4>
+            ${unitDetailHtml}
+          </div>
+        </div>
+
+        <div>
+          <div class="line-section">
+            <h4>
+              <span>🔗 联动换模（对照预览）</span>
+              ${repArmour ? `<button type="button" class="btn ghost sm" id="btnClearLineRep">撤销换模</button>` : ''}
+            </h4>
+            <div class="compare-box">
+              <div class="compare-slot">
+                <div class="clbl">当前在用实模</div>
+                <img src="${esc(ln.front_img)}" alt="当前建模">
+                <div class="cname">${esc(ln.armour_id || ln.name)}</div>
+              </div>
+              <div class="compare-slot ${repArmour ? 'new-slot' : ''}">
+                <div class="clbl">${repArmour ? '✓ 拟更换新甲' : '尚未指定新甲'}</div>
+                ${repArmour
+                  ? `<img src="${esc(repArmour.front_img)}" alt="${esc(repArmour.name)}"><div class="cname">${esc(repArmour.name)}</div>`
+                  : `<div style="aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;padding:12px;">点击下方任意候选铠甲即可一键指定替换</div>`}
+              </div>
+            </div>
+
+            <div class="chip-group" style="margin-bottom:8px;">
+              <button type="button" class="chip ${activeMode === 'matched' ? 'active' : ''}" data-picker-mode="matched">🎯 本Mod+本阶位 (${matchedPool.length})</button>
+              <button type="button" class="chip ${activeMode === 'mod' ? 'active' : ''}" data-picker-mode="mod">📌 ${m.modKey === 'yuanmo' ? '元末' : '绍宋'}已选 (${modPool.length})</button>
+              <button type="button" class="chip ${activeMode === 'all' ? 'active' : ''}" data-picker-mode="all">🛡️ 全部精选 (${allPool.length})</button>
+            </div>
+
+            <div style="display:flex;gap:6px;margin-bottom:10px;">
+              <input type="search" class="input" id="pickerSearchInput" style="flex:1;" placeholder="筛选候选新甲名称/来源…" value="${esc(m.pickerSearch)}">
+            </div>
+
+            ${candidates.length === 0 ? `
+              <div class="empty" style="padding:20px;font-size:12.5px;">
+                ${activeMode !== 'all'
+                  ? `你还没有在「🎯 模型筛选打标」里给 ${m.modKey === 'yuanmo' ? '元末' : '绍宋'} ${ln.tiers_label} 勾选候选铠甲。<br><br><button type="button" class="btn primary sm" data-picker-mode="all">先从全部 ${allPool.length} 套精选中直接挑选</button>`
+                  : '没有匹配的候选铠甲。'}
+              </div>
+            ` : `
+              <div class="picker-grid">
+                ${candidates.slice(0, 60).map((s) => {
+                  const c = getCur(s.id);
+                  const isSel = repArmour && repArmour.id === s.id;
+                  return `
+                    <div class="pick-card ${isSel ? 'selected' : ''}" data-assign-armour="${esc(s.id)}" title="点击指定为「${esc(ln.name)}」的新建模">
+                      <img src="${esc(s.front_img)}" alt="${esc(s.name)}" loading="lazy">
+                      <div class="pick-card-info">
+                        <div class="pick-card-name">${esc(s.name)}</div>
+                        <div class="pick-card-tiers">
+                          ${c.tiers.length ? c.tiers.map((t) => `<span class="mini-t">T${t}</span>`).join('') : `<span style="color:var(--muted);font-size:10px;">${esc(s.source_label)}</span>`}
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  /* ==================== Parts & Packs Tabs ==================== */
   function renderPartCard(p, idx) {
     const uid = `part__${p.uid}`;
     const isBack = state.flipped.has(uid) && p.back_img;
     const imgSrc = isBack ? p.back_img : p.front_img;
-    const starred = state.shortlist.has(uid);
-    const dynBadges = (p.dynasties || [])
-      .slice(0, 1)
-      .map((d) => `<span class="badge dyn-${esc(d)}">${esc(d)}</span>`)
-      .join('');
-
+    const dynBadges = (p.dynasties || []).slice(0, 1).map((d) => `<span class="badge dyn-${esc(d)}">${esc(d)}</span>`).join('');
     return `
       <article class="card" data-uid="${esc(uid)}">
         <div class="card-media square" data-open-part="${idx}">
           <img src="${esc(imgSrc)}" alt="${esc(p.name)}" loading="lazy" decoding="async">
           <div class="badges-tl">${dynBadges}<span class="badge slot">${esc(p.slot_cn)}</span></div>
           <div class="media-acts">
-            ${p.back_img ? `<button type="button" class="mini-icon-btn ${isBack ? 'active' : ''}" data-flip="${esc(uid)}" title="切换正/背面视角">${isBack ? '背' : '正/背'}</button>` : ''}
-            <button type="button" class="mini-icon-btn ${starred ? 'active' : ''}" data-star="${esc(uid)}" title="加入/移出待用清单">${starred ? '★' : '☆'}</button>
+            ${p.back_img ? `<button type="button" class="mini-icon-btn ${isBack ? 'active' : ''}" data-flip="${esc(uid)}">${isBack ? '背' : '正/背'}</button>` : ''}
           </div>
         </div>
         <div class="card-body">
           <h3 class="card-title" data-open-part="${idx}">${esc(p.name)}</h3>
           <div class="card-sub">${esc(p.mod_name)} · <span class="num">${p.faces || 0}</span>面</div>
           <div class="card-foot">
-            <span class="pack-tag" title="${esc(p.pack)}">${esc(p.pack || p.folder)}</span>
+            <span class="pack-tag">${esc(p.pack || p.folder)}</span>
             <button type="button" class="copy-mini" data-copy="${esc(p.id)}" data-copy-lbl="散件ID">复制ID</button>
           </div>
         </div>
@@ -219,91 +891,18 @@
     `;
   }
 
-  function renderSetsTab() {
-    const list = getFilteredSets();
-    state.lightboxList = list.map((s) => ({ kind: 'set', item: s }));
-    const shown = list.slice(0, state.limit);
-
-    const cntBySrc = { extra_v4: 0, wh3: 0, purchase: 0, dyzz: 0, other_lib: 0 };
-    let totalDyn = 0;
-    for (const s of DATA.sets) {
-      if (!matchDynasty(s.dynasties)) continue;
-      totalDyn++;
-      if (cntBySrc[s.source] !== undefined) cntBySrc[s.source]++;
-      else cntBySrc.other_lib++;
-    }
-
-    const packOptions = DATA.packs
-      .map((pk) => `<option value="${esc(pk.pack)}" ${state.packFilter === pk.pack ? 'selected' : ''}>${esc(pk.pack)}（${esc(pk.title)}）</option>`)
-      .join('');
-
-    const html = `
-      <div class="toolbar">
-        <div class="toolbar-left">
-          <div class="chip-group">
-            <button type="button" class="chip ${state.source === 'ALL' ? 'active' : ''}" data-source="ALL">全部来源 (${totalDyn})</button>
-            <button type="button" class="chip ${state.source === 'extra_v4' ? 'active' : ''}" data-source="extra_v4">🆕 新增6装备包 (${cntBySrc.extra_v4})</button>
-            <button type="button" class="chip wh3 ${state.source === 'wh3' ? 'active' : ''}" data-source="wh3">⚔️ 战锤3授权 (${cntBySrc.wh3})</button>
-            <button type="button" class="chip purchase ${state.source === 'purchase' ? 'active' : ''}" data-source="purchase">🛒 购买/精修 (${cntBySrc.purchase})</button>
-            <button type="button" class="chip dyzz ${state.source === 'dyzz' ? 'active' : ''}" data-source="dyzz">🛡️ 10模型包 (${cntBySrc.dyzz})</button>
-            <button type="button" class="chip jade ${state.source === 'other_lib' ? 'active' : ''}" data-source="other_lib">🌏 边疆·日本·九州 (${cntBySrc.other_lib})</button>
-          </div>
-        </div>
-        <div class="toolbar-right">
-          <select class="select" id="packSelect" aria-label="按资产包筛选">
-            <option value="ALL">全部资产包</option>
-            ${packOptions}
-          </select>
-          <input type="search" class="input search" id="searchInput" placeholder="搜索铠甲名 / 模组 / VMD / Pack…" value="${esc(state.search)}">
-          <button type="button" class="btn sm" id="btnDensity">${state.compact ? '标准网格' : '紧凑网格'}</button>
-          ${(state.source !== 'ALL' || state.packFilter !== 'ALL' || state.search || state.dynasty !== 'ALL')
-            ? `<button type="button" class="btn ghost sm" id="btnResetFilters">重置筛选</button>` : ''}
-        </div>
-      </div>
-
-      <div class="result-meta">
-        <span>当前展示 <strong class="num">${shown.length}</strong> / <strong class="num">${list.length}</strong> 套铠甲（点击卡片查看大图、正反对比与单件拆解）</span>
-        <span>提示：点击卡片右上角 <strong>正/背</strong> 可直接翻面预览</span>
-      </div>
-
-      ${shown.length === 0
-        ? `<div class="empty">没有匹配的铠甲条目，请切换朝代或清空搜索词。</div>`
-        : `<div class="grid ${state.compact ? 'compact' : ''}">${shown.map((s, i) => renderSetCard(s, i)).join('')}</div>`}
-
-      ${shown.length < list.length
-        ? `<div class="load-more-wrap"><button type="button" class="btn primary" id="btnLoadMore">加载更多（剩余 ${list.length - shown.length} 套）</button></div>`
-        : ''}
-    `;
-    $('#appView').innerHTML = html;
-  }
-
   function renderPartsTab() {
     const list = getFilteredParts();
     state.lightboxList = list.map((p) => ({ kind: 'part', item: p }));
     const shown = list.slice(0, state.limit);
-
-    const slots = [
-      ['ALL', '全部部位'],
-      ['HeadArmor', '头盔'],
-      ['BodyArmor', '身甲'],
-      ['Cape', '肩披/罩袍'],
-      ['HandArmor', '护臂'],
-      ['LegArmor', '腿甲/战靴'],
-      ['HorseHarness', '战马具装'],
-    ];
+    const slots = [['ALL', '全部部位'], ['HeadArmor', '头盔'], ['BodyArmor', '身甲'], ['Cape', '肩披/罩袍'], ['HandArmor', '护臂'], ['LegArmor', '腿甲/战靴'], ['HorseHarness', '战马具装']];
     const slotCounts = {};
     for (const p of DATA.parts) {
       if (!matchDynasty(p.dynasties)) continue;
-      if (state.packFilter !== 'ALL' && p.pack !== state.packFilter) continue;
       slotCounts[p.slot] = (slotCounts[p.slot] || 0) + 1;
       slotCounts.ALL = (slotCounts.ALL || 0) + 1;
     }
-
-    const packOptions = DATA.packs
-      .map((pk) => `<option value="${esc(pk.pack)}" ${state.packFilter === pk.pack ? 'selected' : ''}>${esc(pk.pack)}（${esc(pk.title)}）</option>`)
-      .join('');
-
-    const html = `
+    $('#appView').innerHTML = `
       <div class="toolbar">
         <div class="toolbar-left">
           <div class="chip-group">
@@ -311,192 +910,65 @@
           </div>
         </div>
         <div class="toolbar-right">
-          <select class="select" id="packSelect" aria-label="按资产包筛选">
-            <option value="ALL">全部新增 Pack</option>
-            ${packOptions}
-          </select>
-          <input type="search" class="input search" id="searchInput" placeholder="搜索散件名 / 头盔 / 身甲 / 模组…" value="${esc(state.search)}">
+          <input type="search" class="input search" id="searchInput" placeholder="搜索散件名 / 头盔 / 身甲…" value="${esc(state.search)}">
         </div>
       </div>
-
-      <div class="result-meta">
-        <span>当前展示 <strong class="num">${shown.length}</strong> / <strong class="num">${list.length}</strong> 件独立甲胄散件（支持在三国分槽 VMD 中自由混搭，含 06 号鲜血与硝烟西式甲胄）</span>
-      </div>
-
-      ${shown.length === 0
-        ? `<div class="empty">没有匹配的甲胄散件。</div>`
-        : `<div class="grid ${state.compact ? 'compact' : ''}">${shown.map((p, i) => renderPartCard(p, i)).join('')}</div>`}
-
-      ${shown.length < list.length
-        ? `<div class="load-more-wrap"><button type="button" class="btn primary" id="btnLoadMore">加载更多（剩余 ${list.length - shown.length} 件）</button></div>`
-        : ''}
+      <div class="grid ${state.compact ? 'compact' : ''}">${shown.map((p, i) => renderPartCard(p, i)).join('')}</div>
+      ${shown.length < list.length ? `<div class="load-more-wrap"><button type="button" class="btn primary" id="btnLoadMore">加载更多（剩余 ${list.length - shown.length} 件）</button></div>` : ''}
     `;
-    $('#appView').innerHTML = html;
   }
 
   function renderPacksTab() {
     const packCards = DATA.packs.map((pk) => {
       const setsInPack = DATA.sets.filter((s) => s.source === 'extra_v4' && (s.pack === pk.pack || (s.all_packs || []).includes(pk.pack)));
       const partsInPack = DATA.parts.filter((p) => p.pack === pk.pack);
-      const thumbs = (setsInPack.length > 0 ? setsInPack : partsInPack).slice(0, 4);
-      const targetTab = setsInPack.length > 0 ? 'sets' : 'parts';
-
+      const thumbs = (setsInPack.length ? setsInPack : partsInPack).slice(0, 4);
       return `
         <article class="pack-card">
           <div class="pack-card-head">
-            <div>
-              <h3>${esc(pk.title)}</h3>
-              <div class="pack-filename">${esc(pk.pack)}</div>
-            </div>
+            <div><h3>${esc(pk.title)}</h3><div class="pack-filename">${esc(pk.pack)}</div></div>
             <span class="badge dyn-${esc(pk.dynasty)}">${esc(pk.dynasty)}</span>
           </div>
           <div class="pack-stats">
             <div class="stat-box"><strong class="num">${pk.size_mb}</strong><span>体积 MB</span></div>
-            <div class="stat-box"><strong class="num">${setsInPack.length}</strong><span>整套穿搭</span></div>
-            <div class="stat-box"><strong class="num">${partsInPack.length}</strong><span>甲胄散件</span></div>
+            <div class="stat-box"><strong class="num">${setsInPack.length}</strong><span>留用整套</span></div>
+            <div class="stat-box"><strong class="num">${partsInPack.length}</strong><span>留用散件</span></div>
             <div class="stat-box"><strong class="num">${pk.dds_count}</strong><span>PBR DDS</span></div>
           </div>
-          <div class="pack-thumbs">
-            ${thumbs.map((t) => `<img src="${esc(t.front_img)}" alt="${esc(t.name)}" loading="lazy">`).join('')}
-          </div>
-          <div style="display:flex;gap:8px;margin-top:auto;">
-            <button type="button" class="btn primary sm" style="flex:1;" data-jump-pack="${esc(pk.pack)}" data-jump-tab="${targetTab}">
-              浏览本包${setsInPack.length > 0 ? `全部 ${setsInPack.length} 套` : `全部 ${partsInPack.length} 件散件`} →
-            </button>
-            <button type="button" class="btn sm" data-copy="${esc(pk.pack)}" data-copy-lbl="Pack名">复制包名</button>
-          </div>
+          <div class="pack-thumbs">${thumbs.map((t) => `<img src="${esc(t.front_img)}" alt="${esc(t.name)}" loading="lazy">`).join('')}</div>
+          <button type="button" class="btn primary sm" data-jump-pack="${esc(pk.pack)}">浏览本包全部 ${setsInPack.length} 套 →</button>
         </article>
       `;
     }).join('');
 
-    const libPools = [
-      {
-        src: 'wh3',
-        title: '战锤 3 授权甲胄库',
-        sub: '明朝美化包 / 火药之路 / 震旦兵种拓展 / 兵戈天下（全实模 640×860 重渲）',
-        badgeCls: 'src-wh3',
-        badgeTxt: '战锤3',
-        desc1: '正反实模',
-        desc2: '震旦/兵戈',
-        cnt2: DATA.sets.filter((s) => s.source === 'wh3' && (s.category.includes('震旦') || s.category.includes('兵戈'))).length,
-        desc3: '明美/火药',
-        cnt3: DATA.sets.filter((s) => s.source === 'wh3' && (s.category.includes('明朝') || s.category.includes('火药'))).length,
-      },
-      {
-        src: 'purchase',
-        title: '购买正版与 v09 自制精修库',
-        sub: '购买·明 / 清 / 宋元金辽夏 / HRT精品 + v09 自制精修甲胄',
-        badgeCls: 'src-purchase',
-        badgeTxt: '购买/精修',
-        desc1: '正反实模',
-        desc2: '购买正版',
-        cnt2: DATA.sets.filter((s) => s.source === 'purchase' && !s.category.includes('v09')).length,
-        desc3: 'v09精修',
-        cnt3: DATA.sets.filter((s) => s.source === 'purchase' && s.category.includes('v09')).length,
-      },
-      {
-        src: 'dyzz',
-        title: '10 模型 4 盾牌包（大猷精模）',
-        sub: '10个模型 4个盾牌.pack（5套已入包 + 锦衣卫/绿营/大顺/大西5套源文件）',
-        badgeCls: 'src-dyzz',
-        badgeTxt: '10模型包',
-        desc1: '正反实模',
-        desc2: '已入包',
-        cnt2: 5,
-        desc3: '待入包源',
-        cnt3: 5,
-      },
-      {
-        src: 'other_lib',
-        title: '边疆异域 / 日本源平 / 九州自制',
-        sub: '中2边疆异域(m2tw) + 绍宋日本源平武士 + 九州自制甲胄',
-        badgeCls: 'src-existing',
-        badgeTxt: '多元扩展',
-        desc1: '正反实模',
-        desc2: '边疆/日本',
-        cnt2: DATA.sets.filter((s) => s.source === 'other_lib' && !s.category.includes('九州')).length,
-        desc3: '九州自制',
-        cnt3: DATA.sets.filter((s) => s.source === 'other_lib' && s.category.includes('九州')).length,
-      },
+    const pools = [
+      { src: 'wh3', title: '⚔️ 战锤 3 授权甲胄（已视觉+结构去重）', sub: '已从 111 套去重合并为 70 套独立甲型，涵盖明美/火药/震旦/兵戈', badge: 'src-wh3', lbl: '战锤3' },
+      { src: 'sy_purchase', title: '🛒 购买·宋元金辽夏正版甲胄', sub: '宋步人甲/乌锤甲/背嵬甲/辽铁林军/金铁浮图/西夏瘊子甲/元铁网重甲', badge: 'src-purchase', lbl: '宋元正版' },
+      { src: 'frontier_jp', title: '🌏 中2边疆异域 + 绍宋日本源平', sub: '朝鲜/日本/蒙古/吐蕃/安南/西域/源平武士大铠', badge: 'src-existing', lbl: '边疆/日本' },
     ];
-
-    const libCardsHtml = libPools.map((lp) => {
-      const items = DATA.sets.filter((s) => s.source === lp.src);
-      const thumbs = items.slice(0, 4);
+    const poolCards = pools.map((pl) => {
+      const items = DATA.sets.filter((s) => s.source === pl.src);
       return `
         <article class="pack-card">
           <div class="pack-card-head">
-            <div>
-              <h3>${esc(lp.title)}</h3>
-              <div class="pack-filename">${esc(lp.sub)}</div>
-            </div>
-            <span class="badge ${lp.badgeCls}">${esc(lp.badgeTxt)}</span>
+            <div><h3>${esc(pl.title)}</h3><div class="pack-filename">${esc(pl.sub)}</div></div>
+            <span class="badge ${pl.badge}">${esc(pl.lbl)}</span>
           </div>
-          <div class="pack-stats">
-            <div class="stat-box"><strong class="num">${items.length}</strong><span>总套数</span></div>
-            <div class="stat-box"><strong class="num">${items.filter((x) => x.back_img).length}</strong><span>${esc(lp.desc1)}</span></div>
-            <div class="stat-box"><strong class="num">${lp.cnt2}</strong><span>${esc(lp.desc2)}</span></div>
-            <div class="stat-box"><strong class="num">${lp.cnt3}</strong><span>${esc(lp.desc3)}</span></div>
-          </div>
-          <div class="pack-thumbs">
-            ${thumbs.map((t) => `<img src="${esc(t.front_img)}" alt="${esc(t.name)}" loading="lazy">`).join('')}
-          </div>
-          <div style="display:flex;gap:8px;margin-top:auto;">
-            <button type="button" class="btn primary sm" style="flex:1;" data-jump-source="${esc(lp.src)}">浏览全部 ${items.length} 套 →</button>
-          </div>
+          <div class="pack-thumbs">${items.slice(0, 4).map((t) => `<img src="${esc(t.front_img)}" alt="${esc(t.name)}" loading="lazy">`).join('')}</div>
+          <button type="button" class="btn primary sm" data-jump-source="${esc(pl.src)}">浏览全部 ${items.length} 套 →</button>
         </article>
       `;
     }).join('');
 
-    const html = `
-      <h2 class="section-h">🆕 新增 6 个三国原生甲胄 Pack（三国模型资产包_PACK）</h2>
-      <p class="section-desc">全部已转三国原生 RMV2 v8（4 档 LOD + 121 骨 male01 骨架对齐）+ 2048px PBR DDS（含通道重排与完整 Mipmap），RPFM / AssetEditor 打开即用。</p>
+    $('#appView').innerHTML = `
+      <h2 class="section-h">🆕 新增三国原生装备包（留用唐/宋/元 + 明水兵/戚家军/明边军）</h2>
       <div class="packs-grid">${packCards}</div>
-
-      <h2 class="section-h">⚔️ 既有库与战锤 3 授权全量甲胄（640×860 Cycles 高清重渲）</h2>
-      <p class="section-desc">全部直接从本地 .pack 实模 RMV2 + PBR DDS 重新以 Blender Cycles OPTIX 渲染正面与背面，彻底替换旧版低清缩略图。</p>
-      <div class="packs-grid">${libCardsHtml}</div>
+      <h2 class="section-h">⚔️ 既有库留用实模池（已移除 HRT/v09/九州/清军/多余明甲与 10 模型包）</h2>
+      <div class="packs-grid">${poolCards}</div>
     `;
-    $('#appView').innerHTML = html;
   }
 
-  function renderShortlistTab() {
-    const entries = getShortlistEntries();
-    state.lightboxList = entries;
-    const html = `
-      <div class="toolbar">
-        <div class="toolbar-left">
-          <strong>⭐ 我的待用铠甲清单（共 <span class="num">${entries.length}</span> 项）</strong>
-          <span style="color:var(--muted);font-size:12.5px;">用于重制兵种线时快速挑选心仪铠甲并一键导出 Pack / VMD 路径</span>
-        </div>
-        <div class="toolbar-right">
-          <button type="button" class="btn primary sm" id="btnCopyShortlist2">一键复制完整清单</button>
-          ${entries.length ? `<button type="button" class="btn ghost sm" id="btnClearShortlist">清空清单</button>` : ''}
-        </div>
-      </div>
-
-      ${entries.length === 0
-        ? `<div class="empty">还没有收藏任何铠甲。在「全部整套铠甲」或「新增包甲胄散件」中点击卡片右上角 <strong>☆</strong> 即可加入待用清单。</div>`
-        : `<div class="grid">${entries.map((e, i) => (e.kind === 'set' ? renderSetCard(e.item, i) : renderPartCard(e.item, i))).join('')}</div>`}
-    `;
-    $('#appView').innerHTML = html;
-  }
-
-  function render() {
-    // Sync active dynasty pill & tab
-    document.querySelectorAll('#dynSwitch button').forEach((b) => {
-      b.setAttribute('aria-pressed', String(b.dataset.dyn === state.dynasty));
-    });
-    document.querySelectorAll('#tabbar button').forEach((b) => {
-      b.setAttribute('aria-selected', String(b.dataset.tab === state.tab));
-    });
-
-    if (state.tab === 'sets') renderSetsTab();
-    else if (state.tab === 'parts') renderPartsTab();
-    else if (state.tab === 'packs') renderPacksTab();
-    else renderShortlistTab();
-  }
-
+  /* ==================== Armour Lightbox ==================== */
   function openLightbox(idx) {
     if (idx < 0 || idx >= state.lightboxList.length) return;
     state.lightboxIdx = idx;
@@ -510,134 +982,186 @@
     if (!entry) return;
     const isSet = entry.kind === 'set';
     const it = entry.item;
-    const uid = isSet ? it.uid : `part__${it.uid}`;
-    const starred = state.shortlist.has(uid);
-
     $('#dlgTitle').textContent = it.name;
     $('#dlgSub').textContent = isSet
       ? `${it.source_label} · ${it.mod_name} · 朝代：${(it.dynasties || []).join('/')} · ${state.lightboxIdx + 1}/${state.lightboxList.length}`
-      : `新增包散件 · ${it.slot_cn} · ${it.mod_name} · ${it.faces || 0} 面 · ${state.lightboxIdx + 1}/${state.lightboxList.length}`;
+      : `散件 · ${it.slot_cn} · ${it.mod_name} · ${state.lightboxIdx + 1}/${state.lightboxList.length}`;
 
-    const starBtn = $('#dlgStar');
-    starBtn.textContent = starred ? '★ 已在待用清单' : '☆ 加入待用清单';
-    starBtn.classList.toggle('starred', starred);
+    const c = isSet ? getCur(it.id) : null;
+    const curBar = isSet ? `
+      <div class="line-section" style="margin-bottom:12px;">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">
+          <div class="curate-row">
+            <strong style="font-size:12px;margin-right:4px;">筛选打标：</strong>
+            <button type="button" class="curate-btn mod-ym ${c.ym ? 'on' : ''}" data-cur-mod="ym" data-aid="${esc(it.id)}">${c.ym ? '✓ 入选元末' : '+ 元末'}</button>
+            <button type="button" class="curate-btn mod-ss ${c.ss ? 'on' : ''}" data-cur-mod="ss" data-aid="${esc(it.id)}">${c.ss ? '✓ 入选绍宋' : '+ 绍宋'}</button>
+            <button type="button" class="curate-btn mod-dis ${c.discard ? 'on' : ''}" data-cur-mod="discard" data-aid="${esc(it.id)}">${c.discard ? '✕ 已淘汰' : '淘汰'}</button>
+          </div>
+          <div class="curate-row">
+            ${[1, 2, 3, 4, 5, 6].map((t) => `<button type="button" class="curate-btn tier-btn ${c.tiers.includes(t) ? 'on' : ''}" data-cur-tier="${t}" data-aid="${esc(it.id)}">T${t}</button>`).join('')}
+          </div>
+        </div>
+      </div>
+    ` : '';
 
     const viewsHtml = `
       <div class="dlg-views">
-        <div class="dlg-view-card">
-          <span class="view-lbl">正面实模渲染</span>
-          <img src="${esc(it.front_img)}" alt="${esc(it.name)} 正面">
-        </div>
-        ${it.back_img ? `
-          <div class="dlg-view-card">
-            <span class="view-lbl">背面实模渲染</span>
-            <img src="${esc(it.back_img)}" alt="${esc(it.name)} 背面">
-          </div>` : ''}
+        <div class="dlg-view-card"><span class="view-lbl">正面实模渲染</span><img src="${esc(it.front_img)}" alt="${esc(it.name)} 正面"></div>
+        ${it.back_img ? `<div class="dlg-view-card"><span class="view-lbl">背面实模渲染</span><img src="${esc(it.back_img)}" alt="${esc(it.name)} 背面"></div>` : ''}
       </div>
     `;
-
-    const metaBlocks = [];
-    metaBlocks.push(`
-      <div class="meta-item">
-        <div class="meta-k">所属资产包（Pack）</div>
-        <div class="meta-v"><code>${esc(it.pack || '—')}</code>${it.pack ? `<button type="button" class="copy-mini" data-copy="${esc(it.pack)}" data-copy-lbl="Pack名">复制</button>` : ''}</div>
+    const metaHtml = `
+      <div class="dlg-meta-grid">
+        <div class="meta-item"><div class="meta-k">所属资产包（Pack）</div><div class="meta-v"><code>${esc(it.pack || '—')}</code>${it.pack ? `<button type="button" class="copy-mini" data-copy="${esc(it.pack)}" data-copy-lbl="Pack">复制</button>` : ''}</div></div>
+        <div class="meta-item"><div class="meta-k">资产 ID</div><div class="meta-v"><code>${esc(it.id)}</code><button type="button" class="copy-mini" data-copy="${esc(it.id)}" data-copy-lbl="ID">复制</button></div></div>
+        ${isSet && it.vmd ? `<div class="meta-item" style="grid-column:1/-1;"><div class="meta-k">${it.vmd.endsWith('.wsmodel') ? 'WSMODEL 路径' : 'VMD 路径'}</div><div class="meta-v"><code>${esc(it.vmd)}</code><button type="button" class="copy-mini" data-copy="${esc(it.vmd)}" data-copy-lbl="路径">复制</button></div></div>` : ''}
+        ${isSet && it.note ? `<div class="meta-item" style="grid-column:1/-1;"><div class="meta-k">说明</div><div class="meta-v"><span>${esc(it.note)}</span></div></div>` : ''}
       </div>
-    `);
-    metaBlocks.push(`
-      <div class="meta-item">
-        <div class="meta-k">资产 ID / 模组目录</div>
-        <div class="meta-v"><code>${esc(it.id)}</code><button type="button" class="copy-mini" data-copy="${esc(it.id)}" data-copy-lbl="ID">复制</button></div>
-      </div>
-    `);
-    if (isSet && it.vmd) {
-      const isWs = it.vmd.endsWith('.wsmodel');
-      metaBlocks.push(`
-        <div class="meta-item">
-          <div class="meta-k">${isWs ? '实模本体 WSMODEL 路径（Pack 内路径）' : '三国分槽 VMD 路径（推荐，可单部位混搭）'}</div>
-          <div class="meta-v"><code>${esc(it.vmd)}</code><button type="button" class="copy-mini" data-copy="${esc(it.vmd)}" data-copy-lbl="${isWs ? 'WSMODEL路径' : '分槽VMD'}">复制</button></div>
-        </div>
-      `);
-    }
-    if (isSet && it.vmd_merged) {
-      const isWsHead = it.vmd_merged.endsWith('.wsmodel');
-      metaBlocks.push(`
-        <div class="meta-item">
-          <div class="meta-k">${isWsHead ? '配套头盔 WSMODEL 路径' : '三国合体 VMD 路径（单槽整套直接调用）'}</div>
-          <div class="meta-v"><code>${esc(it.vmd_merged)}</code><button type="button" class="copy-mini" data-copy="${esc(it.vmd_merged)}" data-copy-lbl="${isWsHead ? '头盔WSMODEL' : '合体VMD'}">复制</button></div>
-        </div>
-      `);
-    }
-    if (isSet && it.note) {
-      metaBlocks.push(`
-        <div class="meta-item" style="grid-column: 1 / -1;">
-          <div class="meta-k">说明与备注</div>
-          <div class="meta-v"><span>${esc(it.note)}</span></div>
-        </div>
-      `);
-    }
-
-    let piecesHtml = '';
-    if (isSet && Array.isArray(it.pieces) && it.pieces.length > 0) {
-      piecesHtml = `
-        <div>
-          <div class="meta-k" style="margin-bottom:8px;font-weight:700;">本套包含散件拆解（共 ${it.pieces.length} 件，可单独提取替换）</div>
-          <div class="pieces-row">
-            ${it.pieces.map((pc) => `
-              <div class="piece-card">
-                ${pc.img ? `<img src="${esc(pc.img)}" alt="${esc(pc.name)}" loading="lazy">` : ''}
-                <div class="piece-slot">${esc(pc.slot_cn)}</div>
-                <div class="piece-name">${esc(pc.name)}</div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    $('#dlgBody').innerHTML = `${viewsHtml}<div class="dlg-meta-grid">${metaBlocks.join('')}</div>${piecesHtml}`;
+    `;
+    $('#dlgBody').innerHTML = `${curBar}${viewsHtml}${metaHtml}`;
   }
 
-  function copyShortlistSummary() {
-    const entries = getShortlistEntries();
-    if (!entries.length) {
-      showToast('待用清单为空，请先点击铠甲卡片右上角 ☆ 收藏');
+  /* ==================== Export Helpers ==================== */
+  function exportFullPlanJson() {
+    const payload = {
+      exported_at: new Date().toISOString(),
+      curation: state.curation,
+      replacements: state.replacements,
+    };
+    downloadJson(`yuanmo_shaosong_armour_plan_${new Date().toISOString().slice(0, 10)}.json`, payload);
+    showToast('已导出打标与换模方案 JSON');
+  }
+
+  function copyCurationMarkdown() {
+    const lines = ['# 元末 / 绍宋 铠甲筛选打标汇总'];
+    for (const [modFlag, title] of [['ym', '## 元末 1360 入选甲胄'], ['ss', '## 绍宋 1127 入选甲胄']]) {
+      lines.push('', title);
+      for (let t = 1; t <= 6; t++) {
+        const hit = DATA.sets.filter((s) => {
+          const c = getCur(s.id);
+          return c[modFlag] && !c.discard && c.tiers.includes(t);
+        });
+        if (hit.length) {
+          lines.push(`### T${t} (${hit.length}套)`);
+          hit.forEach((s) => lines.push(`- ${s.name} (\`${s.id}\` | ${s.pack})`));
+        }
+      }
+      const untiered = DATA.sets.filter((s) => {
+        const c = getCur(s.id);
+        return c[modFlag] && !c.discard && !c.tiers.length;
+      });
+      if (untiered.length) {
+        lines.push(`### 未分阶位 (${untiered.length}套)`);
+        untiered.forEach((s) => lines.push(`- ${s.name} (\`${s.id}\` | ${s.pack})`));
+      }
+    }
+    copyText(lines.join('\n'), '打标汇总');
+  }
+
+  function copyReplacementsMarkdown(modKey) {
+    const roster = ROSTERS[modKey];
+    if (!roster) return;
+    const lines = [`# ${roster.name} 兵种线换模工单`];
+    let cnt = 0;
+    for (const ln of roster.lines) {
+      const rep = state.replacements[getRepKey(modKey, ln.id)];
+      if (!rep) continue;
+      const a = armourById.get(rep.armourId);
+      cnt++;
+      lines.push(`${cnt}. **[${ln.id}] ${ln.name}** (${ln.tiers_label})：原 \`${ln.armour_id || '-'}\` → 新 **${a ? a.name : rep.armourId}** (\`${rep.armourId}\` | Pack: \`${a ? a.pack : '-'}\` | Path: \`${a ? a.vmd : '-'}\`)`);
+    }
+    if (!cnt) {
+      showToast('本 Mod 尚未指定任何换模方案');
       return;
     }
-    const lines = [`# 华夏铠甲待用清单（共 ${entries.length} 项）`];
-    entries.forEach((e, i) => {
-      const it = e.item;
-      if (e.kind === 'set') {
-        lines.push(`${i + 1}. [整套|${(it.dynasties || []).join('/')}] ${it.name} | Pack: ${it.pack || '-'} | ${it.vmd || it.id}`);
-      } else {
-        lines.push(`${i + 1}. [散件:${it.slot_cn}|${(it.dynasties || []).join('/')}] ${it.name} | Pack: ${it.pack || '-'} | ID: ${it.id}`);
-      }
-    });
-    copyText(lines.join('\n'), `待用清单（${entries.length}项）`);
+    copyText(lines.join('\n'), `${roster.name}换模工单`);
   }
 
-  // Global Event Delegation
+  /* ==================== Master Render & Events ==================== */
+  function render() {
+    document.querySelectorAll('#dynSwitch button').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.dyn === state.dynasty));
+    });
+    document.querySelectorAll('#tabbar button').forEach((b) => {
+      b.setAttribute('aria-selected', String(b.dataset.tab === state.tab));
+    });
+    // Show dynasty switch only on armour tabs
+    const showDyn = ['sets', 'filter', 'parts'].includes(state.tab);
+    $('#dynSwitch').style.visibility = showDyn ? 'visible' : 'hidden';
+
+    if (state.tab === 'sets') renderSetsTab();
+    else if (state.tab === 'filter') renderFilterTab();
+    else if (state.tab === 'yuanmo') renderRosterTab('yuanmo');
+    else if (state.tab === 'shaosong') renderRosterTab('shaosong');
+    else if (state.tab === 'parts') renderPartsTab();
+    else renderPacksTab();
+  }
+
+  function switchTab(tab) {
+    state.tab = tab;
+    state.limit = 60;
+    if (location.hash !== `#${tab}`) history.replaceState(null, '', `#${tab}`);
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function handleCurationClick(e) {
+    const modBtn = e.target.closest('[data-cur-mod]');
+    if (modBtn) {
+      e.stopPropagation();
+      const aid = modBtn.dataset.aid;
+      const which = modBtn.dataset.curMod;
+      const c = getCur(aid);
+      if (which === 'discard') {
+        setCur(aid, { discard: !c.discard, ym: false, ss: false });
+      } else {
+        setCur(aid, { [which]: !c[which], discard: false });
+      }
+      render();
+      if ($('#lightboxDlg').open) renderLightbox();
+      return true;
+    }
+    const tierBtn = e.target.closest('[data-cur-tier]');
+    if (tierBtn) {
+      e.stopPropagation();
+      const aid = tierBtn.dataset.aid;
+      const t = Number(tierBtn.dataset.curTier);
+      const c = getCur(aid);
+      const tiers = c.tiers.includes(t) ? c.tiers.filter((x) => x !== t) : [...c.tiers, t].sort((a, b) => a - b);
+      setCur(aid, { tiers, discard: false });
+      render();
+      if ($('#lightboxDlg').open) renderLightbox();
+      return true;
+    }
+    const roleBtn = e.target.closest('[data-cur-role]');
+    if (roleBtn) {
+      e.stopPropagation();
+      const aid = roleBtn.dataset.aid;
+      const r = roleBtn.dataset.curRole;
+      const c = getCur(aid);
+      const roles = c.roles.includes(r) ? c.roles.filter((x) => x !== r) : [...c.roles, r];
+      setCur(aid, { roles });
+      render();
+      return true;
+    }
+    return false;
+  }
+
   $('#dynSwitch').addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-dyn]');
     if (!btn) return;
     state.dynasty = btn.dataset.dyn;
-    state.limit = 48;
+    state.limit = 60;
     render();
   });
 
   $('#tabbar').addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-tab]');
     if (!btn) return;
-    state.tab = btn.dataset.tab;
-    state.limit = 48;
-    render();
+    switchTab(btn.dataset.tab);
   });
 
-  $('#btnToggleShortlist').addEventListener('click', () => {
-    state.tab = 'shortlist';
-    render();
-  });
-  $('#btnCopyShortlist').addEventListener('click', copyShortlistSummary);
-
+  $('#btnQuickExport').addEventListener('click', exportFullPlanJson);
   $('#btnTheme').addEventListener('click', () => {
     const cur = document.documentElement.getAttribute('data-theme') || 'dark';
     const next = cur === 'dark' ? 'light' : 'dark';
@@ -646,12 +1170,14 @@
   });
 
   $('#appView').addEventListener('click', (e) => {
+    if (handleCurationClick(e)) return;
+
+    const sw = e.target.closest('[data-switch-tab]');
+    if (sw) { switchTab(sw.dataset.switchTab); return; }
+
     const copyBtn = e.target.closest('[data-copy]');
-    if (copyBtn) {
-      e.stopPropagation();
-      copyText(copyBtn.dataset.copy, copyBtn.dataset.copyLbl || '');
-      return;
-    }
+    if (copyBtn) { e.stopPropagation(); copyText(copyBtn.dataset.copy, copyBtn.dataset.copyLbl || ''); return; }
+
     const flipBtn = e.target.closest('[data-flip]');
     if (flipBtn) {
       e.stopPropagation();
@@ -661,95 +1187,88 @@
       render();
       return;
     }
-    const starBtn = e.target.closest('[data-star]');
-    if (starBtn) {
-      e.stopPropagation();
-      toggleStar(starBtn.dataset.star);
-      return;
-    }
+
     const srcBtn = e.target.closest('button[data-source]');
-    if (srcBtn) {
-      state.source = srcBtn.dataset.source;
-      state.limit = 48;
-      render();
-      return;
-    }
+    if (srcBtn) { state.source = srcBtn.dataset.source; state.limit = 60; render(); return; }
+
+    const curSt = e.target.closest('button[data-cur-status]');
+    if (curSt) { state.curStatus = curSt.dataset.curStatus; state.limit = 60; render(); return; }
+
+    const curTf = e.target.closest('button[data-cur-tier-filter]');
+    if (curTf) { state.curTier = curTf.dataset.curTierFilter; state.limit = 60; render(); return; }
+
     const slotBtn = e.target.closest('button[data-slot]');
-    if (slotBtn) {
-      state.slotFilter = slotBtn.dataset.slot;
-      state.limit = 48;
+    if (slotBtn) { state.slotFilter = slotBtn.dataset.slot; state.limit = 60; render(); return; }
+
+    const openSet = e.target.closest('[data-open-set]');
+    if (openSet) { openLightbox(Number(openSet.dataset.openSet)); return; }
+
+    const openPart = e.target.closest('[data-open-part]');
+    if (openPart) { openLightbox(Number(openPart.dataset.openPart)); return; }
+
+    const openLine = e.target.closest('[data-open-line]');
+    if (openLine) {
+      openLineModal(openLine.dataset.lineMod, openLine.dataset.openLine, openLine.dataset.lineTier);
+      return;
+    }
+
+    const rCamp = e.target.closest('[data-roster-camp]');
+    if (rCamp) {
+      const m = rCamp.dataset.rmod;
+      state.rosterCamp[m] = rCamp.dataset.rosterCamp;
+      state.rosterFaction[m] = 'ALL';
       render();
       return;
     }
-    const openSet = e.target.closest('[data-open-set]');
-    if (openSet) {
-      openLightbox(Number(openSet.dataset.openSet));
+
+    const rView = e.target.closest('[data-roster-view]');
+    if (rView) {
+      state.rosterView[rView.dataset.rmod] = rView.dataset.rosterView;
+      render();
       return;
     }
-    const openPart = e.target.closest('[data-open-part]');
-    if (openPart) {
-      openLightbox(Number(openPart.dataset.openPart));
-      return;
-    }
+
+    const expRep = e.target.closest('[data-export-rep-md]');
+    if (expRep) { copyReplacementsMarkdown(expRep.dataset.exportRepMd); return; }
+
     const jumpPack = e.target.closest('[data-jump-pack]');
     if (jumpPack) {
       state.packFilter = jumpPack.dataset.jumpPack;
       state.source = 'extra_v4';
       state.dynasty = 'ALL';
-      state.slotFilter = 'ALL';
-      state.tab = jumpPack.dataset.jumpTab || 'sets';
-      state.limit = 48;
-      render();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      switchTab('sets');
       return;
     }
+
     const jumpSrc = e.target.closest('[data-jump-source]');
     if (jumpSrc) {
       state.packFilter = 'ALL';
       state.source = jumpSrc.dataset.jumpSource;
       state.dynasty = 'ALL';
-      state.tab = 'sets';
-      state.limit = 48;
-      render();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      switchTab('sets');
       return;
     }
-    if (e.target.id === 'btnDensity') {
-      state.compact = !state.compact;
-      render();
-      return;
-    }
-    if (e.target.id === 'btnLoadMore') {
-      state.limit += 48;
-      render();
-      return;
-    }
+
+    if (e.target.id === 'btnExportAll') { exportFullPlanJson(); return; }
+    if (e.target.id === 'btnCopyCurationMd') { copyCurationMarkdown(); return; }
+    if (e.target.id === 'btnImportJson') { $('#importFileInput').click(); return; }
+    if (e.target.id === 'btnDensity') { state.compact = !state.compact; render(); return; }
+    if (e.target.id === 'btnLoadMore') { state.limit += 60; render(); return; }
     if (e.target.id === 'btnResetFilters') {
-      state.dynasty = 'ALL';
-      state.source = 'ALL';
-      state.packFilter = 'ALL';
-      state.slotFilter = 'ALL';
-      state.search = '';
-      state.limit = 48;
+      state.dynasty = 'ALL'; state.source = 'ALL'; state.packFilter = 'ALL';
+      state.slotFilter = 'ALL'; state.search = ''; state.curStatus = 'ALL'; state.curTier = 'ALL';
+      state.limit = 60;
       render();
-      return;
-    }
-    if (e.target.id === 'btnCopyShortlist2') {
-      copyShortlistSummary();
-      return;
-    }
-    if (e.target.id === 'btnClearShortlist') {
-      state.shortlist.clear();
-      saveShortlist();
-      render();
-      showToast('已清空待用清单');
     }
   });
 
   $('#appView').addEventListener('change', (e) => {
-    if (e.target.id === 'packSelect') {
-      state.packFilter = e.target.value;
-      state.limit = 48;
+    if (e.target.id === 'packSelect') { state.packFilter = e.target.value; state.limit = 60; render(); }
+    else if (e.target.id === 'rosterFactionSelect') {
+      state.rosterFaction[e.target.dataset.rmod] = e.target.value;
+      render();
+    } else if (e.target.id === 'rosterScopeSelect') {
+      state.rosterScope[e.target.dataset.rmod] = e.target.value;
       render();
     }
   });
@@ -757,25 +1276,49 @@
   $('#appView').addEventListener('input', (e) => {
     if (e.target.id === 'searchInput') {
       state.search = e.target.value;
-      state.limit = 48;
+      state.limit = 60;
       const pos = e.target.selectionStart;
       render();
       const inp = $('#searchInput');
-      if (inp) {
-        inp.focus();
-        inp.setSelectionRange(pos, pos);
-      }
+      if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+    } else if (e.target.id === 'rosterSearchInput') {
+      const m = e.target.dataset.rmod;
+      state.rosterSearch[m] = e.target.value;
+      const pos = e.target.selectionStart;
+      render();
+      const inp = $('#rosterSearchInput');
+      if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
     }
   });
 
-  // Lightbox controls
+  // Import JSON handler
+  $('#importFileInput').addEventListener('change', async (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    try {
+      const data = JSON.parse(await file.text());
+      if (data.curation && typeof data.curation === 'object') {
+        state.curation = { ...state.curation, ...data.curation };
+        saveCuration();
+      }
+      if (data.replacements && typeof data.replacements === 'object') {
+        state.replacements = { ...state.replacements, ...data.replacements };
+        saveReplacements();
+      }
+      render();
+      showToast('已成功导入打标与换模方案！');
+    } catch {
+      showToast('导入失败：JSON 格式无效');
+    }
+    e.target.value = '';
+  });
+
+  // Armour Lightbox events
   $('#dlgClose').addEventListener('click', () => $('#lightboxDlg').close());
   $('#lightboxDlg').addEventListener('click', (e) => {
+    if (handleCurationClick(e)) return;
     const copyBtn = e.target.closest('[data-copy]');
-    if (copyBtn) {
-      copyText(copyBtn.dataset.copy, copyBtn.dataset.copyLbl || '');
-      return;
-    }
+    if (copyBtn) { copyText(copyBtn.dataset.copy, copyBtn.dataset.copyLbl || ''); return; }
     if (e.target === $('#lightboxDlg')) $('#lightboxDlg').close();
   });
   $('#dlgPrev').addEventListener('click', () => {
@@ -788,22 +1331,66 @@
     state.lightboxIdx = (state.lightboxIdx + 1) % state.lightboxList.length;
     renderLightbox();
   });
-  $('#dlgStar').addEventListener('click', () => {
-    const entry = state.lightboxList[state.lightboxIdx];
-    if (!entry) return;
-    const uid = entry.kind === 'set' ? entry.item.uid : `part__${entry.item.uid}`;
-    toggleStar(uid);
+
+  // Line Detail & Replacement Modal events
+  $('#lineDlgClose').addEventListener('click', () => $('#lineDlg').close());
+  $('#lineDlg').addEventListener('click', (e) => {
+    if (e.target === $('#lineDlg')) { $('#lineDlg').close(); return; }
+    const copyBtn = e.target.closest('[data-copy]');
+    if (copyBtn) { copyText(copyBtn.dataset.copy, copyBtn.dataset.copyLbl || ''); return; }
+
+    const uBtn = e.target.closest('[data-pick-unit]');
+    if (uBtn && state.activeLineModal) {
+      state.activeLineModal.unitIdx = Number(uBtn.dataset.pickUnit);
+      renderLineModal();
+      return;
+    }
+    const pmBtn = e.target.closest('[data-picker-mode]');
+    if (pmBtn && state.activeLineModal) {
+      state.activeLineModal.pickerMode = pmBtn.dataset.pickerMode;
+      renderLineModal();
+      return;
+    }
+    const assignBtn = e.target.closest('[data-assign-armour]');
+    if (assignBtn && state.activeLineModal) {
+      const m = state.activeLineModal;
+      const aid = assignBtn.dataset.assignArmour;
+      const a = armourById.get(aid);
+      state.replacements[getRepKey(m.modKey, m.lineId)] = { armourId: aid, updatedAt: new Date().toISOString() };
+      saveReplacements();
+      renderLineModal();
+      render();
+      showToast(`已指定新建模：${a ? a.name : aid}`);
+      return;
+    }
+    if (e.target.id === 'btnClearLineRep' && state.activeLineModal) {
+      const m = state.activeLineModal;
+      delete state.replacements[getRepKey(m.modKey, m.lineId)];
+      saveReplacements();
+      renderLineModal();
+      render();
+      showToast('已撤销该兵种线的换模指定');
+    }
+  });
+
+  $('#lineDlg').addEventListener('input', (e) => {
+    if (e.target.id === 'pickerSearchInput' && state.activeLineModal) {
+      state.activeLineModal.pickerSearch = e.target.value;
+      const pos = e.target.selectionStart;
+      renderLineModal();
+      const inp = $('#pickerSearchInput');
+      if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+    }
   });
 
   window.addEventListener('keydown', (e) => {
-    const dlg = $('#lightboxDlg');
-    if (!dlg.open) return;
-    if (e.key === 'ArrowLeft') $('#dlgPrev').click();
-    else if (e.key === 'ArrowRight') $('#dlgNext').click();
-    else if (e.key === 's' || e.key === 'S') $('#dlgStar').click();
+    if ($('#lightboxDlg').open) {
+      if (e.key === 'ArrowLeft') $('#dlgPrev').click();
+      else if (e.key === 'ArrowRight') $('#dlgNext').click();
+    }
   });
+  window.addEventListener('hashchange', () => { syncTabFromHash(); render(); });
 
-  // Init
   updateBadges();
   render();
 })();

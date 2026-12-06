@@ -438,10 +438,10 @@ export function App() {
           >
             <span className="flex items-center gap-2.5">
               <Shield className="h-4 w-4 text-amber-600" />
-              全量铠甲图鉴
+              铠甲筛选与兵种线
             </span>
             <span className="rounded-md bg-amber-200/80 px-1.5 py-0.5 font-mono text-[10.5px] tabular-nums text-amber-900">
-              385套
+              177套
             </span>
           </a>
         </div>

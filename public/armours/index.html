@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>华夏全量铠甲图鉴 · TotalWarMod</title>
+  <title>元末 / 绍宋 铠甲筛选与兵种线换模平台 · TotalWarMod</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,8 +14,8 @@
         <div class="brand">
           <span class="seal" aria-hidden="true">甲胄</span>
           <div>
-            <h1>华夏全量铠甲图鉴</h1>
-            <div class="brand-sub" id="buildMeta">加载全量铠甲数据中…</div>
+            <h1>元末 / 绍宋 铠甲图鉴与兵种线换模</h1>
+            <div class="brand-sub" id="buildMeta">加载全量铠甲与兵种线数据中…</div>
           </div>
         </div>
       </div>
@@ -25,40 +25,44 @@
         <button type="button" data-dyn="唐" aria-pressed="false">唐</button>
         <button type="button" data-dyn="宋" aria-pressed="false">宋</button>
         <button type="button" data-dyn="元" aria-pressed="false">元</button>
-        <button type="button" data-dyn="明" aria-pressed="false">明</button>
-        <button type="button" data-dyn="清" aria-pressed="false">清</button>
+        <button type="button" data-dyn="明" aria-pressed="false">明(精选)</button>
         <button type="button" data-dyn="通用" aria-pressed="false">通用</button>
       </div>
 
       <div class="top-actions">
-        <button type="button" class="pill-btn" id="btnToggleShortlist" title="查看已勾选的待用铠甲清单">
-          <span class="star-dot">★</span>
-          <span>待用清单 <strong id="starCount" class="num">0</strong></span>
+        <button type="button" class="pill-btn" id="btnQuickExport" title="导出打标与换模方案 JSON">
+          <span class="star-dot">⇩</span>
+          <span>换模 <strong id="replaceCount" class="num">0</strong> · 打标 <strong id="curatedCount" class="num">0</strong></span>
         </button>
-        <button type="button" class="btn primary sm" id="btnCopyShortlist">复制清单</button>
         <button type="button" class="btn icon sm" id="btnTheme" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
       </div>
     </div>
 
     <nav class="tabbar" role="tablist" id="tabbar">
       <button type="button" role="tab" data-tab="sets" aria-selected="true">
-        🛡️ 全部整套铠甲 <span class="tab-badge num" id="badgeSets">0</span>
+        🛡️ 精选铠甲图鉴 <span class="tab-badge num" id="badgeSets">0</span>
+      </button>
+      <button type="button" role="tab" data-tab="filter" aria-selected="false">
+        🎯 模型筛选打标 (T1-T6) <span class="tab-badge num" id="badgeFilter">0</span>
+      </button>
+      <button type="button" role="tab" data-tab="yuanmo" aria-selected="false">
+        ⚔️ 元末兵种线 <span class="tab-badge num" id="badgeYuanmo">0</span>
+      </button>
+      <button type="button" role="tab" data-tab="shaosong" aria-selected="false">
+        🏹 绍宋兵种线 <span class="tab-badge num" id="badgeShaosong">0</span>
       </button>
       <button type="button" role="tab" data-tab="parts" aria-selected="false">
-        🪖 新增包甲胄散件 <span class="tab-badge num" id="badgeParts">0</span>
+        🪖 精选散件 <span class="tab-badge num" id="badgeParts">0</span>
       </button>
       <button type="button" role="tab" data-tab="packs" aria-selected="false">
         📦 资产包总览 <span class="tab-badge num" id="badgePacks">0</span>
-      </button>
-      <button type="button" role="tab" data-tab="shortlist" aria-selected="false">
-        ⭐ 我的待用清单 <span class="tab-badge num" id="badgeShortlist">0</span>
       </button>
     </nav>
   </header>
 
   <main class="shell" id="appView" aria-live="polite"></main>
 
-  <!-- High-Res Lightbox Modal -->
+  <!-- Armour High-Res Lightbox Modal -->
   <dialog id="lightboxDlg" class="dlg-modal" aria-labelledby="dlgTitle">
     <div class="dlg-box">
       <div class="dlg-head">
@@ -67,7 +71,6 @@
           <div class="dlg-sub" id="dlgSub"></div>
         </div>
         <div class="dlg-head-acts">
-          <button type="button" class="btn ghost sm" id="dlgStar">☆ 加入待用</button>
           <button type="button" class="btn ghost sm" id="dlgPrev" title="上一个 (←)">← 上一个</button>
           <button type="button" class="btn ghost sm" id="dlgNext" title="下一个 (→)">下一个 →</button>
           <button type="button" class="btn ghost sm" id="dlgClose">关闭 (Esc)</button>
@@ -77,9 +80,27 @@
     </div>
   </dialog>
 
+  <!-- Roster Line Detail & Live Model Replacement Modal -->
+  <dialog id="lineDlg" class="dlg-modal line-dlg" aria-labelledby="lineDlgTitle">
+    <div class="dlg-box line-dlg-box">
+      <div class="dlg-head">
+        <div class="dlg-title-wrap">
+          <h2 id="lineDlgTitle"></h2>
+          <div class="dlg-sub" id="lineDlgSub"></div>
+        </div>
+        <div class="dlg-head-acts">
+          <button type="button" class="btn ghost sm" id="lineDlgClose">关闭 (Esc)</button>
+        </div>
+      </div>
+      <div class="dlg-body" id="lineDlgBody"></div>
+    </div>
+  </dialog>
+
+  <input type="file" id="importFileInput" accept=".json,application/json" hidden>
   <div id="toast" class="toast" role="status" hidden></div>
 
   <script src="armour_catalog.js"></script>
+  <script src="rosters_data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
