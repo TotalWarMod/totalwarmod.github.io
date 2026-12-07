@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>元末 & 绍宋 V3.0 — 将领盔甲系统 / 武器建模 / 大盾彩绘在线审阅</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="seal">审</span>
+        <div>
+          <h1>《元末群雄》&《绍宋》V3.0 装备重制在线审阅台</h1>
+          <p class="subtitle">将领可换盔甲系统（76套 T3/T4/T5/将领甲 · 零原版汉甲） · 3D 武器缺口与 Tripo 参考图 · 24 款大盾彩绘花纹</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btnExport" class="btn-primary">📋 复制审阅意见 (Markdown)</button>
+      </div>
+    </div>
+    <nav class="tabs" id="mainTabs">
+      <button class="tab active" data-tab="overview">① 机制调研与改造方案</button>
+      <button class="tab" data-tab="armors">② 76 套将领盔甲图鉴 <span class="badge" id="cntArmors">76</span></button>
+      <button class="tab" data-tab="starts">③ 开局名将配甲方案 <span class="badge" id="cntStarts">62</span></button>
+      <button class="tab" data-tab="weapons">④ 武器审计与 18 件 Tripo 建模图 <span class="badge" id="cntWeapons">18</span></button>
+      <button class="tab" data-tab="shields">⑤ 24 款大盾彩绘花纹 <span class="badge" id="cntShields">24</span></button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: OVERVIEW -->
+    <section id="tab-overview" class="tab-panel active">
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="card-block danger-block">
+        <h2>🚨 一、为何玩家一直抱怨「没有新盔甲可换」？（实锤 5 大根因）</h2>
+        <div class="two-col">
+          <div class="cause-card">
+            <h3>根因 1：全部名将盔甲被硬锁死（最致命）</h3>
+            <p>元末（330 件 `ym_ancillary_armour_*`）与绍宋（401 件 `ss_ancillary_armour_*`）此前全部克隆自原版 `cao_pi_armour_unique`，该模板带有 <code>can_be_unequipped = 0</code>、<code>can_be_looted_post_battle = 0</code>、<code>can_be_traded_in_diplomacy = 0</code> —— 导致<strong>所有名将根本无法脱换盔甲</strong>，击破敌将也永远无法缴获甲胄。</p>
+          </div>
+          <div class="cause-card">
+            <h3>根因 2：郡国「铸甲坊」被新科技树彻底锁死</h3>
+            <p>原版玩家自建产甲核心建筑 `3k_district_military_equipment_2` 与 `_armour_3` 依赖原版火系科技（`3k_main_tech_fire_tier1_provincial_military_forges` 等），但双模组已切换至 121 项 R4 新科技树且未覆写 `building_level_required_technology_junctions`，导致<strong>全图任何势力都永远造不出铸甲坊</strong>。</p>
+          </div>
+          <div class="cause-card">
+            <h3>根因 3：自定义甲未接入掉落池，且原版 46 套汉甲仍在池内</h3>
+            <p>`campaigns/ceo_data.ccd` 中 0 套自定义甲进入 `faction_ceo_manager` 与产甲触发池，池内只剩原版 46 套汉末/八王/南蛮旧甲（且 19 套全局限量 1 件）。</p>
+          </div>
+          <div class="cause-card">
+            <h3>根因 4 & 5：全图仅 2 座铸甲镇 + 全局冷却被 48 AI 抢光</h3>
+            <p>201 城大地图仅衡州、雅州 2 座偏远铸甲镇；且原版 `3k_campaign_ancillaries_ambient_spawning.lua` 全世界共用单个 `last_round_fired` 冷却计时器，元末 43 / 绍宋 48 个 AI 势力抢光了几乎全部回合产出，战后掉率又仅 1.18%。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-block">
+        <h2>🛠️ 二、将领盔甲系统 + 「零原版汉甲」技术改造方案</h2>
+        <ol class="roadmap">
+          <li><strong>彻底屏蔽所有原版汉末盔甲（0 原版甲出现）</strong>：从 `ceo_spawners`、`ceo_group_spawners`、`ceo_triggers`、`ceo_equipment_manager_all_possible_ceos` 与回合/战后脚本池中<strong>100% 移除全部 46 套原版 `3k_main_* / ep_* / 3k_dlc06_*` 盔甲</strong>；并将 6 套原版大众脸开局甲替换为对应派系文化的 <strong>T3 历史甲</strong>，确保新招募的大众脸与野将也绝不再穿原版汉甲。</li>
+          <li><strong>全 76 套历史甲（剔除 T1/T2，精选 T3×11 + T4×16 + T5×14 + 将领传奇甲×35）全部可换可穿</strong>：100% 实测绑定 3K <code>male01</code> 将领骨架，统一改为 <code>can_be_unequipped = 1</code>、纳入 <code>faction_ceo_manager</code> 可交易/可缴获池（帝王御甲可按需设不可外交交易但仍可脱换）；按 <strong>T3 绿品（护甲 38~44）→ T4 蓝品（46~57）→ T5 紫品（64~72）→ 将领金品（60~74 / 文臣帅袍 32~48）</strong> 梯度配平属性与战场 <code>unit_armour_types</code>。</li>
+          <li><strong>人物界面立绘与战场 3D 联动规范</strong>：每套甲生成 3K 原生双尺寸透明 PNG（<code>ui/ancillaries/armours/&lt;stem&gt;.png</code> <strong>139×139</strong> 列表图标 + <code>_xlarge.png</code> <strong>360×360</strong> 详情立绘），同时为全部 76 套甲补齐 <code>ceo_to_ui_display_junctions</code> 透明人物层映射（换甲不串原版白模），战场模型即时切换真实 3D 甲胄！</li>
+          <li><strong>三大稳定获取渠道（告别甲荒）</strong>：
+            <ul>
+              <li><strong>① 郡国自建铸甲坊</strong>：覆写 `building_level_required_technology_junctions`，将二级军器坊 / 三级大铸甲坊接入 R4 科技树【军制】前期/中期节点，每 6~10 回合必出 1 件本文化系 T3~T5 / 稀有将领甲；</li>
+              <li><strong>② 玩家独立周期「军器监造甲」+ 战后缴甲 Lua 钩子</strong>：绕开原版全局冷却饥饿，给玩家独立冷却并把大胜/史诗大胜缴甲率提升至 18% / 35%，占领重镇 20% 缴获府库名甲；</li>
+              <li><strong>③ 敌将战后缴获 + 外交求购 + 史实事件赐甲</strong>：开启 `can_be_looted_post_battle = 1`，击败敌方名将即有机会缴获其穿戴的 T4/T5/传奇名甲！</li>
+            </ul>
+          </li>
+        </ol>
+        <div class="style-ref-row" id="vanillaRefBox"></div>
+      </div>
+
+      <div class="card-block danger-block">
+        <h2>⚔️ 三、武器审计核心发现（含 1 个 P0 紧急跨时代 BUG）</h2>
+        <ul class="bullet-list">
+          <li><strong>🚨 P0 紧急 BUG（双模组现网存在）</strong>：`v2.5_yuanmo_models.pack` 与 `v2.5_shaosong_models.pack` 中残留了甲申 1644 的 `set_ranged_chinese_unit_crossbow_1_{base,elite}` 全局覆写，导致 <strong>绍宋 38 支神臂弓/克敌弓弩兵 + 元末 29 支强弩兵 + 15 支火器兵</strong> 在战场上全部拿着 <strong>1644 明末鸟铳（75%）或缺失空气武器（25%）</strong>！修复方式：立即删除该残留 VMD 并替换为宋式神臂弓/踏张弩与洪武青铜手铳模型。</li>
+          <li><strong>现网武器全面滞后汉末</strong>：607 支 V5 核心兵种与 586 名核心将领目前 100% 挂载原版汉末武器（51 支重斧兵拿汉代双手剑、11 支铁浮屠/骨朵重骑拿汉剑、67 支钩镰枪/长枪骑兵拿汉代青铜戈戟、常遇春/完颜娄室拿吕布方天画戟、岳云/牛皋拿黄巾奇幻双锤），且绍宋 `characters.tsv` 有 20 名将领武器名查找失败静默回退。</li>
+          <li><strong>零成本 Tier 0 可直接复用 85+ 现成 3K 模型</strong>：`tmp/tw3k_v4/`、`v2.5_jiashen_models.pack`（含青铜手铳、碗口铳、震天雷、宋元长盾）及绍宋 38 件日本武器可直接复用，真正需交 <strong>Tripo 3D</strong> 建模的缺口精准压缩为 <strong>18 件历史武器/火器/盾牌/攻城器械</strong>（见第④页签）。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TAB 2: 76 ARMORS -->
+    <section id="tab-armors" class="tab-panel">
+      <div class="filter-bar">
+        <div class="filter-group" id="armorTierFilters">
+          <button class="chip active" data-tier="ALL">全部 (76)</button>
+          <button class="chip tier-T3" data-tier="T3">T3 精良 (11)</button>
+          <button class="chip tier-T4" data-tier="T4">T4 稀有 (16)</button>
+          <button class="chip tier-T5" data-tier="T5">T5 卓越 (14)</button>
+          <button class="chip tier-将领甲" data-tier="将领甲">将领传奇甲 (35)</button>
+        </div>
+        <div class="filter-group" id="armorModFilters">
+          <button class="chip active" data-mod="ALL">双模组全部</button>
+          <button class="chip" data-mod="yuanmo">仅元末可用</button>
+          <button class="chip" data-mod="shaosong">仅绍宋可用</button>
+          <button class="chip" data-mod="both">双模组共用</button>
+        </div>
+        <input id="armorSearch" type="search" placeholder="搜索甲名 / 属性 / ID / 典故..." />
+      </div>
+      <div id="armorNotice" class="info-banner"></div>
+      <div class="armor-grid" id="armorGrid"></div>
+    </section>
+
+    <!-- TAB 3: STARTING ASSIGNMENTS -->
+    <section id="tab-starts" class="tab-panel">
+      <div class="filter-bar">
+        <div class="filter-group" id="startModToggle">
+          <button class="chip active" data-smod="yuanmo">元末 1360 开局配甲（33 位核心名将）</button>
+          <button class="chip" data-smod="shaosong">绍宋 1127 开局配甲（29 位核心名将）</button>
+        </div>
+        <input id="startSearch" type="search" placeholder="搜索将领 / 势力 / 盔甲名..." />
+      </div>
+      <div class="info-banner">💡 说明：所有开局将领盔甲均设 <code>can_be_unequipped = 1</code>（可自由脱换），其余未列出的中下级名将与新招将领将按所属派系文化自动分配对应的 T3/T4 历史甲（零原版汉甲）。</div>
+      <div class="starts-grid" id="startsGrid"></div>
+    </section>
+
+    <!-- TAB 4: WEAPONS & TRIPO -->
+    <section id="tab-weapons" class="tab-panel">
+      <div class="card-block">
+        <h2>📦 Tier 0 · 现成已转 3K 格式的授权/战锤武器库（无需 Tripo，直接复用！）</h2>
+        <div class="tier0-grid" id="tier0Grid"></div>
+      </div>
+
+      <div class="card-block">
+        <div class="section-head">
+          <h2>🔨 18 件缺口历史武器 — Tripo 3D 建模参考图审阅清单</h2>
+          <div class="filter-group" id="wpnPrioFilters">
+            <button class="chip active" data-prio="ALL">全部 (18)</button>
+            <button class="chip prio-P0" data-prio="P0">P0 核心急缺 (7)</button>
+            <button class="chip prio-P1" data-prio="P1">P1 主力名将 (6)</button>
+            <button class="chip prio-P2" data-prio="P2">P2 器械/补充 (5)</button>
+          </div>
+        </div>
+        <div id="wpnNotice" class="info-banner"></div>
+        <div class="weapon-grid" id="weaponGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 24 SHIELD PATTERNS -->
+    <section id="tab-shields" class="tab-panel">
+      <div class="card-block">
+        <h2>🛡️ 参考基准：现有 4 款大盾彩绘样式（尖顶立牌 `dyzz_dp` / 方顶立牌 `dyzz_dp2`）</h2>
+        <p class="muted">直接复用现有 3K 大盾 3D 模型（无需重新绑骨），通过替换 `dyzz_dp_*.dds` 彩绘贴图即可为各势力与王牌步兵实装 24 款极具宋元明神韵的传统矿物彩绘兽面大盾！</p>
+        <div class="ref-shields-row" id="refShieldsRow"></div>
+      </div>
+
+      <div class="card-block">
+        <h2>🎨 新增 24 款宋元明大盾彩绘花纹方案</h2>
+        <div id="shieldNotice" class="info-banner"></div>
+        <div class="shield-grid" id="shieldGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="lightbox" class="lightbox hidden">
+    <span class="lb-close" id="lbClose">✕</span>
+    <img id="lbImg" src="" alt="" />
+    <div id="lbCap" class="lb-cap"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
