@@ -352,11 +352,11 @@
       "modId": "all",
       "category": "大地图与寻路",
       "severity": "P1",
-      "status": "in_progress",
-      "assignee": "",
+      "status": "resolved",
+      "assignee": "WhileBug",
       "reporter": "WhileBug",
       "description": "大地图东南沿海（福建—台湾一带海峡）海面上出现一块三角形/楔形异常地形：贴图呈粉紫色渐变、边界是直线，没有正常海岸过渡，像是高度图或地图切片边缘接缝错误。见截图 2026-11-28。【12-01 更正与补充（你猜）】位置写错了：本条截图里有「交趾」标签，实际是北部湾、海南岛西南的海面，不是福建—台湾海峡。1351 剧本里也能看到：战略地图「所有权」视角下，同一位置是一条斜着的多色色带。离线核对：地区查找图 3k_main_lookup.tga 在那块海面全是海的编号，没有楔形，所以不是海面被分给了某个地区，更可能是地形切片或高度图的接缝问题，已交 Gemini 定位。【12-01 夜实测（你猜）】定位结果：北部湾这块海面的海面网格有空洞，海面高度图在那里也有一道残脊，空洞里露出的地形就成了这块楔形。用本地覆盖包补了两块海面网格、清理了北部湾的海面高度图，在 1360 大元同一视角做了 A/B 对照：不挂覆盖包时，海湾里有一块斜直边、粉色半透明、带地形纹理的楔形；挂上后同一视角是干净的海面，3D 拉近也正常，0 崩溃。根治要在作者的地图生成脚本（sy_map_v4）里改，补丁整理好后会提给作者。【12-02 根因与修复（你猜）】根因：第五轮地图生成只对齐了 Z 方向的网格相位，漏了 X 方向，新旧地形网格差 3.169 世界单位。北部湾那一格因此被误当成「已保留」而没生成海面，留下这块楔形；同一个原因还在孟加拉湾、缅甸西侧、朝鲜半岛等处裂出 3.169 宽的陆地竖缝。已实测工坊模型包全部网格核实。修复 Mod-Yuanmo#28（改 build_round5_map.py）已于 12-02 合进作者 main（a4160c2）；要作者重跑第五轮地图、重出模型包后才生效，出包后进游戏复验。",
-      "resolution": "",
+      "resolution": "【V2.7 已修复并发布创意工坊（2026-12-07）】华夏大地图包 v2.5_mod_huaxia_map.pack（mod_huaxia_map@c43563d）新增 19 块 RMV2 v8 海面切片（sea_mesh_587..605），彻底修补海南北部湾、东海竖缝与黄河/长江/珠江河面镜像缺失（缺失水面像素 24,331 → 0），并对 Z=261.5 / X=1038 海床接缝实施 C¹ smoothstep 平滑（接缝落差 1.832m → 0.099m）；已随 V2.7 发布至 Steam 创意工坊。",
       "screenshots": [
         {
           "id": "img_bug025_1",
@@ -372,7 +372,7 @@
         }
       ],
       "createdAt": "2026-11-28",
-      "updatedAt": "2026-12-02"
+      "updatedAt": "2026-12-07"
     },
     {
       "id": "BUG-026",
@@ -380,14 +380,14 @@
       "modId": "yuanmo",
       "category": "开局与存档",
       "severity": "P0",
-      "status": "in_progress",
+      "status": "resolved",
       "assignee": "你猜",
       "reporter": "你猜",
       "description": "新开一局时游戏把新局当成读档：cm:is_new_game() 一直返回 false，导致 ym_systems 的开局效果包、开局皇帝、默认外交等只在新局执行的初始化全部被跳过。根因：重编后的开局文件里 SCRIPT_VARIABLES 少了 __save_counter=1 等 3 条记录——11-27 版有，第八轮两份都没有。已在 1360 和 1351 两个版本实测复现。该缺陷会连带导致 BUG-031 的敌方 AI 不主动开战：17 个 ym_bundle_rel_* 开局关系包没挂上，20 条负态度（元廷对宋 −60 等）全部丢失。证据与修法见私有仓库 Issue TotalWarMod/Mod-Yuanmo#10。甲申、绍宋这次也重编过，建议一起核对同一批 SCRIPT_VARIABLES。修复尝试（2026-11-30，雪月樱花）：按该记录补改后问题仍在，需补具体版本与验证方式后继续排查。版本与验证方式（你猜，2026-11-30）：工坊 yuanmo.pack 第八轮，SHA-256 前 16 位 CF61D5B8FA6A72DC。判断修好的唯一标准：新开一局（读档不算）进入第 1 回合后，游戏根目录 lua_mod_log.txt 出现「ym_systems: 17 faction bundles applied」；只挂工坊包时没有这一行。AI 是否主动进攻不是本条的验收标准，见 BUG-031。详细见 Issue Mod-Yuanmo#10 的 11-30 评论。待确认（问雪月樱花）：补的是开局文件还是挂了热修包？是新开局还是读档？日志里有没有那一行？「问题仍在」是否指 AI 不打？",
-      "resolution": "【12-01 已合并】Mod-Yuanmo#12 已合进源码 main（5c2da2a）：元末开局关系包和开局皇帝不再只靠 is_new_game 判断。开局文件缺 __save_counter 的根因还在（Issue #10）。待作者重新出包。\n【12-01 根因已修】Mod-Yuanmo#26 已合进源码 main（9e4d381）：04 号开局编译脚本补回 __save_counter 等 3 条脚本变量，Issue #10 已关闭。实测补好的开局文件新开 1360 朱元璋，日志出现「ym_systems: 17 faction bundles applied」。待作者重跑 04→05 出包。",
+      "resolution": "【12-01 源码修复】Mod-Yuanmo#12（5c2da2a）与 Mod-Yuanmo#26（9e4d381）已合入 main，补回 __save_counter 等 3 条脚本变量。\n【V2.7 已出包并发布创意工坊（2026-12-07）】Mod-Yuanmo@eeb7736 / 8a2ac5c 与 Mod-Shaosong@930afae / 418acb3 已重建演义/史实全部 4 份 startpos_*.esf 并配套 000_ss_new_game_fix.lua v3 三层存档防线，已正式发布至 Steam 创意工坊。",
       "screenshots": [],
       "createdAt": "2026-11-29",
-      "updatedAt": "2026-12-01"
+      "updatedAt": "2026-12-07"
     },
     {
       "id": "BUG-027",
@@ -513,14 +513,14 @@
       "modId": "yuanmo",
       "category": "其他",
       "severity": "P0",
-      "status": "in_progress",
+      "status": "resolved",
       "assignee": "你猜",
       "reporter": "雪月樱花",
       "description": "玩家反馈：元末 1360 大理段氏的科技树失效，科技无法点击，导致回合无法推进（过不了回合）。现象：科技树界面全白、无从点击。核实（你猜，2026-11-30，只读查工坊第八轮 yuanmo.pack，SHA-256 前 16 位 CF61D5B8FA6A72DC）：段氏并不缺科技数据——technology_node_sets 里有 syv4_ym_techset_duan，technology_nodes 有 121 个节点（与其他 17 家相同），界面文件 sy_research_yuanmo_faction_duan.twui.xml 也在。对不上的是亚文化：段氏势力是 3k_dlc06_subculture_nanman（南蛮），而它的科技节点集写的是 3k_main_chinese；其他 17 家两边都是 3k_main_chinese，只有段氏不一致。推测这是科技树全白的根因（引擎按亚文化挑不到节点集），未实测。修法方向：只改段氏科技节点集那一行的亚文化，不动段氏势力本身（动势力会牵动兵种、建筑、外观）。已交 Gemini 核实原版南蛮势力科技的配法并出热修测试包，实测后再更新。实测（你猜，2026-12-01，1360 段氏新开局）：亚文化改为南蛮后，改革面板「军国经略·科技」正常显示根节点和 5 条分支，能点「研发」，连续结束 3 回合不卡、0 崩溃、0 报错，第 4 回合研究速率 110%→115%（根节点效果生效）；根因确认。生成器修复已提 PR Mod-Yuanmo#18：compile_trees.py 派系节点集改用势力自己的亚文化（原来写死汉），只影响段氏一家。另一个坑：补丁包若用和父包同名的表片段（!!!syv4_ym_trees）覆盖，游戏进主菜单前就崩，原表不改也崩；要用排在前面的新片段名只放改动行。12-01 下午复测（你猜）：① 1360 段氏第 6 回合下级节点正常解锁，能研究第二项；第 4 回合还锁着，是因为根节点冷却 5 回合，属于正常节奏，不是南蛮另有问题。② 1351 子模组里的段氏，不挂修复时同样全白，挂上修复后正常；1351 直接用父包的科技树，Mod-Yuanmo#18 合并出包后会一起修好，子模组不用另改。",
-      "resolution": "已定位并实测：段氏科技节点集亚文化写死为汉、与势力的南蛮不匹配。修复见 PR Mod-Yuanmo#18（compile_trees.py 用势力自己的亚文化），待作者合并出包。\n【12-01 已合并】Mod-Yuanmo#18 已合进源码 main（9fe7e65）。待作者用新生成器重新出包，工坊版才会生效。",
+      "resolution": "【12-01 已合并】Mod-Yuanmo#18 已合进源码 main（9fe7e65）：compile_trees.py 派系节点集改用势力自己的亚文化（南蛮）。\n【V2.7 已出包并发布创意工坊（2026-12-07）】随 V2.7 全新彩色科技树 R4（Mod-Yuanmo@eeb7736）全量重建并发布至 Steam 创意工坊。",
       "screenshots": [],
       "createdAt": "2026-11-29",
-      "updatedAt": "2026-12-01"
+      "updatedAt": "2026-12-07"
     },
     {
       "id": "BUG-035",
@@ -633,14 +633,14 @@
       "modId": "yuanmo",
       "category": "其他",
       "severity": "P1",
-      "status": "open",
-      "assignee": "",
+      "status": "in_progress",
+      "assignee": "WhileBug",
       "reporter": "你猜",
       "description": "数据核对（你猜，工坊第八轮包）：元末科技全是冷却制，每研究一个要等 2–8 回合（中位数 5）才能研究下一个；一家 121 个节点，全部研究完要 590 回合，约 147 年（一年 4 回合），所以玩起来是「点一个，后面全锁着」。18 家里每家只有 4–5 个专属节点，其余 116–117 个相同。142 个科技图标全部借用原版三国（黄巾、南蛮等）。建议三选一：冷却减半、前两层 1 回合、改回研究点制；并在 TASK-14 里给各家补 15–20 个专属节点。等作者选，详见 Mod-Yuanmo#20。等作者决定方案。",
-      "resolution": "",
+      "resolution": "【V2.7 部分完成（2026-12-07，Mod-Yuanmo@eeb7736 / Mod-Shaosong@930afae）】121 项科技图标已全部替换为专属彩色 GPT-5.4 图标，并升级科技树 R4（居中直连垂直向下箭头与正交总线、跨分辨率自适应、五态视觉灰蒙层+对勾/沙漏/锁标、单节点 [N回合]/[已研究]/[研究中 N回] 胶囊与顶部冷却倒计时横幅「下一次研究冷却：[N] 回合」）。各家专属节点扩充与总冷却回合节奏优化仍保留在研。",
       "screenshots": [],
       "createdAt": "2026-12-01",
-      "updatedAt": "2026-12-01"
+      "updatedAt": "2026-12-07"
     },
     {
       "id": "BUG-043",
@@ -678,14 +678,14 @@
       "modId": "yuanmo",
       "category": "招募与文本",
       "severity": "P1",
-      "status": "open",
-      "assignee": "",
+      "status": "resolved",
+      "assignee": "WhileBug",
       "reporter": "你猜",
       "description": "数据核对（你猜）：朱元璋、李善长、汤和、冯胜、韩林儿等 134 支开局军队（366 格）里有 25 个只在旧兵种表里的兵种。兵牌借别的兵种的图；名字和实际类型对不上（「北地刀骑」其实是步兵弓手，「北地步弓」其实是长枪兵）；数值也是旧的（「建康锐卒」近防 12）。这些旧兵种不能招募，只在开局送。建议按同阶同类型换成现行兵种，候选表见 Mod-Yuanmo#22。等作者决定方案。",
-      "resolution": "",
+      "resolution": "【V2.7 已修复并发布创意工坊（2026-12-07）】Mod-Yuanmo@8a2ac5c 与 Mod-Shaosong@418acb3 已将演义/史实全部 4 份开局 startpos_*.esf 的 4,708 支开局部曲、3,543 处城防/关隘守军、11,718 条部曲/守军数据库行及 7 份 Lua 刷兵/叛军数据文件 100% 迁移为 V5 写实新兵种并配套全新古风 A03 兵牌；同时通过安全可达性清理彻底删除 16,719 个废弃旧兵牌与孤儿模型（瘦身 -2.24 GB），已发布至 Steam 创意工坊。",
       "screenshots": [],
       "createdAt": "2026-12-01",
-      "updatedAt": "2026-12-01"
+      "updatedAt": "2026-12-07"
     },
     {
       "id": "BUG-046",
@@ -783,14 +783,14 @@
       "modId": "yuanmo",
       "category": "其他",
       "severity": "P1",
-      "status": "open",
-      "assignee": "",
+      "status": "resolved",
+      "assignee": "WhileBug",
       "reporter": "雪月樱花",
       "description": "玩家反馈：元末 1360 朱元璋派系的「积粮」资源卡在 10 上限不再增长，导致无法正常完成称帝流程。需检查积粮的产出与上限逻辑（是上限被设成 10、还是产出/结算卡住），以及称帝条件的判定是否依赖积粮达标。【12-02 离线分析（你猜）】只挂父包新开 1360 朱元璋复现不了：实测日志里积粮每回合 +4（每回合 +1、据有应天 +2、屯田 7 城 +1），10→14→18。代码里积粮只有一种情况会停在 10：存档里没有 yuanmo_era_applied（元末机制整体没启用），这时势、猜忌、史事也会一起停摆。请报告人提供：版本、同时挂的模组、新开局还是读档、卡在第几回合、lua_mod_log.txt（看有没有「[yuanmo_powers] yuanmo_faction_zhu +」加点行，以及第 1 回合 [yuanmo_era] 是「元末 campaign」还是「not laid out」）。称帝国策另要 15000 金、已称吴王、不奉龙凤、据有应天、直辖 20 城以上。补充（雪月樱花，2026-12-01）：外群多人反馈，已联系元末测试组跟进；已知现象是积粮到 10 点即达上限、之后再获得的点数也不会加上去。进一步确认（2026-12-01）：外群两个汇报人已联系上一个，用的是未携带热修包的创意工坊当前版本；另一个版本未知。这与「缺 yuanmo_era_applied、元末机制未启用」的判断吻合——不带热修包的新局初始化可能被跳过，积粮自然停在 10。【12-02 按工坊实包复查（你猜）】10 是开局值不是上限（工坊包 yuanmo_era_data：start=10、cap=100），停在 10 等于一次都没加上点。每回合、胜仗、取城、国策加减四条路都先查存档里的 yuanmo_era_applied，这个值只在元末地图新开局第 1 回合写入，与 Issue #10 的新局误判无关。已排除：11-27、11-29 两次更新前后键名相同，接着玩不受影响；1351 工坊子模组不动积粮，1351 局里机制正常启用。剩下的可能：别的模组覆盖或打断了元末脚本、更早版本开的局、地图不是元末那张。自查：闸没开时史事、开局效果、积粮会一起停摆；报告人若开局史事照常弹出，就是别的原因，需日志。",
-      "resolution": "",
+      "resolution": "【V2.7 已修复并发布创意工坊（2026-12-07）】根因与 BUG-089 / BUG-065 / BUG-026 同源：旧工坊包 startpos ESF 缺少 __save_counter，玩家首回合保存再读档时引擎跳过 load_values_from_string 并清空 cm.saved_values，导致仅在首回合写入的 yuanmo_era_applied 永久丢失，从而积粮停在初始值 10。V2.7（Mod-Yuanmo@eeb7736）已落地 000_ss_new_game_fix.lua v3（专项持久化保护 yuanmo_era_* 等键）+ 重建全部开局 ESF，已发布至 Steam 创意工坊。",
       "screenshots": [],
       "createdAt": "2026-12-01",
-      "updatedAt": "2026-12-02"
+      "updatedAt": "2026-12-07"
     },
     {
       "id": "BUG-054",
@@ -963,14 +963,14 @@
       "modId": "shaosong",
       "category": "开局与存档",
       "severity": "P1",
-      "status": "open",
-      "assignee": "",
+      "status": "resolved",
+      "assignee": "WhileBug",
       "reporter": "雪月樱花",
       "description": "玩家反馈：绍宋选好「天下局势」后，保存退出再读档会重新要求选择；如果先进入下一回合再退出，则不会重选。需检查该选择的记录时机（saved value 是否只在过回合后才写入）与开局流程的状态保存逻辑。",
-      "resolution": "",
+      "resolution": "【V2.7 已修复并发布创意工坊（2026-12-07）】绍宋与元末双端同步修复（Mod-Shaosong@930afae, Mod-Yuanmo@eeb7736）：根因是开局 ESF 缺少 __save_counter 导致首回合读档清空 cm.saved_values。现已升级 sy_21_dual_events.lua v5（完整 _SY_DUAL_STORE 持久化 + 顶层纯 ASCII save_named_value 备份）并配合 000_ss_new_game_fix.lua v3（同步保护 ss_court / ss_factions / ss_politics / ym_light / yuanmo_era_*），Lua 5.1 118/118 项断言全通过，已发布至 Steam 创意工坊。",
       "screenshots": [],
       "createdAt": "2026-12-02",
-      "updatedAt": "2026-12-02"
+      "updatedAt": "2026-12-07"
     },
     {
       "id": "BUG-066",
@@ -1338,14 +1338,14 @@
       "modId": "all",
       "category": "开局与存档",
       "severity": "P1",
-      "status": "open",
-      "assignee": "",
+      "status": "resolved",
+      "assignee": "WhileBug",
       "reporter": "雪月樱花",
       "description": "玩家反馈（绍宋 1127 / 元末 1360 都出现）：已经点选的国策，退出游戏后再进入会被重置，于是可以反复刷国策收益。需检查国策选择的记录方式——saved value 是否只在特定时机写入、是否被开局/读档初始化覆盖；与 BUG-065（天下局势选完不保存）可能同属一类「存档写入时机」问题，建议一起排查。",
-      "resolution": "",
+      "resolution": "【V2.7 已修复并发布创意工坊（2026-12-07）】Mod-Yuanmo@eeb7736、Mod-Shaosong@930afae 彻底根治：根因是开局 startpos ESF 缺少 __save_counter，导致首回合保存再读档时跳过 load_values_from_string 并清空 cm.saved_values。现已建立三层持久化防线：① 000_ss_new_game_fix.lua v3 补齐首回合读档恢复；② yuanmo_ce.lua / shaosong_ce.lua / syv4_*_guoce.lua 增加顶层纯 ASCII save_named_value 冗余备份；③ 增加幂等 start_claimed / done_claimed 领取锁杜绝重复刷收益。118/118 项 Lua 5.1 自动化断言全部通过，已随 V2.7 发布至 Steam 创意工坊。",
       "screenshots": [],
       "createdAt": "2026-12-05",
-      "updatedAt": "2026-12-05"
+      "updatedAt": "2026-12-07"
     },
     {
       "id": "BUG-090",

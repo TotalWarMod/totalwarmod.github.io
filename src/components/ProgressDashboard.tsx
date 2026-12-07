@@ -18,6 +18,7 @@ import type {
   ModelAsset,
   ModScopeId,
   ModUnitsData,
+  ReleaseRecord,
   TeamMember,
   TeamTask,
   WorkStatus,
@@ -25,6 +26,7 @@ import type {
 import { getTaskAssignees, inferAssetType, normalizeTaskCategory } from '../lib/taskHelpers';
 import { ProgressBarCard, StatusBadge } from './StatusBadge';
 import { TASK_CATEGORY_META } from './TasksPanel';
+import { ReleaseStatusCard } from './ReleaseStatusCard';
 
 interface Props {
   jiashen: ModUnitsData;
@@ -35,6 +37,7 @@ interface Props {
   assets: ModelAsset[];
   members: TeamMember[];
   currentMember: TeamMember | null;
+  release?: ReleaseRecord | null;
   onNavigate: (tab: string) => void;
   onJumpToSubLine: (modId: 'jiashen' | 'shaosong' | 'yuanmo', subLineId: string) => void;
   onOpenGuide: () => void;
@@ -75,6 +78,7 @@ export const ProgressDashboard: React.FC<Props> = ({
   assets,
   members,
   currentMember,
+  release,
   onNavigate,
   onJumpToSubLine,
   onOpenGuide,
@@ -238,6 +242,15 @@ export const ProgressDashboard: React.FC<Props> = ({
 
   return (
     <div className="space-y-5">
+      {/* Current V2.7 Release Status & Changelog */}
+      {release && (
+        <ReleaseStatusCard
+          release={release}
+          onJumpToBugs={() => onNavigate('bugs')}
+          onJumpToPlan={() => onNavigate('plan')}
+        />
+      )}
+
       {/* Friendly Collapsible Onboarding Card (the ONLY blue-tinted onboarding surface) */}
       <div className="rounded-2xl border border-blue-200/80 bg-gradient-to-r from-blue-50/75 via-white to-indigo-50/50 p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
         <div className="flex flex-wrap items-center justify-between gap-2">

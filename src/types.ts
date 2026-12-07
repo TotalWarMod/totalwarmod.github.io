@@ -284,3 +284,43 @@ export interface CommitEntry {
   date: string;
   htmlUrl: string;
 }
+
+// 7. Release Status & Changelog (e.g. V2.7)
+export interface ReleaseRepoRef {
+  name: string;
+  label: string;
+  commit: string;
+  url: string;
+}
+
+export interface ReleaseMetric {
+  value: string;
+  label: string;
+  detail: string;
+}
+
+export interface ReleaseChangeItem {
+  id: string;
+  tag: string;
+  title: string;
+  detail: string;
+}
+
+export interface ReleaseRecord {
+  versionTag: string;
+  title: string;
+  subtitle: string;
+  status: 'released' | 'beta' | 'in_progress';
+  statusLabel: string;
+  releasedAt: string;
+  branches: string[];
+  repos: ReleaseRepoRef[];
+  metrics: ReleaseMetric[];
+  changes: ReleaseChangeItem[];
+  resolvedBugs: string[];
+}
+
+export interface ReleasesData {
+  version: string;
+  current: ReleaseRecord;
+}

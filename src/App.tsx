@@ -29,6 +29,7 @@ import type {
   MembersData,
   ModelAssetsData,
   ModUnitsData,
+  ReleasesData,
   SiteConfig,
   TaskCategory,
   TasksData,
@@ -116,6 +117,7 @@ export function App() {
   const [mapData, setMapData] = useState<MapRegionsData | null>(null);
   const [planMd, setPlanMd] = useState('');
   const [galleryData, setGalleryData] = useState<GalleryData | null>(null);
+  const [releasesData, setReleasesData] = useState<ReleasesData | null>(null);
 
   const [loading, setLoading] = useState(true);
   const [guideOpen, setGuideOpen] = useState(false);
@@ -172,7 +174,7 @@ export function App() {
   const loadAll = async (activeCfg: SiteConfig, activeSync: AuthState | null) => {
     setLoading(true);
     try {
-      const [mem, tsk, bug, ast, js, ss, ym, mp, md, gal] = await Promise.all([
+      const [mem, tsk, bug, ast, js, ss, ym, mp, md, gal, rel] = await Promise.all([
         loadJsonWithLocalFallback<MembersData>('members.json', activeCfg, activeSync),
         loadJsonWithLocalFallback<TasksData>('tasks.json', activeCfg, activeSync),
         loadJsonWithLocalFallback<BugsData>('bugs.json', activeCfg, activeSync),
@@ -183,6 +185,9 @@ export function App() {
         loadJsonWithLocalFallback<MapRegionsData>('map_regions.json', activeCfg, activeSync),
         loadTextWithLocalFallback('plan.md', activeCfg, activeSync),
         loadJsonWithLocalFallback<GalleryData>('gallery.json', activeCfg, activeSync),
+        loadJsonWithLocalFallback<ReleasesData>('releases.json', activeCfg, activeSync).catch(
+          () => null
+        ),
       ]);
       setMembersData(mem);
       setTasksData(tsk);
@@ -194,6 +199,7 @@ export function App() {
       setMapData(mp);
       setPlanMd(md);
       setGalleryData(gal);
+      setReleasesData(rel);
 
       const savedId = getSavedMemberId();
       if (savedId) {
@@ -648,6 +654,7 @@ export function App() {
                     assets={assetsData.assets}
                     members={membersData.members}
                     currentMember={currentMember}
+                    release={releasesData?.current || null}
                     onNavigate={(t) => setTab(t as TabId)}
                     onJumpToSubLine={jumpToSubLine}
                     onOpenGuide={() => setGuideOpen(true)}

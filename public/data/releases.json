@@ -1,0 +1,119 @@
+{
+  "version": "1.0",
+  "current": {
+    "versionTag": "V2.7",
+    "title": "V2.7 正式版已发布（元末 1360 · 绍宋 1127 · 华夏大地图）",
+    "subtitle": "已同步合入 dev/v2.7 与 main 分支，并完成 Steam 创意工坊全量上传（含模型包瘦身与水体补丁）",
+    "status": "released",
+    "statusLabel": "已发布 Steam 创意工坊",
+    "releasedAt": "2026-12-07",
+    "branches": ["dev/v2.7", "main"],
+    "repos": [
+      {
+        "name": "Mod-Yuanmo",
+        "label": "元末 1360",
+        "commit": "1116845",
+        "url": "https://github.com/TotalWarMod/Mod-Yuanmo"
+      },
+      {
+        "name": "Mod-Shaosong",
+        "label": "绍宋 1127",
+        "commit": "4e06587",
+        "url": "https://github.com/TotalWarMod/Mod-Shaosong"
+      },
+      {
+        "name": "mod_huaxia_map",
+        "label": "华夏大地图",
+        "commit": "064f51f",
+        "url": "https://github.com/TotalWarMod/mod_huaxia_map"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "607 兵种",
+        "label": "V5 写实体系 + 古风 A03 兵牌",
+        "detail": "元末 47 线/290 兵 · 绍宋 56 线/317 兵"
+      },
+      {
+        "value": "38 套 / 134 RMV2",
+        "label": "自绑历史盔甲全量重绑骨",
+        "detail": "4 档 LOD 独立审查 38/38 PASS"
+      },
+      {
+        "value": "121 项 R4 科技",
+        "label": "全新彩色图标 + 五态冷却横幅",
+        "detail": "714 名开局将领 Lv.20/20 点重算"
+      },
+      {
+        "value": "-2.24 GB",
+        "label": "安全可达性清理瘦身",
+        "detail": "清除 16,719 废弃文件 · 元末模型包 3.75 GB"
+      }
+    ],
+    "changes": [
+      {
+        "id": "v27-01",
+        "tag": "兵种与兵牌",
+        "title": "全势力写实兵种体系与古风 A03 兵牌全量重做 + 开局 100% 换装",
+        "detail": "元末 47 线 / 290 兵、绍宋 56 线 / 317 兵全部落地；演义/史实 4 份开局 startpos_*.esf（4,708 支部曲）、3,543 处城防/关隘守军、11,718 条部曲/守军数据库行与 7 份 Lua 叛军/事件刷兵数据 100% 迁移为 V5 新兵种。"
+      },
+      {
+        "id": "v27-02",
+        "tag": "3D 盔甲修模",
+        "title": "38 套自绑历史盔甲（134 个 RMV2）全量重绑骨修模",
+        "detail": "覆盖全部 4 档 LOD，彻底解决头盔错位与四肢/手臂穿模问题，经独立审查员 38/38 PASS 验收。"
+      },
+      {
+        "id": "v27-03",
+        "tag": "将领平衡",
+        "title": "将领满级 20 级 / 20 技能点重构 + 全部开局将领点数/经验重算",
+        "detail": "重构 character_experience_skill_tiers_tables 并重建全部 4 份开局 ESF：元末 321 名、绍宋 393 名开局将领点数/经验精准校准（如 6 级 16 → 5 点、经验 53000 → 35000），同步修复 sy_skill_points_repair.lua。"
+      },
+      {
+        "id": "v27-04",
+        "tag": "战阵与自定义",
+        "title": "全兵种战阵补齐、将领单挑技错挂修正与自定义战斗全解锁",
+        "detail": "元末 290 兵 + 绍宋 317 兵补齐完整战阵，移除错挂在小兵身上的将领单挑技 ab_hamstring；解锁自定义战斗全部战阵（元末 222 + 绍宋 53 套配置），战役战阵技能作用域统一为 character_to_force_own。"
+      },
+      {
+        "id": "v27-05",
+        "tag": "科技树 R4",
+        "title": "121 项全新彩色科技树 R4（居中直连箭头、五态区分与冷却倒计时横幅）",
+        "detail": "全面换装 121 项 GPT-5.4 彩色图标，升级居中直连向下箭头与正交总线排版；引入原版风格灰蒙层 + 对勾/沙漏/锁标五态视觉区分，新增单节点 [N回合]/[已研究]/[研究中 N回] 胶囊与顶部横幅「下一次研究冷却：[N] 回合」。"
+      },
+      {
+        "id": "v27-06",
+        "tag": "开局指南 UI",
+        "title": "全新「势力开局指南」交互弹窗与专属顶栏图标",
+        "detail": "新增顶栏专属入口图标（sy_v5_guide_icon.png）、大号中文字体、无框原比例名将立绘、全兵种线实装兵牌交互百科与顶栏机制图标图鉴。"
+      },
+      {
+        "id": "v27-07",
+        "tag": "存档持久化",
+        "title": "BUG-089（国策退出重置刷收益）与 BUG-065（天下局势不保存）三层持久化彻底修复",
+        "detail": "根治开局 ESF 缺少 __save_counter 导致首回合读档清空 cm.saved_values 的缺陷：落地 000_ss_new_game_fix.lua v3 + 国策/双轨事件顶层纯 ASCII save_named_value 冗余备份 + start_claimed/done_claimed 幂等锁，同步守护 ss_court/ss_factions/ss_politics/ym_light/yuanmo_era_*（118/118 Lua 5.1 断言全通过）。"
+      },
+      {
+        "id": "v27-08",
+        "tag": "华夏大地图",
+        "title": "海南北部湾/东海竖缝与黄河/长江/珠江河面镜像修复 + 海床深度平滑",
+        "detail": "v2.5_mod_huaxia_map.pack 新增 19 块 RMV2 v8 海面切片（sea_mesh_587..605），缺失水面像素 24,331 → 0；南海/东海海床接缝执行 C¹ smoothstep 平滑（1.832m → 0.099m）。"
+      },
+      {
+        "id": "v27-09",
+        "tag": "打包瘦身",
+        "title": "安全可达性清理瘦身 -2.24 GB（元末模型包压至 3.75 GB < 4 GB）",
+        "detail": "经安全可达性闭包分析彻底清除 16,719 个废弃旧兵牌、孤儿模型与旧科技树 XML，元末模型包降至 3.75 GB（稳守 4 GB 硬上限以内），7 张工坊封面统一压缩至 ~550 KB。"
+      }
+    ],
+    "resolvedBugs": [
+      "BUG-089",
+      "BUG-065",
+      "BUG-025",
+      "BUG-026",
+      "BUG-045",
+      "BUG-053",
+      "BUG-034"
+    ]
+  }
+}

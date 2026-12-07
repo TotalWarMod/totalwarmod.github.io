@@ -80,35 +80,36 @@
     },
     {
       "id": "TASK-13",
-      "title": "绍宋 1127 全兵种线重新设计与 T1–T5 数值平衡规划（待专人负责）",
+      "title": "绍宋 1127 全兵种线重新设计与 T1–T5 数值平衡规划（V2.7 V5 56线/317兵已实装）",
       "modId": "shaosong",
       "lineTag": "绍宋兵种设计与数值平衡",
       "category": "unit_design",
-      "status": "todo",
+      "status": "done",
       "priority": "P0",
-      "assignee": "",
-      "assignees": [],
-      "description": "绍宋旧兵种表已清空并留好《兵种线设计规范》：需专职同学按「核心可玩势力 35–40 兵种、普通可玩势力 30–35 兵种、大宋严禁环臂铠、岳飞/韩世忠/吴玠等个人小线独立、多样宋金夏火器抛石炮」从头规划宋/金/西夏/义军兵种线与克制数值。",
-      "skillDocHint": "绍宋 1127 兵种页已附完整《设计规范与接管指南》",
+      "assignee": "WhileBug",
+      "assignees": ["WhileBug"],
+      "description": "【V2.7 已完成上线（2026-12-07，Mod-Shaosong@4e06587）】已完成绍宋全势力 V5 写实 T1–T5 兵种体系与古风 A03 兵牌全量重做（56 条兵种线 / 317 兵种），补齐全部战阵与自定义战斗解锁，并将演义/史实开局部曲、城防守军与 Lua 刷兵 100% 换装 V5。",
+      "skillDocHint": "绍宋 1127 兵种页 + 独立实模图鉴 → 绍宋V5兵种线",
       "createdBy": "WhileBug",
-      "updatedAt": "2026-11-27"
+      "updatedAt": "2026-12-07"
     },
     {
       "id": "TASK-14",
-      "title": "元末 1360 全兵种线重新设计与 T1–T5 数值平衡规划（待专人负责）",
+      "title": "元末 1360 全兵种线重新设计与 T1–T5 数值平衡规划（V2.7 V5 47线/290兵已实装）",
       "modId": "yuanmo",
       "lineTag": "元末兵种设计与数值平衡",
       "category": "unit_design",
-      "status": "in_progress",
+      "status": "done",
       "priority": "P0",
       "assignee": "你猜",
       "assignees": [
-        "你猜"
+        "你猜",
+        "WhileBug"
       ],
-      "description": "元末旧兵种表已清空并留好《兵种线设计规范》：需专职同学按「核心可玩势力 35–40 兵种、普通可玩势力 30–35 兵种、蒙古色目严禁汉风甲、朱元璋/陈友谅/张士诚/王保保个人小线独立、元末多样早期火铳火炮」从头规划蒙元与红巾群雄兵种线及数值梯度。12-01 体检结论并入本任务：① 125 个兵种用了战锤 3 部件，其中 90 个还没去魔幻（Mod-Yuanmo#23）；② 开局军队里 25 个旧兵种要换成新兵种（BUG-045，Mod-Yuanmo#22）；③ 各家科技树专属节点从 4–5 个补到 15–20 个，随兵种线一起做（BUG-042）。",
-      "skillDocHint": "元末 1360 兵种页已附完整《设计规范与接管指南》",
+      "description": "【V2.7 已完成上线（2026-12-07，Mod-Yuanmo@1116845）】已完成元末全势力 V5 写实 T1–T5 兵种体系与古风 A03 兵牌全量重做（47 条兵种线 / 290 兵种），补齐全部战阵并移除错挂的 ab_hamstring；开局部曲、城防守军、叛军与事件刷兵 100% 迁移至 V5（已解决 BUG-045）；121 项科技树同步升级为彩色 R4 版。",
+      "skillDocHint": "元末 1360 兵种页 + 独立实模图鉴 → 元末V5兵种线",
       "createdBy": "WhileBug",
-      "updatedAt": "2026-11-28"
+      "updatedAt": "2026-12-07"
     },
     {
       "id": "TASK-05",
@@ -262,7 +263,7 @@
     },
     {
       "id": "TASK-16",
-      "title": "3.1 小版本全量整合、原位打包校验与工坊发布",
+      "title": "后续版本整合与发布（甲申 1644 换装及 3.1 迭代；V2.7 已发布见 TASK-24）",
       "modId": "all",
       "lineTag": "版本整合发布",
       "category": "integration",
@@ -270,10 +271,10 @@
       "priority": "P0",
       "assignee": "WhileBug",
       "assignees": ["WhileBug"],
-      "description": "汇总地图、剧本、兵种设计、建模、动作与机制产出，按小版本（3.1 等）统一整合打包、三处同步校验并发布至 Steam 创意工坊。",
+      "description": "元末 1360、绍宋 1127 与华夏大地图 V2.7 已于 2026-12-07 合入 dev/v2.7 & main 并完成 Steam 创意工坊发布（详见 TASK-24 与首页 V2.7 更新日志）。本任务继续推进甲申 1644 整合与后续版本发布。",
       "skillDocHint": "TotalWarModSkill/lessons/25-双包拆分与原位热修工程规范.md",
       "createdBy": "WhileBug",
-      "updatedAt": "2026-11-27"
+      "updatedAt": "2026-12-07"
     },
     {
       "id": "TASK-19",
@@ -350,6 +351,21 @@
       "skillDocHint": "绍宋技能树与 sy_skill_* 定义；可参考 TASK-21 的自动加点补丁实现方式",
       "createdBy": "WhileBug",
       "updatedAt": "2026-12-02"
+    },
+    {
+      "id": "TASK-24",
+      "title": "V2.7 正式版全量整合与 Steam 创意工坊发布（元末 / 绍宋 / 华夏大地图）",
+      "modId": "all",
+      "lineTag": "V2.7 正式版发布",
+      "category": "integration",
+      "status": "done",
+      "priority": "P0",
+      "assignee": "WhileBug",
+      "assignees": ["WhileBug"],
+      "description": "2026-12-07 已同步合入 dev/v2.7 与 main 并上传 Steam 创意工坊（Mod-Yuanmo@1116845 / Mod-Shaosong@4e06587 / mod_huaxia_map@064f51f）。核心交付：① 全势力 V5 写实兵种与古风 A03 兵牌（元末 47 线/290 兵、绍宋 56 线/317 兵）及开局部曲/城防/叛军/Lua 100% 换装；② 38 套自绑历史盔甲（134 RMV2）全量重绑骨（38/38 PASS）；③ 将领满级 20 级/20 技能点重算（714 名开局将领）；④ 全兵种战阵补齐、去 ab_hamstring 与自定义全解锁；⑤ 121 项全新彩色科技树 R4（直连箭头、五态灰蒙层、冷却倒计时横幅）；⑥ 全新「势力开局指南」弹窗与专属顶栏图标；⑦ BUG-089/BUG-065 三层存档持久化彻底修复（118/118 Lua 5.1 断言通过）；⑧ 华夏大地图北部湾/东海/河面 19 块新海面切片与海床平滑；⑨ 安全可达性瘦身 -2.24 GB（清理 16,719 废弃文件，元末模型包 3.75 GB < 4 GB）。",
+      "skillDocHint": "public/data/releases.json + public/data/plan.md",
+      "createdBy": "WhileBug",
+      "updatedAt": "2026-12-07"
     }
   ]
 }
