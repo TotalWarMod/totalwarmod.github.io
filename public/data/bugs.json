@@ -1481,6 +1481,21 @@
       "screenshots": [],
       "createdAt": "2026-12-07",
       "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "BUG-099",
+      "title": "绍宋测试版多个单位数值几乎相同（仅 1–2 项差 ≤3 点），只靠外形区分",
+      "modId": "shaosong",
+      "category": "数值平衡",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：绍宋测试版里多个单位之间只有一两项数值相差不超过 3 点，性能几乎没有区别，只有外形不同——缺少定位差异化。需核对同档同职能兵种的数据，按定位拉开差距（攻防、破甲、冲锋、射程、维护），避免出现只是换皮的兵种。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
     }
   ]
 }
