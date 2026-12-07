@@ -1511,6 +1511,21 @@
       "screenshots": [],
       "createdAt": "2026-12-07",
       "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "BUG-101",
+      "title": "绍宋测试版枪骑兵防御性能两极分化（约一半差距极大）",
+      "modId": "shaosong",
+      "category": "数值平衡",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：绍宋测试版的枪骑兵里有约一半防御性能差距极大，需要确认数据是否配错。需核对全部枪骑兵（qs 列）的护甲、近战防御、盾牌等防御项，找出离群兵种并统一到档位基准；与 BUG-024（骑兵数据异常，已修）可能仍有关联，需确认修复是否只覆盖了一部分。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
     }
   ]
 }
