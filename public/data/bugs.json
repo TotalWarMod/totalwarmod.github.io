@@ -1406,6 +1406,21 @@
       "screenshots": [],
       "createdAt": "2026-12-06",
       "updatedAt": "2026-12-06"
+    },
+    {
+      "id": "BUG-094",
+      "title": "元末泸州地区没有城市、地图一片空白",
+      "modId": "yuanmo",
+      "category": "大地图与寻路",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：元末 1360 泸州所在的地图地区没有城市，地图上一片空白。核对地图数据：泸州（q=935 r=662）、武阳（889,682）、朱提（900,648）都是 keep，戎州已 delete——说明地区本身保留，问题更可能是城块/城模型没加载或城址未生成（参考 BUG-061 城市模型不加载）。需检查该地区的城址数据与城块模型。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
     }
   ]
 }
