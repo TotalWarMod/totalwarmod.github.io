@@ -61,7 +61,7 @@
         <ol class="roadmap">
           <li><strong>彻底屏蔽所有原版汉末盔甲（0 原版甲出现）</strong>：从 `ceo_spawners`、`ceo_group_spawners`、`ceo_triggers`、`ceo_equipment_manager_all_possible_ceos` 与回合/战后脚本池中<strong>100% 移除全部 46 套原版 `3k_main_* / ep_* / 3k_dlc06_*` 盔甲</strong>；并将 6 套原版大众脸开局甲替换为对应派系文化的 <strong>T3 历史甲</strong>，确保新招募的大众脸与野将也绝不再穿原版汉甲。</li>
           <li><strong>全 76 套历史甲（剔除 T1/T2，精选 T3×11 + T4×16 + T5×14 + 将领传奇甲×35）全部可换可穿</strong>：100% 实测绑定 3K <code>male01</code> 将领骨架，统一改为 <code>can_be_unequipped = 1</code>、纳入 <code>faction_ceo_manager</code> 可交易/可缴获池（帝王御甲可按需设不可外交交易但仍可脱换）；按 <strong>T3 绿品（护甲 38~44）→ T4 蓝品（46~57）→ T5 紫品（64~72）→ 将领金品（60~74 / 文臣帅袍 32~48）</strong> 梯度配平属性与战场 <code>unit_armour_types</code>。</li>
-          <li><strong>人物界面立绘与战场 3D 联动规范</strong>：每套甲生成 3K 原生双尺寸透明 PNG（<code>ui/ancillaries/armours/&lt;stem&gt;.png</code> <strong>139×139</strong> 列表图标 + <code>_xlarge.png</code> <strong>360×360</strong> 详情立绘），同时为全部 76 套甲补齐 <code>ceo_to_ui_display_junctions</code> 透明人物层映射（换甲不串原版白模），战场模型即时切换真实 3D 甲胄！</li>
+          <li><strong>「换甲不换头」战场 3D 绑定 + 油画风格装备图标</strong>：全部 76 套可换盔甲均独立生成<strong>纯甲身 VMD（严格剔除任何头盔/头部槽位）</strong>，确保所有名将换甲时<strong>始终保留自己的原貌、发髻或专属冠盔，绝不换头/不穿模</strong>；同时按原版 3K <strong>厚涂油画无头浮空甲衣风格</strong>（见下方原版范例）生成 <code>139×139</code> + <code>360×360</code> 透明 RGBA 图标，并补全 <code>ceo_to_ui_display_junctions</code> 透明层防白模串图。</li>
           <li><strong>三大稳定获取渠道（告别甲荒）</strong>：
             <ul>
               <li><strong>① 郡国自建铸甲坊</strong>：覆写 `building_level_required_technology_junctions`，将二级军器坊 / 三级大铸甲坊接入 R4 科技树【军制】前期/中期节点，每 6~10 回合必出 1 件本文化系 T3~T5 / 稀有将领甲；</li>

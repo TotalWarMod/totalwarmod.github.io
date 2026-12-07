@@ -97,8 +97,8 @@
   let armTier = "ALL", armMod = "ALL", armQ = "";
   const armorNotice = document.getElementById("armorNotice");
   armorNotice.innerHTML = wm.gen_armor_cnt === m.total_armors
-    ? `✅ 全部 <strong>${m.total_armors}</strong> 套 3K 人物界面透明 RGBA 甲衣立绘已生成就绪（点击大图可对比 3D 实装原模）。`
-    : `📌 <strong>当前预览状态</strong>：已匹配并展示 <strong>${wm.ref_armor_cnt}/${m.total_armors}</strong> 套盔甲的<strong>真实 3D 实装模型/原画预览</strong>（另有 ${wm.gen_armor_cnt} 套已完成 360×360 透明立绘生成）；全部 76 套独立 3K 透明甲衣立绘待生图额度恢复或补充新 API Key 后将自动补全刷新到本页。你现在可以先审阅全部 <strong>76 套盔甲中文命名、四档属性与开局分配</strong>！`;
+    ? `✅ 全部 <strong>${m.total_armors}</strong> 套原版油画风格 3K 透明 RGBA 无头甲衣图标已生成就绪（左：油画装备图标 / 右：3D 原模对照；战场换甲严格「换甲不换头」）。`
+    : `📌 <strong>当前预览说明</strong>：网页里目前先挂了 <strong>${wm.ref_armor_cnt}/${m.total_armors}</strong> 套盔甲的 <strong>3D 原模/兵牌参考图</strong>（仅用于核对每套甲的款式、中文名与属性）；<strong>最终人物装备界面的 76 张甲衣图标</strong>将严格按原版 3K <strong>厚涂油画风无头浮空甲衣（360×360 & 139×139 透明 RGBA）</strong>逐套生成替换！战场 3D 绑定严格遵守<strong>「换甲不换头」</strong>（纯甲身 VMD，剥离一切头盔/头部）。`;
 
   function renderArmors() {
     const grid = document.getElementById("armorGrid");
