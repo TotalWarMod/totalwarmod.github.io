@@ -1421,6 +1421,21 @@
       "screenshots": [],
       "createdAt": "2026-12-07",
       "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "BUG-095",
+      "title": "测试版钟相：自定义战斗能招募西夏单位，战役中不能",
+      "modId": "shaosong",
+      "category": "其他",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：测试版里钟相势力在自定义战斗中能招募西夏的单位，但战役中不能——两边招募权限不一致。需检查钟相的招募表/权限在战役与自定义战斗下的差异（自定义战斗可能用了统一 side 配置，战役走的是派系招募权限表），确认是战役权限缺配还是自定义战斗放太宽。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
     }
   ]
 }
