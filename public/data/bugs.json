@@ -1451,6 +1451,21 @@
       "screenshots": [],
       "createdAt": "2026-12-07",
       "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "BUG-097",
+      "title": "绍宋测试版日本势力特色单位消失，全部变成宋通用单位",
+      "modId": "shaosong",
+      "category": "其他",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：绍宋测试版里日本势力的特色单位消失了，招募/兵种列表里全是宋的通用单位。需检查日本势力的兵种招募表与单位归属（是否被宋的通用表覆盖）、特色单位定义是否还在；与 BUG-095（钟相在自定义战斗里能招西夏单位）可能同属一类兵种权限/招募表错乱。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
     }
   ]
 }
