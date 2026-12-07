@@ -1526,6 +1526,21 @@
       "screenshots": [],
       "createdAt": "2026-12-07",
       "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "BUG-102",
+      "title": "绍宋测试版所有远程骑兵 T2–T5 远程数据差距极小",
+      "modId": "shaosong",
+      "category": "数值平衡",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：绍宋测试版里所有远程骑兵（弓骑/弩骑）从 T2 到 T5，远程数值差距极小——档位完全没有拉开。需核对这些兵种的远程伤害、射程、弹药、破甲，按 T 档设定递进梯度；与 BUG-099（多个单位数值几乎相同）同类，建议按「远程骑兵 × T 档」做一张对标表统一校准。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
     }
   ]
 }
