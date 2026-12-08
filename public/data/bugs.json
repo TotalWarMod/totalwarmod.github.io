@@ -1719,6 +1719,21 @@
       "screenshots": [],
       "createdAt": "2026-12-08",
       "updatedAt": "2026-12-08"
+    },
+    {
+      "id": "BUG-114",
+      "title": "绍宋西京一直显示被烧毁的模型，无法维修",
+      "modId": "shaosong",
+      "category": "大地图与寻路",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：绍宋的西京城一直显示「被烧毁」的模型，但无法维修/恢复。需检查该城的建筑槽与「烧毁」状态数据，确认是状态标记没清除、还是维修条件缺失；与 BUG-036（襄阳大城烧毁后 AI 不修、持续暴乱）同属烧毁状态处理问题，建议一起排查。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-08"
     }
   ]
 }
