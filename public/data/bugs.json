@@ -1824,6 +1824,21 @@
       "screenshots": [],
       "createdAt": "2026-12-08",
       "updatedAt": "2026-12-08"
+    },
+    {
+      "id": "BUG-121",
+      "title": "绍宋西夏科技树用的是宋军通用版本，不是势力特色",
+      "modId": "shaosong",
+      "category": "技能树与UI",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：绍宋里西夏的科技树用的是宋军的通用版本，不是西夏自己的势力特色科技树。需检查西夏的科技节点集绑定，确认是否被挂成了宋（通用汉文化或宋专属）的科技树，并按西夏应有内容替换。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-08"
     }
   ]
 }
