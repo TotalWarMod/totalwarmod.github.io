@@ -1704,6 +1704,21 @@
       "screenshots": [],
       "createdAt": "2026-12-08",
       "updatedAt": "2026-12-08"
+    },
+    {
+      "id": "BUG-113",
+      "title": "绍宋金军自动分过低",
+      "modId": "shaosong",
+      "category": "数值平衡",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：绍宋金军的自动分（自动战斗评分）过低——手动能打赢的仗，自动结算反而输。需检查金军兵种的自动分计算参数（单位价值、属性权重、编制人数），并与同档其他势力对比，确认是否系统偏低。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-08"
     }
   ]
 }
