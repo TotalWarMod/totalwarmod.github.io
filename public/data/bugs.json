@@ -1764,6 +1764,21 @@
       "screenshots": [],
       "createdAt": "2026-12-08",
       "updatedAt": "2026-12-08"
+    },
+    {
+      "id": "BUG-117",
+      "title": "绍宋赵玖 T5 单位近战伤害过低",
+      "modId": "shaosong",
+      "category": "数值平衡",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：绍宋赵玖（原文「赵久」）势力的 T5 单位近战伤害过低，与档位不符。需核对赵玖 T5 近战兵种的伤害、破甲、近战攻击，与同档其他势力对比，确认是否系统性偏低（可能与 BUG-096 T5 近战兵被错标轻甲、BUG-099 单位数值雷同有关）。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-08"
     }
   ]
 }
