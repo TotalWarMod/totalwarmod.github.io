@@ -1541,6 +1541,79 @@
       "screenshots": [],
       "createdAt": "2026-12-07",
       "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "BUG-103",
+      "title": "绍宋大部分将领第三特性显示「未知」",
+      "modId": "shaosong",
+      "category": "技能树与数值",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "杰洛特",
+      "description": "玩家反馈：绍宋的大部分将领，第三个特性都显示为「未知」——特性未分配或本地化文本缺失。需检查将领的特性字段（第三特性槽）与特性表/loc，确认是特性 key 没配、还是文本缺失。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "id": "BUG-104",
+      "title": "源氏等新加派系的「势力开局指南」显示内部 key 与占位主君（V2.5）",
+      "modId": "shaosong",
+      "category": "其他",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "里昂的眼睛不太好。",
+      "description": "玩家反馈（V2.5）：源氏和新加派系的「势力开局指南」里势力和主君显示不对——标题直接显示内部 key「shaosong_faction_fr_minamoto」，主君一栏显示占位文字「主君」，没有填真实人物名。需检查这些新加派系的势力名/主君名本地化与开局指南数据。见附图。",
+      "resolution": "",
+      "screenshots": [
+        {
+          "id": "img_bug104_1",
+          "url": "./uploads/bugs/bug104_minamoto_guide.png",
+          "repoPath": "public/uploads/bugs/bug104_minamoto_guide.png",
+          "caption": "源氏势力开局指南：标题显示内部 key、主君显示占位「主君」",
+          "category": "bugs",
+          "uploadedBy": "里昂的眼睛不太好。",
+          "uploadedAt": "2026-12-08",
+          "width": 1119,
+          "height": 729,
+          "sizeKB": 1273
+        }
+      ],
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "id": "BUG-105",
+      "title": "绍宋测试版日本兵牌全部做成同一张",
+      "modId": "shaosong",
+      "category": "其他",
+      "severity": "P2",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：绍宋测试版里日本势力的兵牌全部做成了同一种（所有兵种共用一张图）。需检查日本兵种兵牌的图片引用，确认是统一指向了同一个文件，还是生成时被覆盖。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "id": "BUG-106",
+      "title": "绍宋太行玄甲长枪卫描述错误：弱点写成「骑兵贴脸」",
+      "modId": "shaosong",
+      "category": "其他",
+      "severity": "P2",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：太行玄甲长枪卫的兵种描述里，弱点一项写成了「骑兵贴脸」——语义和格式都不对（像是把玩家吐槽直接写进去了）。需修正该兵种的描述文本（strengths/weaknesses 两项）。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-08"
     }
   ]
 }
