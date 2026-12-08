@@ -1659,6 +1659,21 @@
       "screenshots": [],
       "createdAt": "2026-12-08",
       "updatedAt": "2026-12-08"
+    },
+    {
+      "id": "BUG-110",
+      "title": "绍宋行在「三弓巨床弩」类型被写成霹雳车（实机也按霹雳车表现）",
+      "modId": "shaosong",
+      "category": "其他",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：绍宋行在势力的「三弓巨床弩」兵种类型是霹雳车（攻城器械），实机表现也按霹雳车走——类型/定位配错。需检查该兵种的单位类别、武器与动作配置，改回床弩（大型弩类远程）应有的定位与数值。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-08"
     }
   ]
 }
