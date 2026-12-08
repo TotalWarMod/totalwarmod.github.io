@@ -1674,6 +1674,21 @@
       "screenshots": [],
       "createdAt": "2026-12-08",
       "updatedAt": "2026-12-08"
+    },
+    {
+      "id": "BUG-111",
+      "title": "绍宋御前乌锤重骑建模缺武器，多支枪骑模型武器丢失，建议全部检查",
+      "modId": "shaosong",
+      "category": "其他",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：绍宋测试版里「御前乌锤重骑」的建模武器缺失，另有多支枪骑兵的模型武器也丢失。建议对全部骑兵的模型武器挂点/武器文件做一次检查，确认是武器模型文件缺失，还是 VMD 挂点没绑；与 BUG-055（斡本缺膝盖）、BUG-092（头盔头饰未固定）同属模型挂件问题。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-08"
     }
   ]
 }
