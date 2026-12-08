@@ -1749,6 +1749,21 @@
       "screenshots": [],
       "createdAt": "2026-12-08",
       "updatedAt": "2026-12-08"
+    },
+    {
+      "id": "BUG-116",
+      "title": "绍宋刘豫（伪齐）会对金宣战，本应是金的同盟",
+      "modId": "shaosong",
+      "category": "其他",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：绍宋的刘豫（伪齐）势力会对金宣战——历史上伪齐是金的附庸/同盟，理论上不该与金敌对。需检查开局外交关系（刘豫与金的初始状态、附庸或同盟配置）以及 AI 外交倾向，确认是开局关系没配还是 AI 主动解盟宣战。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-08"
     }
   ]
 }
