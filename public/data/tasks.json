@@ -366,6 +366,21 @@
       "skillDocHint": "public/data/releases.json + public/data/plan.md",
       "createdBy": "WhileBug",
       "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "TASK-25",
+      "title": "金军强度补强（外挂补丁包方案，不并入本体）",
+      "modId": "shaosong",
+      "lineTag": "绍宋 AI 与平衡 / 外挂补强包",
+      "category": "balance",
+      "status": "todo",
+      "priority": "P1",
+      "assignee": "",
+      "assignees": [],
+      "description": "决议（雪月樱花，2026-12-08）：金军强度确实不足，但**不并入本体**，改为通过外挂补丁包解决。需要单独做一个金军补强包（调整金军 AI 强度/人设，或金方兵种数值），本体保持不动；与 BUG-060（绍宋 AI 整体弱）、BUG-056（西夏 AI 早亡）区分——本条只针对金军。参考 TASK-21 的独立补丁包做法（不改原包、单独 pack + 脚本）。",
+      "skillDocHint": "参考 TASK-21「绍宋开局自动加点」独立补丁包实现方式",
+      "createdBy": "雪月樱花",
+      "updatedAt": "2026-12-08"
     }
   ]
 }
