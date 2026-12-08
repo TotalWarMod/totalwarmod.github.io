@@ -1734,6 +1734,21 @@
       "screenshots": [],
       "createdAt": "2026-12-08",
       "updatedAt": "2026-12-08"
+    },
+    {
+      "id": "BUG-115",
+      "title": "绍宋大理技能树 UI 错乱",
+      "modId": "shaosong",
+      "category": "技能树与UI",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：绍宋大理（段氏）的技能树 UI 错乱——节点排布或显示异常。需检查大理技能树的界面布局与坐标配置；参考 BUG-007（技能树节点超屏）与元末 BUG-034（段氏科技树）属同类「科技/技能树界面」问题，可一并核对。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-08"
     }
   ]
 }
