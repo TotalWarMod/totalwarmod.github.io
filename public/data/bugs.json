@@ -1629,6 +1629,21 @@
       "screenshots": [],
       "createdAt": "2026-12-08",
       "updatedAt": "2026-12-08"
+    },
+    {
+      "id": "BUG-108",
+      "title": "绍宋日本多名将领立绘丢失、乱码、建模丢失",
+      "modId": "shaosong",
+      "category": "其他",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：绍宋测试版日本势力的多名将领立绘丢失（空白）、显示乱码，建模也丢失。需检查日本将领的立绘文件路径与编码、人物模型配置——可能是整批资产没打进包，或路径/编码写错；与 BUG-105（日本兵牌全一样）、BUG-097（日本特色单位消失）同属日本线资产问题，建议一起排查。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-08"
     }
   ]
 }
