@@ -1779,6 +1779,21 @@
       "screenshots": [],
       "createdAt": "2026-12-08",
       "updatedAt": "2026-12-08"
+    },
+    {
+      "id": "BUG-118",
+      "title": "绍宋所有骑兵攻击异常偏低",
+      "modId": "shaosong",
+      "category": "数值平衡",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：绍宋所有骑兵的攻击（近战攻击/冲锋伤害）异常偏低。需核对全部骑兵的进攻数值并与步兵同档对比，确认是兵器伤害、冲锋加成还是档位基准的问题；与 BUG-101（枪骑兵防御两极分化）、BUG-024（骑兵数据异常，已修）相关，可能是当时那轮修复没覆盖到攻击项。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-08"
     }
   ]
 }
