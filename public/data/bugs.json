@@ -1854,6 +1854,21 @@
       "screenshots": [],
       "createdAt": "2026-12-09",
       "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "BUG-123",
+      "title": "绍宋梁山泊无法点科技（科技树不可用）",
+      "modId": "shaosong",
+      "category": "技能树与UI",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：绍宋的梁山泊势力无法点科技——科技树节点点不了或不显示。需检查梁山泊的科技节点集绑定与亚文化配置；与 BUG-121（西夏科技树挂在宋通用上）、元末 BUG-034（段氏科技树全白）同属科技树绑定/亚文化不一致问题，建议一起排查。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-09",
+      "updatedAt": "2026-12-09"
     }
   ]
 }
