@@ -1899,6 +1899,21 @@
       "screenshots": [],
       "createdAt": "2026-12-09",
       "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "BUG-126",
+      "title": "绍宋日本国策失效：说明写「增加兵种上限」，点完没生效",
+      "modId": "shaosong",
+      "category": "其他",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：绍宋日本的国策点完后，国策说明里提供的「增加兵种上限」效果没有生效——兵种上限没有提高，国策等于失效。需检查该日本国策的效果绑定（effect bundle / 招募上限加成）是否挂上，或加成数值是否写错。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-09",
+      "updatedAt": "2026-12-09"
     }
   ]
 }
