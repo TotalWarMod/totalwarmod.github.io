@@ -1884,6 +1884,21 @@
       "screenshots": [],
       "createdAt": "2026-12-09",
       "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "BUG-125",
+      "title": "绍宋近战兵种近战伤害异常（具体表现待补）",
+      "modId": "shaosong",
+      "category": "数值平衡",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：绍宋的近战兵种近战伤害有问题（具体是偏高、偏低还是数值离谱，待报告人补充）。需核对近战兵种的武器伤害/破甲与档位基准；与 BUG-117（赵玖 T5 近战伤害低）、BUG-120（大刀/骑兵破甲低）、BUG-063（签军枪手破甲 41）相关，建议并到同一张近战数值表里一起排查。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-09",
+      "updatedAt": "2026-12-09"
     }
   ]
 }
