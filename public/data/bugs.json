@@ -1839,6 +1839,21 @@
       "screenshots": [],
       "createdAt": "2026-12-08",
       "updatedAt": "2026-12-08"
+    },
+    {
+      "id": "BUG-122",
+      "title": "元末陈英杰建模缺失",
+      "modId": "yuanmo",
+      "category": "其他",
+      "severity": "P1",
+      "status": "open",
+      "assignee": "",
+      "reporter": "雪月樱花",
+      "description": "玩家反馈：元末 1360 的陈英杰建模缺失——人物没有模型/显示白模。需检查该人物的外观配置与模型文件，确认是模型文件缺失，还是外观定义指向了不存在的路径；与 BUG-075（耿成文没武器）、BUG-112（银术可模型缺失）同属人物模型缺失类。",
+      "resolution": "",
+      "screenshots": [],
+      "createdAt": "2026-12-09",
+      "updatedAt": "2026-12-09"
     }
   ]
 }
