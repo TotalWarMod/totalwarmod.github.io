@@ -1563,11 +1563,11 @@
       "modId": "shaosong",
       "category": "其他",
       "severity": "P1",
-      "status": "open",
+      "status": "resolved",
       "assignee": "",
       "reporter": "里昂的眼睛不太好。",
       "description": "玩家反馈（V2.5）：源氏和新加派系的「势力开局指南」里势力和主君显示不对——标题直接显示内部 key「shaosong_faction_fr_minamoto」，主君一栏显示占位文字「主君」，没有填真实人物名。需检查这些新加派系的势力名/主君名本地化与开局指南数据。见附图。",
-      "resolution": "",
+      "resolution": "【绍宋 v3.0 热修已修复（2026-12-08，!shaosong_v30_hotfix.pack，启动器排在 v2.5 本体与模型包之上），待实机验证】v2.5 势力指南数据（sy_faction_guide_data.factions）里没有派系补丁开放的伊势平氏、河内源氏、西辽，界面退回显示内部 key 与占位「主君」。热修脚本 shaosong_v30_hotfix.lua 载入时补上名字、主君、立绘、历史、治所与名臣；兵种页改为本家招募权限里实有的兵种线（原先是宋金兵种线），平氏、源氏的科技页换成日本风科技树。",
       "screenshots": [
         {
           "id": "img_bug104_1",
@@ -1583,7 +1583,7 @@
         }
       ],
       "createdAt": "2026-12-08",
-      "updatedAt": "2026-12-08"
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "BUG-105",
@@ -1606,14 +1606,14 @@
       "modId": "shaosong",
       "category": "其他",
       "severity": "P2",
-      "status": "open",
+      "status": "resolved",
       "assignee": "",
       "reporter": "雪月樱花",
       "description": "玩家反馈：太行玄甲长枪卫的兵种描述里，弱点一项写成了「骑兵贴脸」——语义和格式都不对（像是把玩家吐槽直接写进去了）。需修正该兵种的描述文本（strengths/weaknesses 两项）。",
-      "resolution": "",
+      "resolution": "【绍宋 v3.0 热修已修复（2026-12-08，!shaosong_v30_hotfix.pack，启动器排在 v2.5 本体与模型包之上），待实机验证】枪阵一类克制骑兵的兵种，简介弱点写成「骑兵贴脸」自相矛盾：66 支（含太行玄甲长枪卫 syv5_ss_ss_bazi_t5_03）改为「克制：骑兵｜弱点：弓弩远射、重甲刀斧」，势力指南里同句同改。远程兵「克制：重甲步兵｜弱点：骑兵贴脸」是对的，未动。",
       "screenshots": [],
       "createdAt": "2026-12-08",
-      "updatedAt": "2026-12-08"
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "BUG-107",
@@ -1651,14 +1651,14 @@
       "modId": "shaosong",
       "category": "其他",
       "severity": "P2",
-      "status": "open",
+      "status": "resolved",
       "assignee": "",
       "reporter": "雪月樱花",
       "description": "玩家反馈：绍宋测试版日本势力的开局界面（势力开局指南）介绍内容错误。需检查日本势力的开局指南文本——是否写了别家势力的内容，或历史/机制描述与实际不符；具体哪一段待报告人补充，可附截图。与 BUG-104（源氏开局指南显示内部 key/占位主君）同属新加派系的开局指南问题，建议一起核对。",
-      "resolution": "",
+      "resolution": "【绍宋 v3.0 热修已修复（2026-12-08，!shaosong_v30_hotfix.pack，启动器排在 v2.5 本体与模型包之上），待实机验证】与 BUG-104 一并修：日本势力（伊势平氏、河内源氏）的开局指南原先没有本家条目，兵种页显示宋金兵种线、科技页讲宋式科技树。现补上主君、立绘、历史、治所与名臣，兵种页改为日本兵种线（杂兵所从、郎党步骑、武者众、寺社僧兵、女武者、家子大铠及各家专属线），科技页改为日本风科技树（武家、弓马、军略、庄园、朝廷）。若报告人指的是别的段落，请补充后重开。",
       "screenshots": [],
       "createdAt": "2026-12-08",
-      "updatedAt": "2026-12-08"
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "BUG-110",
@@ -1666,14 +1666,14 @@
       "modId": "shaosong",
       "category": "其他",
       "severity": "P1",
-      "status": "open",
+      "status": "resolved",
       "assignee": "",
       "reporter": "雪月樱花",
       "description": "玩家反馈：绍宋行在势力的「三弓巨床弩」兵种类型是霹雳车（攻城器械），实机表现也按霹雳车走——类型/定位配错。需检查该兵种的单位类别、武器与动作配置，改回床弩（大型弩类远程）应有的定位与数值。",
-      "resolution": "",
+      "resolution": "【绍宋 v3.0 热修已修复（2026-12-08，!shaosong_v30_hotfix.pack，启动器排在 v2.5 本体与模型包之上），待实机验证】三弓巨床弩的器械、炮组、炮弹都是原版霹雳车的。新建兵种 ssfu_v30_siege_02，器械与炮组换成原版连弩车（3k_dlc04_unit_water_multiple_bolt_crossbow，本体 data.pack，不需要 DLC），三弓巨床弩指过去；弹道改为直射弩箭、不弹跳，伤害、射程、装填照旧。",
       "screenshots": [],
       "createdAt": "2026-12-08",
-      "updatedAt": "2026-12-08"
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "BUG-111",
@@ -1681,14 +1681,14 @@
       "modId": "shaosong",
       "category": "其他",
       "severity": "P1",
-      "status": "open",
+      "status": "in_progress",
       "assignee": "",
       "reporter": "雪月樱花",
       "description": "玩家反馈：绍宋测试版里「御前乌锤重骑」的建模武器缺失，另有多支枪骑兵的模型武器也丢失。补充（2026-12-08）：弩手也有类似情况——平时显示武器，射击动作时不显示；但不是全部弩手都有，需要逐一排查。建议对全部骑兵与弩手做一次模型武器挂点/武器文件检查，确认是武器模型缺失、VMD 挂点没绑，还是射击动画里武器被隐藏；与 BUG-055、BUG-092 同属模型挂件问题。",
-      "resolution": "",
+      "resolution": "【部分已修：绍宋 v3.0 热修（2026-12-08），待实机验证】御前乌锤重骑、西军乌锤重枪骑的近战武器是双手长枪，外形却只在单手位挂了锤，手里看着是空的：VMD 改挂原版骑枪，与兵牌、数值一致。全部骑兵已核过，只有这两支。祇王、平敦盛的专属兵器是单手刀、近战武器却是长枪，改为单手刀。【未修】2026-12-08 补充的「弩手射击时武器消失」尚未排查。",
       "screenshots": [],
       "createdAt": "2026-12-08",
-      "updatedAt": "2026-12-08"
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "BUG-112",
@@ -1711,14 +1711,14 @@
       "modId": "shaosong",
       "category": "数值平衡",
       "severity": "P1",
-      "status": "open",
+      "status": "resolved",
       "assignee": "",
       "reporter": "雪月樱花",
       "description": "玩家反馈：绍宋金军的自动分（自动战斗评分）过低——手动能打赢的仗，自动结算反而输。需检查金军兵种的自动分计算参数（单位价值、属性权重、编制人数），并与同档其他势力对比，确认是否系统偏低。",
-      "resolution": "",
+      "resolution": "【绍宋 v3.0 热修已修复（2026-12-08，!shaosong_v30_hotfix.pack，启动器排在 v2.5 本体与模型包之上），待实机验证】v2.5 的兵种都没有 ccp_starting_values，自动结算只看 main_units 的 melee_cp + missile_cp，这两项不随档位涨（T4、T5 骑兵均值 614、595，低于 T3 的 699），每百贯招募费的战力只有原版同类的六到七成；金军多是高档骑兵，最吃亏。按原版同类兵种「战力 / 招募费」的均值补底（骑兵 0.708、近战步兵 0.972、远程步兵 0.821），只升不降，共 213 个兵种。",
       "screenshots": [],
       "createdAt": "2026-12-08",
-      "updatedAt": "2026-12-08"
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "BUG-114",
@@ -1741,14 +1741,14 @@
       "modId": "shaosong",
       "category": "技能树与UI",
       "severity": "P1",
-      "status": "open",
+      "status": "resolved",
       "assignee": "",
       "reporter": "雪月樱花",
       "description": "玩家反馈：绍宋大理（段氏）的技能树 UI 错乱——节点排布或显示异常。需检查大理技能树的界面布局与坐标配置；参考 BUG-007（技能树节点超屏）与元末 BUG-034（段氏科技树）属同类「科技/技能树界面」问题，可一并核对。",
-      "resolution": "",
+      "resolution": "【绍宋 v3.0 热修已修复（2026-12-08，!shaosong_v30_hotfix.pack，启动器排在 v2.5 本体与模型包之上），待实机验证】大理是南蛮亚文化，人物面板用的是原版南蛮技能框，绍宋的大技能树溢出。同元末 BUG-007 的修法：character_details.twui.xml 里 character_skill_tree 的显示条件改为 true、nanman_skill_parent 改为 false，南蛮也用汉系技能框。",
       "screenshots": [],
       "createdAt": "2026-12-08",
-      "updatedAt": "2026-12-08"
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "BUG-116",
